@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[ID]]></Name>
+      <SQLType Type="SQL_DECIMAL" Precision="38" Scale="-127" />
+      <CType Type="SQL_C_WCHAR" BufferSize="1000" />
+    </Column>
+    <Column>
+      <Name><![CDATA[VALUE]]></Name>
+      <SQLType Type="SQL_DECIMAL" Precision="38" Scale="10" />
+      <CType Type="SQL_C_WCHAR" BufferSize="1000" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="6">
+    <Row RowNumber="1">
+      <Cell><![CDATA[29]]></Cell><Cell><![CDATA[111]]></Cell>
+    </Row>
+    <Row RowNumber="2">
+      <Cell><![CDATA[4]]></Cell><Cell><![CDATA[99.999999999]]></Cell>
+    </Row>
+    <Row RowNumber="3">
+      <Cell><![CDATA[5]]></Cell><Cell><![CDATA[11.1111234578]]></Cell>
+    </Row>
+    <Row RowNumber="4">
+      <Cell><![CDATA[6]]></Cell><Cell><![CDATA[5.3838383838]]></Cell>
+    </Row>
+    <Row RowNumber="5">
+      <Cell><![CDATA[7]]></Cell><Cell><![CDATA[10.6666666667]]></Cell>
+    </Row>
+    <Row RowNumber="6">
+      <Cell><![CDATA[10]]></Cell><Cell><![CDATA[1234567890123456789012345678.123456789]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>

@@ -1,0 +1,401 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectName>OracleDSII</ProjectName>
+    <ProjectGuid>{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}</ProjectGuid>
+    <RootNamespace>OracleOCI</RootNamespace>
+    <Keyword>Win32Proj</Keyword>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v110</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v110</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v110</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v110</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.40219.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\Bin\$(PlatformName)\$(Configuration)\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">..\Bin\$(PlatformName)\$(Configuration)\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(Configuration)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(Configuration)\</IntDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\Bin\$(PlatformName)\$(Configuration)\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">..\Bin\$(PlatformName)\$(Configuration)\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(Configuration)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(Configuration)\</IntDir>
+    <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">AllRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">AllRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" />
+    <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" />
+    <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" />
+    <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" />
+    <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">AllRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Release|x64'">AllRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" />
+    <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Release|x64'" />
+    <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" />
+    <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Release|x64'" />
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <TargetName>$(ProjectName)_$(Configuration)</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <TargetName>$(ProjectName)_$(Configuration)</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>.;.\Config;.\Config\ErrorHandling;.\Core;.\CustomDataTypes;.\CustomDataTypes\Converters;.\CustomDataTypes\DataTypes;.\DataEngine;.\DataEngine\Buffers;.\DataEngine\Metadata;$(SIMBAENGINE_DIR)\Include\DSI;$(SIMBAENGINE_DIR)\Include\DSI\Client;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\Threading;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBAENGINE_DIR)\ThirdParty\Expat;..\..\..\..\ThirdParty\OracleOCI\VS2012_32\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_LIB;SIMBA;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <MinimalRebuild>false</MinimalRebuild>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <Link>
+      <AdditionalOptions>/DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>User32.lib;SimbaDSI_$(Configuration).lib;SimbaODBC_$(Configuration).lib;SimbaSupport_$(Configuration).lib;ociw32.lib;oci.lib</AdditionalDependencies>
+      <OutputFile>$(OutDir)$(ProjectName)_$(Configuration).dll</OutputFile>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\$(Configuration);..\..\..\..\ThirdParty\OracleOCI\VS2012_32\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <PostBuildEvent>
+      <Message>copying Libraries</Message>
+      <Command>xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_32\lib\simbaicudt38_32.dll" "$(TargetDir)"
+
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_32\lib\simbaicuin38_32.dll" "$(TargetDir)"
+
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_32\lib\simbaicuuc38_32.dll" "$(TargetDir)"
+
+xcopy /Y /D "..\..\..\..\ThirdParty\OracleOCI\VS2012_32\lib\*.dll" "$(TargetDir)"
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorMessages\en-US"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>.;.\Config;.\Config\ErrorHandling;.\Core;.\CustomDataTypes;.\CustomDataTypes\Converters;.\CustomDataTypes\DataTypes;.\DataEngine;.\DataEngine\Buffers;.\DataEngine\Metadata;$(SIMBAENGINE_DIR)\Include\DSI;$(SIMBAENGINE_DIR)\Include\DSI\Client;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\Threading;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBAENGINE_DIR)\ThirdParty\Expat;..\..\..\..\ThirdParty\OracleOCI\VS2012_64\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN64;_WIN64;_AMD64_;_DEBUG;_LIB;SIMBA;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <MinimalRebuild>false</MinimalRebuild>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <Link>
+      <AdditionalOptions>/DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>User32.lib;SimbaDSI_$(Configuration).lib;SimbaODBC_$(Configuration).lib;SimbaSupport_$(Configuration).lib;ociw32.lib;oci.lib</AdditionalDependencies>
+      <OutputFile>$(OutDir)$(ProjectName)_$(Configuration).dll</OutputFile>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\$(Configuration);..\..\..\..\ThirdParty\OracleOCI\VS2012_64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+    </Link>
+    <PostBuildEvent>
+      <Message>copying Libraries</Message>
+      <Command>xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_64\lib\simbaicudt38_64.dll" "$(TargetDir)"
+
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_64\lib\simbaicuin38_64.dll" "$(TargetDir)"
+
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_64\lib\simbaicuuc38_64.dll" "$(TargetDir)"
+
+xcopy /Y /D "..\..\..\..\ThirdParty\OracleOCI\VS2012_64\lib\*.dll" "$(TargetDir)"
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorMessages\en-US"
+</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <Optimization>Full</Optimization>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <AdditionalIncludeDirectories>.;.\Config;.\Config\ErrorHandling;.\Core;.\CustomDataTypes;.\CustomDataTypes\Converters;.\CustomDataTypes\DataTypes;.\DataEngine;.\DataEngine\Buffers;.\DataEngine\Metadata;$(SIMBAENGINE_DIR)\Include\DSI;$(SIMBAENGINE_DIR)\Include\DSI\Client;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\Threading;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBAENGINE_DIR)\ThirdParty\Expat;..\..\..\..\ThirdParty\OracleOCI\VS2012_32\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;SIMBA;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>true</StringPooling>
+      <MinimalRebuild>false</MinimalRebuild>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <Link>
+      <AdditionalOptions>/DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>SimbaDSI.lib;SimbaODBC.lib;SimbaSupport.lib;oci.lib;ociw32.lib</AdditionalDependencies>
+      <OutputFile>$(OutDir)$(ProjectName).dll</OutputFile>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\$(Configuration);..\..\..\..\ThirdParty\OracleOCI\VS2012_32\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapExports>true</MapExports>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <TargetMachine>MachineX86</TargetMachine>
+      <Profile>true</Profile>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PostBuildEvent>
+      <Message>copying Libraries</Message>
+      <Command>xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_32\lib\simbaicudt38_32.dll" "$(TargetDir)"
+
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_32\lib\simbaicuin38_32.dll" "$(TargetDir)"
+
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_32\lib\simbaicuuc38_32.dll" "$(TargetDir)"
+
+xcopy /Y /D "..\..\..\..\ThirdParty\OracleOCI\VS2012_32\lib\*.dll" "$(TargetDir)"
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorMessages\en-US"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <Optimization>Full</Optimization>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <AdditionalIncludeDirectories>.;.\Config;.\Config\ErrorHandling;.\Core;.\CustomDataTypes;.\CustomDataTypes\Converters;.\CustomDataTypes\DataTypes;.\DataEngine;.\DataEngine\Buffers;.\DataEngine\Metadata;$(SIMBAENGINE_DIR)\Include\DSI;$(SIMBAENGINE_DIR)\Include\DSI\Client;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\Threading;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBAENGINE_DIR)\ThirdParty\Expat;..\..\..\..\ThirdParty\OracleOCI\VS2012_64\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN64;_WIN64;_AMD64_;NDEBUG;_LIB;SIMBA;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>true</StringPooling>
+      <MinimalRebuild>false</MinimalRebuild>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <Link>
+      <AdditionalOptions>/DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>SimbaDSI.lib;SimbaODBC.lib;SimbaSupport.lib;oci.lib;ociw32.lib</AdditionalDependencies>
+      <OutputFile>$(OutDir)$(ProjectName).dll</OutputFile>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\$(Configuration);..\..\..\..\ThirdParty\OracleOCI\VS2012_64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapExports>true</MapExports>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <Profile>true</Profile>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PostBuildEvent>
+      <Message>copying Libraries</Message>
+      <Command>xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_64\lib\simbaicudt38_64.dll" "$(TargetDir)"
+
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_64\lib\simbaicuin38_64.dll" "$(TargetDir)"
+
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_64\lib\simbaicuuc38_64.dll" "$(TargetDir)"
+
+xcopy /Y /D "..\..\..\..\ThirdParty\OracleOCI\VS2012_64\lib\*.dll" "$(TargetDir)"
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorMessages\en-US"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Config\ConfigMessageSource.cpp" />
+    <ClCompile Include="Config\ConfigSettings_Windows.cpp" />
+    <ClCompile Include="Config\ErrorHandling\ConfigDialogException.cpp" />
+    <ClCompile Include="Config\MainDialog_Windows.cpp" />
+    <ClCompile Include="Core\OCIConnection.cpp" />
+    <ClCompile Include="Core\OCIConnectionDialog.cpp" />
+    <ClCompile Include="Core\OCIDataTypes.cpp" />
+    <ClCompile Include="Core\OCIDriver.cpp" />
+    <ClCompile Include="Core\OCIEnvironment.cpp" />
+    <ClCompile Include="Core\OCIStatement.cpp" />
+    <ClCompile Include="CustomDataTypes\Converters\OCISTCCharToBinaryCvt.cpp" />
+    <ClCompile Include="CustomDataTypes\Converters\OCISTCDaySecondIntervalToBinaryCvt.cpp" />
+    <ClCompile Include="CustomDataTypes\Converters\OCISTCNumericToBinaryCvt.cpp" />
+    <ClCompile Include="CustomDataTypes\Converters\OCISTCNumericToCharCvt.cpp" />
+    <ClCompile Include="CustomDataTypes\Converters\OCISTCRealToBinaryCvt.cpp" />
+    <ClCompile Include="CustomDataTypes\Converters\OCISTCTimestampToBinaryCvt.cpp" />
+    <ClCompile Include="CustomDataTypes\Converters\OCISTCTimestampTZToCharCvt.cpp" />
+    <ClCompile Include="CustomDataTypes\Converters\OCISTCYearMonthIntervalToBinaryCvt.cpp" />
+    <ClCompile Include="CustomDataTypes\DataTypes\OCICustomNumeric.cpp" />
+    <ClCompile Include="CustomDataTypes\DataTypes\OCICustomTimestamp.cpp" />
+    <ClCompile Include="CustomDataTypes\OCISqlTypeMetadata.cpp" />
+    <ClCompile Include="DataEngine\Buffers\OCIBLOBBuffer.cpp" />
+    <ClCompile Include="DataEngine\Buffers\OCICLOBBuffer.cpp" />
+    <ClCompile Include="DataEngine\Buffers\OCINumericBuffer.cpp" />
+    <ClCompile Include="DataEngine\Buffers\OCITimestampBuffer.cpp" />
+    <ClCompile Include="DataEngine\Buffers\OCIVarLengthBuffer.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCIMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCIAbstractColumnMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCIStringColumn.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCIWVarCharColumn.cpp" />
+    <ClCompile Include="DataEngine\OCIDataEngine.cpp" />
+    <ClCompile Include="DataEngine\OCIQueryExecutor.cpp" />
+    <ClCompile Include="DataEngine\OCISimpleResultSet.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCIColumnPrivilegesMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCIColumnsMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCIForeignKeysMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCIPrimaryKeysMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCIProcedureColumnsMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCIProceduresMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCISchemaOnlyMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCISpecialColumnsMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCIStatisticsMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCITablePrivilegesMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCITablesMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCITypeInfoMetadataSource.cpp" />
+    <ClCompile Include="CustomDataTypes\OCISqlConverterFactory.cpp" />
+    <ClCompile Include="CustomDataTypes\OCISqlDataFactory.cpp" />
+    <ClCompile Include="CustomDataTypes\OCISqlTypeMetadataFactory.cpp" />
+    <ClCompile Include="CustomDataTypes\OCIUtilityFactory.cpp" />
+    <ClCompile Include="Main_Windows.cpp" />
+    <ClCompile Include="OCIFetchThread.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Config\ConfigMessageSource.h" />
+    <ClInclude Include="Config\ConfigSettings.h" />
+    <ClInclude Include="Config\ErrorHandling\ConfigDialogException.h" />
+    <ClInclude Include="Config\MainDialog.h" />
+    <ClInclude Include="Core\IAutoCommitChangedListener.h" />
+    <ClInclude Include="Core\OCIConnection.h" />
+    <ClInclude Include="Core\OCIConnectionDialog.h" />
+    <ClInclude Include="Core\OCIContext.h" />
+    <ClInclude Include="Core\OCIDataTypes.h" />
+    <ClInclude Include="Core\OCIDriver.h" />
+    <ClInclude Include="Core\OCIEnvironment.h" />
+    <ClInclude Include="Core\OCIStatement.h" />
+    <ClInclude Include="CustomDataTypes\Converters\OCISTCCharToBinaryCvt.h" />
+    <ClInclude Include="CustomDataTypes\Converters\OCISTCDaySecondIntervalToBinaryCvt.h" />
+    <ClInclude Include="CustomDataTypes\Converters\OCISTCNumericToBinaryCvt.h" />
+    <ClInclude Include="CustomDataTypes\Converters\OCISTCNumericToCharCvt.h" />
+    <ClInclude Include="CustomDataTypes\Converters\OCISTCRealToBinaryCvt.h" />
+    <ClInclude Include="CustomDataTypes\Converters\OCISTCTimestampToBinaryCvt.h" />
+    <ClInclude Include="CustomDataTypes\Converters\OCISTCTimestampTZToCharCvt.h" />
+    <ClInclude Include="CustomDataTypes\Converters\OCISTCYearMonthIntervalToBinaryCvt.h" />
+    <ClInclude Include="CustomDataTypes\DataTypes\OCICustomNumeric.h" />
+    <ClInclude Include="CustomDataTypes\DataTypes\OCICustomTimestamp.h" />
+    <ClInclude Include="CustomDataTypes\OCISqlTypeMetadata.h" />
+    <ClInclude Include="DataEngine\Buffers\OCIBLOBBuffer.h" />
+    <ClInclude Include="DataEngine\Buffers\OCICLOBBuffer.h" />
+    <ClInclude Include="DataEngine\Buffers\OCIInternalBuffer.h" />
+    <ClInclude Include="DataEngine\Buffers\OCINumericBuffer.h" />
+    <ClInclude Include="DataEngine\Buffers\OCITimestampBuffer.h" />
+    <ClInclude Include="DataEngine\Buffers\OCIVarLengthBuffer.h" />
+    <ClInclude Include="DataEngine\Metadata\OCIMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCIAbstractColumnMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCIStringColumn.h" />
+    <ClInclude Include="DataEngine\Metadata\OCIWVarCharColumn.h" />
+    <ClInclude Include="DataEngine\OCIDataEngine.h" />
+    <ClInclude Include="DataEngine\OCIDataEngineUtilities.h" />
+    <ClInclude Include="DataEngine\OCIQueryExecutor.h" />
+    <ClInclude Include="DataEngine\OCISimpleResultSet.h" />
+    <ClInclude Include="DataEngine\Metadata\OCIColumnPrivilegesMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCIColumnsMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCIForeignKeysMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCIPrimaryKeysMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCIProcedureColumnsMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCIProceduresMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCISchemaOnlyMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCISpecialColumnsMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCIStatisticsMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCITablePrivilegesMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCITablesMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCITypeInfoMetadataSource.h" />
+    <ClInclude Include="CustomDataTypes\OCISqlConverterFactory.h" />
+    <ClInclude Include="CustomDataTypes\OCISqlDataFactory.h" />
+    <ClInclude Include="CustomDataTypes\OCISqlTypeMetadataFactory.h" />
+    <ClInclude Include="CustomDataTypes\OCIUtilityFactory.h" />
+    <ClInclude Include="OCIFetchThread.h" />
+    <ClInclude Include="OCIRowSetBuffer.h" />
+    <ClInclude Include="OracleOCI.h" />
+    <ClInclude Include="resource.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="exports.def" />
+    <None Include="Readme.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="OracleOCI.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Xml Include="..\ErrorMessages\en-US\OCIMessages.xml" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

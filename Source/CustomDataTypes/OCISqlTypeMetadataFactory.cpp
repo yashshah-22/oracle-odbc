@@ -1,0 +1,237 @@
+// =================================================================================================
+///  @file OCISqlTypeMetadataFactory.cpp
+///
+///  Implementation of the class OCISqlTypeMetadataFactory.
+///
+///  Copyright (C) 2012-2013 Simba Technologies Incorporated.
+// =================================================================================================
+
+#include "OCISqlTypeMetadataFactory.h"
+
+#include "AutoPtr.h"
+#include "OCISqlTypeMetadata.h"
+#include "TypeDefines.h"
+
+using namespace Simba::OracleOCI;
+
+// Public ==========================================================================================
+////////////////////////////////////////////////////////////////////////////////////////////////////
+OCISqlTypeMetadataFactory::OCISqlTypeMetadataFactory()
+{
+    ; // Do nothing.
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+OCISqlTypeMetadataFactory::~OCISqlTypeMetadataFactory()
+{
+    ; // Do nothing.
+}
+
+// Protected =======================================================================================
+////////////////////////////////////////////////////////////////////////////////////////////////////
+SqlTypeMetadata* OCISqlTypeMetadataFactory::CreateNewCustomSqlTypeMetadata(
+    simba_int16 in_sqlType,
+    bool in_isUnsigned, /* = false */
+    TDWBufferOwnership in_bufferOwnership /* = TDW_BUFFER_OWNED */)
+{
+    // All the custom types have predetermined signed-ness.
+    UNUSED(in_isUnsigned);
+
+    switch (in_sqlType)
+    {
+        case SQLT_BFILEE:
+        case SQLT_BLOB:
+        case SQLT_CLOB:
+        case SQLT_DATE:
+        case SQLT_NUM:
+        case SQLT_RDD:
+        case SQLT_TIMESTAMP:
+        case SQLT_TIMESTAMP_TZ:
+        case SQLT_INTERVAL_DS:
+        case SQLT_INTERVAL_YM:
+        {
+            AutoPtr<OCISqlTypeMetadata> typeMetadata(new OCISqlTypeMetadata());
+            SetupCustomMetadata(*typeMetadata, in_sqlType, in_bufferOwnership);
+
+            return typeMetadata.Detach();
+        }
+
+        default:
+        {
+            // Type is not handled by this method.
+            return NULL;
+        }
+    }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+bool OCISqlTypeMetadataFactory::SetCustomTypeDefaults(
+    simba_int16 in_sqlType,
+    SqlTypeMetadata& io_typeMetadata)
+{
+    simba_unsigned_native oldLength = io_typeMetadata.GetLengthOrIntervalPrecision();
+    simba_int16 oldScale = io_typeMetadata.GetScale();
+    simba_int16 oldPrecision = io_typeMetadata.GetPrecision();
+
+    switch (in_sqlType)
+    {
+        case SQLT_TIMESTAMP:
+        case SQLT_TIMESTAMP_TZ:
+        case SQLT_DATE:
+        {
+            this->SetupCustomMetadata(
+                io_typeMetadata,
+                in_sqlType,
+                io_typeMetadata.GetBufferOwnership());
+
+            return true;
+        }
+
+        case SQLT_BFILEE:
+        case SQLT_BLOB:
+        case SQLT_CLOB:
+        case SQLT_NUM:
+        case SQLT_RDD:
+        case SQLT_INTERVAL_DS:
+        case SQLT_INTERVAL_YM:
+        {
+            this->SetupCustomMetadata(
+                io_typeMetadata,
+                in_sqlType,
+                io_typeMetadata.GetBufferOwnership());
+
+            io_typeMetadata.SetLengthOrIntervalPrecision(oldLength);
+
+            return true;
+        }
+
+        // This method is called when changing the concise type on an IPD.
+        // Override the default parameter (not column!) encoding to UTF-8 instead of UTF-16.
+        case SQL_WCHAR:
+        case SQL_WVARCHAR:
+        case SQL_WLONGVARCHAR:
+        {
+            SetupStandardMetadata(io_typeMetadata, in_sqlType, true, TDW_BUFFER_OWNED);
+            io_typeMetadata.SetEncoding(ENC_UTF8);
+
+            return true;
+        }
+
+        default:
+        {
+            // Type is not handled by this method.
+            return false;
+        }
+    }
+}
+
+// Private =========================================================================================
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCISqlTypeMetadataFactory::SetupCustomMetadata(
+    SqlTypeMetadata& io_typeMetadata,
+    simba_int16 in_sqlType,
+    TDWBufferOwnership in_bufferOwnership)
+{
+    switch (in_sqlType)
+    {
+        case SQLT_NUM:
+        {
+            SetupStandardMetadata(io_typeMetadata, SQL_DECIMAL, false, in_bufferOwnership);
+            io_typeMetadata.SetTypeName(OCI_TN_NUMBER);
+            io_typeMetadata.SetLocalTypeName(OCI_TN_NUMBER);
+
+            break;
+        }
+
+        case SQLT_CLOB:
+        {
+            SetupStandardMetadata(io_typeMetadata, SQL_LONGVARCHAR, false, in_bufferOwnership);
+            io_typeMetadata.SetTypeName(OCI_TN_CLOB);
+            io_typeMetadata.SetLocalTypeName(OCI_TN_CLOB);
+            
+            break;
+        }
+
+        case SQLT_BLOB:
+        {
+            SetupStandardMetadata(io_typeMetadata, SQL_LONGVARBINARY, false, in_bufferOwnership);
+            io_typeMetadata.SetTypeName(OCI_TN_BLOB);
+            io_typeMetadata.SetLocalTypeName(OCI_TN_BLOB);
+
+            break;
+        }
+
+        case SQLT_BFILEE:
+        {
+            SetupStandardMetadata(io_typeMetadata, SQL_LONGVARBINARY, false, in_bufferOwnership);
+            io_typeMetadata.SetTypeName(OCI_TN_BFILE);
+            io_typeMetadata.SetLocalTypeName(OCI_TN_BFILE);
+
+            break;
+        }
+
+        case SQLT_DATE:
+        case SQLT_TIMESTAMP:
+        {
+            SetupStandardMetadata(io_typeMetadata, SQL_TYPE_TIMESTAMP, false, in_bufferOwnership);
+
+            io_typeMetadata.SetPrecision(TIMESTAMP_PRECISION);
+            io_typeMetadata.SetTypeName(OCI_TN_TIMESTAMP);
+            io_typeMetadata.SetLocalTypeName(OCI_TN_TIMESTAMP);
+
+            break;
+        }
+
+        case SQLT_TIMESTAMP_TZ:
+        {
+            SetupStandardMetadata(io_typeMetadata, SQL_TYPE_TIMESTAMP, false, in_bufferOwnership);
+
+            io_typeMetadata.SetPrecision(TIMESTAMP_PRECISION);
+            io_typeMetadata.SetTypeName(OCI_TN_TIMESTAMP_WTZ);
+            io_typeMetadata.SetLocalTypeName(OCI_TN_TIMESTAMP_WTZ);
+
+            // Set the display size to include the timezone information.
+            const simba_uint32 size = TIMESTAMP_WITH_FRAC_PREC_DISPLAY_SIZE + TIMESTAMP_PRECISION + 7;
+            io_typeMetadata.SetDisplaySize(size);
+            io_typeMetadata.SetLengthOrIntervalPrecision(size);
+
+            break;
+        }
+
+        case SQLT_INTERVAL_DS:
+        {
+            SetupStandardMetadata(io_typeMetadata, SQL_INTERVAL_DAY_TO_SECOND, false, in_bufferOwnership);
+            io_typeMetadata.SetTypeName(OCI_TN_INTERVALDAY);
+            io_typeMetadata.SetLocalTypeName(OCI_TN_INTERVALDAY);
+
+            break;
+        }
+
+        case SQLT_INTERVAL_YM:
+        {
+            SetupStandardMetadata(io_typeMetadata, SQL_INTERVAL_YEAR_TO_MONTH, false, in_bufferOwnership);
+            io_typeMetadata.SetTypeName(OCI_TN_INTERVALYEAR);
+            io_typeMetadata.SetLocalTypeName(OCI_TN_INTERVALYEAR);
+
+            break;
+        }
+
+        case SQLT_RDD:
+        {
+            SetupStandardMetadata(io_typeMetadata, SQL_CHAR, false, in_bufferOwnership);
+            io_typeMetadata.SetLengthOrIntervalPrecision(18);
+            io_typeMetadata.SetTypeName(OCI_TN_ROWID);
+            io_typeMetadata.SetLocalTypeName(OCI_TN_ROWID);
+
+            break;
+        }
+
+        default:
+        {
+            ; // Do nothing.
+        }
+    }
+
+    // Set the common properties at the bottom, after the type defaults have been set.
+    io_typeMetadata.SetUserDataType(in_sqlType);
+}
