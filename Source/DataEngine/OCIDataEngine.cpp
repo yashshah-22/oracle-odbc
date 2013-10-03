@@ -467,62 +467,66 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
             if (arrayFetchOn) 
             {
                 
-                for (simba_uint16 i = 0; i < columnCount; ++i)
+                if (0 != m_settings.m_bufferMemoryLimit)
                 {
-                    IColumn* column = columns->GetColumn(i);
-                    SqlTypeMetadata* metadata = column->GetMetadata();
 
-                    switch (metadata->GetUserDataType())
+                    for (simba_uint16 i = 0; i < columnCount; ++i)
                     {
-                    case SQLT_NUM:
-                        {
-                            rowSize = rowSize + (metadata->GetPrecision() + 50);
-                        }
+                        IColumn* column = columns->GetColumn(i);
+                        SqlTypeMetadata* metadata = column->GetMetadata();
 
-                    case SQLT_TIMESTAMP_TZ:
+                        switch (metadata->GetUserDataType())
                         {
-                            rowSize = rowSize + sizeof(OCIDateTime**);
-                        }
+                        case SQLT_NUM:
+                            {
+                                rowSize = rowSize + (metadata->GetPrecision() + 50);
+                            }
 
-                    case SQLT_TIMESTAMP:
-                    case SQLT_DATE:
-                        {
-                            rowSize = rowSize + sizeof(OCIDateTime**);
-                        }
+                        case SQLT_TIMESTAMP_TZ:
+                            {
+                                rowSize = rowSize + sizeof(OCIDateTime**);
+                            }
 
-                    case SQLT_INTERVAL_DS:
-                    case SQLT_INTERVAL_YM:
-                        {
-                            rowSize = rowSize + 
-                                GetVarLengthBufferCellSize(metadata->GetSqlType(), 50);
-                        }
+                        case SQLT_TIMESTAMP:
+                        case SQLT_DATE:
+                            {
+                                rowSize = rowSize + sizeof(OCIDateTime**);
+                            }
 
-                    case SQLT_CLOB:
-                        {
-                            rowSize = rowSize + sizeof(OCILobLocator**);
-                        }
+                        case SQLT_INTERVAL_DS:
+                        case SQLT_INTERVAL_YM:
+                            {
+                                rowSize = rowSize + 
+                                    GetVarLengthBufferCellSize(metadata->GetSqlType(), 50);
+                            }
 
-                    case SQLT_BLOB:
-                    case SQLT_BFILEE:
-                        {
-                            rowSize = rowSize + sizeof(OCILobLocator**);
-                        }
+                        case SQLT_CLOB:
+                            {
+                                rowSize = rowSize + sizeof(OCILobLocator**);
+                            }
 
-                    default:
-                        {
-                            rowSize = rowSize + 
-                                GetVarLengthBufferCellSize(
-                                metadata->GetSqlType(), 
-                                column->GetColumnSize());
+                        case SQLT_BLOB:
+                        case SQLT_BFILEE:
+                            {
+                                rowSize = rowSize + sizeof(OCILobLocator**);
+                            }
+
+                        default:
+                            {
+                                rowSize = rowSize + 
+                                    GetVarLengthBufferCellSize(
+                                    metadata->GetSqlType(), 
+                                    column->GetColumnSize());
+                            }
                         }
                     }
-                }
 
-                if ( (rowSize * reinterpret_cast<OCIStatement*>(m_statement)->GetArrayFetchRows()) > 
-                    m_settings.m_bufferMemoryLimit ) 
-                {
-                    reinterpret_cast<OCIStatement*>(m_statement)->SetArrayFetchRows(
-                        m_settings.m_bufferMemoryLimit / rowSize);
+                    if ( (rowSize * reinterpret_cast<OCIStatement*>(m_statement)->GetArrayFetchRows()) > 
+                        m_settings.m_bufferMemoryLimit ) 
+                    {
+                        reinterpret_cast<OCIStatement*>(m_statement)->SetArrayFetchRows(
+                            m_settings.m_bufferMemoryLimit / rowSize);
+                    }
                 }
 
                 results->AddResult(new OCISimpleResultSet(
