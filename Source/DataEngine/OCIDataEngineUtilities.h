@@ -1,0 +1,168 @@
+// =================================================================================================
+///  @file OCIDataEngineUtilities.h
+///
+///  Definitions for Oracle SQL Engine queries.
+///
+///  Copyright (C) 2008-2013 Simba Technologies Incorporated.
+// =================================================================================================
+
+#ifndef _SIMBA_ORACLEOCI_OCIDATAENGINEUTILITIES_H_
+#define _SIMBA_ORACLEOCI_OCIDATAENGINEUTILITIES_H_
+
+#include "OracleOCI.h"
+
+namespace Simba
+{
+namespace OracleOCI
+{
+    // Defines the oracle table type.
+    const simba_wstring TABLE_TYPE_TABLE("TABLE");
+    const simba_wstring TABLE_TYPE_VIEW("VIEW");
+
+    // Defines the valid values for NULLABLE columns.
+    simba_char* const NULLABLE_YES = "YES";
+    simba_char* const NULLABLE_NO = "NO";
+
+    // Defines the valid values for Statistics Index Name column.
+    const simba_string STATISTICS_INDEXNAME(" ");
+    
+    // The number of supported oracle object types.5
+    const simba_uint16 NUM_OBJECT_TYPES = 2;
+
+    // OCI can't fetch null value from the database. So we use -100 as the null value for integer. 
+    //Note: THIS MUST ONLY BE USED FOR THE CATALOG FUNCTIONS.
+    const simba_int16 OCI_NULL_VALUE = -100;  
+
+    // Column Metadata Information Query:
+    // Part 1: (Before WHERE clause)
+    const simba_wstring SQLCOLUMNS_QUERY1(
+        L"SELECT NVL(OWNER,' '),NVL(TABLE_NAME,' '),NVL(COLUMN_NAME,' '),NVL(DATA_TYPE,' '),\
+        CASE WHEN DATA_TYPE = 'NCHAR' OR DATA_TYPE = 'NVARCHAR2' THEN CHAR_LENGTH ELSE NVL(DATA_LENGTH,-100) END as CHAR_LENGTH,\
+        NVL(DATA_LENGTH,-100), NVL(DATA_PRECISION,-100),NVL(DATA_SCALE,-100),CASE WHEN NULLABLE = 'Y'\
+        THEN 1 WHEN NULLABLE = 'N' THEN 0 ELSE 2 END as NULLABLE,CASE WHEN NULLABLE = 'Y' THEN 'YES'\
+        WHEN NULLABLE = 'N' THEN 'NO' ELSE NULL END as IS_NULLABLE, \
+        NVL(COLUMN_ID,-100),NVL(CHAR_COL_DECL_LENGTH,-100) FROM ALL_TAB_COLUMNS ");
+
+    // Part 2: After WHERE clause.
+    const simba_wstring SQLCOLUMNS_QUERY2(L" ORDER BY 1, 2, 3, COLUMN_ID");
+
+    // Column Privileges Information Query:
+    // Part 1: Before WHERE clause.
+    const simba_wstring SQLCOLUMNPRIVILEGES_QUERY1(L"SELECT * FROM ALL_COL_PRIVS ");
+    
+    // Part 2: After WHERE clause.
+    const simba_wstring SQLCOLUMNPRIVILEGES_QUERY2(
+        L" ORDER BY TABLE_SCHEMA,TABLE_NAME,COLUMN_NAME,PRIVILEGE");
+
+    // Table Privileges Query:
+    // Part 1: Before WHERE clause.
+    const simba_wstring SQLTABLEPRIVILEGES_QUERY1(L"SELECT * FROM ALL_TAB_PRIVS ");
+    
+    // Part 2: After WHERE clause.
+    const simba_wstring SQLTABLEPRIVILEGES_QUERY2(L" ORDER BY TABLE_SCHEMA,TABLE_NAME,PRIVILEGE,GRANTEE");
+
+    // Procedures Query.
+    // Part 1: Before WHERE clause.
+    const simba_wstring SQLPROCEDURES_QUERY1(
+        L"SELECT NVL(OWNER,''),CASE WHEN OBJECT_NAME = '' THEN PROCEDURE_NAME ELSE \
+        CONCAT(CONCAT(OBJECT_NAME,'.'),PROCEDURE_NAME) END AS NAME,CASE WHEN OBJECT_TYPE = \
+        'PROCEDURE' THEN 1 WHEN OBJECT_TYPE = 'FUNCTION' THEN 2 ELSE 0 END AS OBJECT_TYPE \
+        FROM ALL_PROCEDURES ");
+    
+    // Part 2: After WHERE clause.
+    const simba_wstring SQLPROCEDURES_QUERY2(L" ORDER BY OWNER,NAME");
+
+    // Procedure Columns Query.
+    // Part 1: Before WHERE clause.
+    const simba_wstring SQLPROCEDURECOLUMNS_QUERY1(
+        L"SELECT NVL(OWNER,' ') AS OWNER,CASE WHEN OBJECT_NAME = '' THEN PROCEDURE_NAME ELSE \
+        CONCAT(CONCAT(OBJECT_NAME,'.'),PROCEDURE_NAME) END AS NAME,NVL(POSITION,-100), \
+        NVL(DATA_TYPE,' ') AS TYPE,CASE WHEN IN_OUT = 'IN' THEN 1 WHEN IN_OUT = 'OUT' THEN 4 WHEN \
+        IN_OUT = 'IN/OUT' THEN 2 ELSE 0 END AS IN_OUT,NVL(ARGUMENT_NAME,' '),NVL(DATA_LENGTH,-100), \
+        NVL(DATA_PRECISION,-100),NVL(DATA_SCALE,-100) FROM ALL_ARGUMENTS WHERE DATA_LEVEL=0 ");
+    
+    // Part 2: After WHERE clause.
+    const simba_wstring SQLPROCEDURECOLUMNS_QUERY2(L" ORDER BY OWNER,NAME,TYPE");
+
+    // Foreign Keys Query.
+    // Part 1: 
+    const simba_wstring SQLFOREIGNKEYS_QUERY1(
+        L"SELECT C.*,D.COLUMN_NAME AS PKCOLNAME,E.COLUMN_NAME AS FKCOLNAME,E.POSITION \
+        FROM (SELECT B.OWNER AS PKOWNER,B.TABLE_NAME AS PKTABLE, A.OWNER AS FKOWNER,\
+        A.TABLE_NAME AS FKTABLE, CASE WHEN A.DELETE_RULE = 'CASCADE' THEN 0 WHEN A.DELETE_RULE = \
+        'NO ACTION' THEN 3 WHEN A.DELETE_RULE = 'SET NULL' THEN 2 ELSE NULL END AS DELETE_RULE, \
+        A.CONSTRAINT_NAME AS FKNAME,A.R_CONSTRAINT_NAME AS PKNAME,CASE WHEN A.DEFERRABLE = \
+        'NOT DEFERRABLE' THEN 7 ELSE NULL END AS DEFERRABLE FROM ALL_CONSTRAINTS A, \
+        (SELECT * FROM ALL_CONSTRAINTS WHERE CONSTRAINT_TYPE='P' AND STATUS='ENABLED' ");
+    
+    // Part 2:
+    const simba_wstring SQLFOREIGNKEYS_QUERY2(
+        L") B WHERE A.R_CONSTRAINT_NAME=B.CONSTRAINT_NAME AND A.R_OWNER=B.OWNER AND A.STATUS='ENABLED' ");
+    
+    // Part 3: 
+    const simba_wstring SQLFOREIGNKEYS_QUERY3(
+        L") C, ALL_CONS_COLUMNS D,ALL_CONS_COLUMNS E WHERE C.PKNAME=D.CONSTRAINT_NAME AND \
+        C.PKOWNER=D.OWNER AND E.CONSTRAINT_NAME=C.FKNAME AND E.OWNER=C.FKOWNER ORDER BY C.FKOWNER,\
+        C.FKTABLE,E.POSITION");
+
+    // Primary Keys Query.
+    // Part 1:
+    const simba_wstring SQLPRIMARYKEYS_QUERY1(
+        L"SELECT A.OWNER,A.CONSTRAINT_NAME,A.TABLE_NAME,B.COLUMN_NAME,B.POSITION \
+        FROM ALL_CONSTRAINTS A,ALL_CONS_COLUMNS B WHERE STATUS='ENABLED' AND CONSTRAINT_TYPE='P' \
+        AND A.CONSTRAINT_NAME=B.CONSTRAINT_NAME");
+    
+    // Part 2:
+    const simba_wstring SQLPRIMARYKEYS_QUERY2(L" ORDER BY A.OWNER,A.TABLE_NAME,B.POSITION");
+
+    // Schemas Only Query.
+    const simba_wstring SQLSCHEMASONLY_QUERY(L"SELECT USERNAME FROM ALL_USERS ORDER BY USERNAME");
+
+    // Statistics Query.
+    const simba_wstring SQLSTATISTICS_QUERY1(
+        L"SELECT TABLE_OWNER,TABLE_NAME,UNIQUENESS,NVL(INDEX_NAME,' '),NVL(LEAF_BLOCKS,-100),\
+        NVL(COLUMN_NAME,' '),NVL(COLUMN_POSITION,-100),DESCEND,NVL(DISTINCT_KEYS,-100) \
+        FROM ((SELECT OWNER AS TABLE_OWNER,TABLE_NAME,NULL AS UNIQUENESS,'' AS INDEX_NAME,BLOCKS AS LEAF_BLOCKS,\
+        '' AS COLUMN_NAME,-100 AS COLUMN_POSITION,NULL AS DESCEND,NUM_ROWS AS DISTINCT_KEYS FROM ALL_TAB_STATISTICS ");
+    
+    // Part 2:
+    const simba_wstring SQLSTATISTICS_QUERY2(L") UNION (SELECT A.TABLE_OWNER,\
+        A.TABLE_NAME,CASE WHEN A.UNIQUENESS='UNIQUE' THEN 0 WHEN A.UNIQUENESS='NONUNIQUE' THEN 1 \
+        ELSE NULL END AS UNIQUENESS,A.INDEX_NAME,A.LEAF_BLOCKS,B.COLUMN_NAME,B.COLUMN_POSITION, \
+        CASE WHEN B.DESCEND = 'ASC' THEN 'A' WHEN B.DESCEND = 'DESC' THEN 'B' ELSE NULL END AS DESCEND, \
+        A.DISTINCT_KEYS FROM ALL_INDEXES A,ALL_IND_COLUMNS B WHERE A.OWNER=B.INDEX_OWNER \
+        AND A.INDEX_NAME=B.INDEX_NAME AND A.TABLE_OWNER=B.TABLE_OWNER AND A.TABLE_NAME=B.TABLE_NAME \
+        AND A.INDEX_TYPE='NORMAL' AND A.STATUS='VALID' AND A.DROPPED='NO' ");
+    
+    // Part 3:
+    const simba_wstring SQLSTATISTICS_QUERY3(
+        L")) ORDER BY UNIQUENESS,INDEX_NAME,COLUMN_POSITION");
+
+    // Special Columns Query.
+    // Part 1:
+    const simba_wstring SQLSPECIALCOLUMNS_QUERY1(
+        L"SELECT DISTINCT NVL(C.OWNER,' '),NVL(C.TABLE_NAME,' '),NVL(C.COLUMN_NAME,' '),\
+        NVL(D.DATA_TYPE,' '),NVL(D.DATA_LENGTH,-100),NVL(D.DATA_PRECISION,-100),NVL(D.DATA_SCALE,-100) \
+        FROM (SELECT A.OWNER,A.CONSTRAINT_NAME,A.TABLE_NAME,B.COLUMN_NAME FROM \
+        (SELECT * FROM ALL_CONSTRAINTS WHERE CONSTRAINT_TYPE='U' ");
+    
+    // Part 2:
+    const simba_wstring SQLSPECIALCOLUMNS_QUERY2(L") A,ALL_CONS_COLUMNS B \
+        WHERE A.CONSTRAINT_NAME=B.CONSTRAINT_NAME AND A.TABLE_NAME=B.TABLE_NAME) C,\
+        ALL_TAB_COLUMNS D WHERE C.TABLE_NAME=D.TABLE_NAME AND C.COLUMN_NAME=D.COLUMN_NAME");
+        
+    // Tables Query.
+    // Part 1:
+    const simba_wstring SQLTABLES_QUERY1(
+        L"SELECT * FROM (SELECT OWNER,TABLE_NAME,0 AS TABLE_TYPE FROM ALL_TABLES ");
+        
+    // Part 2:
+    const simba_wstring SQLTABLES_QUERY2(
+        L" UNION SELECT OWNER,VIEW_NAME AS TABLE_NAME,1 AS TABLE_TYPE FROM ALL_VIEWS ");
+    
+    // Part 3:
+    const simba_wstring SQLTABLES_QUERY3(L") ORDER BY TABLE_TYPE,OWNER,TABLE_NAME");
+}
+}
+
+#endif

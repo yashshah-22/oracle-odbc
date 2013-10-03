@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+  <TestSet Name="RegressionTest" JavaClass="com.simba.testframework.testcases.jdbc.resultvalidation.SqlTester" dotNetClass="SqlTester">
+  
+  <!--  TInt -->
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="1">
+    <SQL><![CDATA[SELECT * FROM TInt_regressiontest]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+   <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="2">
+    <SQL><![CDATA[SELECT * FROM TInt_regressiontest where id=5]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="3">
+    <SQL><![CDATA[SELECT * FROM TInt_regressiontest where id<5]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="4">
+    <SQL><![CDATA[SELECT * FROM TInt_regressiontest where id between 5 and 10 ]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="5">
+    <SQL><![CDATA[SELECT * FROM TInt_regressiontest where id > 15]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="6">
+    <SQL><![CDATA[SELECT * FROM TInt_regressiontest where value > 100]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="7">
+    <SQL><![CDATA[SELECT * FROM TInt_regressiontest where value < 100]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="8">
+    <SQL><![CDATA[SELECT * FROM TInt_regressiontest where value between 100 and 200]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="9">
+    <SQL><![CDATA[SELECT * FROM TInt_regressiontest where value =0]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="10">
+    <SQL><![CDATA[SELECT * FROM TInt_regressiontest where value <> 0]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="11">
+    <SQL><![CDATA[SELECT * FROM TInt_regressiontest order by value]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="12">
+    <SQL><![CDATA[SELECT * FROM TInt_regressiontest order by value desc]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+
+<!--  
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="13">
+    <SQL><![CDATA[select avg(value) from tint_regressiontest]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  -->
+    <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="14">
+    <SQL><![CDATA[select sum(value) from tint_regressiontest where value between -200 and 200 ]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>  
+  
+   <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="15">
+    <SQL><![CDATA[SELECT MAX(value) FROM TInt_regressiontest]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>  
+ 
+  <!--  TVarchar -->
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="16">
+    <SQL><![CDATA[SELECT * FROM TVarchar_regressiontest]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+   <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="17">
+    <SQL><![CDATA[SELECT * FROM TVarchar_regressiontest where id =5]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+    <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="18">
+    <SQL><![CDATA[SELECT * FROM TVarchar_regressiontest where id <> 5]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="19">
+    <SQL><![CDATA[SELECT * FROM TVarchar_regressiontest where id > 5]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+   <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="20">
+    <SQL><![CDATA[SELECT * FROM TVarchar_regressiontest where value = 'DD.MM.YYYY']]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="21">
+    <SQL><![CDATA[select * from tvarchar_regressiontest where value like '%:%']]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+   <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="22">
+    <SQL><![CDATA[select * from tvarchar_regressiontest where value like '%?%']]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+  <!--  Table: TVarchar100k -->
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="23">
+    <SQL><![CDATA[select * from tvarchar100k where c1 = '?']]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="24">
+    <SQL><![CDATA[select * from tvarchar100k where c1 = '''?']]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+   <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="25">
+    <SQL><![CDATA[select * from tvarchar100k where c1 = '?''']]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+   <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="26">
+    <SQL><![CDATA[select * from tvarchar100k where c1 = '''?''']]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+  
+  <!--  TWVarchar -->
+ <!-- 
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="27">
+    <SQL><![CDATA[SELECT * FROM TWVarchar_regressiontest]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  -->
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="28">
+    <SQL><![CDATA[SELECT * FROM TWVarchar_regressiontest where id = 11]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+  
+  <!--  TTimestamp -->  
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="29">
+    <SQL><![CDATA[SELECT * FROM Ttimestamp_regressiontest where value between (timestamp '0000-01-01 00:00:00.000000000') and (timestamp '2012-01-01 00:00:00.000000000')]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>  
+  
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="30">
+    <SQL><![CDATA[SELECT * FROM Ttimestamp_regressiontest where value > sysdate]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+
+<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="31">
+    <SQL><![CDATA[SELECT * FROM Ttimestamp_regressiontest where value between (timestamp '1500-01-01 00:00:00.000000000') and (timestamp '2000-01-01 00:00:00.000000000')]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>    
+
+  
+  <!--  TTimestamp with local timezone -->
+ 
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="32">
+    <SQL><![CDATA[SELECT * FROM ttimestamp_ltz_regressiontest where value between (timestamp '0000-01-01 00:00:00.000000000') and (timestamp '2010-01-01 00:00:00.000000000')]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>  
+ 
+  <!--  Tdecimal  -->
+  <!-- 
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="33">
+    <SQL><![CDATA[SELECT * FROM Tdecimal_38_10_regressiontest]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  -->
+  
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="34">
+    <SQL><![CDATA[SELECT count (distinct value) FROM Tdecimal_38_10_regressiontest]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>
+  
+ 
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="35">
+    <SQL><![CDATA[SELECT sum(value) FROM Tdecimal_38_10_regressiontest where value between 0 and 200]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>  
+ 
+ <!-- 
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="36">
+    <SQL><![CDATA[SELECT * FROM Tdecimal_38_10_regressiontest where value >1 ]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>  
+  -->
+  <!--  TInterval -->
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="37">
+    <SQL><![CDATA[SELECT * FROM Tinterval_regressiontest]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test>  
+  
+  <!--  Tbinary -->
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="38">
+    <SQL><![CDATA[SELECT * FROM Tbinary_regressiontest]]></SQL>
+	<ValidateColumns>false</ValidateColumns>
+  </Test> 
+ 
+  
+ 
+  
+ </TestSet>

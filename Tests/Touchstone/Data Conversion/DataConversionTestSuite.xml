@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<TestSuite Name="Data Conversion"> 
+
+<!-- Interval tables are not complete
+  <TestSet Name="Sql_Interval_Year_Month" SetFile="TestCases/DataConversionTests/InputFiles/Sql_Interval_Year_Month.xml" />
+  <TestSet Name="Sql_Interval_Day_Second" SetFile="TestCases/DataConversionTests/InputFiles/Sql_Interval_Day_Second.xml" />
+-->
+  <TestSet Name="Sql_Bit" SetFile="TestCases/DataConversionTests/InputFiles/Sql_Bit.xml" />
+  <TestSet Name="Sql_TinyInt" SetFile="TestCases/DataConversionTests/InputFiles/Sql_TinyInt.xml" />
+  <TestSet Name="Sql_UTinyInt" SetFile="TestCases/DataConversionTests/InputFiles/Sql_UTinyInt.xml" />
+  <TestSet Name="Sql_SmallInt" SetFile="TestCases/DataConversionTests/InputFiles/Sql_SmallInt.xml" />
+  <TestSet Name="Sql_USmallInt" SetFile="TestCases/DataConversionTests/InputFiles/Sql_USmallInt.xml" />
+  <TestSet Name="Sql_Integer" SetFile="TestCases/DataConversionTests/InputFiles/Sql_Integer.xml" />
+  <TestSet Name="Sql_UInteger" SetFile="TestCases/DataConversionTests/InputFiles/Sql_UInteger.xml" />
+<!-- Bigint causes memory allocation failure in the database.
+  <TestSet Name="Sql_BigInt" SetFile="TestCases/DataConversionTests/InputFiles/Sql_BigInt.xml" />
+  <TestSet Name="Sql_UBigInt" SetFile="TestCases/DataConversionTests/InputFiles/Sql_UBigInt.xml" />
+-->
+  <TestSet Name="Sql_Binary" SetFile="TestCases/DataConversionTests/InputFiles/Sql_Binary.xml" />
+  <TestSet Name="Sql_VarBinary" SetFile="TestCases/DataConversionTests/InputFiles/Sql_VarBinary.xml" />
+  <TestSet Name="Sql_Char" SetFile="TestCases/DataConversionTests/InputFiles/Sql_Char.xml" />
+  <TestSet Name="Sql_VarChar" SetFile="TestCases/DataConversionTests/InputFiles/Sql_VarChar.xml" />
+  <TestSet Name="Sql_LongVarChar" SetFile="TestCases/DataConversionTests/InputFiles/Sql_LongVarChar.xml" />
+  <TestSet Name="Sql_WChar" SetFile="TestCases/DataConversionTests/InputFiles/Sql_WChar.xml" />
+  <TestSet Name="Sql_WVarChar" SetFile="TestCases/DataConversionTests/InputFiles/Sql_WVarChar.xml" />
+  <TestSet Name="Sql_WLongVarChar" SetFile="TestCases/DataConversionTests/InputFiles/Sql_WLongVarChar.xml" />
+  <TestSet Name="Sql_Float" SetFile="TestCases/DataConversionTests/InputFiles/Sql_Float.xml" />
+  <TestSet Name="Sql_Double" SetFile="TestCases/DataConversionTests/InputFiles/Sql_Double.xml" />
+  <TestSet Name="Sql_Numeric" SetFile="TestCases/DataConversionTests/InputFiles/Sql_Numeric.xml" />
+  <TestSet Name="Sql_Decimal" SetFile="TestCases/DataConversionTests/InputFiles/Sql_Decimal.xml" />
+  <TestSet Name="Sql_Date" SetFile="TestCases/DataConversionTests/InputFiles/Sql_Date.xml" />
+  <TestSet Name="Sql_Time" SetFile="TestCases/DataConversionTests/InputFiles/Sql_Time.xml" />
+  <TestSet Name="Sql_Timestamp" SetFile="TestCases/DataConversionTests/InputFiles/Sql_Timestamp.xml" />
+
+  <TestSet Name="C_To_Sql_TinyInt" SetFile="TestCases/DataConversionTests/InputFiles/C_To_Sql_TinyInt.xml" />
+  <TestSet Name="C_To_Sql_SmallInt" SetFile="TestCases/DataConversionTests/InputFiles/C_To_Sql_SmallInt.xml" />
+  <TestSet Name="C_To_Sql_Integer" SetFile="TestCases/DataConversionTests/InputFiles/C_To_Sql_Integer.xml" />
+<!-- Bigint causes memory allocation failure in the database.
+  <TestSet Name="C_To_Sql_BigInt" SetFile="TestCases/DataConversionTests/InputFiles/C_To_Sql_BigInt.xml" />
+-->
+<!-- Bigint causes memory allocation failure in the database.
+  <TestSet Name="C_To_Sql_UBigInt" SetFile="TestCases/DataConversionTests/InputFiles/C_To_Sql_UBigInt.xml" />
+-->
+  <TestSet Name="C_To_Sql_Float" SetFile="TestCases/DataConversionTests/InputFiles/C_To_Sql_Float.xml" />
+  <TestSet Name="C_To_Sql_Double" SetFile="TestCases/DataConversionTests/InputFiles/C_To_Sql_Double.xml" />
+  <TestSet Name="C_To_Sql_Numeric" SetFile="TestCases/DataConversionTests/InputFiles/C_To_Sql_Numeric.xml" />
+  <TestSet Name="C_To_Sql_Decimal" SetFile="TestCases/DataConversionTests/InputFiles/C_To_Sql_Decimal.xml" />
+  <TestSet Name="C_To_Sql_Binary" SetFile="TestCases/DataConversionTests/InputFiles/C_To_Sql_Binary.xml" />
+  <TestSet Name="C_To_Sql_VarBinary" SetFile="TestCases/DataConversionTests/InputFiles/C_To_Sql_VarBinary.xml" />
+  <TestSet Name="C_To_Sql_Char" SetFile="TestCases/DataConversionTests/InputFiles/C_To_Sql_Char.xml" />
+  <TestSet Name="C_To_Sql_VarChar" SetFile="TestCases/DataConversionTests/InputFiles/C_To_Sql_VarChar.xml" />
+  <TestSet Name="C_To_Sql_LongVarChar" SetFile="TestCases/DataConversionTests/InputFiles/C_To_Sql_LongVarChar.xml" />
+  <TestSet Name="C_To_Sql_WChar" SetFile="TestCases/DataConversionTests/InputFiles/C_To_Sql_WChar.xml" />
+  <TestSet Name="C_To_Sql_WVarChar" SetFile="TestCases/DataConversionTests/InputFiles/C_To_Sql_WVarChar.xml" />
+  <TestSet Name="C_To_Sql_WLongVarChar" SetFile="TestCases/DataConversionTests/InputFiles/C_To_Sql_WLongVarChar.xml" />
+<!-- Interval tables are not complete
+  <TestSet Name="C_To_Sql_Interval_Year_Month" SetFile="TestCases/DataConversionTests/InputFiles/C_To_Sql_Interval_Year_Month.xml" />
+  <TestSet Name="C_To_Sql_Interval_Day_Second" SetFile="TestCases/DataConversionTests/InputFiles/C_To_Sql_Interval_Day_Second.xml" />
+-->
+  <TestSet Name="C_To_Sql_Date" SetFile="TestCases/DataConversionTests/InputFiles/C_To_Sql_Date.xml" />
+  <TestSet Name="C_To_Sql_Time" SetFile="TestCases/DataConversionTests/InputFiles/C_To_Sql_Time.xml" />
+  <TestSet Name="C_To_Sql_Timestamp" SetFile="TestCases/DataConversionTests/InputFiles/C_To_Sql_Timestamp.xml" />
+
+</TestSuite> 

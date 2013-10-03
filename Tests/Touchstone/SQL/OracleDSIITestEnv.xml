@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestEnvironment>
+	
+	<ConnectionString>DSN=OracleDSII;Uid=sylvial;Pwd=Sunshine4u</ConnectionString>
+	<BaselineDirectory>ResultSets</BaselineDirectory>
+	<TestSuite SuiteFile="OracleDSIITestSuite.xml" />	
+	<SqlWcharEncoding>UTF-16</SqlWcharEncoding>	
+
+</TestEnvironment>
