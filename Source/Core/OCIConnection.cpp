@@ -80,9 +80,23 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
     // Extract the user name and password.
     simba_string userName = GetRequiredSetting(UID_KEY, in_connectionSettings).GetStringValue();
     simba_string password = GetRequiredSetting(PWD_KEY, in_connectionSettings).GetStringValue();
+    const Variant* bufferMemorySetting = NULL;
 
-    m_settings.m_bufferMemoryLimit = 
-        GetRequiredSetting(MEM_LIMIT, in_connectionSettings).GetInt32Value();
+    if (GetOptionalSetting(MEM_LIMIT, in_connectionSettings, &bufferMemorySetting))
+    {
+        try
+        {
+            m_settings.m_bufferMemoryLimit = bufferMemorySetting->GetInt32Value();
+        }
+        catch (...)
+        {
+            m_settings.m_bufferMemoryLimit = 0;
+        } 
+    }
+    else
+    {
+        m_settings.m_bufferMemoryLimit = 0;
+    }
 
     // Create the connection string.
     simba_string connectionString = CreateConnectionString(in_connectionSettings);
