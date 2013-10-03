@@ -1,0 +1,1164 @@
+// =================================================================================================
+///  @file OCIDataEngine.cpp
+///
+///  Implementation of the class OCIDataEngine.
+///
+///  Copyright (C) 2008-2013 Simba Technologies Incorporated.
+// =================================================================================================
+
+#include "OCIDataEngine.h"
+
+#include "DSIColumnMetadata.h"
+#include "DSIException.h"
+#include "DSIResults.h"
+#include "DSIResultSetColumn.h"
+#include "DSIResultSetColumns.h"
+#include "DSISimpleRowCountResult.h"
+#include "DSITableTypeOnlyMetadataSource.h"
+#include "ILogger.h"
+#include "NumberConverter.h"
+#include "OCIColumnsMetadataSource.h"
+#include "OCIColumnPrivilegesMetadataSource.h"
+#include "OCIConnection.h"
+#include "OCIDataEngineUtilities.h"
+#include "OCIEnvironment.h"
+#include "OCIForeignKeysMetadataSource.h"
+#include "OCIProcedureColumnsMetadataSource.h"
+#include "OCIProceduresMetadataSource.h"
+#include "OCIPrimaryKeysMetadataSource.h"
+#include "OCIQueryExecutor.h"
+#include "OCISchemaOnlyMetadataSource.h"
+#include "OCINonArraySimpleResultSet.h"
+#include "OCISimpleResultSet.h"
+#include "OCISpecialColumnsMetadataSource.h"
+#include "OCIStatement.h"
+#include "OCIStatisticsMetadataSource.h"
+#include "OCITablePrivilegesMetadataSource.h"
+#include "OCITablesMetadataSource.h"
+#include "OCITypeInfoMetadataSource.h"
+#include "SqlData.h"
+#include "SqlTypeMetadataFactory.h"
+#include "TypeDefines.h"
+
+#include <algorithm>
+
+#if defined(WIN32) || defined(_WIN64)
+#define OCI_CHAR_ENCODING ENC_CP1252
+#else
+#define OCI_CHAR_ENCODING ENC_UTF8
+#endif
+
+using namespace Simba::OracleOCI;
+using namespace Simba::DSI;
+
+// Helpers =========================================================================================
+namespace
+{
+    /// @brief  Returns true if c is an alpha numeric character.
+    ///
+    /// @param  c   The character to test.
+    ///
+    /// @return True if c is an alphanumeric character. False Otherwise.
+    inline bool IsAlphaNumeric(simba_char c)
+    {
+        return 
+            (('0' <= c) && ('9' >= c)) ||
+            (('A' <= c) && ('Z' >= c)) ||
+            (('a' <= c) && ('a' >= c));
+    }
+}
+
+// Public ==========================================================================================
+////////////////////////////////////////////////////////////////////////////////////////////////////
+OCIDataEngine::OCIDataEngine(IStatement* in_statement, OCIContext* in_context):
+    DSIDataEngine(in_statement),
+    m_context(in_context),
+    m_settings(reinterpret_cast<OCIConnection*>(in_statement->GetParentConnection())->GetSettings())
+{
+    GetLog()->LogFunctionEntrance("Simba::OracleOCI", "OCIDataEngine", "OCIDataEngine");
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+OCIDataEngine::~OCIDataEngine()
+{
+    ; // Do nothing.
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
+    DSIMetadataTableID in_metadataTableID, 
+    DSIMetadataRestrictions& in_restrictions,
+    const simba_wstring& in_escapeChar, 
+    const simba_wstring& in_identifierQuoteChar, 
+    bool in_filterAsIdentifier)
+{
+    GetLog()->LogFunctionEntrance("Simba::OracleOCI", "OCIDataEngine", "MakeNewMetadataTable");
+#pragma message (__FILE__ "(" MACRO_TO_STRING(__LINE__) ") : ToDo: Use new arguments to optimize table creation")
+
+    switch (in_metadataTableID)
+    {
+        case DSI_TABLES_METADATA:
+        {
+            return new OCITablesMetadataSource(in_restrictions, m_context);
+        }
+
+        case DSI_CATALOGONLY_METADATA:
+        {
+            DSITHROW(DIAG_OPTL_FEAT_NOT_IMPLD, L"FuncNotSupported");
+        }
+
+        case DSI_SCHEMAONLY_METADATA:
+        {
+            return new OCISchemaOnlyMetadataSource(in_restrictions, m_context);
+        }
+
+        case DSI_TABLETYPEONLY_METADATA:
+        {
+            std::vector<simba_wstring> tableTypes;
+            tableTypes.push_back(TABLE_TYPE_TABLE);
+            tableTypes.push_back(TABLE_TYPE_VIEW);
+            return new DSITableTypeOnlyMetadataSource(in_restrictions);
+        }
+
+        case DSI_COLUMNS_METADATA:
+        {
+            return new OCIColumnsMetadataSource(in_restrictions, m_context);
+        }
+
+        case DSI_COLUMN_PRIVILEGES_METADATA:
+        {
+            return new OCIColumnPrivilegesMetadataSource(in_restrictions, m_context);
+        }
+
+        case DSI_PROCEDURES_METADATA:
+        {
+            return new OCIProceduresMetadataSource(in_restrictions, m_context);
+        }
+
+        case DSI_PROCEDURES_COLUMNS_METADATA:
+        {
+            return new OCIProcedureColumnsMetadataSource(in_restrictions, m_context);
+        }
+
+        case DSI_PRIMARY_KEYS_METADATA:
+        {
+            return new OCIPrimaryKeysMetadataSource(in_restrictions, m_context);
+        }
+
+        case DSI_FOREIGN_KEYS_METADATA:
+        {
+            return new OCIForeignKeysMetadataSource(in_restrictions, m_context);
+        }
+
+        case DSI_STATISTICS_METADATA:
+        {
+            return new OCIStatisticsMetadataSource(in_restrictions, m_context);
+        }
+
+        case DSI_TABLE_PRIVILEGES_METADATA:
+        {
+            return new OCITablePrivilegesMetadataSource(in_restrictions, m_context);
+        }
+
+        case DSI_TYPE_INFO_METADATA:
+        {
+            return new OCITypeInfoMetadataSource(in_restrictions, m_context);
+        }
+
+        case DSI_SPECIAL_COLUMNS_METADATA:
+        {
+            return new OCISpecialColumnsMetadataSource(in_restrictions, m_context);
+        }
+
+        default:
+        {
+            OCITHROWGEN(L"OCIMetadataSourceIDNotSupported");
+        }
+    }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
+{
+    GetLog()->LogFunctionEntrance("Simba::OracleOCI", "OCIDataEngine", "Prepare");
+
+    simba_string sqlQuery(in_sqlQuery.GetAsUTF8());
+    simba_uint16 paramCount = 0;
+
+    // If the application uses both ODBC and OCI parameter syntax in the same query, OCI parameters
+    // will be named :np<namedParamNumber>. Parameter markers will be named :paramCount.
+    // The reason a named parameter is not simply passed down as is is because its name might
+    // conflict with a generated ODBC parameter.
+    // eg the query INSERT INTO test values(?, :1) will not behave as expected because Prepare
+    // will generate the parameter name :1 for the parameter marker. Renaming named parameters
+    // will pass this query down as INSERT INTO test values(:1, :np1).
+    simba_uint16 namedParamNumber = 0;
+
+    // Map of named parameters in the original query to names generated by prepare.
+    // Parameter consistency needs to be preserved. The query
+    // INSERT INTO test values(:param1, :param1) should only have one parameter that gets mapped
+    // to two columns. (At least this is the behavior of the Instant Client).
+    std::map<simba_string, simba_string> namedParamMap;
+
+    // This will hold the query in UTF-8 form an with ODBC parameter markers replaced with
+    // OCI named parameters.
+    simba_string modifiedQuery;
+    modifiedQuery.reserve(sqlQuery.size() * 2);
+
+    // Note: Oracle single quote characters can be escaped by writing a preceding single quote in
+    // literals: http://docs.oracle.com/cd/B28359_01/appdev.111/b28370/literal.htm
+    simba_size_t len = sqlQuery.length();
+    bool inSingleQuotes = false;
+    bool inDoubleQuotes = false;
+
+    for (simba_size_t i = 0; i < len; ++i)
+    {
+        simba_char curChar = sqlQuery[i];
+        switch (curChar)
+        {
+            case '\'':
+            {
+                if (!inDoubleQuotes)
+                {
+                    if (!inSingleQuotes)
+                    {
+                        inSingleQuotes = true;
+                    }
+                    else
+                    {
+                        // This complicated condition is to handle the special case where two 
+                        // single-quote characters appear in a literal. Oracle allows this syntax 
+                        // to escape a single-quote character. We advance the parser to the first
+                        // non-quote character and count how many quote characters appeared.
+                        // If it's an even number, each quote
+                        simba_size_t nextNonQuotePos = sqlQuery.find_first_not_of('\'', i);
+                        if (simba_string::npos == nextNonQuotePos)
+                        {
+                            nextNonQuotePos = sqlQuery.length();
+                        }
+
+                        simba_size_t numConsecutiveQuotes = nextNonQuotePos - i;
+                        inSingleQuotes = (numConsecutiveQuotes % 2) == 0;
+                        i += numConsecutiveQuotes - 1;
+                        modifiedQuery.append(numConsecutiveQuotes, '\'');
+                        continue;
+                    }
+                }
+
+                modifiedQuery.append(1, '\'');
+                break;
+            }
+
+            case '"':
+            {
+                if (!inSingleQuotes)
+                {
+                    inDoubleQuotes = !inDoubleQuotes;
+                }
+
+                modifiedQuery.append(1, '"');
+                break;
+            }
+
+            // Handle ODBC parameter markers.
+            case '?':
+            {
+                if (!inSingleQuotes && !inDoubleQuotes)
+                {
+                    modifiedQuery.append(":" + NumberConverter::ConvertUInt16ToString(++paramCount));
+                }
+                else
+                {
+                    modifiedQuery.append(1, '?');
+                }
+
+                break;
+            }
+
+            // Handle OCI named parameters too.
+            case ':':
+            {
+                if (!inSingleQuotes && !inDoubleQuotes)
+                {
+                    // MAINTENANCE NOTE:
+                    // This code uses the syntax &(sqlQuery.c_str()[...] instead of just
+                    // &sqlQuery[...] intentionally. If you use sqlQuery[i] and i is the length of
+                    // the string, you'll get a crash instead of safely accessing the
+                    // NUL-terminator.
+
+                    // If the next character is an equal sign, this is a value assignment in Oracle
+                    // PL/SQL (The syntax is ":="). This is not a parameter, so ignore.
+                    if ('=' == sqlQuery.c_str()[i+1])
+                    {
+                        modifiedQuery.append(1, ':');
+                        continue;
+                    }
+
+                    // The documentation isn't very clear on what are valid named parameters,
+                    // but they appear to be alphanumeric identifiers. Symbols such as @, or &
+                    // get rejected by the Instant Client.
+                    simba_string originalParamName;
+
+                    // Otherwise, extract the parameter name and map it if necessary.
+                    const simba_char* sqlQueryPtr = &(sqlQuery.c_str()[i+1]);
+                    while(IsAlphaNumeric(*sqlQueryPtr))
+                    {
+                        originalParamName.append(1, *sqlQueryPtr);
+                        ++i;
+                        ++sqlQueryPtr;
+                    }
+
+                    // An empty parameter name indicates that the query terminated with ":".
+                    // This is invalid SQL so stop.
+                    if (originalParamName.empty())
+                    {
+                        // TODO: Throw an exception here instead of just breaking the loop.
+                        i += len;
+                    }
+
+                    // Check if this named parameter has been mapped already.
+                    std::map<simba_string, simba_string>::iterator namedParamMapIter = 
+                        namedParamMap.find(originalParamName);
+
+                    if (namedParamMapIter != namedParamMap.end())
+                    {
+                        // Use the existing name.
+                        modifiedQuery.append(namedParamMapIter->second);
+                    }
+                    else
+                    {
+                        // Generate a new entry in the named parameter map and note that there
+                        // is a distinctly new parameter.
+                        simba_string mappedParamName(":np" + NumberConverter::ConvertUInt16ToString(++namedParamNumber));
+                        namedParamMap.insert(std::pair<simba_string, simba_string>(originalParamName, mappedParamName));
+
+                        ++paramCount;
+                        modifiedQuery.append(mappedParamName);
+                        
+                    }
+                }
+                else
+                {
+                    modifiedQuery.append(1, ':');
+                }
+
+                break;
+            }
+
+            case '{':
+            {
+                if (!inSingleQuotes && !inDoubleQuotes && i+1 < len)
+                {
+                    // Handle ODBC escape sequences. No other way the '{' character can be used outside of quotes.
+                    simba_size_t startOfSequence = sqlQuery.find_first_not_of(' ', i+1);
+                    if (simba_string::npos == startOfSequence)
+                    {
+                        break;
+                    }
+                    
+                    simba_size_t startOfData = sqlQuery.find(' ', startOfSequence);
+                    if (simba_string::npos == startOfData)
+                    {
+                        break;
+                    }
+
+                    simba_size_t endOfSequence = sqlQuery.find('}', startOfData);
+                    if (simba_string::npos == endOfSequence)
+                    {
+                        break;
+                    }
+
+                    // Now that we have the full sequence, we can copy that substring then advance the position.
+                    // endOfSequence - 2 is used to trim off the trailing '}'.
+                    modifiedQuery.append(sqlQuery.begin() + startOfData, sqlQuery.begin() + endOfSequence);
+                    i = endOfSequence;
+                }
+                else
+                {
+                    modifiedQuery.append(1, ':');
+                }
+
+                break;
+            }
+
+            default:
+            {
+                modifiedQuery.append(1, curChar);
+                break;
+            }
+        }
+    }
+
+    // Remove trailing semi-colons for non-DECLARE and non-BEGIN statements. Note that the query should already
+    // have been left-trimmed by ToNativeSQL.
+    // (Does this apply to other statements?)
+    bool isNotBeginOrDeclare = (simba_strnicmp(modifiedQuery.c_str(), "BEGIN", 5) != 0) && 
+                               (simba_strnicmp(modifiedQuery.c_str(), "DECLARE", 7) != 0);
+    if (isNotBeginOrDeclare)
+    {
+        // This is invalid syntax for OCIStmtExecute() 
+        // (returns ORA-00911: invalid character). Erase trailing white space as well.
+        size_t lastValidChar = modifiedQuery.find_last_not_of("; \t\f\v\n\r");
+        if (simba_string::npos == lastValidChar)
+        {
+            modifiedQuery.clear();
+        }
+        else
+        {
+            modifiedQuery.erase(lastValidChar + 1);
+        }
+    }    
+
+    sword errCode = OCIStmtPrepare(
+        m_context->m_stmtHandle, 
+        m_context->m_errorHandle, 
+        reinterpret_cast<const text*>(modifiedQuery.c_str()), 
+        static_cast<ub4>(modifiedQuery.length()), 
+        OCI_NTV_SYNTAX, 
+        OCI_DEFAULT);
+    CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+    
+    // Get statement type to determine the type of result set.
+    ub4 stmtType = 0;
+    errCode = OCIAttrGet(
+        m_context->m_stmtHandle,
+        OCI_HTYPE_STMT,
+        &stmtType,
+        0,
+        OCI_ATTR_STMT_TYPE,
+        m_context->m_errorHandle); 
+    CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+    AutoPtr<DSIResults> results(new DSIResults());
+
+    switch (stmtType)
+    {
+        case OCI_STMT_SELECT:
+        {
+            DSIResultSetColumns* columns = MakeSelectListMDColumns();
+            const simba_uint16 columnCount = columns->GetColumnCount();
+
+            simba_int16 rowSize = 0;
+
+            bool arrayFetchOn = true;
+           
+            for (simba_uint16 i = 0; i < columnCount; ++i)
+            {
+                IColumn* column = columns->GetColumn(i);
+                SqlTypeMetadata* metadata = column->GetMetadata();
+
+               switch (metadata->GetTDWType())
+               {
+                   case TDW_SQL_LONGVARBINARY:
+                   case TDW_SQL_LONGVARCHAR:
+                   case TDW_SQL_WLONGVARCHAR:
+                   {
+                        arrayFetchOn = false;
+                        break;
+                   }
+
+                   default:
+                   {
+                       ; // do nothing
+                   }
+               }
+            }
+            // Create a new result set object depending on whether or not array fetching is enabled
+            if (arrayFetchOn) 
+            {
+                
+                for (simba_uint16 i = 0; i < columnCount; ++i)
+                {
+                    IColumn* column = columns->GetColumn(i);
+                    SqlTypeMetadata* metadata = column->GetMetadata();
+
+                    switch (metadata->GetUserDataType())
+                    {
+                    case SQLT_NUM:
+                        {
+                            rowSize = rowSize + (metadata->GetPrecision() + 50);
+                        }
+
+                    case SQLT_TIMESTAMP_TZ:
+                        {
+                            rowSize = rowSize + sizeof(OCIDateTime**);
+                        }
+
+                    case SQLT_TIMESTAMP:
+                    case SQLT_DATE:
+                        {
+                            rowSize = rowSize + sizeof(OCIDateTime**);
+                        }
+
+                    case SQLT_INTERVAL_DS:
+                    case SQLT_INTERVAL_YM:
+                        {
+                            rowSize = rowSize + 
+                                GetVarLengthBufferCellSize(metadata->GetSqlType(), 50);
+                        }
+
+                    case SQLT_CLOB:
+                        {
+                            rowSize = rowSize + sizeof(OCILobLocator**);
+                        }
+
+                    case SQLT_BLOB:
+                    case SQLT_BFILEE:
+                        {
+                            rowSize = rowSize + sizeof(OCILobLocator**);
+                        }
+
+                    default:
+                        {
+                            rowSize = rowSize + 
+                                GetVarLengthBufferCellSize(
+                                metadata->GetSqlType(), 
+                                column->GetColumnSize());
+                        }
+                    }
+                }
+
+                if ( (rowSize * reinterpret_cast<OCIStatement*>(m_statement)->GetArrayFetchRows()) > 
+                    m_settings.m_bufferMemoryLimit ) 
+                {
+                    reinterpret_cast<OCIStatement*>(m_statement)->SetArrayFetchRows(
+                        m_settings.m_bufferMemoryLimit / rowSize);
+                }
+
+                results->AddResult(new OCISimpleResultSet(
+                    GetLog(), 
+                    columns, 
+                    m_context,
+                    reinterpret_cast<OCIStatement*>(m_statement)->GetArrayFetchRows(),
+                    reinterpret_cast<OCIStatement*>(m_statement)
+                    ));
+            }
+            else
+            {
+                results->AddResult(new OCINonArraySimpleResultSet(
+                    GetLog(), 
+                    columns, 
+                    m_context,
+                    reinterpret_cast<OCIStatement*>(m_statement)));
+            }
+
+            break;
+        }
+
+        case OCI_STMT_UPDATE:
+        case OCI_STMT_DELETE:
+        case OCI_STMT_INSERT:
+        case OCI_STMT_CREATE:
+        case OCI_STMT_DROP:
+        case OCI_STMT_ALTER:
+        case OCI_STMT_BEGIN:
+        case OCI_STMT_DECLARE:
+        {
+            results->AddResult(new DSISimpleRowCountResult(ROW_COUNT_UNKNOWN));
+            break;
+        }
+
+        case OCI_STMT_CALL:
+        {
+            // The row count is always 1 for stored procedures. Regardless of the number of rows 
+            // that actually get modified, OCI always returns 0 for the OCI_ATTR_ROW_COUNT 
+            // attribute for stored procedures and the InstantClient always returns 1. 
+            // We return 0 to match the InstantClient behavior.
+            //
+            // Also, stored procedures are always row counts. Oracle doesn't really allow for
+            // returning result sets -- instead you can have an output CURSOR parameter.
+            results->AddResult(new DSISimpleRowCountResult(1));
+            break;
+        }
+
+        default:
+        {
+            OCITHROWGEN("OCISQLStmtNotSupported");
+        }
+    }
+
+    AutoPtr<OCIQueryExecutor> queryExecutor(new OCIQueryExecutor(
+        static_cast<OCIStatement*>(m_statement),
+        m_context,
+        results.Detach(), 
+        sqlQuery,
+        stmtType,
+        paramCount));
+
+    return queryExecutor.Detach();
+}
+
+
+// Private =========================================================================================
+////////////////////////////////////////////////////////////////////////////////////////////////////
+simba_int16 OCIDataEngine::GetVarLengthBufferCellSize(
+    simba_int16 in_sqlType, 
+    simba_uint32 in_columnSize)
+{
+    simba_int16 length;
+    switch (in_sqlType)
+    {
+    case SQL_CHAR:
+    case SQL_VARCHAR:
+    case SQL_LONGVARCHAR:
+        {
+            length = in_columnSize + 1;
+        }
+
+    case SQL_WCHAR:
+    case SQL_WVARCHAR:
+    case SQL_WLONGVARCHAR:
+        {
+            length = (in_columnSize + 1) * 
+                EncodingInfo::GetNumBytesInCodeUnit(simba_wstring::GetDatabaseWCharEncoding());
+        }
+
+    case SQL_BINARY:
+        {
+            length = in_columnSize;
+        }
+
+    case SQL_VARBINARY:
+    case SQL_LONGVARBINARY:
+        {
+            length = in_columnSize;
+        }
+
+    case SQL_REAL:
+        {
+            length = sizeof(simba_double32);
+        }
+
+    case SQL_FLOAT:
+    case SQL_DOUBLE:
+        {
+            length = sizeof(simba_double64);
+        }
+
+    default:
+        {
+            // Miscellaneous types. It's possible to bind non-character and binary types as strings.
+            // Intervals are an example.
+            length = in_columnSize;
+        }
+    }
+    return length;
+}
+
+SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int16 in_charsetID)
+{
+    // Oracle OCI data types are defined in the OCI Header ocidfn.h
+    switch (in_type)
+    {
+        case SQLT_AFC:          /* ansi fixed char */
+        {
+            if (873 != in_charsetID)
+            {
+                SqlTypeMetadata* metadata = 
+                    SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                        SQL_WCHAR,
+                        true,
+                        TDW_BUFFER_ATTACHED);
+
+                metadata->SetTypeName(OCI_TN_NCHAR);
+                metadata->SetEncoding(ENC_UTF16_LE);
+                return metadata;
+            }
+
+            SqlTypeMetadata* metadata = 
+                SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                    SQL_CHAR,
+                    true,
+                    TDW_BUFFER_ATTACHED);
+
+            metadata->SetTypeName(OCI_TN_CHAR);
+            metadata->SetEncoding(OCI_CHAR_ENCODING);
+            return metadata;
+        }
+
+        case SQLT_NUM:          /* oracle numeric */
+        case SQLT_VNU:          /* NUM with preceding length byte */
+        {
+            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                SQLT_NUM);
+        }
+
+        case SQLT_INT:          /* integer */
+        {
+            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                SQL_INTEGER);
+        }
+
+        case SQLT_CLOB:         /* character lob */
+        case SQLT_LNG:          /* long */
+        case SQLT_LVC:          /* longer long (char) */
+        {
+            if (873 != in_charsetID)
+            {
+                SqlTypeMetadata* metadata = 
+                    SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                        SQL_WLONGVARCHAR);
+
+                metadata->SetUserDataType(SQLT_CLOB);
+                metadata->SetTypeName(OCI_TN_NCLOB);
+                metadata->SetEncoding(ENC_UTF16_LE);
+
+                return metadata;
+            }
+
+            SqlTypeMetadata* metadata = 
+                SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                    SQLT_CLOB,
+                    true);
+
+            metadata->SetEncoding(OCI_CHAR_ENCODING);
+            
+            return metadata;
+        }
+
+        case SQLT_CHR:          /* character string */
+        case SQLT_VCS:          /* variable character string */
+        case SQLT_AVC:          /* ansi variable char */
+        {
+            if (873 != in_charsetID)
+            {
+                SqlTypeMetadata* metadata = 
+                    SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                        SQL_WVARCHAR,
+                        true,
+                        TDW_BUFFER_ATTACHED);
+
+                metadata->SetTypeName(OCI_TN_NVARCHAR2);
+                metadata->SetEncoding(ENC_UTF16_LE);
+                return metadata;
+            }
+
+            SqlTypeMetadata* metadata = 
+                SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                    SQL_VARCHAR,
+                    true,
+                    TDW_BUFFER_ATTACHED);
+
+            metadata->SetTypeName(OCI_TN_VARCHAR2);
+            metadata->SetEncoding(OCI_CHAR_ENCODING);
+            return metadata;
+        }
+
+        case SQLT_TIMESTAMP:    /* Timestamp */
+        {
+            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                SQLT_TIMESTAMP);
+        }
+
+        case SQLT_TIMESTAMP_TZ: /* Timestamp with time zone */
+        {
+            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                SQLT_TIMESTAMP_TZ);
+        }
+
+        case SQLT_DAT:          /* date in oracle format */
+        case SQLT_ODT:          /* OCIDate type */
+        case SQLT_DATE:         /* ANSI date */
+        case SQLT_TIME:         /* Time */
+        case SQLT_TIME_TZ:      /* Time with time zone */
+        case SQLT_TIMESTAMP_LTZ:/* Timestamp with local time zone */
+        {
+            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                SQLT_DATE);
+        }
+
+        case SQLT_INTERVAL_YM:  /* interval year to month */
+        {
+            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                SQLT_INTERVAL_YM);
+        }
+
+        case SQLT_INTERVAL_DS:  /* interval day to second */
+        {
+            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                SQLT_INTERVAL_DS);
+        }
+
+        case SQLT_UIN:  		/* unsigned integer */
+        {
+            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                SQL_INTEGER,
+                true);
+        }
+
+        case SQLT_IBFLOAT:      /* binary float canonical */
+        case SQLT_BFLOAT:       /* native binary float */
+        {
+            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                SQL_REAL);
+        }
+
+        case SQLT_IBDOUBLE:     /* binary double canonical */
+        case SQLT_BDOUBLE:      /* native binary double */
+        case SQLT_FLT:          /* floating point number */
+        {
+            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                SQL_DOUBLE);
+        }
+
+        case SQLT_BIN:          /* binary data */
+        {
+            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                SQL_BINARY,
+				true,
+				TDW_BUFFER_ATTACHED);
+        }
+
+        case SQLT_VBI:          /* binary in VCS format */
+        {
+            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+				SQL_VARBINARY,
+				true,
+				TDW_BUFFER_ATTACHED);
+        }
+
+        case SQLT_BFILEE:       /* binary file lob */
+        case SQLT_BLOB:         /* Binary lob */
+        case SQLT_LBI:          /* long binary */
+        case SQLT_LVB:          /* longer long binary */
+        {
+            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+				SQL_LONGVARBINARY,
+				true,
+				TDW_BUFFER_ATTACHED);
+        }
+
+        case SQLT_RDD:          /* rowid descriptor */
+        case SQLT_RID:          /* rowid descriptor */
+        {
+            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                SQLT_RDD,
+                true,
+                TDW_BUFFER_ATTACHED);
+        }
+
+        case SQLT_CFILEE:       /* character file lob */
+        case SQLT_STR:          /* zero terminated string */
+        case SQLT_VST:          /* OCIString type */
+        case SQLT_PDN:          /* Packed decimal numeric */
+        case SQLT_NON:          /* Null/empty PCC Descriptor entry */
+        case SQLT_SLS:          /* display sign leading separate */        
+        case SQLT_CUR:          /* cursor */
+        case SQLT_LAB:          /* label */
+        case SQLT_OSL:          /* os label */
+        case SQLT_NTY:          /* named object */
+        case SQLT_REF:          /* ref */
+        case SQLT_RSET:         /* result set */
+        case SQLT_NCO:          /* named collection (varray or nested table) */
+        case SQLT_PNTY:         /* pl/sql representation of named types */
+        default:
+        {
+            OCITHROWGEN("OCISQLDataTypeNotSupported");
+        }
+    }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
+{
+    AutoPtr<DSIResultSetColumns> columns(new DSIResultSetColumns());
+
+    // Describe the query.
+    sword errCode = OCIStmtExecute(
+        m_context->m_svcHandle, 
+        m_context->m_stmtHandle, 
+        m_context->m_errorHandle, 
+        0, 
+        0, 
+        NULL, 
+        NULL, 
+        OCI_DESCRIBE_ONLY);
+    CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+    // Get the number of columns in the query.
+    ub4 numCols = 0;
+    errCode = OCIAttrGet(
+        m_context->m_stmtHandle, 
+        OCI_HTYPE_STMT, 
+        &numCols, 
+        NULL, 
+        OCI_ATTR_PARAM_COUNT, 
+        m_context->m_errorHandle);
+    CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+	// Retrieve the metadata for each column.
+	for (ub4 i = 1; i <= numCols; ++i)
+	{
+        // Initialize the table columns.
+        AutoPtr<DSIColumnMetadata> colMeta(new DSIColumnMetadata());
+        colMeta->m_unnamed = false;
+
+		// Get the parameter for column i.
+        OCIParam* columnHandle = NULL;
+        errCode = OCIParamGet(
+            m_context->m_stmtHandle, 
+            OCI_HTYPE_STMT, 
+            m_context->m_errorHandle, 
+            reinterpret_cast<void**>(&columnHandle), 
+            i);
+        CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+		// Get data type for the i'th column.
+        ub2 dataType = 0;
+        errCode = OCIAttrGet(
+            columnHandle, 
+            OCI_DTYPE_PARAM, 
+            &dataType, 
+            NULL, 
+            OCI_ATTR_DATA_TYPE, 
+            m_context->m_errorHandle);
+        CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+		// Check if length is in terms of chars or in bytes.
+        ub4 charSemantics = 0;
+        errCode = OCIAttrGet(
+            columnHandle, 
+            OCI_DTYPE_PARAM, 
+            &charSemantics, 
+            NULL, 
+            OCI_ATTR_CHAR_USED, 
+            m_context->m_errorHandle);
+        CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+        if (charSemantics)
+        {
+            // Length is in terms of characters.
+            errCode = OCIAttrGet(
+                columnHandle, 
+                OCI_DTYPE_PARAM, 
+                &(colMeta->m_charOrBinarySize), 
+                NULL, 
+                OCI_ATTR_CHAR_SIZE, 
+                m_context->m_errorHandle);
+            CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+        }
+        else
+        {
+            // Length is in terms of bytes.
+            errCode = OCIAttrGet(
+                columnHandle, 
+                OCI_DTYPE_PARAM, 
+                &(colMeta->m_charOrBinarySize), 
+                NULL, 
+                OCI_ATTR_DATA_SIZE, 
+                m_context->m_errorHandle);
+            CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+        }
+
+        // Check charsetID
+        ub2 charsetID = 0;
+        errCode = OCIAttrGet(
+            columnHandle, 
+            OCI_DTYPE_PARAM, 
+            &charsetID, 
+            NULL, 
+            OCI_ATTR_CHARSET_ID, 
+            m_context->m_errorHandle);
+        CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+        // Get the name of the column.
+        text* columnName = NULL;
+        ub4 columnNameLen = 0;
+        errCode = OCIAttrGet(
+            columnHandle, 
+            OCI_DTYPE_PARAM, 
+            &columnName, 
+            &columnNameLen, 
+            OCI_ATTR_NAME, 
+            m_context->m_errorHandle);
+        CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+        colMeta->m_name = simba_wstring(
+            reinterpret_cast<simba_char*>(columnName), 
+            columnNameLen);
+
+        colMeta->m_label = colMeta->m_name;
+       
+        // Get the schema name of the column.
+        text* schemaName = NULL;
+        ub4 schemaNameLen = 0;
+        errCode = OCIAttrGet(
+            columnHandle, 
+            OCI_DTYPE_PARAM, 
+            &schemaName, 
+            &schemaNameLen, 
+            OCI_ATTR_SCHEMA_NAME, 
+            m_context->m_errorHandle);
+        CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+        colMeta->m_schemaName = simba_wstring(reinterpret_cast<simba_char*>(schemaName), schemaNameLen);
+
+        // Get the nullability of the column.
+        ub1 isNullable = 0;
+        errCode = OCIAttrGet(
+            columnHandle, 
+            OCI_DTYPE_PARAM, 
+            &isNullable, 
+            NULL, 
+            OCI_ATTR_IS_NULL, 
+            m_context->m_errorHandle);
+        CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+        if (isNullable)
+        {
+            colMeta->m_nullable = DSI_NULLABLE;
+        }
+        else
+        {
+            colMeta->m_nullable = DSI_NO_NULLS;
+        }
+
+        // Create the SQLTypeMetadata object.
+        AutoPtr<SqlTypeMetadata> typeMeta(GetTypeMetadata(dataType, charsetID));
+
+        // Populate type-specific fields.
+        switch (dataType)
+        {
+            case SQLT_NUM:
+            {
+                // Get the precision and scale of number types.
+                sb1 scale;
+                ub2 precision;
+
+                errCode = OCIAttrGet(
+                    columnHandle,
+                    OCI_DTYPE_PARAM,
+                    &scale,
+                    NULL,
+                    OCI_ATTR_SCALE,
+                    m_context->m_errorHandle);
+                CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+        
+                errCode = OCIAttrGet(
+                    columnHandle,
+                    OCI_DTYPE_PARAM,
+                    &precision,
+                    NULL,
+                    OCI_ATTR_PRECISION,
+                    m_context->m_errorHandle);
+                CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+                // Do special case checks for reals/doubles.
+                if (-127 == scale)
+                {
+                    if (63 == precision)
+                    {
+                        // SQL_REAL
+                        typeMeta.Attach(GetTypeMetadata(SQLT_BFLOAT, charsetID));
+                        break;
+                    }
+                    else
+                    {
+                        // Any non-zero precision is a floating point number. Also, NUMBER without 
+                        // (p, s) specified will return (38, -127), which actually means a floating 
+                        // point number with 38 precision.
+                        typeMeta.Attach(GetTypeMetadata(SQLT_BDOUBLE, charsetID));
+                        break;
+                    }
+                }
+
+                typeMeta->SetScale(scale);
+
+                if (0 == precision)
+                {
+                    // Use the default max precision if set to 0.
+                    typeMeta->SetPrecision(DECIMAL_PRECISION);
+                }
+                else
+                {
+                    typeMeta->SetPrecision(static_cast<simba_int16>(precision));
+                }
+                break;
+            }
+
+            case SQLT_DAT:
+            {
+                // Dates have no fractional seconds.
+                typeMeta->SetPrecision(0);
+                break;
+            }
+
+            case SQLT_TIMESTAMP:
+            case SQLT_TIMESTAMP_TZ:
+            case SQLT_TIMESTAMP_LTZ:
+            {
+                // Get the scale of timestamp types.
+                sb1 scale;
+
+                errCode = OCIAttrGet(
+                    columnHandle,
+                    OCI_DTYPE_PARAM,
+                    &scale,
+                    NULL,
+                    OCI_ATTR_SCALE,
+                    m_context->m_errorHandle);
+                CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+                // Scale for Oracle is used as precision for the timestamp type.
+                typeMeta->SetPrecision(static_cast<simba_int16>(scale));
+                break;
+            }
+
+            case SQLT_INTERVAL_YM:
+            case SQLT_INTERVAL_DS:
+            {
+                ub1 leadingPrecision;
+                ub1 fractionalSecondsPrecision;
+
+                errCode = OCIAttrGet(
+                    columnHandle,
+                    OCI_DTYPE_PARAM,
+                    &leadingPrecision,
+                    NULL,
+                    OCI_ATTR_LFPRECISION,
+                    m_context->m_errorHandle);
+                CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+                if (0 == leadingPrecision)
+                {
+                    // 0 is an invalid leading precision, use 1 instead.
+                    leadingPrecision = 1;
+                }
+
+                errCode = OCIAttrGet(
+                    columnHandle,
+                    OCI_DTYPE_PARAM,
+                    &fractionalSecondsPrecision,
+                    NULL,
+                    OCI_ATTR_FSPRECISION,
+                    m_context->m_errorHandle);
+                CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+                typeMeta->SetPrecision(fractionalSecondsPrecision);
+                typeMeta->SetLengthOrIntervalPrecision(leadingPrecision);
+                break;
+            }
+
+            case SQLT_RDD:
+            {
+                // The length is not the same as the reported size since it's converted to
+                // char.
+                colMeta->m_charOrBinarySize = typeMeta->GetLengthOrIntervalPrecision();
+                break;
+            }
+
+            default:
+            {
+                break; // Do nothing.
+            }
+        }
+
+        // Free the column parameter.
+        errCode = OCIDescriptorFree(columnHandle, OCI_DTYPE_PARAM);
+        CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+        columns->AddColumn(new DSIResultSetColumn(typeMeta.Detach(), colMeta.Detach()));
+	}
+
+ 	return columns.Detach();
+}

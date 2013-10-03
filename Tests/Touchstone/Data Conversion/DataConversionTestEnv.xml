@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestEnvironment>
+    <ConnectionString>DSN=OracleDSII;UID=sylvial;PWD=Sunshine4u</ConnectionString>
+    <SqlWCharEncoding>UTF-16</SqlWCharEncoding>
+    <UseTransactions>true</UseTransactions>
+</TestEnvironment>

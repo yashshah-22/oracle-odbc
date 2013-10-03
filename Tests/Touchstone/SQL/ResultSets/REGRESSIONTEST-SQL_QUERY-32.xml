@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[VALUE]]></Name>
+      <SQLType Type="SQL_TYPE_TIMESTAMP" Precision="26" Scale="6" />
+      <CType Type="SQL_C_WCHAR" BufferSize="1000" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="4">
+    <Row RowNumber="1">
+      <Cell><![CDATA[2003-01-01 02:00:00]]></Cell>
+    </Row>
+    <Row RowNumber="2">
+      <Cell><![CDATA[1996-12-31 23:59:59]]></Cell>
+    </Row>
+    <Row RowNumber="3">
+      <Cell><![CDATA[1996-12-31 00:00:00]]></Cell>
+    </Row>
+    <Row RowNumber="4">
+      <Cell><![CDATA[2003-01-01 03:00:00]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>
