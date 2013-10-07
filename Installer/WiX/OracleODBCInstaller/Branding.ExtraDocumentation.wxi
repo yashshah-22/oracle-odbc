@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Include>
+  <!-- This include file is for adding extra entries into the INSTALLFOLDER of the application. 
+       If you were to customize the installer to have extra files, you would add <File> tags here. -->
+</Include>
