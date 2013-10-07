@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi"
+     xmlns:util="http://schemas.microsoft.com/wix/UtilExtension">
+  <?include $(sys.CURRENTDIR)\Config.Common.wxi?>
+  <?include $(sys.CURRENTDIR)\Config.Branding.wxi?>
+  <Product Id="$(var.ProductGuid)" Name="$(var.DriverRegistryEntryName)" Language="1033" Version="$(var.Version)" Manufacturer="$(var.Manufacturer)" UpgradeCode="$(var.UpgradeGuid)">
+
+    <!-- Note: InstallerVersion is 300 because VC10 is 300. 200 is the default value though -->
+    <Package InstallerVersion="300" Compressed="yes" InstallScope="perMachine" InstallPrivileges="elevated"/>
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+
+    <!-- Merge the .cab file with the .msi file and set the compression level to high. -->
+    <Media Id="1" Cabinet="cab1.cab" CompressionLevel="high" EmbedCab="yes" />
+
+    <Feature Id="ProductFeature" Title="$(var.DriverRegistryEntryName)" Level="1">
+      <ComponentGroupRef Id="ProductComponents" />
+      <ComponentRef Id="ProgramMenuDir" />
+    </Feature>
+
+    <Feature Id="VCRedist" Title="Visual C++ 10.0 Runtime" AllowAdvertise="no" Display="hidden" Level="1">
+      <MergeRef Id="VCRedist" />
+    </Feature>
+
+    <!-- Load a basic Wix UI dialog that lets you specify the Installation directory -->
+    <UIRef Id="CustomizedWixUI_InstallDir"/>
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    
+    <!-- Override the EULA and installer images -->
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.EULAPath)" />
+    <WixVariable Id="WixUIBannerBmp" Value="$(var.TopBannerPath)" />
+    <WixVariable Id="WixUIDialogBmp" Value="$(var.WelcomeBgPath)" />
+  </Product>
+
+  <Fragment>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Merge Id="VCRedist" SourceFile="$(sys.CURRENTDIR)\MergeModules\VC10\Microsoft_VC100_CRT_$(var.Platform).msm" DiskId="1" Language="0"/>
+
+      <!-- Installation Directory -->
+      <Directory Id="$(var.PlatformProgramFilesFolder)">
+        <!-- Create the directory structure under the Program Files folder -->
+        <Directory Id="INSTALLFOLDER" Name="$(var.DriverRegistryEntryName)">
+          <Directory Id="Binaries" Name="$(var.BinariesDirectory)">
+            <Directory Id="SaslPlugins" Name="$(var.SaslPluginsDirectory)" />
+          </Directory>
+          <Directory Id="ErrorMessages" Name="ErrorMessages">
+            <Directory Id="en_US" Name="en-US" />
+          </Directory>
+        </Directory>
+			</Directory>
+
+      <!-- Start Menu -->
+      <Directory Id="ProgramMenuFolder" Name="Programs">
+        <Directory Id="ProgramMenuDir" Name="$(var.StartMenuName)">
+          <Component Id="ProgramMenuDir" Guid="$(var.StartMenuGUID)">
+            <RemoveFolder Id="ProgramMenuDir" On="uninstall" />
+            <RegistryValue Root="HKCU" Key="$(var.SoftwareSubKey)\$(var.ShortVendorName)\$(var.DriverRegistryEntryName)" Type="string" Value="" KeyPath="yes" />
+            <Shortcut Id="ODBCAdminShortcut" Target="$(var.OdbcAdminPath)" Name="$(var.OdbcAdminBitness)" Description="Opens the $(var.OdbcAdminBitness)" WorkingDirectory="SystemFolder" />
+            <?ifdef var.WebLinkTarget?>
+              <?ifdef var.WebLinkName?>
+                <util:InternetShortcut Id="WebLink" Target="$(var.WebLinkTarget)" Name="$(var.WebLinkName)" Type="url"/>
+              <?endif?>
+            <?endif?>
+            <Shortcut Id="UninstallShortcut" Target="$(var.UninstallerPath)" Name="Uninstall $(var.DriverRegistryEntryName)" Arguments="/x [ProductCode]" />
+          </Component>
+        </Directory>
+      </Directory>
+
+      <!-- System Directories -->
+      <Directory Id="$(var.PlatformSystemFolder)" />
+
+    </Directory>
+	</Fragment>
+
+	<Fragment>
+		<ComponentGroup Id="ProductComponents">
+      <!-- TODO: Insert files, registry keys, and other resources here. -->
+      <Component Id="ODBCDriver" Guid="$(var.DriverLibGUID)" Directory="Binaries">
+        <RegistryValue Root="HKCU" Key="$(var.SoftwareSubKey)\$(var.ShortVendorName)\$(var.DriverRegistryEntryName)" Type="string" Value="" KeyPath="yes" />
+        <File Id="DriverDLL" Name="$(var.BaseDriverDLLName)$(var.DriverSuffix).dll" Source="$(var.ProductDirectory)\$(var.SrcBinariesDirectory)\$(var.BaseDriverDLLName).dll"/>
+          <!--   <File Id="DIDFile" Name="$(var.DIDFile).did" Source="$(var.ProductDirectory)\$(var.SrcBinariesDirectory)\$(var.DIDFile).did"/> -->
+      </Component>
+
+      <Component Id="Documentation" Guid="$(var.DocsGUID)" Directory="INSTALLFOLDER">
+        <RegistryValue Root="HKCU" Key="$(var.SoftwareSubKey)\$(var.ShortVendorName)\$(var.DriverRegistryEntryName)" Type="string" Value="" KeyPath="yes" />
+          <!--        <File Id="Manual" Name="$(var.UserGuideFileName)" Source="$(var.ProductDirectory)\$(var.UserGuideFileName)"> 
+          <Shortcut Id="ManualShortcut" Directory="ProgramMenuDir" Name="$(var.UserGuideName)" Description="Opens the $(var.UserGuideName)" WorkingDirectory="INSTALLFOLDER"/>
+        </File> -->
+          <!--        <File Id="ReleaseNotes" Name="$(var.ReleaseNotesFile)" Source="$(var.ProductDirectory)\$(var.ReleaseNotesFile)"/> -->
+        <?include $(sys.CURRENTDIR)\Branding.ExtraDocumentation.wxi?>
+      </Component>
+
+      <Component Id="ErrorMessages" Guid="$(var.ErrorMessagesGUID)" Directory="en_US">
+        <File Id="ODBCMessages" Name="ODBCMessages.xml" Source="$(var.ProductDirectory)\ErrorMessages\en-US\ODBCMessages.xml"/>
+        <File Id="SQLEngineMessages" Name="SQLEngineMessages.xml" Source="$(var.ProductDirectory)\ErrorMessages\en-US\SQLEngineMessages.xml"/>
+      </Component>
+      
+      <Component Id="ThirdPartyLibraries" Guid="$(var.ThirdPartyLibGUID)" Directory="Binaries">
+        <File Id="ICUDT" Name="simbaicudt38_$(var.ICUSuffix).dll" Source="$(var.ProductDirectory)\$(var.SrcBinariesDirectory)\simbaicudt38_$(var.ICUSuffix).dll" KeyPath="yes"/>
+        <File Id="ICUIN" Name="simbaicuin38_$(var.ICUSuffix).dll" Source="$(var.ProductDirectory)\$(var.SrcBinariesDirectory)\simbaicuin38_$(var.ICUSuffix).dll"/>
+        <File Id="ICUUC" Name="simbaicuuc38_$(var.ICUSuffix).dll" Source="$(var.ProductDirectory)\$(var.SrcBinariesDirectory)\simbaicuuc38_$(var.ICUSuffix).dll"/>
+        <File Id="OCI" Name="oci.dll" Source="$(var.ProductDirectory)\$(var.SrcBinariesDirectory)\oci.dll"/>
+        <File Id="OCIJDBC" Name="ocijdbc11.dll" Source="$(var.ProductDirectory)\$(var.SrcBinariesDirectory)\ocijdbc11.dll"/>
+        <File Id="OCIW" Name="ociw32.dll" Source="$(var.ProductDirectory)\$(var.SrcBinariesDirectory)\ociw32.dll"/>
+        <File Id="ORANNZSBB" Name="orannzsbb11.dll" Source="$(var.ProductDirectory)\$(var.SrcBinariesDirectory)\orannzsbb11.dll"/>
+        <File Id="ORAOCCI" Name="oraocci11.dll" Source="$(var.ProductDirectory)\$(var.SrcBinariesDirectory)\oraocci11.dll"/>
+        <File Id="ORAOCIEI" Name="oraociei11.dll" Source="$(var.ProductDirectory)\$(var.SrcBinariesDirectory)\oraociei11.dll"/>
+      </Component>
+
+      <Component Id="RegistryEntries" Guid="$(var.RegistryEntriesGUID)" Directory="INSTALLFOLDER">
+
+        <!-- Simba INI -->
+        <RegistryKey Id="OracleKey" Root="HKLM" Key="Software\$(var.ShortVendorName)\$(var.DriverRegistryEntryName)\Driver" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="yes">
+          <RegistryValue Id="DMEncoding" Name="DriverManagerEncoding" Value="UTF-16" Type="string" KeyPath="yes"/>
+          <RegistryValue Id="EMPath" Name="ErrorMessagesPath" Value="[INSTALLFOLDER]ErrorMessages" Type="string" />
+          <RegistryValue Id="LogLevel" Name="LogLevel" Value="0" Type="string" />
+          <RegistryValue Id="LogNamespace" Name="LogNamespace" Value="" Type="string" />
+          <RegistryValue Id="LogPath" Name="LogPath" Value="" Type="string" />
+        </RegistryKey>
+
+        <!-- ODBC INI -->
+        <RegistryKey Id="OdbcIni" Root="HKLM" Key="Software\ODBC\ODBC.INI" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="no">
+          <RegistryKey Id="OdbcDataSources" Key="ODBC Data Sources" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="no">
+            <RegistryValue Id="OdbcDsnEntry" Name="$(var.SampleDSN)" Value="$(var.DriverRegistryEntryName)" Type="string" />
+          </RegistryKey>
+          <RegistryKey Id="SampleDSN" Key="$(var.SampleDSN)" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="yes" >
+            <RegistryValue Id="Description" Name="Description" Value="$(var.DSNDescription)" Type="string" />
+            <RegistryValue Id="Driver" Name="Driver" Value="$(var.DriverRegistryEntryName)" Type="string" />
+            <RegistryValue Id="Host" Name="Host" Value="your_oracle_server" Type="string" />
+            <RegistryValue Id="Port" Name="Port" Value="21050" Type="string" />
+            <RegistryValue Id="RowsFetchedPerBlock" Name="RowsFetchedPerBlock" Value="1000" Type="string" />
+            <RegistryValue Id="UseNativeQuery" Name="UseNativeQuery" Value="0" Type="string" />
+          </RegistryKey>
+        </RegistryKey>
+
+        <!-- ODBCINST INI -->
+        <RegistryKey Id="OdbcInst" Root="HKLM" Key="Software\ODBC\ODBCINST.INI" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="no">
+          <RegistryKey Id="OdbcDrivers" Key="ODBC Drivers" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="no">
+            <RegistryValue Id="OdbcDriversEntry" Name="$(var.DriverRegistryEntryName)" Value="Installed" Type="string" />
+          </RegistryKey>
+          <RegistryKey Id="DriversEntry" Key="$(var.DriverRegistryEntryName)" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="yes" >
+            <RegistryValue Id="DriversDesc" Name="Description" Value="$(var.DriverDescription)" Type="string" />
+            <RegistryValue Id="DriverDriver" Name="Driver" Value="[Binaries]$(var.BaseDriverDLLName)$(var.DriverSuffix).dll" Type="string" />
+            <RegistryValue Id="DriverSetup" Name="Setup" Value="[Binaries]$(var.BaseDriverDLLName)$(var.DriverSuffix).dll" Type="string" />
+          </RegistryKey>
+        </RegistryKey>
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>
