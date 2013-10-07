@@ -1,6 +1,6 @@
 #!/bin/bash
 
-export P4PORT=birch.orbital.ad:1666
+export P4PORT=perforce.orbital.ad:1666
 export P4USER=odbcproduct
 export P4CLIENT=SEN-Build-2
 
