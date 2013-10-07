@@ -65,37 +65,38 @@ sub DoCreateCustomerProductStructure
         $AllRes=$Allres+$Res;
         
         # TODO: Copy the Readme file to Product root
-        CopyFile($DriverWorkingRoot.$_Slash."Readme_Linux.txt", $DriverRootDir.$_Slash."Readme.txt");
+       # CopyFile($DriverWorkingRoot.$_Slash."Readme_Linux.txt", $DriverRootDir.$_Slash."Readme.txt");
         
         # Copy binaries.
         $Res += EnsureDirectoryExists($DriverLibDir);
         $Res += EnsureDirectoryExists($DriverLib32Dir);
         $Res += CopyTree($CustomerBinariesRelative.$_Slash.$PlatformArch32, $DriverLib32Dir, "");
-        $Res += CopyFile($OpenSSLDir32.$_Slash."libcrypto.so", $DriverLib32Dir.$_Slash."libcrypto.so");
-        $Res += CopyFile($OpenSSLDir32.$_Slash."libcrypto.so.1.0.0", $DriverLib32Dir.$_Slash."libcrypto.so.1.0.0");
-        $Res += CopyFile($OpenSSLDir32.$_Slash."libssl.so", $DriverLib32Dir.$_Slash."libssl.so");
-        $Res += CopyFile($OpenSSLDir32.$_Slash."libssl.so.1.0.0", $DriverLib32Dir.$_Slash."libssl.so.1.0.0");
+       # $Res += CopyFile($OpenSSLDir32.$_Slash."libcrypto.so", $DriverLib32Dir.$_Slash."libcrypto.so");
+       # $Res += CopyFile($OpenSSLDir32.$_Slash."libcrypto.so.1.0.0", $DriverLib32Dir.$_Slash."libcrypto.so.1.0.0");
+       # $Res += CopyFile($OpenSSLDir32.$_Slash."libssl.so", $DriverLib32Dir.$_Slash."libssl.so");
+       # $Res += CopyFile($OpenSSLDir32.$_Slash."libssl.so.1.0.0", $DriverLib32Dir.$_Slash."libssl.so.1.0.0");
     #    $Res += CopyFile($DriverWorkingRoot.$_Slash."SimbaImpalaODBC.did", $DriverLib32Dir.$_Slash."SimbaImpalaODBC.did" );
         
         $Res += EnsureDirectoryExists($DriverLibDir);
         $Res += EnsureDirectoryExists($DriverLib64Dir);
         $Res += CopyTree($CustomerBinariesRelative.$_Slash.$PlatformArch64, $DriverLib64Dir, "");
-        $Res += CopyFile($OpenSSLDir64.$_Slash."libcrypto.so", $DriverLib64Dir.$_Slash."libcrypto.so");
-        $Res += CopyFile($OpenSSLDir64.$_Slash."libcrypto.so.1.0.0", $DriverLib64Dir.$_Slash."libcrypto.so.1.0.0");
-        $Res += CopyFile($OpenSSLDir64.$_Slash."libssl.so", $DriverLib64Dir.$_Slash."libssl.so");
-        $Res += CopyFile($OpenSSLDir64.$_Slash."libssl.so.1.0.0", $DriverLib64Dir.$_Slash."libssl.so.1.0.0");
+      #  $Res += CopyFile($OpenSSLDir64.$_Slash."libcrypto.so", $DriverLib64Dir.$_Slash."libcrypto.so");
+      #  $Res += CopyFile($OpenSSLDir64.$_Slash."libcrypto.so.1.0.0", $DriverLib64Dir.$_Slash."libcrypto.so.1.0.0");
+      #  $Res += CopyFile($OpenSSLDir64.$_Slash."libssl.so", $DriverLib64Dir.$_Slash."libssl.so");
+      #  $Res += CopyFile($OpenSSLDir64.$_Slash."libssl.so.1.0.0", $DriverLib64Dir.$_Slash."libssl.so.1.0.0");
     #    $Res += CopyFile($DriverWorkingRoot.$_Slash."SimbaImpalaODBC.did", $DriverLib64Dir.$_Slash."SimbaImpalaODBC.did" );
         
         # Selectively copy error message files.
         $Res += CopyFile($SenWorkingRoot.$_Slash.$ErrorMessagesRelative.$_Slash."en-US".$_Slash."ODBCMessages.xml", $DriverRootDir.$_Slash.$ErrorMessagesRelative.$_Slash."en-US".$_Slash."ODBCMessages.xml");
         $Res += CopyFile($SenWorkingRoot.$_Slash.$ErrorMessagesRelative.$_Slash."en-US".$_Slash."SQLEngineMessages.xml", $DriverRootDir.$_Slash.$ErrorMessagesRelative.$_Slash."en-US".$_Slash."SQLEngineMessages.xml");
-        $Res += CopyFile($CustomerWorkingRoot.$_Slash.$ErrorMessagesRelative.$_Slash."en-US".$_Slash."SimbaImpalaODBCMessages.xml", $DriverRootDir.$_Slash.$ErrorMessagesRelative.$_Slash."en-US".$_Slash."SimbaImpalaODBCMessages.xml");
+        $Res += CopyFile($CustomerWorkingRoot.$_Slash.$ErrorMessagesRelative.$_Slash."en-US".$_Slash."ODBCMessages.xml", $DriverRootDir.$_Slash.$ErrorMessagesRelative.$_Slash."en-US".$_Slash."ODBCMessages.xml");
+		$Res += CopyFile($CustomerWorkingRoot.$_Slash.$ErrorMessagesRelative.$_Slash."en-US".$_Slash."OCIMessages.xml", $DriverRootDir.$_Slash.$ErrorMessagesRelative.$_Slash."en-US".$_Slash."OCIMessages.xml");
         
         # Copy sample INI files.
         my $POSTFIX = "_Linux_RPM";
         $Res += CopyFile($DriverWorkingRoot.$_Slash."Setup".$_Slash."odbc.ini".$POSTFIX, $DriverSetupDir.$_Slash."odbc.ini");
         $Res += CopyFile($DriverWorkingRoot.$_Slash."Setup".$_Slash."odbcinst.ini".$POSTFIX, $DriverSetupDir.$_Slash."odbcinst.ini");
-        $Res += CopyFile($DriverWorkingRoot.$_Slash."Setup".$_Slash."simba.impalaodbc.ini".$POSTFIX, $DriverSetupDir.$_Slash."simba.impalaodbc.ini");
+        $Res += CopyFile($DriverWorkingRoot.$_Slash."Setup".$_Slash."simba.oracleodbc.ini".$POSTFIX, $DriverSetupDir.$_Slash."simba.oracleodbc.ini");
     }
     
     $Allres += $Res;

@@ -24,7 +24,7 @@ use Cwd 'abs_path';
 sub DoCompileCustomerProject
 {
     LogBeginScript("DoCompileCustomerProject");
-    my @make = ('gmake', '-j2');
+    my @make = ('gmake', '-j4');
     
     LogWrite("Compiler: $Compiler\n");
     
@@ -41,16 +41,16 @@ sub DoCompileCustomerProject
     
     if ($Build32BitDriver)
     {
-        $path= $DriverWorkingRoot.$_Slash."Source".$_Slash."Setup".$_Slash."ConfigDialog.rc";
-        $res=$res+AuditExec("perl -pi.bak -e \"s/xx-bit/32-bit/gi\" $path");
-        $res=$res+AuditExec("rm -f $path.\"bak\"");    
+        #$path= $DriverWorkingRoot.$_Slash."Source".$_Slash."Setup".$_Slash."ConfigDialog.rc";
+        #$res=$res+AuditExec("perl -pi.bak -e \"s/xx-bit/32-bit/gi\" $path");
+        #$res=$res+AuditExec("rm -f $path.\"bak\"");    
         
-        $res += AuditExec(@make, "-f", "Impala.mak", "clean", "ARCH=" . $Arch32);
-        $res += AuditExec(@make, "-f", "Impala.mak", $target . $evalFlag, "ARCH=" . $Arch32);
+        $res += AuditExec(@make, "-f", "OracleODBC.mak", "clean", "ARCH=" . $Arch32);
+        $res += AuditExec(@make, "-f", "OracleODBC.mak", $target . $evalFlag, "ARCH=" . $Arch32);
         
-        $path= $DriverWorkingRoot.$_Slash."Source".$_Slash."Setup".$_Slash."ConfigDialog.rc";
-        $res=$res+AuditExec("perl -pi.bak -e \"s/32-bit/xx-bit/gi\" $path");
-        $res=$res+AuditExec("rm -f $path.\"bak\"");
+       # $path= $DriverWorkingRoot.$_Slash."Source".$_Slash."Setup".$_Slash."ConfigDialog.rc";
+       # $res=$res+AuditExec("perl -pi.bak -e \"s/32-bit/xx-bit/gi\" $path");
+       # $res=$res+AuditExec("rm -f $path.\"bak\"");
         
         # unixodbc build of the driver is disabled.
         #$res += AuditExec($make, "-f", "DotNetHardy.mak", $target . "_unixodbc" . $evalFlag, "ARCH=" . $Arch32);
@@ -66,12 +66,12 @@ sub DoCompileCustomerProject
     
     if ($Build64BitDriver)
     {
-        $path= $DriverWorkingRoot.$_Slash."Source".$_Slash."Setup".$_Slash."ConfigDialog.rc";
-        $res=$res+AuditExec("perl -pi.bak -e \"s/xx-bit/64-bit/gi\" $path");
-        $res=$res+AuditExec("rm -f $path.\"bak\"");
+     #   $path= $DriverWorkingRoot.$_Slash."Source".$_Slash."Setup".$_Slash."ConfigDialog.rc";
+      #  $res=$res+AuditExec("perl -pi.bak -e \"s/xx-bit/64-bit/gi\" $path");
+      #  $res=$res+AuditExec("rm -f $path.\"bak\"");
         
-        $res += AuditExec(@make, "-f", "Impala.mak", "clean", "ARCH=" . $Arch64);
-        $res += AuditExec(@make, "-f", "Impala.mak", $target . $evalFlag, "ARCH=" . $Arch64);
+      #  $res += AuditExec(@make, "-f", "OracleODBC.mak", "clean", "ARCH=" . $Arch64);
+        $res += AuditExec(@make, "-f", "OracleODBC.mak", $target . $evalFlag, "ARCH=" . $Arch64);
         
         
         # unixodbc build of the driver is disabled.
