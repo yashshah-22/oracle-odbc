@@ -8,7 +8,7 @@
 ## -------------------------------------------------------------------------------------------------
 ## PROJECT defines the project name. This is required for dependency inclusion.
 ## -------------------------------------------------------------------------------------------------
-PROJECT = OracleDSII
+PROJECT = OracleODBC
 
 MAKEFILE_PATH = ../Makefiles
 
