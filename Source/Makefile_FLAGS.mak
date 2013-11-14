@@ -59,6 +59,8 @@ space := $(empty) $(empty)
 ##--------------------------------------------------------------------------------------------------
 ## Linux
 ##--------------------------------------------------------------------------------------------------
+ifeq ($(OS),Linux)
+
 ## Export map file
 EXPORT_DEF = -Wl,--version-script=exports_Linux.map
 
@@ -92,3 +94,58 @@ SO_LDFLAGS_DEBUG = $(COMMON_LDFLAGS) \
                -Wl,--whole-archive,$(SIMBA_LIBS_DEBUG) -Wl,--no-whole-archive \
                -Wl,--soname=$(TARGET_SO_DEBUG)
 endif
+
+##--------------------------------------------------------------------------------------------------
+## Mac OSX (Darwin)
+##--------------------------------------------------------------------------------------------------
+else
+ifeq ($(OS),Darwin)
+
+## Export map file
+EXPORT_DEF = -exported_symbols_list exports_Darwin.map
+
+# Transform the SIMBA_LIBS to replace commas with spaces. This platform separates lib names with
+## spaces.
+SIMBA_LIBS_NORMALIZED = $(subst $(comma),$(space),$(SIMBA_LIBS))
+
+SIMBA_LIBS_DEBUG = $(subst _<TARGET>,_debug,$(SIMBA_LIBS_NORMALIZED))
+SIMBA_LIBS_RELEASE = $(subst _<TARGET>,,$(SIMBA_LIBS_NORMALIZED))
+
+OCILIB_PATH = ../../../../ThirdParty/OracleOCI/$(PLATFORM)/lib
+OCI_LIBS = -locci -lclntsh
+
+
+COMMON_LDFLAGS = -L$(ICULIB_PATH) $(ICU_LIBS) $(EXPORT_DEF) -L$(OCILIB_PATH) $(OCI_LIBS)
+#		 -Wl,--no-whole-archive \
+#        	-Wl,--soname=$(TARGET_SO_DEBUG)
+
+ifeq ($(BUILDSERVER),exe)
+COMMON_LDFLAGS := -L$(OPENSSLLIB_PATH) $(OPENSSL_LIBS) $(COMMON_LDFLAGS)
+endif
+
+
+ifeq ($(BUILDSERVER),exe)
+BIN_LDFLAGS = $(COMMON_LDFLAGS) \
+               -all_load $(SIMBA_LIBS_RELEASE) 
+BIN_LDFLAGS_DEBUG = $(COMMON_LDFLAGS) \
+                    -all_load $(SIMBA_LIBS_DEBUG) 
+else
+
+SO_LDFLAGS       = $(COMMON_LDFLAGS) \
+                 --no-undefined --no-allow-shlib-undefined \
+               -all_load $(SIMBA_LIBS_RELEASE) \
+               -install_name=$(TARGET_SO_RELEASE)
+
+
+SO_LDFLAGS_DEBUG = $(COMMON_LDFLAGS) \
+                --no-undefined --no-allow-shlib-undefined \
+               -all_load $(SIMBA_LIBS_DEBUG) \
+               -install_name=$(TARGET_SO_DEBUG)
+
+endif
+
+## Darwin
+endif
+## Linux
+endif
+
