@@ -187,7 +187,10 @@
     <ClCompile Include="Config\ConfigMessageSource.cpp">
       <Filter>Config\ErrorHandling</Filter>
     </ClCompile>
-    <ClCompile Include="OCIFetchThread.cpp">
+    <ClCompile Include="DataEngine\OCINonArraySimpleResultSet.cpp">
+      <Filter>DataEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="DataEngine\OCIFetchThread.cpp">
       <Filter>DataEngine</Filter>
     </ClCompile>
   </ItemGroup>
@@ -353,11 +356,17 @@
     <ClInclude Include="Config\ErrorHandling\ConfigDialogException.h">
       <Filter>Config\ErrorHandling\Include</Filter>
     </ClInclude>
-    <ClInclude Include="OCIRowSetBuffer.h">
+    <ClInclude Include="DataEngine\OCIFetchThread.h">
+      <Filter>DataEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\OCINonArraySimpleResultSet.h">
+      <Filter>DataEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Buffers\OCIRowSetBuffer.h">
       <Filter>DataEngine\Buffers</Filter>
     </ClInclude>
-    <ClInclude Include="OCIFetchThread.h">
-      <Filter>DataEngine</Filter>
+    <ClInclude Include="DataEngine\Buffers\OCIBufferHelpers.h">
+      <Filter>DataEngine\Buffers</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
