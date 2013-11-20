@@ -305,6 +305,8 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
     <ClCompile Include="DataEngine\Metadata\OCIStringColumn.cpp" />
     <ClCompile Include="DataEngine\Metadata\OCIWVarCharColumn.cpp" />
     <ClCompile Include="DataEngine\OCIDataEngine.cpp" />
+    <ClCompile Include="DataEngine\OCIFetchThread.cpp" />
+    <ClCompile Include="DataEngine\OCINonArraySimpleResultSet.cpp" />
     <ClCompile Include="DataEngine\OCIQueryExecutor.cpp" />
     <ClCompile Include="DataEngine\OCISimpleResultSet.cpp" />
     <ClCompile Include="DataEngine\Metadata\OCIColumnPrivilegesMetadataSource.cpp" />
@@ -324,7 +326,6 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
     <ClCompile Include="CustomDataTypes\OCISqlTypeMetadataFactory.cpp" />
     <ClCompile Include="CustomDataTypes\OCIUtilityFactory.cpp" />
     <ClCompile Include="Main_Windows.cpp" />
-    <ClCompile Include="OCIFetchThread.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Config\ConfigMessageSource.h" />
@@ -351,9 +352,11 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
     <ClInclude Include="CustomDataTypes\DataTypes\OCICustomTimestamp.h" />
     <ClInclude Include="CustomDataTypes\OCISqlTypeMetadata.h" />
     <ClInclude Include="DataEngine\Buffers\OCIBLOBBuffer.h" />
+    <ClInclude Include="DataEngine\Buffers\OCIBufferHelpers.h" />
     <ClInclude Include="DataEngine\Buffers\OCICLOBBuffer.h" />
     <ClInclude Include="DataEngine\Buffers\OCIInternalBuffer.h" />
     <ClInclude Include="DataEngine\Buffers\OCINumericBuffer.h" />
+    <ClInclude Include="DataEngine\Buffers\OCIRowSetBuffer.h" />
     <ClInclude Include="DataEngine\Buffers\OCITimestampBuffer.h" />
     <ClInclude Include="DataEngine\Buffers\OCIVarLengthBuffer.h" />
     <ClInclude Include="DataEngine\Metadata\OCIMetadataSource.h" />
@@ -362,6 +365,8 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
     <ClInclude Include="DataEngine\Metadata\OCIWVarCharColumn.h" />
     <ClInclude Include="DataEngine\OCIDataEngine.h" />
     <ClInclude Include="DataEngine\OCIDataEngineUtilities.h" />
+    <ClInclude Include="DataEngine\OCIFetchThread.h" />
+    <ClInclude Include="DataEngine\OCINonArraySimpleResultSet.h" />
     <ClInclude Include="DataEngine\OCIQueryExecutor.h" />
     <ClInclude Include="DataEngine\OCISimpleResultSet.h" />
     <ClInclude Include="DataEngine\Metadata\OCIColumnPrivilegesMetadataSource.h" />
@@ -380,8 +385,6 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
     <ClInclude Include="CustomDataTypes\OCISqlDataFactory.h" />
     <ClInclude Include="CustomDataTypes\OCISqlTypeMetadataFactory.h" />
     <ClInclude Include="CustomDataTypes\OCIUtilityFactory.h" />
-    <ClInclude Include="OCIFetchThread.h" />
-    <ClInclude Include="OCIRowSetBuffer.h" />
     <ClInclude Include="OracleOCI.h" />
     <ClInclude Include="resource.h" />
   </ItemGroup>
