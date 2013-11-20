@@ -524,11 +524,24 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                     if ( (rowSize * reinterpret_cast<OCIStatement*>(m_statement)->GetArrayFetchRows()) > 
                         m_settings.m_bufferMemoryLimit ) 
                     {
+                        simba_uint16 tempArrayFetchRows = m_settings.m_bufferMemoryLimit / rowSize;
+                        if( 0 == tempArrayFetchRows )
+                        {
+                            tempArrayFetchRows = 1;
+                        }
                         reinterpret_cast<OCIStatement*>(m_statement)->SetArrayFetchRows(
-                            m_settings.m_bufferMemoryLimit / rowSize);
+                            tempArrayFetchRows);
+                        GetLog()->LogDebug("Simba::OracleOCI", "OCIDataEngine", "Prepare",
+                            "Recalculating rows: buffer memory limit: %u divided by row size: %u equals array fetch row value of: %u",  
+                            m_settings.m_bufferMemoryLimit, 
+                            rowSize, 
+                            (m_settings.m_bufferMemoryLimit / rowSize));
                     }
                 }
-
+                
+                GetLog()->LogDebug("Simba::OracleOCI", "OCIDataEngine", "Prepare",
+                    "Array Fetch Rows are set to %u",  
+                    reinterpret_cast<OCIStatement*>(m_statement)->GetArrayFetchRows());
                 results->AddResult(new OCISimpleResultSet(
                     GetLog(), 
                     columns, 
