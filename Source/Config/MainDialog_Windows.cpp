@@ -157,7 +157,7 @@ void MainDialog::Initialize(HWND in_dialogHandle, ConfigSettings* in_configSetti
 {
     CenterDialog(in_dialogHandle);
 
-    SetWindowText(in_dialogHandle,L"OracleOCI Configuration Dialog");
+    SetWindowText(in_dialogHandle,L"Simba Oracle ODBC Configuration Dialog");
 
     if (NULL != in_configSettings)
     {
