@@ -4,7 +4,7 @@ use File::Copy;
 use File::Path;
 use File::Basename;
 use Cwd;
-
+require "../BambooHelperFunctions.pl";
 # This script creates odbc.ini, odbcinst.ini, and simba.ini.
 
 
@@ -16,10 +16,11 @@ use Cwd;
 # $outdir is where the .ini files should be written, often '.'
 # NOT indented, as the EOF trick would copy the indent.
 sub addDrvContent {
+
 	my $drv_bundle_dir  = @_;
-	my $drv_thirdparty_dir = "../Drivers/OracleODBC/ThirdParty/"
-	RecursiveGlobCopyWrapper("$drv_thirdparty_dir$ENV{bamboo_B_OUTDIR}/lib/*.{so,dll,dylib}",
-		"$drv_bundle_dir/lib");
+	my $drv_thirdparty_dir = "../Drivers/OracleODBC/ThirdParty/";
+	RecursiveGlobCopyWrapper("$drv_thirdparty_dir$ENV{bamboo_B_OUTDIR}/lib/*.{so,dll,dylib}", 
+	"$drv_bundle_dir/lib");
 return 0;
 }
 1;
