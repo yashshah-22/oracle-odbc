@@ -1,5 +1,9 @@
-{
-        _SQLAllocHandle
+#
+# List of symbols exported from dylib. 
+# Symbols must be in mangled form (prepended with underscore).
+#
+
+_SQLAllocHandle
 _SQLBindCol
 _SQLBindParameter
 _SQLBrowseConnect
@@ -88,4 +92,3 @@ _SQLTablePrivileges
 _SQLTablePrivilegesW
 _SQLTables
 _SQLTablesW
-};
