@@ -28,7 +28,7 @@ OCIDriver::OCIDriver() : DSIDriver()
         AttributeData::MakeNewUInt16AttributeData(1));
     SetProperty(
 	    DSI_DRIVER_DRIVER_NAME, 
-        AttributeData::MakeNewWStringAttributeData(new simba_wstring("OracleOCI")));
+        AttributeData::MakeNewWStringAttributeData(new simba_wstring("Simba Oracle Driver")));
     SetProperty(
         DSI_DRIVER_STANDARD_CLI_CONFORMANCE,
         AttributeData::MakeNewUInt32AttributeData(
