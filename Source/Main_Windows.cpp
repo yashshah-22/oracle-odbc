@@ -54,7 +54,7 @@ IDriver* Simba::DSI::DSIDriverFactory(simba_handle& out_instanceID)
     out_instanceID = s_oracleOCIModuleId;
 
     // Set the branding for this driver.
-    SimbaSettingReader::SetConfigurationBranding("Simba\\Simba Oracle Driver");
+    SimbaSettingReader::SetConfigurationBranding("Simba\\Simba Oracle ODBC Driver");
     return new OCIDriver();
 }
 

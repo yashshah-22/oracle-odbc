@@ -26,7 +26,7 @@ IDriver* Simba::DSI::DSIDriverFactory(simba_handle& out_instanceID)
 {
     out_instanceID = getpid();
     
-    SimbaSettingReader::SetConfigurationBranding(L"simba.oracleoci.ini");
+    SimbaSettingReader::SetConfigurationBranding(L"simba.oracleodbc.ini");
 
     return new OCIDriver();
 }
