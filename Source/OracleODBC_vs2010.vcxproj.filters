@@ -193,6 +193,9 @@
     <ClCompile Include="DataEngine\OCINonArraySimpleResultSet.cpp">
       <Filter>DataEngine</Filter>
     </ClCompile>
+    <ClCompile Include="Config\ConfigDSN.cpp">
+      <Filter>Config</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Core\OCIConnection.h">
