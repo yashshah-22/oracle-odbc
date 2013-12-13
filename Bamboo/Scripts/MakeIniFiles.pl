@@ -14,11 +14,39 @@ use Cwd;
 # $bitness is usually 32 or 64.
 # $libvar is _debug, when needed.
 # $outdir is where the .ini files should be written, often '.'
+# $libext is the library extension, "so" or "dylib".
 # NOT indented, as the EOF trick would copy the indent.
 sub createIniFiles {
-my ($driver_dir,$bitness,$libvar,$out_dir) = @_;
+my ($driver_dir,$bitness,$libvar,$out_dir,$libext) = @_;
 
 print "Ini files, creating with $driver_dir, $bitness, $libvar in $out_dir\n";
+
+my $dsnname;
+my $dsn_description;
+
+if($out_dir ne ".") 
+{
+    # universal builds don't need bitness in the name
+	if($libext eq "dylib")
+	{
+		$dsnname = "Sample Simba Oracle DSN";
+		$drivername = "Simba Oracle ODBC Driver";
+		$dsn_description = "Simba Oracle ODBC Driver DSN";
+		$driver_description = "Simba Oracle ODBC Driver";
+		
+	}
+	# else it should be "so" for linux
+	elsif($libext eq "so")	
+    {
+		$dsnname = "Sample Simba Oracle DSN ${bitness}-bit";
+		$drivername = "Simba Oracle ODBC Driver ${bitness}-bit";
+		$dsn_description = "Simba Oracle ODBC Driver(${bitness}-bit) DSN";
+		$driver_description = "Simba Oracle ODBC Driver(${bitness}-bit)";
+    }
+} else {
+	#TODO: Fix this its broken
+	$dsnname = "Bamboo DSN";
+}
 
 # Create dir, if needed.
 if($out_dir ne ".") {
@@ -26,9 +54,10 @@ if($out_dir ne ".") {
 }
 
 # Write simba.ini file
-open(my $outfh, ">", "$out_dir/simba.oracleodbc.ini") or die "Open failed on simba.ini\n";
+open(my $outfh, ">", "${out_dir}/simba.oracleodbc.ini") or die "Open failed on simba.oracleodbc.ini\n";
 print $outfh <<EOF;
-[Driver]
+## If you did not install in the default directory, replace '$driver_dir' 
+## with the correct location.
 
 ## - Note that this default DriverManagerEncoding of UTF-32 is for iODBC.
 ## - unixODBC uses UTF-16 by default.
@@ -37,114 +66,78 @@ print $outfh <<EOF;
 ## - SimbaDM can be used with UTF-8 or UTF-16.
 ##   The DriverUnicodeEncoding setting will cause SimbaDM to run in UTF-8 when set to 2 or UTF-16 when set to 1.
 
+[Driver]
 DriverManagerEncoding=UTF-32
-ErrorMessagesPath=/opt/simba/oracleodbc/ErrorMessages/
+DSILogging=0
+ErrorMessagesPath=${driver_dir}/ErrorMessages
 LogLevel=0
-LogPath=
-
+LogPath=[LogPath]
 
 ## - Uncomment the ODBCInstLib corresponding to the Driver Manager being used.
-## - Note that the path to your ODBC Driver Manager must be specified in LD_LIBRARY_PATH (LIBPATH for AIX).
-## - Note that AIX has a different format for specifying its shared libraries.
+## - Note that the path to your ODBC Driver Manager must be specified in LD_LIBRARY_PATH.
 
 # Generic ODBCInstLib
 #   iODBC
-ODBCInstLib=libiodbcinst.so
+ODBCInstLib=libiodbcinst.${libext}
 
 #   SimbaDM / unixODBC
-#ODBCInstLib=libodbcinst.so
+#ODBCInstLib=libodbcinst.${libext}
 
 # AIX specific ODBCInstLib
 #   iODBC
-#ODBCInstLib=libiodbcinst.a(libiodbcinst.so.2)
+#ODBCInstLib=libiodbcinst.a(libiodbcinst.${libext}.2)
 
 #   SimbaDM
-#ODBCInstLib=libodbcinst.a(odbcinst.so)
+#ODBCInstLib=libodbcinst.a(odbcinst.${libext})
 
 #   unixODBC
-#ODBCInstLib=libodbcinst.a(libodbcinst.so.1)
-
+#ODBCInstLib=libodbcinst.a(libodbcinst.${libext}.1)
 EOF
 close $outfh;
 
 # write odbc.ini file
-open(my $outfh, ">", "$out_dir/odbc.ini") or die "Open failed on odbc.ini\n";
+open(my $outfh, ">", "${out_dir}/odbc.ini") or die "Open failed on odbc.ini\n";
 print $outfh <<EOF;
+## If you did not install in the default directory, replace '$driver_dir' 
+## with the correct location.
+
 [ODBC]
-# Specify any global ODBC configuration here such as ODBC tracing.
+Trace=no
 
 [ODBC Data Sources]
-Sample Simba Oracle DSN 32=Simba Oracle ODBC Driver 32-bit
-Sample Simba Oracle DSN 64=Simba Oracle ODBC Driver 64-bit
+${dsnname}=${drivername}
 
-[Sample Simba Oracle DSN 32]
-
-# Description: DSN Description.
+[${dsnname}]
 # This key is not necessary and is only to give a description of the data source.
-Description=Simba Oracle ODBC Driver (32-bit) DSN
+Description=${dsn_description}
 
 # Driver: The location where the ODBC driver is installed to.
-Driver=/opt/simba/oracleodbc/lib/32/libOracleODBC32.so
+Driver=${driver_dir}/lib/libsimbaoracleodbc${bitness}${libvar}.${libext}
 
-# The DriverUnicodeEncoding setting is only used for SimbaDM
-# When set to 1, SimbaDM runs in UTF-16 mode.
-# When set to 2, SimbaDM runs in UTF-8 mode.
-#DriverUnicodeEncoding=2
-
-# Values for HOST, PORT, KrbFQDN, and KrbServiceName should be set here.
-# They can also be specified on the connection string.
-DSN=Sample Simba Oracle DSN 32
+# Required: These values can also be specified in the connection string.
 HOST=[HOST]
 PORT=[PORT]
 PWD=[PASSWORD]
 SVC=[SERVICE NAME]
 UID=[USERNAME]
+MEMLIM=[DATA BUFFER MEMORY LIMIT]
 DriverUnicodeEncoding=2
 
-[Sample Simba Oracle DSN 64]
-
-# Description: DSN Description.
-# This key is not necessary and is only to give a description of the data source.
-Description=Simba Oracle ODBC Driver (64-bit) DSN
-
-# Driver: The location where the ODBC driver is installed to.
-Driver=/opt/simba/oracleodbc/lib/64/libOracleODBC64.so
-
-# The DriverUnicodeEncoding setting is only used for SimbaDM
-# When set to 1, SimbaDM runs in UTF-16 mode.
-# When set to 2, SimbaDM runs in UTF-8 mode.
-#DriverUnicodeEncoding=2
-
-# Values for HOST, PORT, KrbFQDN, and KrbServiceName should be set here.
-# They can also be specified on the connection string.
-DSN=Sample Simba Oracle DSN 64
-HOST=[HOST]
-PORT=[PORT]
-PWD=[PASSWORD]
-SVC=[SERVICE NAME]
-UID=[USERNAME]
-DriverUnicodeEncoding=2
 EOF
 close $outfh;
 
-# write odbc.ini file
-open(my $outfh, ">", "$out_dir/odbcinst.ini") or die "Open failed on odbcinst.ini\n";
+# write odbcinst.ini file
+open(my $outfh, ">", "${out_dir}/odbcinst.ini") or die "Open failed on odbcinst.ini\n";
 print $outfh <<EOF;
+## If you did not install in the default directory, replace '${driver_dir}' 
+## with the correct location.
+
 [ODBC Drivers]
-Simba Oracle ODBC Driver 32-bit=Installed
-Simba Oracle ODBC Driver 64-bit=Installed
+${drivername}=Installed
 
-[Simba Oracle ODBC Driver 32-bit]
-Description=Simba Oracle ODBC Driver (32-bit)
-Driver=/opt/simba/oracleodbc/lib/32/libOracleODBC32.so
-
-[Simba Oracle ODBC Driver 64-bit]
-Description=Simba Oracle ODBC Driver (64-bit)
-Driver=/opt/simba/oracleodbc/lib/64/libOracleODBC64.so
-
-## The option below is for using unixODBC when compiled with -DSQL_WCHART_CONVERT.
-## Execute 'odbc_config --cflags' to determine if you need to uncomment it.
-# IconvEncoding=UCS-4LE
+[${drivername}]
+Description=${driver_description}
+Driver=${driver_dir}/lib/libsimbaoracleodbc${bitness}${libvar}.${libext}
 EOF
 close $outfh;
 

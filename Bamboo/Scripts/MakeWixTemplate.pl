@@ -116,7 +116,7 @@ print $outfh <<EOF;
                 <Directory Id="ProgramMenuDir" Name="\$(var.StartMenuName)">
                     <Component Id="ProgramMenuDir" Guid="4F614E1D-8B27-4DA2-B24D-DC698DFB9996">
                         <RemoveFolder Id="ProgramMenuDir" On="uninstall" />
-                        <RegistryValue Root="HKCU" Key="Software\\Simba\\Simba ${BI_DBNAME} Driver" Type="string" Value="" KeyPath="yes" />
+                        <RegistryValue Root="HKCU" Key="Software\\Simba\\Simba ${BI_DBNAME} ODBC Driver" Type="string" Value="" KeyPath="yes" />
                         <Shortcut Id="ODBCAdminShortcut" Target="\$(var.OdbcAdminPath)" Name="\$(var.OdbcAdminBitness)" Description="Opens the \$(var.OdbcAdminBitness)" WorkingDirectory="SystemFolder" />
 						
 						<?ifdef var.WebLinkTarget?>
@@ -154,7 +154,7 @@ print $outfh <<EOF;
         </Component>       
         
         <Component Id="Documentation" Guid="CC39B553-05F4-43CF-8446-AEF2F822DF1F" Directory="INSTALL_ROOT">
-        <RegistryValue Root="HKCU" Key="Software\\Simba\\Simba ${BI_DBNAME} Driver" Type="string" Value="" KeyPath="yes" />
+        <RegistryValue Root="HKCU" Key="Software\\Simba\\Simba ${BI_DBNAME} ODBC Driver" Type="string" Value="" KeyPath="yes" />
 		  <!-- ToDo: Provide option for JDBC in the install guide name -->
           
           <!--        <File Id="ReleaseNotes" Name="\$(var.ReleaseNotesFile)" Source="\$(var.ProductDirectory)\$(var.ReleaseNotesFile)"/> -->
@@ -164,7 +164,7 @@ print $outfh <<EOF;
 		<Component Id="RegistryEntries" Guid="*" Directory="INSTALL_ROOT">
         
         <!-- Simba INI -->
-        <RegistryKey Id="OracleKey" Root="HKLM" Key="Software\\Simba\\Simba ${BI_DBNAME} Driver\\Driver" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="yes">
+        <RegistryKey Id="OracleKey" Root="HKLM" Key="Software\\Simba\\Simba ${BI_DBNAME} ODBC Driver\\Driver" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="yes">
           <RegistryValue Id="DMEncoding" Name="DriverManagerEncoding" Value="UTF-16" Type="string" KeyPath="yes"/>
           <RegistryValue Id="EMPath" Name="ErrorMessagesPath" Value="[INSTALL_ROOT]ErrorMessages" Type="string" />
           <RegistryValue Id="LogLevel" Name="LogLevel" Value="0" Type="string" />
