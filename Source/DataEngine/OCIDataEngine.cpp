@@ -447,29 +447,28 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                 IColumn* column = columns->GetColumn(i);
                 SqlTypeMetadata* metadata = column->GetMetadata();
 
-               switch (metadata->GetTDWType())
-               {
-                   case TDW_SQL_LONGVARBINARY:
-                   case TDW_SQL_LONGVARCHAR:
-                   case TDW_SQL_WLONGVARCHAR:
-                   {
+                metadata->IsLOBType()
+                switch (metadata->GetTDWType())
+                {
+                    case TDW_SQL_LONGVARBINARY:
+                    case TDW_SQL_LONGVARCHAR:
+                    case TDW_SQL_WLONGVARCHAR:
+                    {
                         arrayFetchOn = false;
                         break;
-                   }
+                    }
 
-                   default:
-                   {
-                       ; // do nothing
-                   }
-               }
+                    default:
+                    {
+                       break; // do nothing
+                    }
+                }
             }
             // Create a new result set object depending on whether or not array fetching is enabled
             if (arrayFetchOn) 
             {
-                
                 if (0 != m_settings.m_bufferMemoryLimit)
                 {
-
                     for (simba_uint16 i = 0; i < columnCount; ++i)
                     {
                         IColumn* column = columns->GetColumn(i);
@@ -477,61 +476,70 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
 
                         switch (metadata->GetUserDataType())
                         {
-                        case SQLT_NUM:
+                            case SQLT_NUM:
                             {
                                 rowSize = rowSize + (metadata->GetPrecision() + 50);
+                                break;
                             }
 
-                        case SQLT_TIMESTAMP_TZ:
+                            case SQLT_TIMESTAMP_TZ:
                             {
                                 rowSize = rowSize + sizeof(OCIDateTime**);
+                                break;
                             }
 
-                        case SQLT_TIMESTAMP:
-                        case SQLT_DATE:
+                            case SQLT_TIMESTAMP:
+                            case SQLT_DATE:
                             {
                                 rowSize = rowSize + sizeof(OCIDateTime**);
+                                break;
                             }
 
-                        case SQLT_INTERVAL_DS:
-                        case SQLT_INTERVAL_YM:
+                            case SQLT_INTERVAL_DS:
+                            case SQLT_INTERVAL_YM:
                             {
-                                rowSize = rowSize + 
-                                    GetVarLengthBufferCellSize(metadata->GetSqlType(), 50);
+                                rowSize += GetVarLengthBufferCellSize(metadata->GetSqlType(), 50);
+                                break;
                             }
 
-                        case SQLT_CLOB:
-                            {
-                                rowSize = rowSize + sizeof(OCILobLocator**);
-                            }
-
-                        case SQLT_BLOB:
-                        case SQLT_BFILEE:
+                            case SQLT_CLOB:
                             {
                                 rowSize = rowSize + sizeof(OCILobLocator**);
+                                break;
                             }
 
-                        default:
+                            case SQLT_BLOB:
+                            case SQLT_BFILEE:
                             {
-                                rowSize = rowSize + 
-                                    GetVarLengthBufferCellSize(
+                                rowSize = rowSize + sizeof(OCILobLocator**);
+                                break;
+                            }
+
+                            default:
+                            {
+                                rowSize += GetVarLengthBufferCellSize(
                                     metadata->GetSqlType(), 
                                     column->GetColumnSize());
+                                break;
                             }
                         }
                     }
 
-                    if ( (rowSize * reinterpret_cast<OCIStatement*>(m_statement)->GetArrayFetchRows()) > 
-                        m_settings.m_bufferMemoryLimit ) 
+                    if ((rowSize * reinterpret_cast<OCIStatement*>(m_statement)->GetArrayFetchRows()) > 
+                        m_settings.m_bufferMemoryLimit) 
                     {
                         simba_uint16 tempArrayFetchRows = m_settings.m_bufferMemoryLimit / rowSize;
-                        if( 0 == tempArrayFetchRows )
+                        if (0 == tempArrayFetchRows)
                         {
                             tempArrayFetchRows = 1;
                         }
+
                         reinterpret_cast<OCIStatement*>(m_statement)->SetArrayFetchRows(
                             tempArrayFetchRows);
-                        GetLog()->LogDebug("Simba::OracleOCI", "OCIDataEngine", "Prepare",
+                        GetLog()->LogDebug(
+                            "Simba::OracleOCI", 
+                            "OCIDataEngine", 
+                            "Prepare",
                             "Recalculating rows: buffer memory limit: %u divided by row size: %u equals array fetch row value of: %u",  
                             m_settings.m_bufferMemoryLimit, 
                             rowSize, 
@@ -539,7 +547,10 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                     }
                 }
                 
-                GetLog()->LogDebug("Simba::OracleOCI", "OCIDataEngine", "Prepare",
+                GetLog()->LogDebug(
+                    "Simba::OracleOCI", 
+                    "OCIDataEngine", 
+                    "Prepare",
                     "Array Fetch Rows are set to %u",  
                     reinterpret_cast<OCIStatement*>(m_statement)->GetArrayFetchRows());
                 results->AddResult(new OCISimpleResultSet(
@@ -547,8 +558,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                     columns, 
                     m_context,
                     reinterpret_cast<OCIStatement*>(m_statement)->GetArrayFetchRows(),
-                    reinterpret_cast<OCIStatement*>(m_statement)
-                    ));
+                    reinterpret_cast<OCIStatement*>(m_statement)));
             }
             else
             {
@@ -822,16 +832,16 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
         {
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                 SQL_BINARY,
-				true,
-				TDW_BUFFER_ATTACHED);
+                true,
+                TDW_BUFFER_ATTACHED);
         }
 
         case SQLT_VBI:          /* binary in VCS format */
         {
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-				SQL_VARBINARY,
-				true,
-				TDW_BUFFER_ATTACHED);
+                SQL_VARBINARY,
+                true,
+                TDW_BUFFER_ATTACHED);
         }
 
         case SQLT_BFILEE:       /* binary file lob */
@@ -840,9 +850,9 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
         case SQLT_LVB:          /* longer long binary */
         {
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-				SQL_LONGVARBINARY,
-				true,
-				TDW_BUFFER_ATTACHED);
+                SQL_LONGVARBINARY,
+                true,
+                TDW_BUFFER_ATTACHED);
         }
 
         case SQLT_RDD:          /* rowid descriptor */
@@ -903,14 +913,14 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
         m_context->m_errorHandle);
     CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
-	// Retrieve the metadata for each column.
-	for (ub4 i = 1; i <= numCols; ++i)
-	{
+    // Retrieve the metadata for each column.
+    for (ub4 i = 1; i <= numCols; ++i)
+    {
         // Initialize the table columns.
         AutoPtr<DSIColumnMetadata> colMeta(new DSIColumnMetadata());
         colMeta->m_unnamed = false;
 
-		// Get the parameter for column i.
+        // Get the parameter for column i.
         OCIParam* columnHandle = NULL;
         errCode = OCIParamGet(
             m_context->m_stmtHandle, 
@@ -920,7 +930,7 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
             i);
         CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
-		// Get data type for the i'th column.
+        // Get data type for the i'th column.
         ub2 dataType = 0;
         errCode = OCIAttrGet(
             columnHandle, 
@@ -931,7 +941,7 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
             m_context->m_errorHandle);
         CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
-		// Check if length is in terms of chars or in bytes.
+        // Check if length is in terms of chars or in bytes.
         ub4 charSemantics = 0;
         errCode = OCIAttrGet(
             columnHandle, 
@@ -1175,7 +1185,7 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
         CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
         columns->AddColumn(new DSIResultSetColumn(typeMeta.Detach(), colMeta.Detach()));
-	}
+    }
 
- 	return columns.Detach();
+    return columns.Detach();
 }

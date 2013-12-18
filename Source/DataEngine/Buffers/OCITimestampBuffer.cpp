@@ -3,7 +3,7 @@
 ///
 ///  Implementation of the Class OCITimestampBuffer
 ///
-///  Copyright (C) 2009-2012 Simba Technologies Incorporated.
+///  Copyright (C) 2009-2013 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCITimestampBuffer.h"
@@ -16,9 +16,9 @@ OCITimestampBuffer::OCITimestampBuffer(
     OCIContext* in_context, 
     TimestampType in_type, 
     simba_uint16 in_rowSize) :
-    OCIInternalBuffer(), 
-    m_context(in_context),
-    m_type(in_type)
+        OCIInternalBuffer(), 
+        m_context(in_context),
+        m_type(in_type)
 {
     m_numRows = in_rowSize;
     // NOTE: m_dataBuffer will be treated as an OCIDateTime**.
