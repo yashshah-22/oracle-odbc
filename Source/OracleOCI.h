@@ -28,7 +28,7 @@ namespace Simba
 {
 namespace OracleOCI
 {
-	const simba_int32 ORACLEOCI_ERROR = 101;
+    const simba_int32 ORACLEOCI_ERROR = 101;
 
     // Create a define for UTF8 as Oracle doesn't.
     #define OCI_UTF8ID 178
@@ -65,6 +65,9 @@ namespace OracleOCI
     // Optional upper limit for the amount of bytes the driver's buffers are to be bound by
     static const simba_wstring MEM_LIMIT(L"MEMLIM");
 
+    // Default the maximum memory limit to 100MB.
+    #define DEFAULT_MEM_LIMIT 104857600
+
     // Custom data types - Type Name values.
     static const simba_string OCI_TN_BINARYDOUBLE("BINARY_DOUBLE");
     static const simba_string OCI_TN_BINARYFLOAT("BINARY_FLOAT");
@@ -97,8 +100,10 @@ namespace OracleOCI
     {
         // Optional upper limit for the amount of bytes the driver's buffers are to be bound by.
         simba_uint32 m_bufferMemoryLimit;
-    };
 
+        /// @brief Constructor.
+        OCISettings() : m_bufferMemoryLimit(DEFAULT_MEM_LIMIT) {}
+    };
 }
 }
 
