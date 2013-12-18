@@ -186,7 +186,7 @@ OCICustomNumeric::OCICustomNumeric(SqlTypeMetadata* in_metadata) :
     m_buffer(NULL),
     m_isInitialized(false)
 {
-    ; // Do nothing.
+    m_length = static_cast<simba_uint32>(sizeof(TDWExactNumericType));
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

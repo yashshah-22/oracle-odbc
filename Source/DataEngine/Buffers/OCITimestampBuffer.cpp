@@ -142,6 +142,7 @@ void OCITimestampBuffer::ConvertFromTimestamp(const TDWTimestamp& in_timestamp)
 
     CHK_OCI_SUCCESS(m_context->m_errorHandle, err);
 }
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCITimestampBuffer::MoveToNextRow()
 {
