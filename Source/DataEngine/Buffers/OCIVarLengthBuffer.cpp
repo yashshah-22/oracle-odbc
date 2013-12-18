@@ -43,16 +43,16 @@ OCIVarLengthBuffer::OCIVarLengthBuffer(
         }
 
         case SQL_BINARY:
-		{
-			m_length = in_columnSize;
-			m_ociDataType = SQLT_BIN;
-			break;
-		}
+        {
+            m_length = in_columnSize;
+            m_ociDataType = SQLT_BIN;
+            break;
+        }
 
         case SQL_VARBINARY:
         case SQL_LONGVARBINARY:
         {
-			m_length = in_columnSize;
+            m_length = in_columnSize;
             m_ociDataType = SQLT_LVB;
             break;
         }
@@ -76,13 +76,13 @@ OCIVarLengthBuffer::OCIVarLengthBuffer(
         {
             // Miscellaneous types. It's possible to bind non-character and binary types as strings.
             // Intervals are an example.
-			m_length = in_columnSize;
+            m_length = in_columnSize;
             m_ociDataType = SQLT_STR;
             break;
         }
     }
 
-    m_dataBuffer = new simba_byte[(m_length  * in_rowSize)];
+    m_dataBuffer = new simba_byte[m_length  * in_rowSize];
     m_bufferAtRow = m_dataBuffer;
 }
 
