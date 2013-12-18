@@ -44,7 +44,7 @@ OCIConnection::OCIConnection(OCIEnvironment* in_environment) :
 
     GetLog()->LogFunctionEntrance("Simba::OracleOCI", "OCIConnection", "OCIConnection");
 
-	SetConnectionPropertyValues();     
+    SetConnectionPropertyValues();     
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -90,12 +90,8 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
         }
         catch (...)
         {
-            m_settings.m_bufferMemoryLimit = 0;
+            ; // Just use the default value.
         } 
-    }
-    else
-    {
-        m_settings.m_bufferMemoryLimit = 0;
     }
 
     // Create the connection string.
@@ -647,7 +643,7 @@ void OCIConnection::SetConnectionPropertyValues()
         DSI_CONN_SQL92_VALUE_EXPRESSIONS,
         AttributeData::MakeNewUInt32AttributeData(DSI_SVE_CASE));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_BIGINT_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_BIGINT_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_VARCHAR | 
@@ -662,10 +658,10 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_FLOAT | 
             DSI_CVT_REAL));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_BINARY_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_BINARY_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_BIT_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_BIT_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_NUMERIC | 
@@ -680,7 +676,7 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_TINYINT | 
             DSI_CVT_BIGINT));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_CHAR_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_CHAR_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_NUMERIC | 
@@ -697,17 +693,17 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_DATE | 
             DSI_CVT_TIMESTAMP));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_GUID_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_GUID_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_DATE_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_DATE_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_VARCHAR |
             DSI_CVT_DATE | 
             DSI_CVT_TIMESTAMP));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_DECIMAL_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_DECIMAL_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_NUMERIC | 
@@ -722,7 +718,7 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_TINYINT | 
             DSI_CVT_BIGINT));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_DOUBLE_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_DOUBLE_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_NUMERIC | 
@@ -737,7 +733,7 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_TINYINT | 
             DSI_CVT_BIGINT));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_FLOAT_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_FLOAT_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_NUMERIC | 
@@ -752,7 +748,7 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_TINYINT | 
             DSI_CVT_BIGINT));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_INTEGER_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_INTEGER_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_NUMERIC | 
@@ -767,19 +763,19 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_TINYINT | 
             DSI_CVT_BIGINT));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_INTERVAL_YEAR_MONTH_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_INTERVAL_YEAR_MONTH_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_INTERVAL_DAY_TIME_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_INTERVAL_DAY_TIME_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_LONGVARBINARY_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_LONGVARBINARY_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_LONGVARCHAR_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_LONGVARCHAR_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_NUMERIC_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_NUMERIC_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_NUMERIC | 
@@ -794,7 +790,7 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_TINYINT | 
             DSI_CVT_BIGINT));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_REAL_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_REAL_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_NUMERIC | 
@@ -809,7 +805,7 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_TINYINT | 
             DSI_CVT_BIGINT));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_SMALLINT_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_SMALLINT_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_NUMERIC | 
@@ -824,17 +820,17 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_TINYINT | 
             DSI_CVT_BIGINT));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_TIME_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_TIME_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_TIMESTAMP_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_TIMESTAMP_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_VARCHAR |
             DSI_CVT_DATE | 
             DSI_CVT_TIMESTAMP));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_TINYINT_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_TINYINT_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData( 
             DSI_CVT_CHAR | 
             DSI_CVT_NUMERIC | 
@@ -849,10 +845,10 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_TINYINT | 
             DSI_CVT_BIGINT));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_VARBINARY_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_VARBINARY_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_VARCHAR_CONVERSIONS, 
+        DSI_CONN_SUPPORTED_SQL_VARCHAR_CONVERSIONS, 
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_NUMERIC | 
@@ -869,16 +865,16 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_DATE | 
             DSI_CVT_TIMESTAMP));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_WCHAR_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_WCHAR_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_WLONGVARCHAR_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_WLONGVARCHAR_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_WVARCHAR_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_WVARCHAR_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
-		DSI_CONN_AUTO_IPD, 
+        DSI_CONN_AUTO_IPD, 
         AttributeData::MakeNewUInt32AttributeData(SQL_TRUE));
     SetProperty(
         DSI_CONN_SYSTEM_FUNCTIONS,

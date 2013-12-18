@@ -32,11 +32,11 @@ namespace Simba
 {
 namespace OracleOCI
 {
-	/// @brief OCIDataEngine derived from DSIDataEngine.
+    /// @brief OCIDataEngine derived from DSIDataEngine.
     class OCIDataEngine : public Simba::DSI::DSIDataEngine
-	{
+    {
     // Public ======================================================================================
-	public:
+    public:
         /// @brief Constructor.
         /// 
         /// @param in_statement             The parent IStatement. (NOT OWN)
@@ -44,7 +44,7 @@ namespace OracleOCI
         OCIDataEngine(Simba::DSI::IStatement* in_statement, OCIContext* in_context);
 
         /// @brief Destructor.
-		~OCIDataEngine();
+        ~OCIDataEngine();
 
         /// @brief Makes a new IResult* which contains a metadata data source and filters to filter 
         /// out rows in the metadata table that are not needed.
@@ -90,15 +90,17 @@ namespace OracleOCI
         /// @return IQueryExecutor reference that is used to handle query execution. (OWN)
         virtual Simba::DSI::IQueryExecutor* Prepare(const simba_wstring& in_sqlQuery);
 
-	// Private =====================================================================================
+    // Private =====================================================================================
     private:
+        simba_uint32 GetRowSize(Simba::DSI::DSIResultSetColumns* in_columns) const;
+
         /// @brief Function to return the cell size of a valength buffer relative to sqlType.
         ///
         /// @param in_sqlType        The sql type of the buffer.
         /// @param in_columnSize     The size of the data column.
         ///
         /// @return Size of cell for the sqlType passed in.
-        simba_int16 GetVarLengthBufferCellSize(simba_int16 in_sqlType, simba_uint32 in_columnSize);
+        simba_int16 GetVarLengthBufferCellSize(simba_int16 in_sqlType, simba_uint32 in_columnSize) const;
 
         /// @brief Utility function for retrieving the metadata for a datatype.
         /// 
@@ -107,9 +109,9 @@ namespace OracleOCI
         /// @return The SqlTypeMetadata for the given type. (OWN)
         SqlTypeMetadata* GetTypeMetadata(simba_uint16 in_type, simba_int16 in_charsetID);
 
-		/// @brief This utility function constructs the select list metadata columns for Select
+        /// @brief This utility function constructs the select list metadata columns for Select
         /// statements.
-		///
+        ///
         /// @return The columns for the result set. (OWN)
         Simba::DSI::DSIResultSetColumns* MakeSelectListMDColumns();
 
@@ -118,7 +120,7 @@ namespace OracleOCI
 
         // Connection settings.
         OCISettings& m_settings;
-	};
+    };
 }
 }
 

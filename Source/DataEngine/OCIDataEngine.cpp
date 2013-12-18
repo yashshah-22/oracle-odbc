@@ -437,9 +437,6 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
         {
             DSIResultSetColumns* columns = MakeSelectListMDColumns();
             const simba_uint16 columnCount = columns->GetColumnCount();
-
-            simba_int16 rowSize = 0;
-
             bool arrayFetchOn = true;
            
             for (simba_uint16 i = 0; i < columnCount; ++i)
@@ -453,86 +450,35 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                 }
             }
 
+            OCIStatement* statement = reinterpret_cast<OCIStatement*>(m_statement);
+
             // Create a new result set object depending on whether or not array fetching is enabled.
             if (arrayFetchOn) 
             {
                 if (0 != m_settings.m_bufferMemoryLimit)
                 {
-                    for (simba_uint16 i = 0; i < columnCount; ++i)
+                    // There are two buffers allocated for double-buffering, so split the memory
+                    // between them.
+                    const simba_uint32 singleBufferSize = m_settings.m_bufferMemoryLimit / 2;
+                    const simba_uint32 rowSize = GetRowSize(columns);
+
+                    if ((rowSize * statement->GetArrayFetchRows()) > singleBufferSize) 
                     {
-                        IColumn* column = columns->GetColumn(i);
-                        SqlTypeMetadata* metadata = column->GetMetadata();
-
-                        switch (metadata->GetUserDataType())
-                        {
-                            case SQLT_NUM:
-                            {
-                                rowSize = rowSize + (metadata->GetPrecision() + 50);
-                                break;
-                            }
-
-                            case SQLT_TIMESTAMP_TZ:
-                            {
-                                rowSize = rowSize + sizeof(OCIDateTime**);
-                                break;
-                            }
-
-                            case SQLT_TIMESTAMP:
-                            case SQLT_DATE:
-                            {
-                                rowSize = rowSize + sizeof(OCIDateTime**);
-                                break;
-                            }
-
-                            case SQLT_INTERVAL_DS:
-                            case SQLT_INTERVAL_YM:
-                            {
-                                rowSize += GetVarLengthBufferCellSize(metadata->GetSqlType(), 50);
-                                break;
-                            }
-
-                            case SQLT_CLOB:
-                            {
-                                rowSize = rowSize + sizeof(OCILobLocator**);
-                                break;
-                            }
-
-                            case SQLT_BLOB:
-                            case SQLT_BFILEE:
-                            {
-                                rowSize = rowSize + sizeof(OCILobLocator**);
-                                break;
-                            }
-
-                            default:
-                            {
-                                rowSize += GetVarLengthBufferCellSize(
-                                    metadata->GetSqlType(), 
-                                    column->GetColumnSize());
-                                break;
-                            }
-                        }
-                    }
-
-                    if ((rowSize * reinterpret_cast<OCIStatement*>(m_statement)->GetArrayFetchRows()) > 
-                        m_settings.m_bufferMemoryLimit) 
-                    {
-                        simba_uint16 tempArrayFetchRows = m_settings.m_bufferMemoryLimit / rowSize;
+                        simba_uint16 tempArrayFetchRows = singleBufferSize / rowSize;
                         if (0 == tempArrayFetchRows)
                         {
                             tempArrayFetchRows = 1;
                         }
 
-                        reinterpret_cast<OCIStatement*>(m_statement)->SetArrayFetchRows(
-                            tempArrayFetchRows);
+                        statement->SetArrayFetchRows(tempArrayFetchRows);
                         GetLog()->LogDebug(
                             "Simba::OracleOCI", 
                             "OCIDataEngine", 
                             "Prepare",
                             "Recalculating rows: buffer memory limit: %u divided by row size: %u equals array fetch row value of: %u",  
-                            m_settings.m_bufferMemoryLimit, 
+                            singleBufferSize, 
                             rowSize, 
-                            (m_settings.m_bufferMemoryLimit / rowSize));
+                            tempArrayFetchRows);
                     }
                 }
                 
@@ -541,13 +487,13 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                     "OCIDataEngine", 
                     "Prepare",
                     "Array Fetch Rows are set to %u",  
-                    reinterpret_cast<OCIStatement*>(m_statement)->GetArrayFetchRows());
+                    statement->GetArrayFetchRows());
                 results->AddResult(new OCISimpleResultSet(
                     GetLog(), 
                     columns, 
                     m_context,
-                    reinterpret_cast<OCIStatement*>(m_statement)->GetArrayFetchRows(),
-                    reinterpret_cast<OCIStatement*>(m_statement)));
+                    statement->GetArrayFetchRows(),
+                    statement));
             }
             else
             {
@@ -555,7 +501,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                     GetLog(), 
                     columns, 
                     m_context,
-                    reinterpret_cast<OCIStatement*>(m_statement)));
+                    statement));
             }
 
             break;
@@ -593,74 +539,111 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
         }
     }
 
-    AutoPtr<OCIQueryExecutor> queryExecutor(new OCIQueryExecutor(
+    return new OCIQueryExecutor(
         static_cast<OCIStatement*>(m_statement),
         m_context,
         results.Detach(), 
         sqlQuery,
         stmtType,
-        paramCount));
-
-    return queryExecutor.Detach();
+        paramCount);
 }
-
 
 // Private =========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
+simba_uint32 OCIDataEngine::GetRowSize(DSIResultSetColumns* in_columns) const
+{
+    const simba_uint16 columnCount = in_columns->GetColumnCount();
+    simba_uint32 rowSize = 0;
+    
+    for (simba_uint16 i = 0; i < columnCount; ++i)
+    {
+        IColumn* column = in_columns->GetColumn(i);
+        SqlTypeMetadata* metadata = column->GetMetadata();
+
+        switch (metadata->GetUserDataType())
+        {
+            case SQLT_NUM:
+            {
+                rowSize += (metadata->GetPrecision() + 50);
+                break;
+            }
+
+            case SQLT_TIMESTAMP_TZ:
+            {
+                rowSize += sizeof(OCIDateTime**);
+                break;
+            }
+
+            case SQLT_TIMESTAMP:
+            case SQLT_DATE:
+            {
+                rowSize += sizeof(OCIDateTime**);
+                break;
+            }
+
+            case SQLT_INTERVAL_DS:
+            case SQLT_INTERVAL_YM:
+            {
+                rowSize += GetVarLengthBufferCellSize(metadata->GetSqlType(), 50);
+                break;
+            }
+
+            default:
+            {
+                rowSize += GetVarLengthBufferCellSize(
+                    metadata->GetSqlType(), 
+                    column->GetColumnSize());
+                break;
+            }
+        }
+    }
+
+    return rowSize;
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
 simba_int16 OCIDataEngine::GetVarLengthBufferCellSize(
     simba_int16 in_sqlType, 
-    simba_uint32 in_columnSize)
+    simba_uint32 in_columnSize) const
 {
-    simba_int16 length;
     switch (in_sqlType)
     {
-    case SQL_CHAR:
-    case SQL_VARCHAR:
-    case SQL_LONGVARCHAR:
+        case SQL_CHAR:
+        case SQL_VARCHAR:
+        case SQL_LONGVARCHAR:
         {
-            length = in_columnSize + 1;
+            return in_columnSize + 1;
         }
 
-    case SQL_WCHAR:
-    case SQL_WVARCHAR:
-    case SQL_WLONGVARCHAR:
+        case SQL_WCHAR:
+        case SQL_WVARCHAR:
+        case SQL_WLONGVARCHAR:
         {
-            length = (in_columnSize + 1) * 
+            return (in_columnSize + 1) * 
                 EncodingInfo::GetNumBytesInCodeUnit(simba_wstring::GetDatabaseWCharEncoding());
         }
 
-    case SQL_BINARY:
+        case SQL_REAL:
         {
-            length = in_columnSize;
+            return sizeof(simba_double32);
         }
 
-    case SQL_VARBINARY:
-    case SQL_LONGVARBINARY:
+        case SQL_FLOAT:
+        case SQL_DOUBLE:
         {
-            length = in_columnSize;
+            return sizeof(simba_double64);
         }
 
-    case SQL_REAL:
-        {
-            length = sizeof(simba_double32);
-        }
-
-    case SQL_FLOAT:
-    case SQL_DOUBLE:
-        {
-            length = sizeof(simba_double64);
-        }
-
-    default:
+        default:
         {
             // Miscellaneous types. It's possible to bind non-character and binary types as strings.
             // Intervals are an example.
-            length = in_columnSize;
+            return in_columnSize;
         }
     }
-    return length;
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////////////
 SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int16 in_charsetID)
 {
     // Oracle OCI data types are defined in the OCI Header ocidfn.h
