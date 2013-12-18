@@ -61,6 +61,13 @@ inline bool ConvertFromCLOB(
         in_maxSize :
         availableDataLength;
 
+    if (0 >= fetchLength)
+    {
+        // Match the Oracle ODBC driver and if there is 0 bytes of data, report it as NULL.
+        io_data->SetNull(true);
+        return false;
+    }
+
     // Set the length that'll be fetched.
     io_data->SetLength(static_cast<simba_uint32>(fetchLength));
 

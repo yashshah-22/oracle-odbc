@@ -94,14 +94,14 @@ namespace
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIQueryExecutor::OCIQueryExecutor(
-	OCIStatement* in_statement, 
+    OCIStatement* in_statement, 
     OCIContext* in_context,
     IResults* in_results, 
     const simba_string& in_query,
     ub4 in_stmtType,
     simba_uint16 in_numParams):
-		m_log(in_statement->GetLog()),
-		m_statement(in_statement),
+        m_log(in_statement->GetLog()),
+        m_statement(in_statement),
         m_context(in_context),
         m_results(in_results),
         m_numParams(in_numParams), 
@@ -174,7 +174,7 @@ void OCIQueryExecutor::PopulateParameters(IParameterManager* in_paramManager)
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIQueryExecutor::PushParamData(
     simba_unsigned_native in_paramSet, 
-	IParameterSource* in_paramSrc)
+    IParameterSource* in_paramSrc)
 {
     CriticalSectionLock lock(m_paramLock);
 
@@ -254,7 +254,7 @@ void OCIQueryExecutor::FinalizePushedParamData()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIQueryExecutor::Execute(
     IWarningListener* in_warningListener, 
-	IParameterSetIter* in_inputParamSetIter, 
+    IParameterSetIter* in_inputParamSetIter, 
     IParameterSetIter* in_outputParamSetIter,
     IParameterSetStatusSet* in_paramSetStatusSet)
 {
@@ -281,11 +281,11 @@ void OCIQueryExecutor::Execute(
 
         CriticalSectionLock lock(m_paramLock);
 
-		IParameterSet* inputParamSet = in_inputParamSetIter->GetParameterSet();
-		IParamSourceVector inputParamSources; 
+        IParameterSet* inputParamSet = in_inputParamSetIter->GetParameterSet();
+        IParamSourceVector inputParamSources; 
 
-		IParameterSet* outputParamSet = in_outputParamSetIter->GetParameterSet();
-		IParamSourceVector outputParamSources;
+        IParameterSet* outputParamSet = in_outputParamSetIter->GetParameterSet();
+        IParamSourceVector outputParamSources;
 
         m_paramArray.resize(numParamSet * m_numParams);
 
@@ -299,7 +299,7 @@ void OCIQueryExecutor::Execute(
                 in_inputParamSetIter->GetParameterSetIndex() - 1;
 
             inputParamSet->GetParamSources(inputParamSources);
-			IParamSourceVector::const_iterator paramSrcItr;
+            IParamSourceVector::const_iterator paramSrcItr;
             for (paramSrcItr = inputParamSources.begin(); 
                  paramSrcItr != inputParamSources.end(); 
                  ++paramSrcItr) 
@@ -363,7 +363,7 @@ void OCIQueryExecutor::Execute(
 IResults* OCIQueryExecutor::GetResults()
 {
     assert(!m_results.IsNull());
-	return m_results.Get();
+    return m_results.Get();
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
