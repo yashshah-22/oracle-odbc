@@ -121,9 +121,7 @@ namespace OracleOCI
 
             default:
             {
-                return new OCIVarLengthBuffer(
-                    in_metadata->GetSqlType(), 
-                    in_columnSize, in_rowSize);
+                return new OCIVarLengthBuffer(in_metadata->GetSqlType(), in_columnSize, in_rowSize);
             }
         }
     }
