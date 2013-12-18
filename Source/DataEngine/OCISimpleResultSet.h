@@ -39,11 +39,11 @@ namespace OracleOCI
     public:
         /// @brief Constructor.
         ///
-        /// @param in_log       The log to use for logging. (NOT OWN)
-        /// @param in_columns   The columns for this result set. (OWN)
-        /// @param in_context   The OCIContext. (NOT OWN)
-        /// @param in_statement The statement which created this result set. (NOT OWN).
-        /// @param in_arrayFetchRows   The number of rows to create in the buffer for array fetching.
+        /// @param in_log               The log to use for logging. (NOT OWN)
+        /// @param in_columns           The columns for this result set. (OWN)
+        /// @param in_context           The OCIContext. (NOT OWN)
+        /// @param in_arrayFetchRows    The number of rows to create in the buffer for array fetching.
+        /// @param in_statement         The statement which created this result set. (NOT OWN)
         OCISimpleResultSet(
             ILogger* in_log,
             Simba::DSI::DSIResultSetColumns* in_columns, 
