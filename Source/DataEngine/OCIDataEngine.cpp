@@ -444,27 +444,16 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
            
             for (simba_uint16 i = 0; i < columnCount; ++i)
             {
-                IColumn* column = columns->GetColumn(i);
-                SqlTypeMetadata* metadata = column->GetMetadata();
+                SqlTypeMetadata* metadata = columns->GetColumn(i)->GetMetadata();
 
-                metadata->IsLOBType()
-                switch (metadata->GetTDWType())
+                if (metadata->IsLOBType())
                 {
-                    case TDW_SQL_LONGVARBINARY:
-                    case TDW_SQL_LONGVARCHAR:
-                    case TDW_SQL_WLONGVARCHAR:
-                    {
-                        arrayFetchOn = false;
-                        break;
-                    }
-
-                    default:
-                    {
-                       break; // do nothing
-                    }
+                    arrayFetchOn = false;
+                    break;
                 }
             }
-            // Create a new result set object depending on whether or not array fetching is enabled
+
+            // Create a new result set object depending on whether or not array fetching is enabled.
             if (arrayFetchOn) 
             {
                 if (0 != m_settings.m_bufferMemoryLimit)
