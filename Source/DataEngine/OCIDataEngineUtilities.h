@@ -44,7 +44,7 @@ namespace OracleOCI
         NVL(COLUMN_ID,-100),NVL(CHAR_COL_DECL_LENGTH,-100) FROM ALL_TAB_COLUMNS ");
 
     // Part 2: After WHERE clause.
-    const simba_wstring SQLCOLUMNS_QUERY2(L" ORDER BY 1, 2, 3, COLUMN_ID");
+    const simba_wstring SQLCOLUMNS_QUERY2(L" ORDER BY 1, 2, COLUMN_ID");
 
     // Column Privileges Information Query:
     // Part 1: Before WHERE clause.
