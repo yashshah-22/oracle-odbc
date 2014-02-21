@@ -182,7 +182,7 @@ void OCIQueryExecutor::PopulateParameters(IParameterManager* in_paramManager)
         IParameterSource* paramSource = in_paramManager->RegisterParameter(paramNumber);
         assert(paramSource);
 
-        paramSource->SetSQLType(SQL_TYPE_TIMESTAMP);
+        paramSource->SetSQLType(SQL_VARCHAR);
         paramSource->SetParameterType(DSI_PARAM_INPUT);
         paramSource->SetEncoding(simba_wstring::GetAppCharEncoding());
         paramSource->SetLength(999);
