@@ -3,7 +3,6 @@
 // Used by OracleOCI.rc
 //
 #define IDD_OCIConnDLG                  9
-#define IDD_OCIConnDLG1                 10
 #define IDD_OCIConnDLG_NEW              10
 #define IDS_TITLE_CONN                  106
 #define IDS_STATIC_DSN                  107
