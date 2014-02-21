@@ -514,7 +514,7 @@ namespace OracleOCI
         ///                             combination will be pushed.
         /// @param  in_paramSetIndex    Index of the current parameter set (0 based).
         /// @param  in_paramNumber      Index of the current parameter (0 based).
-        void CopyInputParamToOCIBuffer(
+        void CopyInputParamToParamArrayBuffer(
             simba_int16 in_sqlType,
             simba_unsigned_native in_zeroBasedParamSetIndex, 
             simba_uint16 in_zeroBasedParamNum,

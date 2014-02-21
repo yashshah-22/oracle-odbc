@@ -40,7 +40,7 @@ OCIDriver::OCIDriver() : DSIDriver()
 
     SetProperty(
         DSI_DRIVER_VER,
-        AttributeData::MakeNewWStringAttributeData(new simba_wstring("1.0.0.0001", 10)));
+        AttributeData::MakeNewWStringAttributeData(new simba_wstring("1.0.1.0002", 10)));
 
     SetProperty(
         DSI_DRIVER_STRING_DATA_ENCODING,

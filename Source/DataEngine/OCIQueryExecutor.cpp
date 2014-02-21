@@ -227,11 +227,11 @@ void OCIQueryExecutor::PushParamData(
 
     if (NULL != paramValue)
     {
-        AutoPtr<OCIPushedParamValuePiece> paramValuePiced(new OCIPushedParamValuePiece());
-        memcpy(paramValuePiced->m_data, data, paramDataLen);
+        AutoPtr<OCIPushedParamValuePiece> paramValuePiece(new OCIPushedParamValuePiece());
+        memcpy(paramValuePiece->m_data, data, paramDataLen);
         paramValue->m_totalLen += paramDataLen;
         pushedParamArray->m_maxLen = simba_max(paramValue->m_totalLen, pushedParamArray->m_maxLen);
-        paramValue->m_paramValuePieces.push_back(paramValuePiced.Detach());
+        paramValue->m_paramValuePieces.push_back(paramValuePiece.Detach());
     }
 }
 
@@ -275,7 +275,7 @@ void OCIQueryExecutor::FinalizePushedParamData()
                         dataLen = (*pushedParamValIter)->m_paramValuePieces[0]->m_length;
                     }
 
-                    CopyInputParamToOCIBuffer(
+                    CopyInputParamToParamArrayBuffer(
                         (*pushedParamArrayIter)->m_sqlType, 
                         zeroBasedParamSetIdx, 
                         currZeroBasedParamNum, 
@@ -378,7 +378,7 @@ void OCIQueryExecutor::Execute(
                     const simba_byte* data = reinterpret_cast<const simba_byte*>(
                         inputSrc->GetInputData(dataLen));
 
-                    CopyInputParamToOCIBuffer(
+                    CopyInputParamToParamArrayBuffer(
                         inputSrc->GetSqlType(),
                         zeroBasedParamSetIndex,
                         zeroBasedParamNum,
@@ -659,7 +659,7 @@ void OCIQueryExecutor::BindOneParamSet(
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIQueryExecutor::CopyInputParamToOCIBuffer(
+void OCIQueryExecutor::CopyInputParamToParamArrayBuffer(
     simba_int16 in_sqlType,
     simba_unsigned_native in_zeroBasedParamSetIndex, 
     simba_uint16 in_zeroBasedParamNum,
