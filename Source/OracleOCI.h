@@ -107,6 +107,68 @@ namespace OracleOCI
 
     static const simba_string OCI_TN_UNKNOWN("UNKNOWN");
 
+
+	/* DEFINES for OCI types that have been shifted to comply with ODBC spec  for user types
+	 * and not overlap any SQL type definitions (user types should be >4000).
+	 *
+	 * These types correspond to OCI's SQLT_* defined inside ocidfn.h, but shifted by 4000.
+	 */
+	#define OCI_T_SHIFT_FACTOR 4000
+
+	/* input data types */
+	#define OCI_T_CHR  4001                        /* (ORANET TYPE) character string */
+	#define OCI_T_NUM  4002                          /* (ORANET TYPE) oracle numeric */
+	#define OCI_T_INT  4003                                 /* (ORANET TYPE) integer */
+	#define OCI_T_FLT  4004                   /* (ORANET TYPE) Floating point number */
+	#define OCI_T_STR  4005                                /* zero terminated string */
+	#define OCI_T_VNU  4006                        /* NUM with preceding length byte */
+	#define OCI_T_PDN  4007                  /* (ORANET TYPE) Packed Decimal Numeric */
+	#define OCI_T_LNG  4008                                                  /* long */
+	#define OCI_T_VCS  4009                             /* Variable character string */
+	#define OCI_T_NON  4010                      /* Null/empty PCC Descriptor entry */
+	#define OCI_T_RID  4011                                                /* rowid */
+	#define OCI_T_DAT  4012                                /* date in oracle format */
+	#define OCI_T_VBI  4015                                 /* binary in VCS format */
+	#define OCI_T_BFLOAT 4021                                /* Native Binary float*/
+	#define OCI_T_BDOUBLE 4022                             /* NAtive binary double */
+	#define OCI_T_BIN  4023                                  /* binary data(DTYBIN) */
+	#define OCI_T_LBI  4024                                          /* long binary */
+	#define OCI_T_UIN  4068                                     /* unsigned integer */
+	#define OCI_T_SLS  4091                        /* Display sign leading separate */
+	#define OCI_T_LVC  4094                                  /* Longer longs (char) */
+	#define OCI_T_LVB  4095                                   /* Longer long binary */
+	#define OCI_T_AFC  4096                                      /* Ansi fixed char */
+	#define OCI_T_AVC  4097                                        /* Ansi Var char */
+	#define OCI_T_IBFLOAT  4100                          /* binary float canonical */
+	#define OCI_T_IBDOUBLE 4101                         /* binary double canonical */
+	#define OCI_T_CUR  4102                                        /* cursor  type */
+	#define OCI_T_RDD  4104                                    /* rowid descriptor */
+	#define OCI_T_LAB  4105                                          /* label type */
+	#define OCI_T_OSL  4106                                        /* oslabel type */
+
+	#define OCI_T_NTY  4108                                   /* named object type */
+	#define OCI_T_REF  4110                                            /* ref type */
+	#define OCI_T_CLOB 4112                                       /* character lob */
+	#define OCI_T_BLOB 4113                                          /* binary lob */
+	#define OCI_T_BFILEE 4114                                   /* binary file lob */
+	#define OCI_T_CFILEE 4115                                /* character file lob */
+	#define OCI_T_RSET 4116                                     /* result set type */
+	#define OCI_T_NCO  4122      /* named collection type (varray or nested table) */
+	#define OCI_T_VST  4155                                      /* OCIString type */
+	#define OCI_T_ODT  4156                                        /* OCIDate type */
+
+	/* datetimes and intervals */
+	#define OCI_T_DATE                      4184                      /* ANSI Date */
+	#define OCI_T_TIME                      4185                           /* TIME */
+	#define OCI_T_TIME_TZ                   4186            /* TIME WITH TIME ZONE */
+	#define OCI_T_TIMESTAMP                 4187                      /* TIMESTAMP */
+	#define OCI_T_TIMESTAMP_TZ              4188       /* TIMESTAMP WITH TIME ZONE */
+	#define OCI_T_INTERVAL_YM               4189         /* INTERVAL YEAR TO MONTH */
+	#define OCI_T_INTERVAL_DS               4190         /* INTERVAL DAY TO SECOND */
+	#define OCI_T_TIMESTAMP_LTZ             4232        /* TIMESTAMP WITH LOCAL TZ */
+
+	#define OCI_T_PNTY   4241              /* pl/sql representation of named types */
+
     /// @brief Settings structure for the driver.
     struct OCISettings
     {

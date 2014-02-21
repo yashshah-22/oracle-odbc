@@ -8,6 +8,7 @@
 
 #include "OCIDataEngine.h"
 
+#include "OracleOCI.h"
 #include "DSIColumnMetadata.h"
 #include "DSIException.h"
 #include "DSIResults.h"
@@ -650,7 +651,7 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
     // Oracle OCI data types are defined in the OCI Header ocidfn.h
     switch (in_type)
     {
-        case SQLT_AFC:          /* ansi fixed char */
+        case OCI_T_AFC:          /* ansi fixed char */
         {
             if (873 != in_charsetID)
             {
@@ -676,22 +677,21 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
             return metadata;
         }
 
-        case SQLT_NUM:          /* oracle numeric */
-        case SQLT_VNU:          /* NUM with preceding length byte */
+        case OCI_T_NUM:          /* oracle numeric */
+        case OCI_T_VNU:          /* NUM with preceding length byte */
         {
+			// ToDo: review type here
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                SQLT_NUM);
+                OCI_T_NUM);
         }
 
-        case SQLT_INT:          /* integer */
+        case OCI_T_INT:          /* integer */
         {
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                 SQL_INTEGER);
         }
 
-        case SQLT_CLOB:         /* character lob */
-        case SQLT_LNG:          /* long */
-        case SQLT_LVC:          /* longer long (char) */
+        case OCI_T_CLOB:         /* character lob */
         {
             if (873 != in_charsetID)
             {
@@ -706,9 +706,10 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
                 return metadata;
             }
 
+			// ToDo: review type here
             SqlTypeMetadata* metadata = 
                 SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                    SQLT_CLOB,
+                    OCI_T_CLOB,
                     true);
 
             metadata->SetEncoding(OCI_CHAR_ENCODING);
@@ -716,9 +717,37 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
             return metadata;
         }
 
-        case SQLT_CHR:          /* character string */
-        case SQLT_VCS:          /* variable character string */
-        case SQLT_AVC:          /* ansi variable char */
+	    case OCI_T_LNG:          /* long */
+        case OCI_T_LVC:          /* longer long (char) */
+		{
+			if(873 != in_charsetID)
+			{
+				SqlTypeMetadata* metadata =
+					SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+					SQL_WLONGVARCHAR);
+
+				metadata->SetUserDataType(SQLT_LNG);
+				metadata->SetTypeName(OCI_TN_LONG);
+				metadata->SetEncoding(ENC_UTF16_LE);
+
+				return metadata;
+			}
+			else
+			{
+				// ToDo: review type here
+				SqlTypeMetadata* metadata =
+					SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+					OCI_T_LNG);
+
+				metadata->SetEncoding(OCI_CHAR_ENCODING);
+
+				return metadata;
+			}			
+		}
+
+        case OCI_T_CHR:          /* character string */
+        case OCI_T_VCS:          /* variable character string */
+        case OCI_T_AVC:          /* ansi variable char */
         {
             if (873 != in_charsetID)
             {
@@ -744,64 +773,70 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
             return metadata;
         }
 
-        case SQLT_TIMESTAMP:    /* Timestamp */
+        case OCI_T_TIMESTAMP:    /* Timestamp */
         {
+			// ToDo: review type here
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                SQLT_TIMESTAMP);
+                OCI_T_TIMESTAMP);
         }
 
-        case SQLT_TIMESTAMP_TZ: /* Timestamp with time zone */
+        case OCI_T_TIMESTAMP_TZ: /* Timestamp with time zone */
         {
+			// ToDo: review type here
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                SQLT_TIMESTAMP_TZ);
+                OCI_T_TIMESTAMP_TZ);
         }
 
-        case SQLT_DAT:          /* date in oracle format */
-        case SQLT_ODT:          /* OCIDate type */
-        case SQLT_DATE:         /* ANSI date */
-        case SQLT_TIME:         /* Time */
-        case SQLT_TIME_TZ:      /* Time with time zone */
-        case SQLT_TIMESTAMP_LTZ:/* Timestamp with local time zone */
+        case OCI_T_DAT:          /* date in oracle format */
+        case OCI_T_ODT:          /* OCIDate type */
+        case OCI_T_DATE:         /* ANSI date */
+        case OCI_T_TIME:         /* Time */
+        case OCI_T_TIME_TZ:      /* Time with time zone */
+        case OCI_T_TIMESTAMP_LTZ:/* Timestamp with local time zone */
         {
+			// ToDo: review type here
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                SQLT_DATE);
+                OCI_T_DATE);
         }
 
-        case SQLT_INTERVAL_YM:  /* interval year to month */
+        case OCI_T_INTERVAL_YM:  /* interval year to month */
         {
+			// ToDo: review type here
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                SQLT_INTERVAL_YM);
+                OCI_T_INTERVAL_YM);
         }
 
-        case SQLT_INTERVAL_DS:  /* interval day to second */
+        case OCI_T_INTERVAL_DS:  /* interval day to second */
         {
+			// ToDo: review type here
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                SQLT_INTERVAL_DS);
+                OCI_T_INTERVAL_DS);
         }
 
-        case SQLT_UIN:  		/* unsigned integer */
+        case OCI_T_UIN:  		/* unsigned integer */
         {
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                 SQL_INTEGER,
                 true);
         }
 
-        case SQLT_IBFLOAT:      /* binary float canonical */
-        case SQLT_BFLOAT:       /* native binary float */
+        case OCI_T_IBFLOAT:      /* binary float canonical */
+        case OCI_T_BFLOAT:       /* native binary float */
         {
+			// set to SQL_DOUBLE in order to align with the metadata from Oracle Instant Client
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                SQL_REAL);
+                SQL_DOUBLE);
         }
 
-        case SQLT_IBDOUBLE:     /* binary double canonical */
-        case SQLT_BDOUBLE:      /* native binary double */
-        case SQLT_FLT:          /* floating point number */
+        case OCI_T_IBDOUBLE:     /* binary double canonical */
+        case OCI_T_BDOUBLE:      /* native binary double */
+        case OCI_T_FLT:          /* floating point number */
         {
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                 SQL_DOUBLE);
         }
 
-        case SQLT_BIN:          /* binary data */
+        case OCI_T_BIN:          /* binary data */
         {
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                 SQL_BINARY,
@@ -809,7 +844,7 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
                 TDW_BUFFER_ATTACHED);
         }
 
-        case SQLT_VBI:          /* binary in VCS format */
+        case OCI_T_VBI:          /* binary in VCS format */
         {
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                 SQL_VARBINARY,
@@ -817,10 +852,10 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
                 TDW_BUFFER_ATTACHED);
         }
 
-        case SQLT_BFILEE:       /* binary file lob */
-        case SQLT_BLOB:         /* Binary lob */
-        case SQLT_LBI:          /* long binary */
-        case SQLT_LVB:          /* longer long binary */
+        case OCI_T_BFILEE:       /* binary file lob */
+        case OCI_T_BLOB:         /* Binary lob */
+        case OCI_T_LBI:          /* long binary */
+        case OCI_T_LVB:          /* longer long binary */
         {
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                 SQL_LONGVARBINARY,
@@ -828,29 +863,30 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
                 TDW_BUFFER_ATTACHED);
         }
 
-        case SQLT_RDD:          /* rowid descriptor */
-        case SQLT_RID:          /* rowid descriptor */
+        case OCI_T_RDD:          /* rowid descriptor */
+        case OCI_T_RID:          /* rowid descriptor */
         {
+			// ToDo: review type here
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                SQLT_RDD,
+                OCI_T_RDD,
                 true,
                 TDW_BUFFER_ATTACHED);
         }
 
-        case SQLT_CFILEE:       /* character file lob */
-        case SQLT_STR:          /* zero terminated string */
-        case SQLT_VST:          /* OCIString type */
-        case SQLT_PDN:          /* Packed decimal numeric */
-        case SQLT_NON:          /* Null/empty PCC Descriptor entry */
-        case SQLT_SLS:          /* display sign leading separate */        
-        case SQLT_CUR:          /* cursor */
-        case SQLT_LAB:          /* label */
-        case SQLT_OSL:          /* os label */
-        case SQLT_NTY:          /* named object */
-        case SQLT_REF:          /* ref */
-        case SQLT_RSET:         /* result set */
-        case SQLT_NCO:          /* named collection (varray or nested table) */
-        case SQLT_PNTY:         /* pl/sql representation of named types */
+        case OCI_T_CFILEE:       /* character file lob */
+        case OCI_T_STR:          /* zero terminated string */
+        case OCI_T_VST:          /* OCIString type */
+        case OCI_T_PDN:          /* Packed decimal numeric */
+        case OCI_T_NON:          /* Null/empty PCC Descriptor entry */
+        case OCI_T_SLS:          /* display sign leading separate */        
+        case OCI_T_CUR:          /* cursor */
+        case OCI_T_LAB:          /* label */
+        case OCI_T_OSL:          /* os label */
+        case OCI_T_NTY:          /* named object */
+        case OCI_T_REF:          /* ref */
+        case OCI_T_RSET:         /* result set */
+        case OCI_T_NCO:          /* named collection (varray or nested table) */
+        case OCI_T_PNTY:         /* pl/sql representation of named types */
         default:
         {
             OCITHROWGEN("OCISQLDataTypeNotSupported");
@@ -1013,13 +1049,16 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
             colMeta->m_nullable = DSI_NO_NULLS;
         }
 
+		// Adjust from SQLT to OCI_T
+		dataType += OCI_T_SHIFT_FACTOR;
+
         // Create the SQLTypeMetadata object.
         AutoPtr<SqlTypeMetadata> typeMeta(GetTypeMetadata(dataType, charsetID));
 
         // Populate type-specific fields.
         switch (dataType)
         {
-            case SQLT_NUM:
+            case OCI_T_NUM:
             {
                 // Get the precision and scale of number types.
                 sb1 scale;
@@ -1049,7 +1088,7 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
                     if (63 == precision)
                     {
                         // SQL_REAL
-                        typeMeta.Attach(GetTypeMetadata(SQLT_BFLOAT, charsetID));
+                        typeMeta.Attach(GetTypeMetadata(OCI_T_BFLOAT, charsetID));
                         break;
                     }
                     else
@@ -1057,7 +1096,7 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
                         // Any non-zero precision is a floating point number. Also, NUMBER without 
                         // (p, s) specified will return (38, -127), which actually means a floating 
                         // point number with 38 precision.
-                        typeMeta.Attach(GetTypeMetadata(SQLT_BDOUBLE, charsetID));
+                        typeMeta.Attach(GetTypeMetadata(OCI_T_BDOUBLE, charsetID));
                         break;
                     }
                 }
@@ -1076,16 +1115,16 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
                 break;
             }
 
-            case SQLT_DAT:
+            case OCI_T_DAT:
             {
                 // Dates have no fractional seconds.
                 typeMeta->SetPrecision(0);
                 break;
             }
 
-            case SQLT_TIMESTAMP:
-            case SQLT_TIMESTAMP_TZ:
-            case SQLT_TIMESTAMP_LTZ:
+            case OCI_T_TIMESTAMP:
+            case OCI_T_TIMESTAMP_TZ:
+            case OCI_T_TIMESTAMP_LTZ:
             {
                 // Get the scale of timestamp types.
                 sb1 scale;
@@ -1104,8 +1143,8 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
                 break;
             }
 
-            case SQLT_INTERVAL_YM:
-            case SQLT_INTERVAL_DS:
+            case OCI_T_INTERVAL_YM:
+            case OCI_T_INTERVAL_DS:
             {
                 ub1 leadingPrecision;
                 ub1 fractionalSecondsPrecision;
@@ -1139,13 +1178,21 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
                 break;
             }
 
-            case SQLT_RDD:
+            case OCI_T_RDD:
             {
                 // The length is not the same as the reported size since it's converted to
                 // char.
                 colMeta->m_charOrBinarySize = typeMeta->GetLengthOrIntervalPrecision();
                 break;
             }
+
+			case OCI_T_LNG:
+			case OCI_T_LVC:
+			{
+				colMeta->m_charOrBinarySize = 4000;
+				break;
+			}
+
 
             default:
             {
