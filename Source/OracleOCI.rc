@@ -159,8 +159,8 @@ LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_CAN
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,0,0,1
- PRODUCTVERSION 1,0,0,1
+ FILEVERSION 1,0,1,2
+ PRODUCTVERSION 1,0,1,2
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -177,11 +177,11 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "Simba Technologies Incorporated"
             VALUE "FileDescription", "OracleDSII ODBC Driver"
-            VALUE "FileVersion", "1.0.0.0001"
+            VALUE "FileVersion", "1.0.1.0002"
             VALUE "InternalName", "OracleDSII"
             VALUE "LegalCopyright", "Copyright (c) 2012 Simba Technologies Incorporated"
             VALUE "ProductName", "OracleDSII ODBC Driver"
-            VALUE "ProductVersion", "1.0.0.0001"
+            VALUE "ProductVersion", "1.0.1.0002"
         END
     END
     BLOCK "VarFileInfo"
