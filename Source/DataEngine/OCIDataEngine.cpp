@@ -515,6 +515,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
         case OCI_STMT_ALTER:
         case OCI_STMT_BEGIN:
         case OCI_STMT_DECLARE:
+        case OCI_STMT_EXPLAINPLAN:
         {
             results->AddResult(new DSISimpleRowCountResult(ROW_COUNT_UNKNOWN));
             break;

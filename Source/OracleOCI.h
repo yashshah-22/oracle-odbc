@@ -28,6 +28,18 @@ namespace Simba
 {
 namespace OracleOCI
 {
+    template <typename CollectionT, typename ElementT>
+    ElementT* GetBufferOf(CollectionT& in_collection, simba_size_t in_position)
+    {
+        return &in_collection[in_position];
+    }
+
+    template <typename CollectionT, typename ElementT>
+    ElementT* GetBufferOf(CollectionT& in_collection)
+    {
+        return GetBufferOf<CollectionT, ElementT>(in_collection, 0);
+    }
+
     const simba_int32 ORACLEOCI_ERROR = 101;
 
     // Create a define for UTF8 as Oracle doesn't.
