@@ -18,7 +18,7 @@
 using namespace Simba::OracleOCI;
 using namespace Simba::DSI;
 
-static simba_handle s_oracleOCIModuleId = 0;
+simba_handle s_oracleOCIModuleId = 0;
 
 //==================================================================================================
 /// @brief DLL entry point.

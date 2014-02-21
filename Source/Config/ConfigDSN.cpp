@@ -16,7 +16,7 @@
 using namespace Simba::OracleOCI;
 using namespace Simba::DSI;
 
-extern simba_handle s_oracleOCIModuleId = 0;
+extern simba_handle s_oracleOCIModuleId;
 
 //==================================================================================================
 /// @brief Parse the specified string into a configuration map.
