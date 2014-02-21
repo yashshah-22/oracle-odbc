@@ -28,15 +28,248 @@ namespace OracleOCI
     struct OCIContext;
     class OCIStatement;
 }
+namespace Support
+{
+    class SqlDataTypeUtilities;
+}
 }
 
 namespace Simba
 {
 namespace OracleOCI
 {
-	class OCIQueryExecutor : public Simba::DSI::IQueryExecutor,
+#define OCI_STMT_EXPLAINPLAN 15
+
+    struct OCIParamArray
+    {
+    public:
+        OCIParamArray(
+            ub2 in_ociSqlType, 
+            simba_unsigned_native in_numParamSets, 
+            simba_uint32 in_maxValueSize) :
+                m_numParamSets(in_numParamSets),
+                m_maxValueSize(in_maxValueSize),
+                m_ociSqlType(in_ociSqlType), 
+                m_isBound(false)
+        {
+            m_nullIndicators.resize(in_numParamSets, OCI_IND_NULL);
+            m_valueLens.resize(in_numParamSets, 0);
+            m_valueBuffOffsets.resize(in_numParamSets);
+
+            m_dataBuff.resize(in_numParamSets * in_maxValueSize);
+
+            InitValueBuffOffsets();
+        }
+
+        void Reset(simba_unsigned_native in_numParamSets, simba_uint32 in_maxValueSize)
+        {
+            if (m_dataBuff.size() < (in_numParamSets * in_maxValueSize))
+            {
+                m_dataBuff.resize(in_numParamSets * in_maxValueSize);
+                m_isBound = false;
+            }
+
+            if (m_numParamSets <in_numParamSets)
+            {
+                m_valueLens.resize(in_numParamSets);
+                m_nullIndicators.resize(in_numParamSets);
+                m_valueBuffOffsets.resize(in_numParamSets);
+                m_isBound = false;
+            }
+
+            std::fill(m_valueLens.begin(), m_valueLens.end(), 0);
+            std::fill(m_nullIndicators.begin(), m_nullIndicators.end(), OCI_IND_NULL);
+
+            const bool isUpdateValueBuffOffsets = 
+                (m_numParamSets < in_numParamSets) || 
+                (m_maxValueSize != in_maxValueSize);
+
+            m_numParamSets = in_numParamSets;
+            m_maxValueSize = in_maxValueSize;
+
+            if (isUpdateValueBuffOffsets)
+            {
+                InitValueBuffOffsets();
+            }
+        }
+
+        simba_byte* GetValueBuff(simba_unsigned_native in_zeroBasedParamSetNum)
+        {
+            return GetBufferOf<std::vector<simba_byte>, simba_byte>(m_dataBuff) + 
+                m_valueBuffOffsets[in_zeroBasedParamSetNum];
+        }
+
+        sb4 GetMaxDataSize()
+        {
+            return m_maxValueSize;
+        }
+
+        sb2 GetNullIndicator(simba_unsigned_native in_zeroBasedParamSetNum)
+        {
+            return m_nullIndicators[in_zeroBasedParamSetNum];
+        }
+
+        std::vector<sb2>& GetNullIndicators()
+        {
+            return m_nullIndicators;
+        }
+
+        ub2 GetOciSqlType()
+        {
+            return m_ociSqlType;
+        }
+
+        ub2 GetValueLen(simba_unsigned_native in_zeroBasedParamSetNum)
+        {
+            return m_valueLens[in_zeroBasedParamSetNum];
+        }
+
+        std::vector<ub2>& GetValueLens()
+        {
+            return m_valueLens;
+        }
+
+        void InitValueBuffOffsets()
+        {
+            m_valueBuffOffsets[0] = 0;
+            for (simba_unsigned_native i = 1; i < m_numParamSets; ++i)
+            {
+                m_valueBuffOffsets[i] = m_valueBuffOffsets[i - 1] + m_maxValueSize;
+            }
+        }
+
+        void InsertValue(
+            const simba_byte* in_data, 
+            simba_size_t in_size, 
+            simba_unsigned_native in_zeroBasedParamSetNum)
+        {
+            assert(m_maxValueSize >= in_size);
+
+            memcpy(
+                GetBufferOf<std::vector<simba_byte>, simba_byte>(m_dataBuff) + 
+                    m_valueBuffOffsets[in_zeroBasedParamSetNum], 
+                in_data, 
+                in_size);
+
+            m_valueLens[in_zeroBasedParamSetNum] = in_size;
+        }
+
+        bool IsBound()
+        {
+            return m_isBound;
+        }
+
+        void SetBoud()
+        {
+            m_isBound = true;
+        }
+
+        void SetNotNull(simba_unsigned_native in_zeroBasedParamSetNum)
+        {
+            m_nullIndicators[in_zeroBasedParamSetNum] = OCI_IND_NOTNULL;
+        }
+
+        void SetValueLen(simba_unsigned_native in_zeroBasedParamSetNum, simba_uint32 in_len)
+        {
+            m_valueLens[in_zeroBasedParamSetNum] = in_len;
+        }
+
+    private:
+        OCIParamArray();
+        OCIParamArray(const OCIParamArray& in_rhs);
+        const OCIParamArray& operator=(const OCIParamArray& in_rhs);
+
+        // Buffer for indicator variables.
+        std::vector<sb2> m_nullIndicators;
+
+        // Length of each data value.
+        std::vector<ub2> m_valueLens;
+
+        std::vector<simba_uint32> m_valueBuffOffsets;
+
+        std::vector<simba_byte> m_dataBuff;
+
+        simba_unsigned_native m_numParamSets;
+
+        simba_uint32 m_maxValueSize;
+
+        const ub2 m_ociSqlType;
+
+        bool m_isBound;
+    };
+
+    
+
+    // Represents a chunk of parameter data being cached until execute.
+    struct OCIPushedParamValuePiece
+    {
+        /// @brief  Constructor.
+        OCIPushedParamValuePiece() :
+            m_data(NULL),
+            m_length(0)
+        {
+            ; // Do nothing.
+        }
+
+        ~OCIPushedParamValuePiece()
+        {
+            delete [] m_data;
+        }
+
+        // The byte data. (OWN). Always allocated with new[].
+        simba_byte* m_data;
+
+        // The length of the data.
+        simba_uint32 m_length;
+    };
+
+    struct OCIPushedParamValue
+    {
+        OCIPushedParamValue(bool in_isNull) : m_totalLen(0), m_isNull(in_isNull)
+        {
+            ; // Do nothing.
+        }
+
+        AutoVector<OCIPushedParamValuePiece> m_paramValuePieces;
+        simba_uint64 m_totalLen;
+        const bool m_isNull;
+    };
+
+    struct OCIPushedParamArray
+    {
+        OCIPushedParamArray(
+            ub2 in_ociSqlType, 
+            simba_int16 in_sqlType,
+            bool in_isUnsigned) : 
+                m_maxLen(0), 
+                m_ociSqlType(in_ociSqlType), 
+                m_sqlType(in_sqlType),
+                m_isUnsigned(in_isUnsigned)
+        {
+            ; // Do nothing.
+        }
+
+        AutoVector<OCIPushedParamValue> m_paramValues;
+        simba_uint64 m_maxLen;
+        const ub2 m_ociSqlType;
+        const simba_int16 m_sqlType;
+        const bool m_isUnsigned;
+    };
+
+    struct OCIPushedParamSets
+    {
+        OCIPushedParamSets() : m_numParamSets(0)
+        {
+            ; // Do nothing.
+        }
+
+        AutoVector<OCIPushedParamArray> m_paramArrays;
+        simba_unsigned_native m_numParamSets;
+    };
+
+    class OCIQueryExecutor : public Simba::DSI::IQueryExecutor,
                              public IAutoCommitChangedListener
-	{
+    {
     // Public ======================================================================================
     public:
         /// @brief Constructor.
@@ -47,7 +280,7 @@ namespace OracleOCI
         /// @param in_query
         /// @param in_stmtType
         /// @param in_numParams
-		OCIQueryExecutor(
+        OCIQueryExecutor(
             OCIStatement* in_statement, 
             OCIContext* in_context,
             Simba::DSI::IResults* in_results, 
@@ -268,11 +501,12 @@ namespace OracleOCI
         /// @param  in_paramSetIndex    Index of the current parameter set (0 based).
         /// @param  in_paramNumber      Index of the current parameter (0 based).
         /// @param  in_mode             Bind mode.
-        void BindOCIParameters(
-            Simba::DSI::IParameterSource* in_paramIter, 
-            simba_unsigned_native in_paramSetIndex, 
-            simba_uint16 in_paramNumber, 
-            ub4 in_mode = OCI_DEFAULT);
+        void BindAllParamSets(simba_uint16 in_zeroBasedParamNum);
+
+        // @brief  Helper function to bind dynamic parameters to OCI queries.
+        void BindOneParamSet(
+            simba_uint16 in_zeroBasedParamNum, 
+            simba_unsigned_native in_zeroBasedParamSetIdx);
             
         /// @brief  Helper function to copy data that need to be converted to local buffers.
         ///
@@ -281,9 +515,13 @@ namespace OracleOCI
         /// @param  in_paramSetIndex    Index of the current parameter set (0 based).
         /// @param  in_paramNumber      Index of the current parameter (0 based).
         void CopyInputParamToOCIBuffer(
-            Simba::DSI::IParameterSource* in_paramSrc, 
-            simba_unsigned_native in_paramSetIndex, 
-            simba_uint16 in_paramNumber);
+            simba_int16 in_sqlType,
+            simba_unsigned_native in_zeroBasedParamSetIndex, 
+            simba_uint16 in_zeroBasedParamNum,
+            const simba_byte* in_data,
+            simba_uint32 in_dataLen,
+            OCIParamArray& in_paramArray,
+            bool in_isUnsigned);
 
         /// @brief  Helper function to create buffers binding output parameters to OCI.
         ///
@@ -291,10 +529,10 @@ namespace OracleOCI
         ///                             combination will be pushed.
         /// @param  in_paramSetIndex    Index of the current parameter set (0 based).
         /// @param  in_paramNumber      Index of the current parameter (0 based).
-        void CreateOutputParamOCIBuffer(
-            Simba::DSI::IParameterSource* in_paramSrc, 
-            simba_unsigned_native in_paramSetIndex, 
-            simba_uint16 in_paramNumber);
+        void SetupParamArray(
+            Simba::DSI::IParameterSource& in_paramSrc, 
+            simba_unsigned_native in_numParamSets,
+            simba_uint16 in_zeroBasedParamNum);
 
         /// @brief  Helper function to copy data from an OCI bound parameter to a SqlData.
         ///
@@ -304,32 +542,11 @@ namespace OracleOCI
         /// @param  in_paramNumber      Index of the current parameter (0 based).
         void CopyOCIOutputDataToSqlData(
             Simba::DSI::IParameterSource* in_paramSrc, 
-            simba_unsigned_native in_paramSetIndex, 
+            simba_unsigned_native in_zeroBasedParamSetIndex, 
             simba_uint16 in_paramNumber);
 
         /// @brief Helper function to execute the query.
-        void ExecuteQuery();
-
-        /// @brief Clean-up memory associated with parameters bound to OCI.
-        void CleanupParameters();
-
-        // Represents a chunk of parameter data being cached until execute.
-        struct ParamData
-        {
-            // The byte data. (OWN). Always allocated with new[].
-            simba_byte* m_data;
-
-            // The length of the data.
-            simba_uint32 m_length;
-
-            /// @brief  Constructor.
-            ParamData() :
-                m_data(NULL),
-                m_length(0)
-            {
-                ; // Do nothing.
-            }
-        };
+        void ExecuteQuery(simba_unsigned_native in_numParamSets);
 
         // The parent DSI log. (NOT OWN)
         ILogger* m_log;
@@ -343,11 +560,9 @@ namespace OracleOCI
         // The results managed by the executor. (NOT OWN)
         AutoPtr<Simba::DSI::IResults> m_results;
 
-        // 2D vector of parameters. The data held in each element is (OWN).
-        std::vector<OCIIOV> m_paramArray;
+        AutoVector<OCIParamArray> m_paramSets;
 
-        // 2D vector of pushed data caches. (OWN).
-        std::vector<std::vector<ParamData> > m_pushedDataArray;
+        OCIPushedParamSets m_pushedParamSets;
 
         // Number of dynamic parameters.
         simba_uint16 m_numParams;
@@ -375,7 +590,7 @@ namespace OracleOCI
 
         // Critical section to protect parameter cleanup.
         CriticalSection m_paramLock;
-	};
+    };
 }
 }
 
