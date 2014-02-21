@@ -42,7 +42,7 @@ OCITablesMetadataSource::~OCITablesMetadataSource()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 bool OCITablesMetadataSource::GetMetadata(
     DSIOutputMetadataColumnTag in_columnTag, 
-	SqlData* in_data, 
+    SqlData* in_data, 
     simba_signed_native in_offset, 
     simba_signed_native in_maxSize)
 {
@@ -111,59 +111,160 @@ bool OCITablesMetadataSource::GetMetadata(
 // Private =========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCITablesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restrictions)
-{
-    simba_wstring whereClause(L"");
+{	
+    // The typeflags tell us what types of table have been requested
+    // TABLE = 0
+    // VIEW = 1
+
+    // This array should be the size of the # of table types supported by the driver (currently 2)
+    bool typeFlags[2];
+
+    // By default, select all table types
+    typeFlags[TABLE] = typeFlags[VIEW] = true;
     
-    for (DSIMetadataRestrictions::iterator iter = in_restrictions.begin(); 
-         iter != in_restrictions.end(); 
-         ++iter)
+    // first loop through the restrictions to see if DSI_TABLE_TYPE has been specified
+    // if we find there is, then set the type flags so we know what to do later
+    for(DSIMetadataRestrictions::iterator iter = in_restrictions.begin();
+        iter != in_restrictions.end();
+        ++iter)
     {
-        if (0 != iter->second.GetLength())
+        if(iter->first == DSI_TABLE_TYPE_COLUMN_TAG)
         {
-            if( 0 != whereClause.GetLength())
+            // we need to search the message in upper case in order to match correctly with the TABLE_TYPE constants
+            simba_wstring secondAsUpper = iter->second.ToUpper();
+
+            // we know that the user specified something, so reset the flags
+            typeFlags[TABLE] = typeFlags[VIEW] = false;
+
+            // search for the "TABLE" string
+            if(secondAsUpper.Find(TABLE_TYPE_TABLE) != SIMBA_NPOS)
             {
-                whereClause += L" AND ";
+                typeFlags[TABLE] = true;
             }
-            
-            switch (iter->first)
+
+            // search for the "VIEW" string
+            if(secondAsUpper.Find(TABLE_TYPE_VIEW) != SIMBA_NPOS)
             {
-                case DSI_SCHEMA_NAME_COLUMN_TAG: 
-                {
-                    whereClause += L" OWNER LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"'";
-                    
-                    break;
-                }
+                typeFlags[VIEW] = true;
+            }
+
+            // Make sure that some table type is true, because if this restriction exists then the TABLE_TYPE field was not empty			
+            bool hasType = false;
+            for(int i = 0; i < sizeof(typeFlags); i++)
+            {
                 
-                case DSI_TABLE_NAME_COLUMN_TAG: 
+                if(typeFlags[i] == true)
                 {
-                    whereClause += L" TABLE_NAME LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"'";
-                    
-                    break;
-                }
-                
-                default:
-                {
-                    break;
-                }
+                    hasType = true;
+                }			
+            }
+
+            // if there is no true value in the type flags, then the user entered some unsupported type and we should throw an error
+            if(!hasType)
+            {
+                OCITHROWGEN("OCIInvalidTableType");
             }
         }
     }
-    
-    if (0 != whereClause.GetLength())
+
+    simba_wstring ownerClause(L"");
+    simba_wstring tableNameClause(L"");
+    simba_wstring whereClause(L"");
+
+    // Create the where clause by looping through the other restrictions
+    for(DSIMetadataRestrictions::iterator iter = in_restrictions.begin();
+        iter != in_restrictions.end();
+        ++iter)
     {
-        // Pre-pend WHERE keyword.
-        whereClause = L"WHERE " + whereClause;
+        switch (iter->first)
+        {
+            case DSI_SCHEMA_NAME_COLUMN_TAG: 
+            {
+                // if the where clause exists from a previous loop iteration, we need to add an AND to it
+                if(0 != whereClause.GetLength())
+                {
+                    whereClause += L" AND ";
+                }
+
+                // now we can add the owner clause if its not empty
+                if (0 != iter->second.GetLength())
+                {
+                    ownerClause += L"OWNER LIKE '";
+                    ownerClause += iter->second;
+                    ownerClause += "'";
+                    whereClause += ownerClause;
+                }
+                    
+                break;
+            }
+                
+            case DSI_TABLE_NAME_COLUMN_TAG: 
+            {
+                // if the where clause exists from a previous loop iteration, we need to add an AND to it
+                if(0 != whereClause.GetLength())
+                {
+                    whereClause += L" AND ";
+                }
+
+                // now we can add the owner clause if its not empty
+                if (0 != iter->second.GetLength())
+                {
+                    tableNameClause += L"TABLE_NAME LIKE '";
+                    tableNameClause += iter->second;
+                    tableNameClause += "'";
+                    whereClause += tableNameClause;
+                }
+                    
+                break;
+            }
+                
+            default:
+            {
+                break;
+            }
+        }
     }
-    
-    m_query = SQLTABLES_QUERY1;
-    m_query += whereClause;
-    m_query += SQLTABLES_QUERY2;
-    m_query += whereClause.Replace(L"TABLE_NAME", "VIEW_NAME");
-    m_query += SQLTABLES_QUERY3;
+
+    // if the where clause is not empty, add WHERE to the beginning
+    if(0 != whereClause.GetLength())
+    {
+        whereClause = "WHERE " + whereClause;
+    }
+
+    // now we construct the query
+
+    m_query = SQLTABLES_BEGINQUERY;
+
+    // keep a count of how many clauses have been added. If its more than 0, we need to add a UNION clause
+    bool firstClause = true;
+
+    // try to add the SELECT - FROM ALL_TABLES clause 
+    if(typeFlags[TABLE])
+    {
+        // add the main select statement and where clause
+        m_query += SQLTABLES_QUERY_ALL_TABLES;
+        m_query += whereClause;
+
+        firstClause = false;
+    }
+
+    // try to add the SELECT - FROM ALL_VIEWS clause
+    if(typeFlags[VIEW])
+    {
+        // add a UNION clause if this isn't the first case
+        if(!firstClause)
+        {
+            m_query += " UNION ";
+        }
+
+        // add the main select statement and where clause
+        m_query += SQLTABLES_QUERY_ALL_VIEWS;
+        m_query += whereClause.Replace(L"TABLE_NAME", "VIEW_NAME");
+
+        firstClause = false;
+    }
+
+    m_query += SQLTABLES_ENDQUERY;
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
