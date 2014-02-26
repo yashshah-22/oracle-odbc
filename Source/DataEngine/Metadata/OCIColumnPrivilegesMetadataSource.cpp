@@ -42,10 +42,10 @@ OCIColumnPrivilegesMetadataSource::~OCIColumnPrivilegesMetadataSource()
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 bool OCIColumnPrivilegesMetadataSource::GetMetadata(
-	DSIOutputMetadataColumnTag in_columnTag, 
-	SqlData* in_data, 
-	simba_signed_native in_offset, 
-	simba_signed_native in_maxSize)
+    DSIOutputMetadataColumnTag in_columnTag, 
+    SqlData* in_data, 
+    simba_signed_native in_offset, 
+    simba_signed_native in_maxSize)
 {
     switch (in_columnTag)
     {

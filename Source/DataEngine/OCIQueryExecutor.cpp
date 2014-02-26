@@ -34,7 +34,12 @@ using namespace Simba::DSI;
 // Helpers ========================================================================================
 namespace
 {
+    // Maps standard SQL type to OCI SQL type.
     typedef std::map<simba_int16, ub2> OdbcSqlTypeToOciSqlTypeMap;
+
+    // @brief Creates the map for mapping standard SQL type to OCI SQL type.
+    //
+    // @return The map that maps standard SQL type to OCI SQL type.
     static inline OdbcSqlTypeToOciSqlTypeMap CreateOdbcSqlTypeToOciSqlTypeMap()
     {
         OdbcSqlTypeToOciSqlTypeMap theMap;
@@ -76,11 +81,18 @@ namespace
         return theMap;
     }
 
+    // The map that maps standard SQL type to OCI SQL type.
     static const OdbcSqlTypeToOciSqlTypeMap ODBC_TO_OCI_SQL_TYPE_MAP = 
         CreateOdbcSqlTypeToOciSqlTypeMap();
+    // The end of the map that maps standard SQL type to OCI SQL type.
     static const OdbcSqlTypeToOciSqlTypeMap::const_iterator ODBC_TO_OCI_SQL_TYPE_MAP_END = 
         ODBC_TO_OCI_SQL_TYPE_MAP.end();
 
+    // @brief Gets the corresponding OCI SQL type for the parameter.
+    //
+    // @param in_paramSrc                   The param source.
+    //
+    // @return The OCI SQL type.
     static inline ub2 GetOciSqlType(IParameterSource& in_paramSrc)
     {
         const simba_int16 sqlType = in_paramSrc.GetSqlType();
@@ -103,7 +115,10 @@ namespace
         OCITHROWGEN("SqlTypeNotSupported");
     }
 
+    // Converts a one based index to a zero based index.
     #define TO_ONE_BASED_IDX(in_zeroBasedIdx) (in_zeroBasedIdx + 1)
+
+    // Converts a zero based index to one based index.
     #define TO_ZERO_BASED_IDX(in_oneBasedIdx) (in_oneBasedIdx - 1)
 }
 
@@ -122,8 +137,6 @@ OCIQueryExecutor::OCIQueryExecutor(
         m_results(in_results),
         m_numParams(in_numParams), 
         m_query(in_query),
-        m_indicators(in_numParams, -1),
-        m_outParamLengths(in_numParams, 0),
         m_bindings(in_numParams, NULL),
         m_executeMode(OCI_DEFAULT),
         m_stmtType(in_stmtType)
@@ -214,6 +227,7 @@ void OCIQueryExecutor::PushParamData(
     simba_uint32 paramDataLen = 0;
     const void* data = in_paramSrc->GetInputData(paramDataLen);
 
+    // Create a new OCIPushedParamValue if we move on to a new parameter set.
     OCIPushedParamValue* paramValue = NULL;
     if (pushedParamArray->m_paramValues.size() < in_paramSet)
     {
@@ -225,9 +239,11 @@ void OCIQueryExecutor::PushParamData(
         paramValue = pushedParamArray->m_paramValues[zeroBaseParamSetIdx];
     }
 
-    if (NULL != paramValue)
+    // If not NULL data then copy the piece of pushed param data into the buffer.
+    if (NULL != data)
     {
         AutoPtr<OCIPushedParamValuePiece> paramValuePiece(new OCIPushedParamValuePiece());
+        paramValuePiece->m_data = new simba_byte[paramDataLen];
         memcpy(paramValuePiece->m_data, data, paramDataLen);
         paramValue->m_totalLen += paramDataLen;
         pushedParamArray->m_maxLen = simba_max(paramValue->m_totalLen, pushedParamArray->m_maxLen);
@@ -241,13 +257,17 @@ void OCIQueryExecutor::FinalizePushedParamData()
     CriticalSectionLock lock(m_paramLock);
     simba_uint16 currZeroBasedParamNum = 0;
 
+    // Iterate through the parameter array for each pushed parameters.
     for (AutoVector<OCIPushedParamArray>::iterator pushedParamArrayIter = 
             m_pushedParamSets.m_paramArrays.begin();
         m_pushedParamSets.m_paramArrays.end() != pushedParamArrayIter;
         ++pushedParamArrayIter, ++currZeroBasedParamNum)
     {
+        // Only pushed parameters have non-NULL OCIPushedParamArray.
         if (NULL != *pushedParamArrayIter)
         {
+            // Start copying pushed parameter data into the parameter array buffer that can be
+            // bound with OCI.
             OCIParamArray*& paramArray = m_paramSets[currZeroBasedParamNum];
             if (NULL == paramArray)
             {
@@ -257,6 +277,9 @@ void OCIQueryExecutor::FinalizePushedParamData()
                     (*pushedParamArrayIter)->m_maxLen);
             }
 
+            // Go through each pushed parameter values for the current parameter and copy them into
+            // the parameter array buffer while stitching the pieces of pushed parameter values back
+            // together. 
             simba_unsigned_native zeroBasedParamSetIdx = 0;
             for (AutoVector<OCIPushedParamValue>::iterator pushedParamValIter = 
                     (*pushedParamArrayIter)->m_paramValues.begin();
@@ -266,6 +289,10 @@ void OCIQueryExecutor::FinalizePushedParamData()
                 if ((*pushedParamValIter)->m_isNull || 
                     (1 == (*pushedParamValIter)->m_paramValuePieces.size()))
                 {
+                    // If the pushed parameter value is NULL or if there is only one piece of the
+                    // pushed parameter value then we can reuse the same logic for copying 
+                    // non-pushed parameter value into the parameter array buffer to copy the pushed
+                    // parameter value into the parameter array buffer.
                     const simba_byte* data = NULL;
                     simba_uint32 dataLen = 0;
 
@@ -286,6 +313,9 @@ void OCIQueryExecutor::FinalizePushedParamData()
                 }
                 else
                 {
+                    // The only case where a pushed parameter value comes in more than one piece is
+                    // when the data is of character or binary type, in which case no data
+                    // is required an we only need to stitch the pieces together.
                     simba_byte* targetBuff = paramArray->GetValueBuff(zeroBasedParamSetIdx);
                     for (AutoVector<OCIPushedParamValuePiece>::iterator pushedParamValPieceIter = 
                             (*pushedParamValIter)->m_paramValuePieces.begin();
@@ -306,6 +336,8 @@ void OCIQueryExecutor::FinalizePushedParamData()
             }
         }
     }
+    // Now that all the pushed parameter values have been copied into the parameter array buffer we
+    // can delete the old buffers.s
     m_pushedParamSets.m_paramArrays.DeleteClear();
 }
 
@@ -371,6 +403,8 @@ void OCIQueryExecutor::Execute(
                 {
                     if (0 == zeroBasedParamSetIndex)
                     {
+                        // Noly need to setup the parameter array buffer once, the rest of the
+                        // parameter sets use the same buffer.
                         SetupParamArray(*inputSrc, numParamSets, zeroBasedParamNum);
                     }
 
@@ -426,6 +460,13 @@ void OCIQueryExecutor::Execute(
             
             if (hasOutputParam)
             {
+                // If there is an output parameter then fall back to the behavior where we do one
+                // query execution per parameter set from the driver side. The reason for this is
+                // because we can only iterate over the output parameter sources once but in order
+                // to bind and retrieve data using an array of parameter buffers we need to be able
+                // to iterate over the output parameter twice: once for allocating buffers and bind
+                // to OCI and once to copy the arrays of output parameter values to the output
+                // parameter sources.
                 for (simba_uint16 i = 0; m_numParams > i; ++i)
                 {
                     BindOneParamSet(i, zeroBasedParamSetIndex);
@@ -461,6 +502,9 @@ void OCIQueryExecutor::Execute(
         }
         else
         {
+            // If there is no output parameters on the other hand then we can bind the entire array
+            // of parameter values for each parameter to OCI and only need to make one call into
+            // OCI to execute the query for all the parameter sets at once.
             for (simba_uint16 i = 0; m_numParams > i; ++i)
             {
                 BindAllParamSets(i);
@@ -476,6 +520,8 @@ void OCIQueryExecutor::Execute(
             ExecuteQuery(numParamSets);
         }
     }
+
+    // Clear the datatime buffers as all of the data has been sent to server.
     m_dateTimes.DeleteClear();
 }
 

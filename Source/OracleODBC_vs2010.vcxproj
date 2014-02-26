@@ -627,6 +627,7 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
     <ClInclude Include="DataEngine\OCIDataEngineUtilities.h" />
     <ClInclude Include="DataEngine\OCIFetchThread.h" />
     <ClInclude Include="DataEngine\OCINonArraySimpleResultSet.h" />
+    <ClInclude Include="DataEngine\OCIParameterSets.h" />
     <ClInclude Include="DataEngine\OCIQueryExecutor.h" />
     <ClInclude Include="DataEngine\OCISimpleResultSet.h" />
     <ClInclude Include="DataEngine\Metadata\OCIColumnPrivilegesMetadataSource.h" />
