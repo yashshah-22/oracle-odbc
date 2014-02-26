@@ -371,6 +371,9 @@
     <ClInclude Include="DataEngine\Buffers\OCIBufferHelpers.h">
       <Filter>DataEngine\Buffers</Filter>
     </ClInclude>
+    <ClInclude Include="DataEngine\OCIParameterSets.h">
+      <Filter>DataEngine</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="exports.def" />
