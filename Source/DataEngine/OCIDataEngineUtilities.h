@@ -29,19 +29,14 @@ namespace OracleOCI
     // The number of supported oracle object types.5
     const simba_uint16 NUM_OBJECT_TYPES = 2;
 
-    // OCI can't fetch null value from the database. So we use -100 as the null value for integer. 
-    //Note: THIS MUST ONLY BE USED FOR THE CATALOG FUNCTIONS.
-    const simba_int16 OCI_NULL_VALUE = -100;  
-
     // Column Metadata Information Query:
     // Part 1: (Before WHERE clause)
     const simba_wstring SQLCOLUMNS_QUERY1(
-        L"SELECT NVL(OWNER,' '),NVL(TABLE_NAME,' '),NVL(COLUMN_NAME,' '),NVL(DATA_TYPE,' '),\
-        CASE WHEN DATA_TYPE = 'NCHAR' OR DATA_TYPE = 'NVARCHAR2' THEN CHAR_LENGTH ELSE NVL(DATA_LENGTH,-100) END as CHAR_LENGTH,\
+        L"SELECT NVL(OWNER,' '),NVL(TABLE_NAME,' '),NVL(COLUMN_NAME,' '),NVL(DATA_TYPE,' '),NVL(CHAR_LENGTH,-100),\
         NVL(DATA_LENGTH,-100), NVL(DATA_PRECISION,-100),NVL(DATA_SCALE,-100),CASE WHEN NULLABLE = 'Y'\
         THEN 1 WHEN NULLABLE = 'N' THEN 0 ELSE 2 END as NULLABLE,CASE WHEN NULLABLE = 'Y' THEN 'YES'\
         WHEN NULLABLE = 'N' THEN 'NO' ELSE NULL END as IS_NULLABLE, \
-        NVL(COLUMN_ID,-100),NVL(CHAR_COL_DECL_LENGTH,-100) FROM ALL_TAB_COLUMNS ");
+        NVL(COLUMN_ID,-100) FROM ALL_TAB_COLUMNS ");
 
     // Part 2: After WHERE clause.
     const simba_wstring SQLCOLUMNS_QUERY2(L" ORDER BY 1, 2, COLUMN_ID");
@@ -151,18 +146,18 @@ namespace OracleOCI
         WHERE A.CONSTRAINT_NAME=B.CONSTRAINT_NAME AND A.TABLE_NAME=B.TABLE_NAME) C,\
         ALL_TAB_COLUMNS D WHERE C.TABLE_NAME=D.TABLE_NAME AND C.COLUMN_NAME=D.COLUMN_NAME");
         
-	// Tables Query
-	const simba_wstring SQLTABLES_BEGINQUERY(
-		L"SELECT * FROM (");
+    // Tables Query
+    const simba_wstring SQLTABLES_BEGINQUERY(
+        L"SELECT * FROM (");
 
-	const simba_wstring SQLTABLES_QUERY_ALL_TABLES(
-		L"SELECT OWNER,TABLE_NAME,0 AS TABLE_TYPE FROM ALL_TABLES ");
+    const simba_wstring SQLTABLES_QUERY_ALL_TABLES(
+        L"SELECT OWNER,TABLE_NAME,0 AS TABLE_TYPE FROM ALL_TABLES ");
 
-	const simba_wstring SQLTABLES_QUERY_ALL_VIEWS(
-		L"SELECT OWNER,VIEW_NAME AS TABLE_NAME,1 AS TABLE_TYPE FROM ALL_VIEWS ");
+    const simba_wstring SQLTABLES_QUERY_ALL_VIEWS(
+        L"SELECT OWNER,VIEW_NAME AS TABLE_NAME,1 AS TABLE_TYPE FROM ALL_VIEWS ");
 
-	const simba_wstring SQLTABLES_ENDQUERY(
-		L") ORDER BY TABLE_TYPE,OWNER,TABLE_NAME");
+    const simba_wstring SQLTABLES_ENDQUERY(
+        L") ORDER BY TABLE_TYPE,OWNER,TABLE_NAME");
 }
 }
 

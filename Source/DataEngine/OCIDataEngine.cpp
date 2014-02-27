@@ -680,7 +680,7 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
         case OCI_T_NUM:          /* oracle numeric */
         case OCI_T_VNU:          /* NUM with preceding length byte */
         {
-			// ToDo: review type here
+            // ToDo: review type here
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                 OCI_T_NUM);
         }
@@ -706,7 +706,7 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
                 return metadata;
             }
 
-			// ToDo: review type here
+            // ToDo: review type here
             SqlTypeMetadata* metadata = 
                 SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                     OCI_T_CLOB,
@@ -717,33 +717,33 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
             return metadata;
         }
 
-	    case OCI_T_LNG:          /* long */
+        case OCI_T_LNG:          /* long */
         case OCI_T_LVC:          /* longer long (char) */
-		{
-			if(873 != in_charsetID)
-			{
-				SqlTypeMetadata* metadata =
-					SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-					SQL_WLONGVARCHAR);
+        {
+            if(873 != in_charsetID)
+            {
+                SqlTypeMetadata* metadata =
+                    SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                    SQL_WLONGVARCHAR);
 
-				metadata->SetUserDataType(SQLT_LNG);
-				metadata->SetTypeName(OCI_TN_LONG);
-				metadata->SetEncoding(ENC_UTF16_LE);
+                metadata->SetUserDataType(SQLT_LNG);
+                metadata->SetTypeName(OCI_TN_LONG);
+                metadata->SetEncoding(ENC_UTF16_LE);
 
-				return metadata;
-			}
-			else
-			{
-				// ToDo: review type here
-				SqlTypeMetadata* metadata =
-					SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-					OCI_T_LNG);
+                return metadata;
+            }
+            else
+            {
+                // ToDo: review type here
+                SqlTypeMetadata* metadata =
+                    SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                    OCI_T_LNG);
 
-				metadata->SetEncoding(OCI_CHAR_ENCODING);
+                metadata->SetEncoding(OCI_CHAR_ENCODING);
 
-				return metadata;
-			}			
-		}
+                return metadata;
+            }			
+        }
 
         case OCI_T_CHR:          /* character string */
         case OCI_T_VCS:          /* variable character string */
@@ -775,14 +775,14 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
 
         case OCI_T_TIMESTAMP:    /* Timestamp */
         {
-			// ToDo: review type here
+            // ToDo: review type here
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                 OCI_T_TIMESTAMP);
         }
 
         case OCI_T_TIMESTAMP_TZ: /* Timestamp with time zone */
         {
-			// ToDo: review type here
+            // ToDo: review type here
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                 OCI_T_TIMESTAMP_TZ);
         }
@@ -794,21 +794,21 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
         case OCI_T_TIME_TZ:      /* Time with time zone */
         case OCI_T_TIMESTAMP_LTZ:/* Timestamp with local time zone */
         {
-			// ToDo: review type here
+            // ToDo: review type here
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                 OCI_T_DATE);
         }
 
         case OCI_T_INTERVAL_YM:  /* interval year to month */
         {
-			// ToDo: review type here
+            // ToDo: review type here
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                 OCI_T_INTERVAL_YM);
         }
 
         case OCI_T_INTERVAL_DS:  /* interval day to second */
         {
-			// ToDo: review type here
+            // ToDo: review type here
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                 OCI_T_INTERVAL_DS);
         }
@@ -823,7 +823,7 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
         case OCI_T_IBFLOAT:      /* binary float canonical */
         case OCI_T_BFLOAT:       /* native binary float */
         {
-			// set to SQL_DOUBLE in order to align with the metadata from Oracle Instant Client
+            // set to SQL_DOUBLE in order to align with the metadata from Oracle Instant Client
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                 SQL_DOUBLE);
         }
@@ -866,7 +866,7 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
         case OCI_T_RDD:          /* rowid descriptor */
         case OCI_T_RID:          /* rowid descriptor */
         {
-			// ToDo: review type here
+            // ToDo: review type here
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                 OCI_T_RDD,
                 true,
@@ -1049,8 +1049,8 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
             colMeta->m_nullable = DSI_NO_NULLS;
         }
 
-		// Adjust from SQLT to OCI_T
-		dataType += OCI_T_SHIFT_FACTOR;
+        // Adjust from SQLT to OCI_T
+        dataType += OCI_T_SHIFT_FACTOR;
 
         // Create the SQLTypeMetadata object.
         AutoPtr<SqlTypeMetadata> typeMeta(GetTypeMetadata(dataType, charsetID));
@@ -1186,12 +1186,12 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
                 break;
             }
 
-			case OCI_T_LNG:
-			case OCI_T_LVC:
-			{
-				colMeta->m_charOrBinarySize = 4000;
-				break;
-			}
+            case OCI_T_LNG:
+            case OCI_T_LVC:
+            {
+                colMeta->m_charOrBinarySize = 4000;
+                break;
+            }
 
 
             default:

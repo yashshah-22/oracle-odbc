@@ -68,7 +68,7 @@ namespace OracleOCI
         // The current column name in the list.
         OCIWVarCharColumn m_columnName;
 
-        // The current character length in the list.
+        // The maximum length in bytes or number of characters depending on the char semantics.
         IntCell m_charLength;
 
         // The current data length in the list.
@@ -88,9 +88,6 @@ namespace OracleOCI
 
         // The current column id in the list.
         IntCell m_columnID;
-
-        // The current maximum length in bytes of a character or binary data type in the list.
-        IntCell m_charOctetLength;
 	};
 }
 }

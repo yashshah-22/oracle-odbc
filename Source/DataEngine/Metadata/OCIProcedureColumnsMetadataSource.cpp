@@ -72,7 +72,7 @@ bool OCIProcedureColumnsMetadataSource::GetMetadata(
 
         case DSI_PROCEDURE_COLUMN_TYPE_COLUMN_TAG:
         {
-            assert(-1 != m_position.second);
+            assert(!IsNull(m_position));
             if (0 == m_position.first)
             {
                 *reinterpret_cast<simba_int16*>(in_data->GetBuffer()) = SQL_RETURN_VALUE;
@@ -100,13 +100,13 @@ bool OCIProcedureColumnsMetadataSource::GetMetadata(
         {
             simba_int32 columnSize = 0;
 
-            if (m_isTypeFlags[0])
+            if (m_isTypeFlags[EXACT_NUMERIC_TF])
             {
-                columnSize = (-1 == m_dataPrecision.second) ? 15 : m_dataPrecision.first;
+                columnSize = (IsNull(m_dataPrecision)) ? 38 : m_dataPrecision.first;
             }
-            else if (m_isTypeFlags[1])
+            else if (m_isTypeFlags[CHARACTER_OR_BINARY_TF])
             {
-                if (-1 == m_dataLength.second)
+                if (IsNull(m_dataLength))
                 {
                     in_data->SetNull(true);
                     return false;
@@ -116,11 +116,11 @@ bool OCIProcedureColumnsMetadataSource::GetMetadata(
             }
             else if (SQL_TYPE_TIMESTAMP == m_dataType)
             {
-                columnSize = (-1 == m_dataPrecision.second) ? 
+                columnSize = (IsNull(m_dataScale) || (0 == m_dataScale.first)) ? 
                     TIMESTAMP_NO_FRAC_PREC_DISPLAY_SIZE : 
-                    m_dataPrecision.first + TIME_WITH_FRAC_PREC_DISPLAY_SIZE;
+                    TIMESTAMP_WITH_FRAC_PREC_DISPLAY_SIZE;
             }
-            else if (-1 == m_dataPrecision.second)
+            else if (IsNull(m_dataPrecision))
             {
                 in_data->SetNull(true);
                 return false;
@@ -132,10 +132,10 @@ bool OCIProcedureColumnsMetadataSource::GetMetadata(
 
         case DSI_BUFFER_LENGTH_COLUMN_TAG:
         {
-            if (m_isTypeFlags[0])
+            if (m_isTypeFlags[EXACT_NUMERIC_TF])
             {
                 *reinterpret_cast<simba_int32*>(in_data->GetBuffer()) = 
-                    (-1 == m_dataPrecision.second) ? 40 : (m_dataPrecision.first + 2);
+                    (IsNull(m_dataPrecision)) ? 40 : (m_dataPrecision.first + 2);
             }
             else if (SQL_TYPE_TIMESTAMP == m_dataType)
             {
@@ -146,9 +146,13 @@ bool OCIProcedureColumnsMetadataSource::GetMetadata(
             {
                 *reinterpret_cast<simba_int32*>(in_data->GetBuffer()) = 8;
             }
+            else if (SQL_REAL == m_dataType)
+            {
+                *reinterpret_cast<simba_int32*>(in_data->GetBuffer()) = 4;
+            }
             else
             {
-                if (-1 == m_dataLength.second)
+                if (IsNull(m_dataLength))
                 {
                     in_data->SetNull(true);
                     return false;
@@ -162,24 +166,46 @@ bool OCIProcedureColumnsMetadataSource::GetMetadata(
 
         case DSI_DECIMAL_DIGITS_COLUMN_TAG:
         {
-            if ((SQL_TYPE_TIMESTAMP == m_dataType) || 
-                m_isTypeFlags[0] ||
-                m_isTypeFlags[3])
+            simba_int16 decimalDigits = 0;
+            if (OCI_IS_TIMESTAMP(m_dataType) || 
+                (m_dataType == SQL_INTERVAL_DAY_TO_SECOND) || 
+                m_isTypeFlags[EXACT_NUMERIC_TF])
             {
-                ConvertIntTo<simba_int32>(m_position, in_data);
+                if (IsNull(m_dataScale))
+                {
+                    // Date type.
+                    decimalDigits = 0;
+                }
+                else
+                {
+                    decimalDigits = m_dataScale.first;
+
+                    if (m_isTypeFlags[EXACT_NUMERIC_TF] && !IsNull(m_dataPrecision))
+                    {
+                        decimalDigits = simba_min(decimalDigits, m_dataPrecision.first);
+                    }
+                }
+            }
+            else if (m_dataType == SQL_INTERVAL_YEAR_TO_MONTH)
+            {
+                decimalDigits = 0;
             }
             else
             {
                 in_data->SetNull(true);
+                return false;
             }
 
+            *reinterpret_cast<simba_int16*>(in_data->GetBuffer()) = decimalDigits;
             return false;
         }
 
         case DSI_NUM_PREC_RADIX_COLUMN_TAG:
         {
             // TODO: Check if this is correct
-            if (m_isTypeFlags[0] || m_isTypeFlags[2] || (SQL_TYPE_TIMESTAMP == m_dataType))
+            if (m_isTypeFlags[EXACT_NUMERIC_TF] || 
+                m_isTypeFlags[APPROX_NUMERIC_TF] || 
+                (SQL_TYPE_TIMESTAMP == m_dataType))
             {
                 *reinterpret_cast<simba_int16*>(in_data->GetBuffer()) = 10;
             }
@@ -248,13 +274,26 @@ bool OCIProcedureColumnsMetadataSource::GetMetadata(
 
         case DSI_CHAR_OCTET_LENGTH_COLUMN_TAG:
         {
-            if (m_isTypeFlags[1])
+            if (m_isTypeFlags[CHARACTER_OR_BINARY_TF])
             {
-                assert(-1 != m_dataLength.second);
-                if (m_isTypeFlags[4])
+                if (m_isTypeFlags[LOB_TF])
                 {
-                    *reinterpret_cast<simba_int32*>(in_data->GetBuffer()) =
-                        m_dataLength.first * m_targetCodeUnitSize;
+                    *reinterpret_cast<simba_int32*>(in_data->GetBuffer()) = SIMBA_INT32_MAX;
+                }
+                else if (m_isTypeFlags[WIDE_CHARACTER_TF])
+                {
+                    simba_int32 wcharOctetLen = m_dataLength.first * m_targetCodeUnitSize;
+                    if (m_dataType == SQL_WCHAR)
+                    {
+                        // NCHAR has max size of 2000.
+                        wcharOctetLen = simba_min(wcharOctetLen, 2000);
+                    }
+                    else if (m_dataType == SQL_WVARCHAR)
+                    {
+                        // NVARCHAR2 has max size of 4000.
+                        wcharOctetLen = simba_min(wcharOctetLen, 4000);
+                    }
+                    *reinterpret_cast<simba_int32*>(in_data->GetBuffer()) = wcharOctetLen;
                 }
                 else
                 {

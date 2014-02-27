@@ -66,7 +66,7 @@ bool OCITablesMetadataSource::GetMetadata(
 
         case DSI_TABLE_TYPE_COLUMN_TAG:
         {
-            assert(-1 != m_tableType.second);
+            assert(!IsNull(m_tableType));
             switch (m_tableType.first)
             {
                 case TABLE:

@@ -15,22 +15,22 @@ namespace Simba
 {
 namespace OracleOCI
 {
-	/// @brief Metadata source for table special columns information about the database.
-	class OCISpecialColumnsMetadataSource : public OCIAbstractColumnMetadataSource
-	{
+    /// @brief Metadata source for table special columns information about the database.
+    class OCISpecialColumnsMetadataSource : public OCIAbstractColumnMetadataSource
+    {
     // Public ======================================================================================
-	public:
+    public:
         /// @brief Constructor.
         /// 
         /// @param in_restrictions      Restrictions that may be applied to the metadata table
         /// @param in_context           The data engine context. (NOT OWN)
-		OCISpecialColumnsMetadataSource(
+        OCISpecialColumnsMetadataSource(
             Simba::DSI::DSIMetadataRestrictions& in_restrictions, 
             OCIContext* in_context);
 
         /// @brief Destructor.
-		virtual ~OCISpecialColumnsMetadataSource();
-		
+        virtual ~OCISpecialColumnsMetadataSource();
+        
         /// @brief Fills in in_data with data for the given column in the current row. 
         /// 
         /// The target column is identified by in_columnTag which can be found in 
@@ -49,15 +49,15 @@ namespace OracleOCI
             simba_signed_native in_maxSize);
 
     // Private =====================================================================================
-	private:
+    private:
         /// @brief Generate the query based on search keywords.
         ///
         /// @param in_restrictions      The restrictions to use to create the query.
-		void GenerateQuery(Simba::DSI::DSIMetadataRestrictions& in_restrictions);
-		
-		/// @brief Retrieve metadata about tables and store them in the member data variables (for
-		/// the provided rows limit)
-		void InitializeData();
+        void GenerateQuery(Simba::DSI::DSIMetadataRestrictions& in_restrictions);
+        
+        /// @brief Retrieve metadata about tables and store them in the member data variables (for
+        /// the provided rows limit)
+        void InitializeData();
 
         // The current owner in the list.
         OCIWVarCharColumn m_schemaName;
@@ -76,7 +76,7 @@ namespace OracleOCI
 
         // The current data scale in the list.
         IntCell m_dataScale;
-	};
+    };
 }
 }
 
