@@ -195,25 +195,6 @@ bool OCIColumnsMetadataSource::GetMetadata(
                 {
                     bufferLen = SIMBA_INT32_MAX;
                 }
-                else if (!IsNull(m_charLength) && (0 != m_charLength.first))
-                {
-                    bufferLen = m_charLength.first;
-                    if (m_isTypeFlags[WIDE_CHARACTER_TF])
-                    {
-                        bufferLen *= m_targetCodeUnitSize;
-
-                        if (m_dataType == SQL_WCHAR)
-                        {
-                            // NCHAR has max size of 2000.
-                            bufferLen = simba_min(bufferLen, 2000);
-                        }
-                        else if (m_dataType == SQL_WVARCHAR)
-                        {
-                            // NVARCHAR2 has max size of 4000.
-                            bufferLen = simba_min(bufferLen, 4000);
-                        }
-                    }
-                }
                 else
                 {
                     bufferLen = m_dataLength.first;
@@ -350,29 +331,9 @@ bool OCIColumnsMetadataSource::GetMetadata(
                 {
                     charOctetLen = SIMBA_INT32_MAX;
                 }
-                else if (IsNull(m_charLength))
-                {
-                    // RAW type.
-                    charOctetLen = m_dataLength.first;
-                }
-                else if (m_isTypeFlags[WIDE_CHARACTER_TF])
-                {
-                    charOctetLen = m_charLength.first * m_targetCodeUnitSize;
-
-                    if (m_dataType == SQL_WCHAR)
-                    {
-                        // NCHAR has max size of 2000.
-                        charOctetLen = simba_min(charOctetLen, 2000);
-                    }
-                    else if (m_dataType == SQL_WVARCHAR)
-                    {
-                        // NVARCHAR2 has max size of 4000.
-                        charOctetLen = simba_min(charOctetLen, 4000);
-                    }
-                }
                 else
                 {
-                    charOctetLen = m_charLength.first;
+                    charOctetLen = m_dataLength.first;
                 }
             }
             else

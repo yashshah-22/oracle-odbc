@@ -282,18 +282,14 @@ bool OCIProcedureColumnsMetadataSource::GetMetadata(
                 }
                 else if (m_isTypeFlags[WIDE_CHARACTER_TF])
                 {
-                    simba_int32 wcharOctetLen = m_dataLength.first * m_targetCodeUnitSize;
-                    if (m_dataType == SQL_WCHAR)
+                    if (m_isTypeFlags[LOB_TF])
                     {
-                        // NCHAR has max size of 2000.
-                        wcharOctetLen = simba_min(wcharOctetLen, 2000);
+                        *reinterpret_cast<simba_int32*>(in_data->GetBuffer()) = SIMBA_INT32_MAX;
                     }
-                    else if (m_dataType == SQL_WVARCHAR)
+                    else
                     {
-                        // NVARCHAR2 has max size of 4000.
-                        wcharOctetLen = simba_min(wcharOctetLen, 4000);
+                        *reinterpret_cast<simba_int32*>(in_data->GetBuffer()) = m_dataLength.first;
                     }
-                    *reinterpret_cast<simba_int32*>(in_data->GetBuffer()) = wcharOctetLen;
                 }
                 else
                 {
