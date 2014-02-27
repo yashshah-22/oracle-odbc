@@ -23,6 +23,20 @@ namespace Simba
 {
 namespace OracleOCI
 {
+    // @brief Enum for indexing into an array of type flags.
+    enum TYPE_FLAG
+    {
+        EXACT_NUMERIC_TF = 0,
+        CHARACTER_OR_BINARY_TF = 1,
+        APPROX_NUMERIC_TF = 2,
+        INTERVAL_TF = 3,
+        WIDE_CHARACTER_TF = 4,
+        LOB_TF = 5
+    };
+
+    // The number of type flags.
+    static const simba_uint32 NUM_TYPE_FLAGS = 6;
+
     /// @brief Base metadata source class for OCI metadata source implementations for 'column'
     /// metadata sources.
     /// 
@@ -84,7 +98,13 @@ namespace OracleOCI
         //         m_isTypeFlags[2]: Is approximate numeric?
         //         m_isTypeFlags[3]: Is interval type?
         //         m_isTypeFlags[4]: Is wide character type?
-        bool m_isTypeFlags[5];
+        //         m_isTypeFlags[5]: Is LOB type?
+        bool m_isTypeFlags[NUM_TYPE_FLAGS];
+
+    // Private =====================================================================================
+    private:
+        // @brief Initializes the type flags array.
+        void InitializeTypeFlags();
     };
 }
 }

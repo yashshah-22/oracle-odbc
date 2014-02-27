@@ -102,7 +102,12 @@ void OCIPrimaryKeysMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_res
             {
                 case DSI_PRIMARY_KEY_SCHEMA_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L" AND A.OWNER='";
+                    if (0 != whereClause.GetLength())
+                    {
+                        whereClause += L" AND";
+                    }
+
+                    whereClause += L" A.OWNER='";
                     whereClause += iter->second;
                     whereClause += L"'";
                     
@@ -111,7 +116,12 @@ void OCIPrimaryKeysMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_res
                 
                 case DSI_PRIMARY_KEY_TABLE_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L" AND A.TABLE_NAME='";
+                    if (0 != whereClause.GetLength())
+                    {
+                        whereClause += L" AND";
+                    }
+
+                    whereClause += L" A.TABLE_NAME='";
                     whereClause += iter->second;
                     whereClause += L"'";
                     

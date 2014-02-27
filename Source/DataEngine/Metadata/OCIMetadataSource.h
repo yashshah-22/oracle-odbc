@@ -26,8 +26,22 @@ namespace Simba
 {
 namespace OracleOCI
 {
+    // OCI can't fetch null value from the database. So we use -100 as the null value for integer. 
+    //Note: THIS MUST ONLY BE USED FOR THE CATALOG FUNCTIONS.
+    #define OCI_MD_RS_NULL_VALUE -100
+
     // Typedef for an integer with an indicator.
     typedef std::pair<simba_int32, sb2> IntCell;
+
+    // @brief Helper function to check whether the specified IntCell has NULL value.
+    //
+    // @param in_intCell                    The IntCell.
+    //
+    // @return True if it has NULL value, false other wise.
+    static inline bool IsNull(const IntCell& in_intCell)
+    {
+        return (OCI_IND_NULL == in_intCell.second) || (OCI_MD_RS_NULL_VALUE == in_intCell.first);
+    }
 
     /// @brief Inline helper function to convert an integer to a SqlData object.
     ///
@@ -37,7 +51,7 @@ namespace OracleOCI
     void ConvertIntTo(IntCell& in_source, SqlData* io_target)
     {
         assert(io_target);
-        if (-1 == in_source.second)
+        if (IsNull(in_source))
         {
             io_target->SetNull(true);
         }
@@ -98,7 +112,7 @@ namespace OracleOCI
         {
             assert(io_target);
 
-            if (-1 == in_source.m_cellIndicator)
+            if (OCI_IND_NULL == in_source.m_cellIndicator)
             {
                 io_target->SetNull(true);
                 return false;
@@ -212,7 +226,7 @@ namespace OracleOCI
             simba_signed_native in_offset,
             simba_signed_native in_maxSize)
         {
-            if (-1 == in_source.m_cellIndicator)
+            if (OCI_IND_NULL == in_source.m_cellIndicator)
             {
                 in_dest->SetNull(true);
                 return false;

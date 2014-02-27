@@ -160,7 +160,7 @@ bool OCISimpleResultSet::RetrieveData(
     assert((in_column >= 0) && (in_column < m_columns->GetColumnCount()));
 
     OCIInternalBuffer* ociBuffer = m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column];
-    if (-1 == ociBuffer->GetRowIndicatorArrayAt(m_currentRowContext.m_currentRowInBuffer))
+    if (OCI_IND_NULL == ociBuffer->GetRowIndicatorArrayAt(m_currentRowContext.m_currentRowInBuffer))
     {
         in_data->SetNull(true);
         return false;
