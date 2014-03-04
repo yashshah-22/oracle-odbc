@@ -121,7 +121,7 @@ bool OCIColumnsMetadataSource::GetMetadata(
                 }
                 else
                 {
-                    columnSize = TIMESTAMP_WITH_FRAC_PREC_DISPLAY_SIZE;
+                    columnSize = TIMESTAMP_WITH_FRAC_PREC_DISPLAY_SIZE + m_dataScale.first;
                 }
             }
             else if (SQL_INTERVAL_YEAR_TO_MONTH == m_dataType)

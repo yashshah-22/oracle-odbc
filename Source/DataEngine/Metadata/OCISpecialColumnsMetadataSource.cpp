@@ -89,9 +89,14 @@ bool OCISpecialColumnsMetadataSource::GetMetadata(
             }
             else if (SQL_TYPE_TIMESTAMP == m_dataType)
             {
-                columnSize = (IsNull(m_dataScale) || (0 == m_dataScale.first)) ? 
-                    TIMESTAMP_NO_FRAC_PREC_DISPLAY_SIZE : 
-                    TIMESTAMP_WITH_FRAC_PREC_DISPLAY_SIZE;
+                if (IsNull(m_dataScale) || (0 == m_dataScale.first))
+                {
+                    columnSize = TIMESTAMP_NO_FRAC_PREC_DISPLAY_SIZE;
+                }
+                else
+                {
+                    columnSize = TIMESTAMP_WITH_FRAC_PREC_DISPLAY_SIZE + m_dataScale.first;
+                }
             }
             else if (IsNull(m_dataPrecision))
             {
