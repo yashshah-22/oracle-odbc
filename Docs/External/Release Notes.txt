@@ -1,0 +1,12 @@
+Release Notes
+
+1.0.2.0003
+    ORCL-29 - Fixed issue where driver returns bad information for result set columns metadata.
+    ORCL-28 - Fixed issue where driver returns bad information for SQLColumns API call.
+
+1.0.1.0002
+    ORCL-25 - Fixed issue where EXPLAIN PLAN query fails.
+    ORCL-26 - Fixed issue where SQLTables API call fails when Table Type restrictions are set.
+    ORCL-27 - Fixed issue where SQLColumns API return list of columns in the alphabetical order.
+    ORCL-30 - Fixed issue where table with LONG column cannot be read.
+    ORCL-31 - Improved performance for parameter array INSERT/UPDATE/DELETE.
