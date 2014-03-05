@@ -13,6 +13,12 @@
 
 using namespace Simba::OracleOCI;
 
+namespace
+{
+    // Used to cap the buffer size at max size of any non LOB/LONG type column in Oracle.
+    const simba_uint32 MAX_BUFF_SIZE = 4000;
+}
+
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIVarLengthBuffer::OCIVarLengthBuffer(
@@ -82,6 +88,7 @@ OCIVarLengthBuffer::OCIVarLengthBuffer(
         }
     }
 
+    m_length = simba_min(MAX_BUFF_SIZE, m_length);
     m_dataBuffer = new simba_byte[m_length  * in_rowSize];
     m_bufferAtRow = m_dataBuffer;
 }

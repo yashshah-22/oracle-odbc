@@ -697,7 +697,9 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
             {
                 SqlTypeMetadata* metadata = 
                     SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                        SQL_WLONGVARCHAR);
+                        SQL_WLONGVARCHAR,
+                        true,
+                        TDW_BUFFER_OWNED);
 
                 metadata->SetUserDataType(SQLT_CLOB);
                 metadata->SetTypeName(OCI_TN_NCLOB);
@@ -710,7 +712,8 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
             SqlTypeMetadata* metadata = 
                 SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                     OCI_T_CLOB,
-                    true);
+                    true,
+                    TDW_BUFFER_OWNED);
 
             metadata->SetEncoding(OCI_CHAR_ENCODING);
             
@@ -724,7 +727,9 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
             {
                 SqlTypeMetadata* metadata =
                     SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                    SQL_WLONGVARCHAR);
+                    SQL_WLONGVARCHAR,
+                    true,
+                    TDW_BUFFER_ATTACHED);
 
                 metadata->SetUserDataType(SQLT_LNG);
                 metadata->SetTypeName(OCI_TN_LONG);
@@ -737,7 +742,9 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
                 // ToDo: review type here
                 SqlTypeMetadata* metadata =
                     SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                    OCI_T_LNG);
+                    OCI_T_LNG,
+                    true,
+                    TDW_BUFFER_ATTACHED);
 
                 metadata->SetEncoding(OCI_CHAR_ENCODING);
 
@@ -823,9 +830,8 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
         case OCI_T_IBFLOAT:      /* binary float canonical */
         case OCI_T_BFLOAT:       /* native binary float */
         {
-            // set to SQL_DOUBLE in order to align with the metadata from Oracle Instant Client
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                SQL_DOUBLE);
+                SQL_REAL);
         }
 
         case OCI_T_IBDOUBLE:     /* binary double canonical */
@@ -854,6 +860,13 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
 
         case OCI_T_BFILEE:       /* binary file lob */
         case OCI_T_BLOB:         /* Binary lob */
+        {
+            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                SQL_LONGVARBINARY,
+                true,
+                TDW_BUFFER_OWNED);
+        }
+
         case OCI_T_LBI:          /* long binary */
         case OCI_T_LVB:          /* longer long binary */
         {
@@ -1082,26 +1095,37 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
                     m_context->m_errorHandle);
                 CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
-                // Do special case checks for reals/doubles.
-                if (-127 == scale)
+
+                if(-127 == scale)
                 {
-                    if (63 == precision)
+                    if (0 == precision)
                     {
-                        // SQL_REAL
-                        typeMeta.Attach(GetTypeMetadata(OCI_T_BFLOAT, charsetID));
-                        break;
+                        // scale = -127 and precision = 0 from Oracle indicate that it is a NUMBER 
+                        // column defined with out p and s. In that case we map it to a DECIMAL 
+                        // column with p = 38 and scale = 0.
+                        precision = 38;
+                        scale = 0;
                     }
                     else
                     {
-                        // Any non-zero precision is a floating point number. Also, NUMBER without 
-                        // (p, s) specified will return (38, -127), which actually means a floating 
-                        // point number with 38 precision.
-                        typeMeta.Attach(GetTypeMetadata(OCI_T_BDOUBLE, charsetID));
+                        // scale = -127 and precision != 0 indicate that the column is a FLOAT type.
+                        // In that case we map it to SQL_DOUBLE.
+                        typeMeta.Attach(NULL);
+                        typeMeta.Attach(
+                            SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                                SQL_DOUBLE));
                         break;
                     }
                 }
+                else if(scale > precision)
+                {
+                    typeMeta->SetScale(precision);
+                }
+                else
+                {
+                    typeMeta->SetScale(scale);
+                }
 
-                typeMeta->SetScale(scale);
 
                 if (0 == precision)
                 {
@@ -1188,11 +1212,15 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
 
             case OCI_T_LNG:
             case OCI_T_LVC:
+            case OCI_T_LVB:
+            case OCI_T_BLOB:
+            case OCI_T_CLOB:
+            case OCI_T_BFILEE:
+            case OCI_T_CFILEE:
             {
-                colMeta->m_charOrBinarySize = 4000;
+                colMeta->m_charOrBinarySize = SIMBA_INT32_MAX;
                 break;
             }
-
 
             default:
             {
