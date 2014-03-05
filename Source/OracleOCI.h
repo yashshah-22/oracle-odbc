@@ -59,6 +59,9 @@ namespace OracleOCI
     // The error code when an OCI function call is interrupted with OCIBreak().
     #define OCI_OPERATION_CANCELLED_ERROR 01013
 
+    // The error code when column data is truncated.
+    #define OCI_COLUMN_DATA_TRUNCATION 1406
+
     // The warning code when a NULL column was used in an aggregate function. This warning gets
     // ignored in the InstantClient so we ignore it here.
     #define OCI_NULL_IN_AGGREGATE 24347
@@ -315,6 +318,14 @@ inline void CheckStmtExecute(
                     true,
                     errorCode,
                     simba_wstring(reinterpret_cast<simba_char*>(errorMsgBuffer)));
+            }
+            else if (OCI_COLUMN_DATA_TRUNCATION == errorCode)
+            {
+                in_warningListener->PostPreformattedWarning(
+                        DIAG_GENERAL_WARNING,
+                        errorCode,
+                        simba_wstring(reinterpret_cast<simba_char*>(errorMsgBuffer)));
+                break;
             }
 
             throw ErrorException(
