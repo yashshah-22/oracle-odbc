@@ -28,7 +28,7 @@ OCIDriver::OCIDriver() : DSIDriver()
         AttributeData::MakeNewUInt16AttributeData(1));
     SetProperty(
 	    DSI_DRIVER_DRIVER_NAME, 
-        AttributeData::MakeNewWStringAttributeData(new simba_wstring("Simba Oracle Driver")));
+        AttributeData::MakeNewWStringAttributeData(new simba_wstring("Simba Oracle ODBC Driver")));
     SetProperty(
         DSI_DRIVER_STANDARD_CLI_CONFORMANCE,
         AttributeData::MakeNewUInt32AttributeData(
@@ -40,7 +40,7 @@ OCIDriver::OCIDriver() : DSIDriver()
 
     SetProperty(
         DSI_DRIVER_VER,
-        AttributeData::MakeNewWStringAttributeData(new simba_wstring("1.0.1.0002", 10)));
+        AttributeData::MakeNewWStringAttributeData(new simba_wstring("1.0.2.0003", 10)));
 
     SetProperty(
         DSI_DRIVER_STRING_DATA_ENCODING,
