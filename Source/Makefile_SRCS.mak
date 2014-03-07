@@ -9,6 +9,7 @@
 ## Common Sources used to build this project.
 ##--------------------------------------------------------------------------------------------------
 COMMON_SRCS = \
+OracleODBCUtils.cpp \
 Core/OCIConnection.cpp \
 Core/OCIDataTypes.cpp \
 Core/OCIDriver.cpp \

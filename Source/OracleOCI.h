@@ -16,6 +16,8 @@
 #include "IWarningListener.h"
 #include "OperationCanceledException.h"
 
+#include <map>
+
 #if defined(WIN32) || defined(_WIN64)
     // MAINTENANCE NOTE: On Windows, this header must be included before oci.h or there will be
     // build errors due to conflicting definitions of boolean between WTypes.h and RPCNdr.h

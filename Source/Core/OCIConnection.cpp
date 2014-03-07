@@ -12,6 +12,7 @@
 #include "DSIDriver.h"
 #include "DSILog.h"
 #include "DSIPropertyUtilities.h"
+#include "DSProductHelper.h"
 #include "DSIPropertyValues.h"
 #include "IAutoCommitChangedListener.h"
 #include "NumberConverter.h"
@@ -28,6 +29,7 @@
 
 using namespace Simba::OracleOCI;
 using namespace Simba::DSI;
+using namespace Simba::DriverSupport;
 
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -73,6 +75,8 @@ void OCIConnection::Commit()
 void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSettings)
 {
     m_log->LogFunctionEntrance("Simba::OracleOCI", "OCIConnection", "Connect");
+
+    DSProductHelper::CheckLicense();
 
     // Store the connection settings in case they are needed later.
     m_connectionSettingsMap = in_connectionSettings;

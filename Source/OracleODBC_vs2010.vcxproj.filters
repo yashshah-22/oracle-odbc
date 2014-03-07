@@ -196,6 +196,7 @@
     <ClCompile Include="Config\ConfigDSN.cpp">
       <Filter>Config</Filter>
     </ClCompile>
+    <ClCompile Include="OracleODBCUtils.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Core\OCIConnection.h">
@@ -374,6 +375,8 @@
     <ClInclude Include="DataEngine\OCIParameterSets.h">
       <Filter>DataEngine</Filter>
     </ClInclude>
+    <ClInclude Include="OracleODBCProductVersion.h" />
+    <ClInclude Include="OracleODBCUtils.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="exports.def" />

@@ -16,6 +16,7 @@ USE_STATIC_ICU_LIBS = 1
 ##--------------------------------------------------------------------------------------------------
 
 LIBS = \
+$(DRIVERSUPPORT_DIR)/Source \
 $(SIMBAENGINE_DIR)/Source/DSI/C++ \
 $(SIMBAENGINE_DIR)/Source/Support \
 $(SIMBAENGINE_DIR)/Source/ODBC

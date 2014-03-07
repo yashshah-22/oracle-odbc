@@ -9,6 +9,7 @@
 #include "DSIDriverFactory.h"
 
 #include "OCIDriver.h"
+#include "OracleODBCUtils.h"
 #include "SimbaSettingReader.h"
 
 #ifdef SERVERTARGET
@@ -16,9 +17,9 @@
 #endif
 
 using namespace Simba::OracleOCI;
-using namespace Simba::DSI;
 
-simba_handle s_oracleOCIModuleId = 0;
+using namespace Simba::DriverSupport;
+using namespace Simba::DSI;
 
 //==================================================================================================
 /// @brief DLL entry point.
@@ -34,7 +35,8 @@ BOOL APIENTRY DllMain(HINSTANCE in_module, DWORD in_reasonForCall, LPVOID in_res
 {
     if (DLL_PROCESS_ATTACH == in_reasonForCall)
     {
-        s_oracleOCIModuleId = reinterpret_cast<simba_handle> (in_module);
+        DSProductHelper::SetModuleId(reinterpret_cast<simba_handle> (in_module));
+        OracleODBCUtils::SetProductInfo();
     }
 
     return TRUE;
@@ -51,10 +53,8 @@ BOOL APIENTRY DllMain(HINSTANCE in_module, DWORD in_reasonForCall, LPVOID in_res
 //==================================================================================================
 IDriver* Simba::DSI::DSIDriverFactory(simba_handle& out_instanceID)
 {
-    out_instanceID = s_oracleOCIModuleId;
-
-    // Set the branding for this driver.
-    SimbaSettingReader::SetConfigurationBranding("Simba\\Simba Oracle ODBC Driver");
+    out_instanceID = DSProductHelper::GetModuleId();
+    SimbaSettingReader::SetConfigurationBranding(OracleODBCUtils::OracleODBCGetConfigBranding());
 #ifdef SERVERTARGET
     Simba::Server::SetServiceName(_T("SimbaOracleService"), _T("SimbaOracleService"));
 #endif

@@ -58,15 +58,20 @@ namespace OracleOCI
         /// @return Description configured.
         const simba_wstring& GetDescription();
 
-		/// @brief Get the password.
-		/// 
-		/// @return Password configured.
-		const simba_wstring& GetPWD();
+        /// @brief Get the driver.
+        ///
+        /// @return Driver configured.
+        const simba_wstring& GetDriver();
 
-		/// @brief Get the user name.
-		/// 
-		/// @return User name configured.
-		const simba_wstring& GetUID();
+        /// @brief Get the password.
+        /// 
+        /// @return Password configured.
+        const simba_wstring& GetPWD();
+
+        /// @brief Get the user name.
+        /// 
+        /// @return User name configured.
+        const simba_wstring& GetUID();
 
         /// @brief Get the Host configured.
         /// 
@@ -95,15 +100,15 @@ namespace OracleOCI
         /// @param in_description               Description to configure.
         void SetDescription(const simba_wstring& in_description);
 
-		/// @brief Set the PWD.
-		/// 
-		/// @param in_pwd						Password to configure.
-		void SetPWD(const simba_wstring& in_pwd);
+        /// @brief Set the PWD.
+        /// 
+        /// @param in_pwd						Password to configure.
+        void SetPWD(const simba_wstring& in_pwd);
 
-		/// @brief Set the UID.
-		/// 
-		/// @param in_uid						The user id to configure.
-		void SetUID(const simba_wstring& in_uid);
+        /// @brief Set the UID.
+        /// 
+        /// @param in_uid						The user id to configure.
+        void SetUID(const simba_wstring& in_uid);
 
         /// @brief Set the Host.
         /// 

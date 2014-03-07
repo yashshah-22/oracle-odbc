@@ -12,12 +12,70 @@
 #include "ConfigDialogException.h"
 #include "ConfigMessageSource.h"
 #include "AutoArrayPtr.h"
+#include "OracleODBCUtils.h"
 #include "resource.h"
 
 #include <ShlObj.h>
 #include <odbcinst.h>
 
 using namespace Simba::OracleOCI;
+using namespace Simba::DriverSupport;
+
+namespace
+{
+// Static Map Initializers =========================================================================
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// @brief Construct a map that maps } character to }} escape sequence.
+//
+// @return The map.
+////////////////////////////////////////////////////////////////////////////////////////////////////
+std::map<simba_char, simba_string> CreateRBraceToEscapeSequenceMap()
+{
+    std::map<simba_char, simba_string> charMap;
+    charMap['}'] = "}}";
+    return charMap;
+}
+
+// Internal variables ==============================================================================
+// Maps } character to }} escape sequence.
+const std::map<simba_char, simba_string> RBRACE_CHAR_TO_ESCAPE_SEQUENCE_MAP = 
+    CreateRBraceToEscapeSequenceMap();
+// Points to the end of RBRACE_CHAR_TO_ESCAPE_SEQUENCE_MAP.
+const std::map<simba_char, simba_string>::const_iterator RBRACE_CHAR_TO_ESCAPE_SEQUENCE_MAP_END = 
+    RBRACE_CHAR_TO_ESCAPE_SEQUENCE_MAP.end();
+
+// Helpers =========================================================================================
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// @brief Replace } characters in the specified string with the escape sequence }} then enclose the
+// escaped string with {}.
+//
+// @param in_str                            The string to escape then enclose with braces.
+//
+// @return The escaped string enclosed with braces.
+////////////////////////////////////////////////////////////////////////////////////////////////////
+simba_wstring EscapeRBraceThenEncloseWithBraces(const simba_wstring& in_str)
+{
+    simba_string resultStr;
+
+    if (0 != in_str.GetLength())
+    {
+        const simba_string utf8Str = in_str.GetAsUTF8();
+        OracleODBCUtils::EscapeCharactersInString(
+            RBRACE_CHAR_TO_ESCAPE_SEQUENCE_MAP, 
+            RBRACE_CHAR_TO_ESCAPE_SEQUENCE_MAP_END, 
+            &utf8Str[0], 
+            utf8Str.size(), 
+            resultStr);
+    }
+
+    resultStr = "{" + resultStr + "}";
+    return simba_wstring(
+        reinterpret_cast<const simba_byte*>(
+            &resultStr[0]), 
+        resultStr.size(), 
+        ENC_UTF8);
+}
+}
 
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -78,7 +136,7 @@ INT_PTR MainDialog::ActionProc(
                 }
 
                 case IDC_EDIT_DSN:
-				case IDC_EDIT_PORT:
+                case IDC_EDIT_PORT:
                 case IDC_EDIT_IP:
                 case IDC_EDIT_SVC:
                 {
@@ -90,6 +148,12 @@ INT_PTR MainDialog::ActionProc(
                         CheckEnableOK(hwndDlg);
                     }
 
+                    break;
+                }
+
+                case IDC_BUTTON_TEST:
+                {
+                    DoTestAction(hwndDlg, configSettings);
                     break;
                 }
 
@@ -157,7 +221,7 @@ void MainDialog::Initialize(HWND in_dialogHandle, ConfigSettings* in_configSetti
 {
     CenterDialog(in_dialogHandle);
 
-    SetWindowText(in_dialogHandle,L"Simba Oracle ODBC Configuration Dialog");
+    SetWindowText(in_dialogHandle,L"Simba Oracle ODBC Driver DSN Setup");
 
     if (NULL != in_configSettings)
     {
@@ -173,7 +237,7 @@ void MainDialog::Initialize(HWND in_dialogHandle, ConfigSettings* in_configSetti
             IDC_EDIT_PWD, 
             in_configSettings->GetPWD().GetAsPlatformWString().c_str());
 
-		// Set the UID textbox.
+        // Set the UID textbox.
         SetDlgItemText(
             in_dialogHandle, 
             IDC_EDIT_UID, 
@@ -196,6 +260,13 @@ void MainDialog::Initialize(HWND in_dialogHandle, ConfigSettings* in_configSetti
             in_dialogHandle, 
             IDC_EDIT_SVC, 
             in_configSettings->GetService().GetAsPlatformWString().c_str());
+
+        // Set the driver version number.
+        SetDlgItemText(
+            in_dialogHandle, 
+            IDC_DRIVER_VER, 
+            (simba_wstring(L"V.") + 
+                DSProductHelper::GetVersionNumber()).GetAsPlatformWString().c_str());
     }
 
     // Check to make sure that the required fields are filled.
@@ -230,8 +301,8 @@ void MainDialog::DoOkAction(HWND in_dialogHandle, ConfigSettings* in_configSetti
                 throw ConfigDialogException("DSNError");
             }
             
-			// Set the PWD.
-			in_configSettings->SetPWD(GetEditText(IDC_EDIT_PWD, in_dialogHandle));
+            // Set the PWD.
+            in_configSettings->SetPWD(GetEditText(IDC_EDIT_PWD, in_dialogHandle));
 
             // Set the UID.
             in_configSettings->SetUID(GetEditText(IDC_EDIT_UID, in_dialogHandle));
@@ -266,6 +337,88 @@ void MainDialog::DoOkAction(HWND in_dialogHandle, ConfigSettings* in_configSetti
     if (endDialog)
     {
         EndDialog(in_dialogHandle, true);
+    }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void MainDialog::DoTestAction(HWND in_dialogHandle, ConfigSettings* in_configSettings)
+{
+    simba_wstring connStr = simba_wstring(SETTING_DRIVER) + 
+        L"=" + 
+        in_configSettings->GetDriver() + ";";
+    connStr += simba_wstring(SETTING_HOST) + 
+        L"=" + 
+        EscapeRBraceThenEncloseWithBraces(GetEditText(IDC_EDIT_IP, in_dialogHandle)) + L";";
+    connStr += simba_wstring(SETTING_PORT) + 
+        L"=" + 
+        EscapeRBraceThenEncloseWithBraces(GetEditText(IDC_EDIT_PORT, in_dialogHandle)) + L";";
+    connStr += simba_wstring(SETTING_SVC) + 
+        L"=" + 
+        EscapeRBraceThenEncloseWithBraces(GetEditText(IDC_EDIT_SVC, in_dialogHandle)) + L";";
+    connStr += simba_wstring(SETTING_UID) + 
+        L"=" + 
+        EscapeRBraceThenEncloseWithBraces(GetEditText(IDC_EDIT_UID, in_dialogHandle)) + L";";
+    connStr += simba_wstring(SETTING_PWD) + 
+        L"=" + 
+        EscapeRBraceThenEncloseWithBraces(GetEditText(IDC_EDIT_PWD, in_dialogHandle)) + L";";
+
+    SQLHANDLE sqlenvhandle = NULL;
+    SQLHANDLE sqlconnectionhandle = NULL;
+    SQLWCHAR retconstring[1024];
+
+    boolean connected = 
+        (SQL_SUCCEEDED(SQLAllocHandle(SQL_HANDLE_ENV, SQL_NULL_HANDLE, &sqlenvhandle)))
+        && (SQL_SUCCEEDED(SQLSetEnvAttr(
+            sqlenvhandle,
+            SQL_ATTR_ODBC_VERSION, 
+            (SQLPOINTER)SQL_OV_ODBC3, 
+            0)))
+        && (SQL_SUCCEEDED(SQLAllocHandle(SQL_HANDLE_DBC, sqlenvhandle, &sqlconnectionhandle)))
+        && (SQL_SUCCEEDED(SQLDriverConnectW(
+            sqlconnectionhandle, 
+            NULL, 
+            (SQLWCHAR*)connStr.GetAsPlatformWString().c_str(), 
+            SQL_NTS, 
+            retconstring, 
+            1024,
+            NULL,
+            SQL_DRIVER_NOPROMPT)));
+
+    if (connected)
+    {
+        MessageBox(
+            NULL,
+            L"Successfully connected.",
+            L"Connection Test",
+            MB_ICONINFORMATION | MB_OK);
+    }
+    else
+    {
+        simba_wstring errMsg = L"Failed to connect:\r\n";
+
+        SQLWCHAR sqlState[6], Msg[SQL_MAX_MESSAGE_LENGTH];
+        SQLSMALLINT i = 1;
+        SQLSMALLINT msgLen;
+        SQLINTEGER nativeError;
+        while (SQLGetDiagRecW(
+            SQL_HANDLE_DBC, 
+            sqlconnectionhandle, 
+            i, 
+            sqlState, 
+            &nativeError, 
+            Msg, 
+            sizeof(Msg), 
+            &msgLen) != SQL_NO_DATA)
+        {
+            errMsg += simba_wstring(L"SQLSTATE: ") + sqlState + L" Error: " + Msg + L"\r\n";
+            i++;
+        }
+
+        MessageBox(
+            NULL,
+            errMsg.GetAsPlatformWString().c_str(),
+            L"Connection Test",
+            MB_ICONERROR | MB_OK);
     }
 }
 

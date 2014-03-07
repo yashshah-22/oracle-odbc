@@ -171,7 +171,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>.;.\Config;.\Config\ErrorHandling;.\Core;.\CustomDataTypes;.\CustomDataTypes\Converters;.\CustomDataTypes\DataTypes;.\DataEngine;.\DataEngine\Buffers;.\DataEngine\Metadata;$(SIMBAENGINE_DIR)\Include\DSI;$(SIMBAENGINE_DIR)\Include\DSI\Client;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\Threading;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBAENGINE_DIR)\ThirdParty\Expat;..\..\..\..\ThirdParty\OracleOCI\VS2010_32\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>.;.\Config;.\Config\ErrorHandling;.\Core;.\CustomDataTypes;.\CustomDataTypes\Converters;.\CustomDataTypes\DataTypes;.\DataEngine;.\DataEngine\Buffers;.\DataEngine\Metadata;$(SIMBAENGINE_DIR)\Include\DSI;$(SIMBAENGINE_DIR)\Include\DSI\Client;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\Threading;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBAENGINE_DIR)\ThirdParty\Expat;..\..\..\..\ThirdParty\OracleOCI\VS2010_32\include;$(DRIVERSUPPORT_DIR)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;_DEBUG;_LIB;SIMBA;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <MinimalRebuild>false</MinimalRebuild>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
@@ -189,9 +189,9 @@
     </ProjectReference>
     <Link>
       <AdditionalOptions>/DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalDependencies>User32.lib;SimbaDSI_$(Configuration).lib;SimbaODBC_$(Configuration).lib;SimbaSupport_$(Configuration).lib;ociw32.lib;oci.lib</AdditionalDependencies>
+      <AdditionalDependencies>User32.lib;SimbaDSI_$(Configuration).lib;SimbaODBC_$(Configuration).lib;SimbaSupport_$(Configuration).lib;ociw32.lib;oci.lib;SimbaDriverSupport32.lib;libeay32.lib</AdditionalDependencies>
       <OutputFile>$(OutDir)Simba$(ProjectName)32_$(Configuration).dll</OutputFile>
-      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\$(Configuration);..\..\..\..\ThirdParty\OracleOCI\VS2010_32\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\$(Configuration);..\..\..\..\ThirdParty\OracleOCI\VS2010_32\lib;$(DRIVERSUPPORT_DIR)\Lib\$(Platform)\$(Configuration);$(SIMBAENGINE_DIR)\ThirdParty\openssl\VS2010_32\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <RandomizedBaseAddress>false</RandomizedBaseAddress>
@@ -202,14 +202,11 @@
     <PostBuildEvent>
       <Message>copying Libraries</Message>
       <Command>xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_32\lib\simbaicudt38_32.dll" "$(TargetDir)"
-
 xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_32\lib\simbaicuin38_32.dll" "$(TargetDir)"
-
 xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_32\lib\simbaicuuc38_32.dll" "$(TargetDir)"
-
 xcopy /Y /D "..\..\..\..\ThirdParty\OracleOCI\VS2010_32\lib\*.dll" "$(TargetDir)"
 xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorMessages\en-US"
-</Command>
+xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\openssl-1.0.0d\VS2010_32\bin\libeay32.dll" "$(TargetDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug_Server|Win32'">
@@ -259,7 +256,7 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>.;.\Config;.\Config\ErrorHandling;.\Core;.\CustomDataTypes;.\CustomDataTypes\Converters;.\CustomDataTypes\DataTypes;.\DataEngine;.\DataEngine\Buffers;.\DataEngine\Metadata;$(SIMBAENGINE_DIR)\Include\DSI;$(SIMBAENGINE_DIR)\Include\DSI\Client;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\Threading;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBAENGINE_DIR)\ThirdParty\Expat;..\..\..\..\ThirdParty\OracleOCI\VS2010_64\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>.;.\Config;.\Config\ErrorHandling;.\Core;.\CustomDataTypes;.\CustomDataTypes\Converters;.\CustomDataTypes\DataTypes;.\DataEngine;.\DataEngine\Buffers;.\DataEngine\Metadata;$(SIMBAENGINE_DIR)\Include\DSI;$(SIMBAENGINE_DIR)\Include\DSI\Client;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\Threading;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBAENGINE_DIR)\ThirdParty\Expat;..\..\..\..\ThirdParty\OracleOCI\VS2010_64\include;$(DRIVERSUPPORT_DIR)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN64;_WIN64;_AMD64_;_DEBUG;_LIB;SIMBA;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <MinimalRebuild>false</MinimalRebuild>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
@@ -277,9 +274,9 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
     </ProjectReference>
     <Link>
       <AdditionalOptions>/DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalDependencies>User32.lib;SimbaDSI_$(Configuration).lib;SimbaODBC_$(Configuration).lib;SimbaSupport_$(Configuration).lib;ociw32.lib;oci.lib</AdditionalDependencies>
+      <AdditionalDependencies>User32.lib;SimbaDSI_$(Configuration).lib;SimbaODBC_$(Configuration).lib;SimbaSupport_$(Configuration).lib;ociw32.lib;oci.lib;SimbaDriverSupport64.lib;libeay32.lib</AdditionalDependencies>
       <OutputFile>$(OutDir)Simba$(ProjectName)64_$(Configuration).dll</OutputFile>
-      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\$(Configuration);..\..\..\..\ThirdParty\OracleOCI\VS2010_64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\$(Configuration);..\..\..\..\ThirdParty\OracleOCI\VS2010_64\lib;$(DRIVERSUPPORT_DIR)\Lib\$(Platform)\$(Configuration);$(THIRDPARTY_DIR)\openssl\openssl-1.0.0d\VS2010_64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <RandomizedBaseAddress>false</RandomizedBaseAddress>
@@ -289,14 +286,11 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
     <PostBuildEvent>
       <Message>copying Libraries</Message>
       <Command>xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_64\lib\simbaicudt38_64.dll" "$(TargetDir)"
-
 xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_64\lib\simbaicuin38_64.dll" "$(TargetDir)"
-
 xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_64\lib\simbaicuuc38_64.dll" "$(TargetDir)"
-
 xcopy /Y /D "..\..\..\..\ThirdParty\OracleOCI\VS2010_64\lib\*.dll" "$(TargetDir)"
 xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorMessages\en-US"
-</Command>
+xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\openssl-1.0.0d\VS2010_64\bin\libeay32.dll" "$(TargetDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug_Server|x64'">
@@ -346,7 +340,7 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
     <ClCompile>
       <Optimization>Full</Optimization>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
-      <AdditionalIncludeDirectories>.;.\Config;.\Config\ErrorHandling;.\Core;.\CustomDataTypes;.\CustomDataTypes\Converters;.\CustomDataTypes\DataTypes;.\DataEngine;.\DataEngine\Buffers;.\DataEngine\Metadata;$(SIMBAENGINE_DIR)\Include\DSI;$(SIMBAENGINE_DIR)\Include\DSI\Client;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\Threading;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBAENGINE_DIR)\ThirdParty\Expat;..\..\..\..\ThirdParty\OracleOCI\VS2010_32\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>.;.\Config;.\Config\ErrorHandling;.\Core;.\CustomDataTypes;.\CustomDataTypes\Converters;.\CustomDataTypes\DataTypes;.\DataEngine;.\DataEngine\Buffers;.\DataEngine\Metadata;$(SIMBAENGINE_DIR)\Include\DSI;$(SIMBAENGINE_DIR)\Include\DSI\Client;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\Threading;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBAENGINE_DIR)\ThirdParty\Expat;..\..\..\..\ThirdParty\OracleOCI\VS2010_32\include;$(DRIVERSUPPORT_DIR)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;SIMBA;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <MinimalRebuild>false</MinimalRebuild>
@@ -364,9 +358,9 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
     </ProjectReference>
     <Link>
       <AdditionalOptions>/DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalDependencies>SimbaDSI.lib;SimbaODBC.lib;SimbaSupport.lib;oci.lib;ociw32.lib</AdditionalDependencies>
+      <AdditionalDependencies>SimbaDSI.lib;SimbaODBC.lib;SimbaSupport.lib;oci.lib;ociw32.lib;SimbaDriverSupport32.lib;libeay32.lib</AdditionalDependencies>
       <OutputFile>$(OutDir)Simba$(ProjectName)32.dll</OutputFile>
-      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\$(Configuration);..\..\..\..\ThirdParty\OracleOCI\VS2010_32\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\$(Configuration);..\..\..\..\ThirdParty\OracleOCI\VS2010_32\lib;$(DRIVERSUPPORT_DIR)\Lib\$(Platform)\$(Configuration);$(THIRDPARTY_DIR)\openssl\openssl-1.0.0d\VS2010_32\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
       <GenerateMapFile>true</GenerateMapFile>
       <MapExports>true</MapExports>
@@ -380,14 +374,11 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
     <PostBuildEvent>
       <Message>copying Libraries</Message>
       <Command>xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_32\lib\simbaicudt38_32.dll" "$(TargetDir)"
-
 xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_32\lib\simbaicuin38_32.dll" "$(TargetDir)"
-
 xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_32\lib\simbaicuuc38_32.dll" "$(TargetDir)"
-
 xcopy /Y /D "..\..\..\..\ThirdParty\OracleOCI\VS2010_32\lib\*.dll" "$(TargetDir)"
 xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorMessages\en-US"
-</Command>
+xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\openssl-1.0.0d\VS2010_32\bin\libeay32.dll" "$(TargetDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release_Server|Win32'">
@@ -442,7 +433,7 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
     <ClCompile>
       <Optimization>Full</Optimization>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
-      <AdditionalIncludeDirectories>.;.\Config;.\Config\ErrorHandling;.\Core;.\CustomDataTypes;.\CustomDataTypes\Converters;.\CustomDataTypes\DataTypes;.\DataEngine;.\DataEngine\Buffers;.\DataEngine\Metadata;$(SIMBAENGINE_DIR)\Include\DSI;$(SIMBAENGINE_DIR)\Include\DSI\Client;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\Threading;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBAENGINE_DIR)\ThirdParty\Expat;..\..\..\..\ThirdParty\OracleOCI\VS2010_64\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>.;.\Config;.\Config\ErrorHandling;.\Core;.\CustomDataTypes;.\CustomDataTypes\Converters;.\CustomDataTypes\DataTypes;.\DataEngine;.\DataEngine\Buffers;.\DataEngine\Metadata;$(SIMBAENGINE_DIR)\Include\DSI;$(SIMBAENGINE_DIR)\Include\DSI\Client;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\Threading;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBAENGINE_DIR)\ThirdParty\Expat;..\..\..\..\ThirdParty\OracleOCI\VS2010_64\include;$(DRIVERSUPPORT_DIR)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN64;_WIN64;_AMD64_;NDEBUG;_LIB;SIMBA;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <MinimalRebuild>false</MinimalRebuild>
@@ -460,9 +451,9 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
     </ProjectReference>
     <Link>
       <AdditionalOptions>/DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalDependencies>SimbaDSI.lib;SimbaODBC.lib;SimbaSupport.lib;oci.lib;ociw32.lib</AdditionalDependencies>
+      <AdditionalDependencies>SimbaDSI.lib;SimbaODBC.lib;SimbaSupport.lib;oci.lib;ociw32.lib;libeay32.lib;SimbaDriverSupport64.lib</AdditionalDependencies>
       <OutputFile>$(OutDir)Simba$(ProjectName)64.dll</OutputFile>
-      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\$(Configuration);..\..\..\..\ThirdParty\OracleOCI\VS2010_64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\$(Configuration);..\..\..\..\ThirdParty\OracleOCI\VS2010_64\lib;$(DRIVERSUPPORT_DIR)\Lib\$(Platform)\$(Configuration);$(THIRDPARTY_DIR)\openssl\openssl-1.0.0d\VS2010_64\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
       <GenerateMapFile>true</GenerateMapFile>
       <MapExports>true</MapExports>
@@ -475,13 +466,11 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
     <PostBuildEvent>
       <Message>copying Libraries</Message>
       <Command>xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_64\lib\simbaicudt38_64.dll" "$(TargetDir)"
-
 xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_64\lib\simbaicuin38_64.dll" "$(TargetDir)"
-
 xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_64\lib\simbaicuuc38_64.dll" "$(TargetDir)"
-
 xcopy /Y /D "..\..\..\..\ThirdParty\OracleOCI\VS2010_64\lib\*.dll" "$(TargetDir)"
 xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorMessages\en-US"
+xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\openssl-1.0.0d\VS2010_64\bin\libeay32.dll" "$(TargetDir)"
 </Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
@@ -586,6 +575,7 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
     <ClCompile Include="CustomDataTypes\OCISqlTypeMetadataFactory.cpp" />
     <ClCompile Include="CustomDataTypes\OCIUtilityFactory.cpp" />
     <ClCompile Include="Main_Windows.cpp" />
+    <ClCompile Include="OracleODBCUtils.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Config\ConfigMessageSource.h" />
@@ -647,6 +637,8 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
     <ClInclude Include="CustomDataTypes\OCISqlTypeMetadataFactory.h" />
     <ClInclude Include="CustomDataTypes\OCIUtilityFactory.h" />
     <ClInclude Include="OracleOCI.h" />
+    <ClInclude Include="OracleODBCProductVersion.h" />
+    <ClInclude Include="OracleODBCUtils.h" />
     <ClInclude Include="resource.h" />
   </ItemGroup>
   <ItemGroup>

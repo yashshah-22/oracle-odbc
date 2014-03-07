@@ -8,6 +8,7 @@
 
 #include "OCIDriver.h"
 
+#include "DSProductHelper.h"
 #include "OCIDataTypes.h"
 #include "OCIEnvironment.h"
 #include "OCISqlDataFactory.h"
@@ -15,6 +16,7 @@
 
 using namespace Simba::OracleOCI;
 using namespace Simba::DSI;
+using namespace Simba::DriverSupport;
 
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -22,13 +24,15 @@ OCIDriver::OCIDriver() : DSIDriver()
 {
     // Register the OCIMessages.xml error messages file for handling by DSIMessageSource.
     m_msgSrc.RegisterMessages("OCIMessages", ORACLEOCI_ERROR);
+    m_msgSrc.SetVendorName(DSProductHelper::GetVendorName());
 
     SetProperty(
         DSI_DRIVER_ACTIVE_ENVIRONMENTS,
         AttributeData::MakeNewUInt16AttributeData(1));
     SetProperty(
-	    DSI_DRIVER_DRIVER_NAME, 
-        AttributeData::MakeNewWStringAttributeData(new simba_wstring("Simba Oracle ODBC Driver")));
+        DSI_DRIVER_DRIVER_NAME, 
+        AttributeData::MakeNewWStringAttributeData(
+            new simba_wstring(DSProductHelper::GetDriverName())));
     SetProperty(
         DSI_DRIVER_STANDARD_CLI_CONFORMANCE,
         AttributeData::MakeNewUInt32AttributeData(
@@ -40,7 +44,8 @@ OCIDriver::OCIDriver() : DSIDriver()
 
     SetProperty(
         DSI_DRIVER_VER,
-        AttributeData::MakeNewWStringAttributeData(new simba_wstring("1.0.2.0003", 10)));
+        AttributeData::MakeNewWStringAttributeData(
+            new simba_wstring(DSProductHelper::GetVersionNumber())));
 
     SetProperty(
         DSI_DRIVER_STRING_DATA_ENCODING,
