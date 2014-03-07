@@ -7,13 +7,16 @@
 // =================================================================================================
 
 #include "DSIDriverFactory.h"
+#include "DSProductHelper.h"
 #include "OCIDriver.h"
+#include "OracleODBCUtils.h"
 #include "SimbaSettingReader.h"
 
 #include <unistd.h>
 
 using namespace Simba::OracleOCI;
 using namespace Simba::DSI;
+using namespace Simba::DriverSupport;
 
 //==================================================================================================
 /// @brief DSIDriver factory implementation.
@@ -25,8 +28,7 @@ using namespace Simba::DSI;
 IDriver* Simba::DSI::DSIDriverFactory(simba_handle& out_instanceID)
 {
     out_instanceID = getpid();
-    
-    SimbaSettingReader::SetConfigurationBranding(L"simba.oracleodbc.ini");
-
+    OracleODBCSetProductInfo();
+    SimbaSettingReader::SetConfigurationBranding(OracleODBCGetConfigBranding());
     return new OCIDriver();
 }

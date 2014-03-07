@@ -37,6 +37,9 @@ SIMBA_LIB_PATH = $(SIMBAENGINE_DIR)/Lib/$(PLATFORM)
 ## Set the base set of libs.
 SIMBA_LIBS = $(SIMBA_LIB_PATH)/libSimbaDSI_<TARGET>.a,$(SIMBA_LIB_PATH)/libSimbaSupport_<TARGET>.a
 
+# Add the driver support lib
+SIMBA_LIBS := $(SIMBA_LIBS),$(DRIVERSUPPORT_DIR)/Lib/$(PLATFORM)/libDriverSupport_<TARGET>.a
+
 ifeq ($(BUILDSERVER),exe)
 
 SIMBA_LIBS := $(SIMBA_LIBS),$(SIMBA_LIB_PATH)/libSimbaCommunications_<TARGET>.a,$(SIMBA_LIB_PATH)/libSimbaMessages_<TARGET>.a,$(SIMBA_LIB_PATH)/libSimbaServer_<TARGET>.a
@@ -70,8 +73,7 @@ SIMBA_LIBS_RELEASE = $(subst _<TARGET>,,$(SIMBA_LIBS))
 OCILIB_PATH = ../../../../ThirdParty/OracleOCI/$(PLATFORM)/lib
 OCI_LIBS = -locci -lclntsh
 
-
-COMMON_LDFLAGS = -L$(ICULIB_PATH) $(ICU_LIBS) $(EXPORT_DEF) -L$(OCILIB_PATH) $(OCI_LIBS)
+COMMON_LDFLAGS = -L$(ICULIB_PATH) $(ICU_LIBS) -L$(OPENSSLLIB_PATH) $(OPENSSL_LIBS) $(EXPORT_DEF) -L$(OCILIB_PATH) $(OCI_LIBS)
 
 ifeq ($(BUILDSERVER),exe)
 COMMON_LDFLAGS := -L$(OPENSSLLIB_PATH) $(OPENSSL_LIBS) $(COMMON_LDFLAGS)
@@ -115,7 +117,7 @@ OCILIB_PATH = ../../../../ThirdParty/OracleOCI/$(PLATFORM)/lib
 OCI_LIBS = -locci -lclntsh
 
 
-COMMON_LDFLAGS = -L$(ICULIB_PATH) $(ICU_LIBS) $(EXPORT_DEF) -L$(OCILIB_PATH) $(OCI_LIBS)
+COMMON_LDFLAGS = -L$(ICULIB_PATH) $(ICU_LIBS) -L$(OPENSSLLIB_PATH) $(OPENSSL_LIBS) $(EXPORT_DEF) -L$(OCILIB_PATH) $(OCI_LIBS)
 #		 -Wl,--no-whole-archive \
 #        	-Wl,--soname=$(TARGET_SO_DEBUG)
 

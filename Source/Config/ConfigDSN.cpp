@@ -8,6 +8,7 @@
 
 #include "AutoPtr.h"
 #include "ConfigSettings.h"
+#include "DSProductHelper.h"
 #include "MainDialog.h"
 #include "SimbaSettingReader.h"
 
@@ -15,8 +16,7 @@
 
 using namespace Simba::OracleOCI;
 using namespace Simba::DSI;
-
-extern simba_handle s_oracleOCIModuleId;
+using namespace Simba::DriverSupport;
 
 //==================================================================================================
 /// @brief Parse the specified string into a configuration map.
@@ -110,7 +110,10 @@ BOOL ConfigDSNInternal(
                 configSettings.UpdateConfiguration(in_configurationMap);
                 configSettings.ReadConfigurationDriver();
 
-                mainDialog.Show(in_parentWindow, s_oracleOCIModuleId, configSettings, false);
+                mainDialog.Show(
+                    in_parentWindow, 
+                    DSProductHelper::GetModuleId(), 
+                    configSettings, false);
                 mainDialog.Dispose(in_parentWindow);
             }
             catch (...)
@@ -134,7 +137,11 @@ BOOL ConfigDSNInternal(
                 configSettings.UpdateConfiguration(in_configurationMap);
                 configSettings.ReadConfigurationDSN();
 
-                mainDialog.Show(in_parentWindow, s_oracleOCIModuleId, configSettings, true);
+                mainDialog.Show(
+                    in_parentWindow, 
+                    DSProductHelper::GetModuleId(), 
+                    configSettings, 
+                    true);
                 mainDialog.Dispose(in_parentWindow);
             }
             catch (...)

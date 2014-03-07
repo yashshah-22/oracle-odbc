@@ -42,6 +42,12 @@ const simba_wstring& ConfigSettings::GetDescription()
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
+const simba_wstring& ConfigSettings::GetDriver()
+{
+    return m_configuration[SETTING_DRIVER];
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
 const simba_wstring& ConfigSettings::GetPWD()
 {
     return m_configuration[SETTING_PWD];
@@ -229,9 +235,9 @@ void ConfigSettings::WriteConfiguration()
             iniKey   = mapIter->first.GetAsPlatformString();
             iniValue = mapIter->second.GetAsPlatformString();
 
-            if (iniKey == SETTING_DSN)
+            if ((SETTING_DSN == iniKey) || (SETTING_PWD == iniKey))
             {
-                // Don't write out the DSN.
+                // Don't write out the DSN and the PWD.
                 ++mapIter;
                 continue;
             }

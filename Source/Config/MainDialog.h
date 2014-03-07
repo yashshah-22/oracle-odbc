@@ -34,10 +34,10 @@ namespace OracleOCI
         /// @brief This function is passed to the Win32 dialog functions as a callback, and will 
         /// call out to the appropriate Do*Action functions.
         ///
-        /// @param hwndDlg              The window handle of the dialog.
-        /// @param message              Used to control the window action.
-        /// @param wParam               Specifies the type of action the user performed.
-        /// @param lParam               Specifies additional message-specific information.
+        /// @param hwndDlg                  The window handle of the dialog.
+        /// @param message                  Used to control the window action.
+        /// @param wParam                   Specifies the type of action the user performed.
+        /// @param lParam                   Specifies additional message-specific information.
         static INT_PTR ActionProc(
             HWND hwndDlg,
             UINT message,
@@ -51,10 +51,10 @@ namespace OracleOCI
 
         /// @brief Display the dialog box on the screen
         ///
-        /// @param in_dialogHandle      The handle to the dialog that created in_dialog.
-        /// @param in_moduleHandle      The handle of the module.
-        /// @param in_configSettings    The settings modified by the dialog.
-		/// @param edit_DSN				True if the DSN name should be editable
+        /// @param in_dialogHandle          The handle to the dialog that created in_dialog.
+        /// @param in_moduleHandle          The handle of the module.
+        /// @param in_configSettings        The settings modified by the dialog.
+        /// @param edit_DSN				    True if the DSN name should be editable
         ///
         /// @return Returns true if the user OKed the dialog; false, if they cancelled it.
         static bool Show(
@@ -67,40 +67,46 @@ namespace OracleOCI
     private:
         /// @brief Initialize all of the components of the dialog.
         ///
-        /// @param in_dialogHandle      The handle to the dialog that created in_dialog.
-        /// @param in_configSettings    The settings for this dialog.
+        /// @param in_dialogHandle          The handle to the dialog that created in_dialog.
+        /// @param in_configSettings        The settings for this dialog.
         static void Initialize(HWND in_dialogHandle, ConfigSettings* in_configSettings);
 
         /// @brief Action taken when users click on the cancel button.
         ///
-        /// @param in_dialogHandle      The handle to the dialog that created in_dialog.
+        /// @param in_dialogHandle          The handle to the dialog that created in_dialog.
         static void DoCancelAction(HWND in_dialogHandle);
 
         /// @brief Action taken when users click on the ok button.
         ///
-        /// @param in_dialogHandle      The handle to the dialog that created in_dialog.
-        /// @param in_configSettings    The settings for this dialog.
+        /// @param in_dialogHandle          The handle to the dialog that created in_dialog.
+        /// @param in_configSettings        The settings for this dialog.
         static void DoOkAction(HWND in_dialogHandle, ConfigSettings* in_configSettings);
+
+        /// @brief Action taken when users click on the Test button.
+        ///
+        /// @param in_dialogHandle          The handle to the dialog that created in_dialog.
+        /// @param in_configSettings        The settings for this dialog.
+        static void DoTestAction(HWND in_dialogHandle, ConfigSettings* in_configSettings);
 
         /// @brief Action taken when users click on the brows button.
         ///
-        /// @param in_dialogHandle      The handle to the dialog that created in_dialog.
+        /// @param in_dialogHandle          The handle to the dialog that created in_dialog.
         static void DoBrowseAction(HWND in_dialogHandle);
 
         /// @brief Enable or disable the OK button based on the contents of the edit controls.
         ///
-        /// @param in_dialogHandle      The handle to the dialog that created in_dialog.
+        /// @param in_dialogHandle          The handle to the dialog that created in_dialog.
         static void CheckEnableOK(HWND in_dialogHandle);
 
         /// @brief Centers the dialog in the screen.
         ///
-        /// @param in_dialogHandle      The handle to the dialog to be centered.
+        /// @param in_dialogHandle          The handle to the dialog to be centered.
         static void CenterDialog(HWND in_dialogHandle);
 
         /// @brief Fetches the trimmed text from an Edit component.
         ///
-        /// @param in_component         The component identifier to get the text from.
-        /// @param in_dialogHandle      The handle to the dialog.
+        /// @param in_component             The component identifier to get the text from.
+        /// @param in_dialogHandle          The handle to the dialog.
         ///
         /// @return The text from the specified component.
         static simba_wstring GetEditText(simba_int32 in_component, HWND in_dialogHandle);
