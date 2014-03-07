@@ -1,5 +1,8 @@
 Release Notes
 
+1.0.3.0004
+    Added connection test in DSN configuration dialog.
+    Changed DSN Setup dialog to display driver version number.
 1.0.2.0003
     ORCL-29 - Fixed issue where driver returns incorrect metadata for result set columns.
     ORCL-28 - Fixed issue where driver returns incorrect metadata for SQLColumns API call.
