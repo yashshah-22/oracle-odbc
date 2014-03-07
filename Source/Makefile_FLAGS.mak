@@ -18,6 +18,7 @@ COMMON_CFLAGS = $(DMFLAGS) \
 -I./DataEngine/Buffers \
 -I./DataEngine/Metadata \
 -I../../../../ThirdParty/OracleOCI/$(PLATFORM)/include \
+-I$(DRIVERSUPPORT_DIR)/Include \
 -I$(SIMBAENGINE_DIR)/Include/DSI \
 -I$(SIMBAENGINE_DIR)/Include/DSI/Client \
 -I$(SIMBAENGINE_DIR)/Include/Support \
