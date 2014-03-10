@@ -172,10 +172,10 @@
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_RTU|x64'">$(Platform)\$(Configuration)\</IntDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_Server|x64'">$(Configuration)\</IntDir>
     <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\Bin\$(PlatformName)\$(Configuration)\</OutDir>
-    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release_RTU|Win32'">..\Bin\$(PlatformName)\Release\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release_RTU|Win32'">..\Bin\$(PlatformName)\$(Configuration)\</OutDir>
     <OutDir Condition="'$(Configuration)|$(Platform)'=='Release_Server|Win32'">..\Bin\$(PlatformName)\$(Configuration)\</OutDir>
     <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">..\Bin\$(PlatformName)\$(Configuration)\</OutDir>
-    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release_RTU|x64'">..\Bin\$(PlatformName)\Release\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release_RTU|x64'">..\Bin\$(PlatformName)\$(Configuration)\</OutDir>
     <OutDir Condition="'$(Configuration)|$(Platform)'=='Release_Server|x64'">..\Bin\$(PlatformName)\$(Configuration)\</OutDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(Configuration)\</IntDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Release_RTU|Win32'">$(Configuration)\</IntDir>
