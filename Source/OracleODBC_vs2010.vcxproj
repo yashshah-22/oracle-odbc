@@ -1,6 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug_RTU|Win32">
+      <Configuration>Debug_RTU</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug_RTU|x64">
+      <Configuration>Debug_RTU</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
     <ProjectConfiguration Include="Debug_Server|Win32">
       <Configuration>Debug_Server</Configuration>
       <Platform>Win32</Platform>
@@ -15,6 +23,14 @@
     </ProjectConfiguration>
     <ProjectConfiguration Include="Debug|x64">
       <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release_RTU|Win32">
+      <Configuration>Release_RTU</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release_RTU|x64">
+      <Configuration>Release_RTU</Configuration>
       <Platform>x64</Platform>
     </ProjectConfiguration>
     <ProjectConfiguration Include="Release_Server|Win32">
@@ -45,11 +61,19 @@
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release_RTU|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release_Server|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release_RTU|x64'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
@@ -61,11 +85,19 @@
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug_RTU|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug_Server|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug_RTU|x64'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
@@ -80,11 +112,19 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
     <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
   </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release_RTU|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
   <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release_Server|Win32'" Label="PropertySheets">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
     <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
   </ImportGroup>
   <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release_RTU|x64'" Label="PropertySheets">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
     <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
   </ImportGroup>
@@ -96,11 +136,19 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
     <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
   </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug_RTU|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
   <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug_Server|Win32'" Label="PropertySheets">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
     <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
   </ImportGroup>
   <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug_RTU|x64'" Label="PropertySheets">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
     <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
   </ImportGroup>
@@ -112,58 +160,86 @@
   <PropertyGroup>
     <_ProjectFileVersion>10.0.40219.1</_ProjectFileVersion>
     <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\Bin\$(PlatformName)\$(Configuration)\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_RTU|Win32'">..\Bin\$(PlatformName)\Debug\</OutDir>
     <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_Server|Win32'">..\Bin\$(PlatformName)\$(Configuration)\</OutDir>
     <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">..\Bin\$(PlatformName)\$(Configuration)\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_RTU|x64'">..\Bin\$(PlatformName)\Debug\</OutDir>
     <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug_Server|x64'">..\Bin\$(PlatformName)\$(Configuration)\</OutDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(Configuration)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_RTU|Win32'">$(Configuration)\</IntDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_Server|Win32'">$(Configuration)\</IntDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(Configuration)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_RTU|x64'">$(Platform)\$(Configuration)\</IntDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug_Server|x64'">$(Configuration)\</IntDir>
     <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\Bin\$(PlatformName)\$(Configuration)\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release_RTU|Win32'">..\Bin\$(PlatformName)\Release\</OutDir>
     <OutDir Condition="'$(Configuration)|$(Platform)'=='Release_Server|Win32'">..\Bin\$(PlatformName)\$(Configuration)\</OutDir>
     <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">..\Bin\$(PlatformName)\$(Configuration)\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release_RTU|x64'">..\Bin\$(PlatformName)\Release\</OutDir>
     <OutDir Condition="'$(Configuration)|$(Platform)'=='Release_Server|x64'">..\Bin\$(PlatformName)\$(Configuration)\</OutDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(Configuration)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release_RTU|Win32'">$(Configuration)\</IntDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Release_Server|Win32'">$(Configuration)\</IntDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(Configuration)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release_RTU|x64'">$(Configuration)\</IntDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Release_Server|x64'">$(Configuration)\</IntDir>
     <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">AllRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Debug_RTU|Win32'">AllRules.ruleset</CodeAnalysisRuleSet>
     <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Debug_Server|Win32'">AllRules.ruleset</CodeAnalysisRuleSet>
     <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">AllRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Debug_RTU|x64'">AllRules.ruleset</CodeAnalysisRuleSet>
     <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Debug_Server|x64'">AllRules.ruleset</CodeAnalysisRuleSet>
     <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" />
+    <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Debug_RTU|Win32'" />
     <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Debug_Server|Win32'" />
     <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" />
+    <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Debug_RTU|x64'" />
     <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Debug_Server|x64'" />
     <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" />
+    <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Debug_RTU|Win32'" />
     <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Debug_Server|Win32'" />
     <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" />
+    <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Debug_RTU|x64'" />
     <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Debug_Server|x64'" />
     <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">AllRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Release_RTU|Win32'">AllRules.ruleset</CodeAnalysisRuleSet>
     <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Release_Server|Win32'">AllRules.ruleset</CodeAnalysisRuleSet>
     <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Release|x64'">AllRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Release_RTU|x64'">AllRules.ruleset</CodeAnalysisRuleSet>
     <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Release_Server|x64'">AllRules.ruleset</CodeAnalysisRuleSet>
     <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" />
+    <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Release_RTU|Win32'" />
     <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Release_Server|Win32'" />
     <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Release|x64'" />
+    <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Release_RTU|x64'" />
     <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Release_Server|x64'" />
     <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" />
+    <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Release_RTU|Win32'" />
     <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Release_Server|Win32'" />
     <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Release|x64'" />
+    <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Release_RTU|x64'" />
     <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Release_Server|x64'" />
     <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Simba$(ProjectName)$(PlatformArchitecture)_$(Configuration)</TargetName>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug_RTU|x64'">SimbaOracleODBC64_$(Configuration)</TargetName>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug_Server|x64'">Simba$(ProjectName)$(PlatformArchitecture)_$(Configuration)</TargetName>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Simba$(ProjectName)$(PlatformArchitecture)_$(Configuration)</TargetName>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug_RTU|Win32'">SimbaOracleODBC32_$(Configuration)</TargetName>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug_Server|Win32'">Simba$(ProjectName)$(PlatformArchitecture)_$(Configuration)</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <TargetName>Simba$(ProjectName)$(PlatformArchitecture)</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release_RTU|Win32'">
+    <TargetName>SimbaOracleODBC32</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release_Server|Win32'">
     <TargetName>Simba$(ProjectName)$(PlatformArchitecture)Server</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <TargetName>Simba$(ProjectName)$(PlatformArchitecture)</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release_RTU|x64'">
+    <TargetName>SimbaOracleODBC64</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release_Server|x64'">
     <TargetName>Simba$(ProjectName)$(PlatformArchitecture)Server</TargetName>
@@ -192,6 +268,48 @@
       <AdditionalDependencies>User32.lib;SimbaDSI_$(Configuration).lib;SimbaODBC_$(Configuration).lib;SimbaSupport_$(Configuration).lib;ociw32.lib;oci.lib;SimbaDriverSupport32.lib;libeay32.lib</AdditionalDependencies>
       <OutputFile>$(OutDir)Simba$(ProjectName)32_$(Configuration).dll</OutputFile>
       <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\$(Configuration);..\..\..\..\ThirdParty\OracleOCI\VS2010_32\lib;$(DRIVERSUPPORT_DIR)\Lib\$(Platform)\$(Configuration);$(SIMBAENGINE_DIR)\ThirdParty\openssl\VS2010_32\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <PostBuildEvent>
+      <Message>copying Libraries</Message>
+      <Command>xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_32\lib\simbaicudt38_32.dll" "$(TargetDir)"
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_32\lib\simbaicuin38_32.dll" "$(TargetDir)"
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_32\lib\simbaicuuc38_32.dll" "$(TargetDir)"
+xcopy /Y /D "..\..\..\..\ThirdParty\OracleOCI\VS2010_32\lib\*.dll" "$(TargetDir)"
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorMessages\en-US"
+xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\openssl-1.0.0d\VS2010_32\bin\libeay32.dll" "$(TargetDir)"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug_RTU|Win32'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>.;.\Config;.\Config\ErrorHandling;.\Core;.\CustomDataTypes;.\CustomDataTypes\Converters;.\CustomDataTypes\DataTypes;.\DataEngine;.\DataEngine\Buffers;.\DataEngine\Metadata;$(SIMBAENGINE_DIR)\Include\DSI;$(SIMBAENGINE_DIR)\Include\DSI\Client;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\Threading;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBAENGINE_DIR)\ThirdParty\Expat;..\..\..\..\ThirdParty\OracleOCI\VS2010_32\include;$(DRIVERSUPPORT_DIR)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_LIB;SIMBA;DO_LICENSE_CHECK;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <MinimalRebuild>false</MinimalRebuild>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level4</WarningLevel>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <DisableSpecificWarnings>4245</DisableSpecificWarnings>
+    </ClCompile>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <Link>
+      <AdditionalOptions>/DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>User32.lib;SimbaDSI_$(Configuration).lib;SimbaODBC_$(Configuration).lib;SimbaSupport_$(Configuration).lib;ociw32.lib;oci.lib;SimbaDriverSupport32.lib;libeay32.lib;License32_Debug.lib</AdditionalDependencies>
+      <OutputFile>$(OutDir)SimbaOracleODBC32_$(Configuration).dll</OutputFile>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\$(Configuration);..\..\..\..\ThirdParty\OracleOCI\VS2010_32\lib;$(DRIVERSUPPORT_DIR)\Lib\$(Platform)\$(Configuration);$(SIMBAENGINE_DIR)\ThirdParty\openssl\VS2010_32\lib;$(SIMBALICENSE_DIR)\Lib\VS2010_32\Debug;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <RandomizedBaseAddress>false</RandomizedBaseAddress>
@@ -293,6 +411,46 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
 xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\openssl-1.0.0d\VS2010_64\bin\libeay32.dll" "$(TargetDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug_RTU|x64'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>.;.\Config;.\Config\ErrorHandling;.\Core;.\CustomDataTypes;.\CustomDataTypes\Converters;.\CustomDataTypes\DataTypes;.\DataEngine;.\DataEngine\Buffers;.\DataEngine\Metadata;$(SIMBAENGINE_DIR)\Include\DSI;$(SIMBAENGINE_DIR)\Include\DSI\Client;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\Threading;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBAENGINE_DIR)\ThirdParty\Expat;..\..\..\..\ThirdParty\OracleOCI\VS2010_64\include;$(DRIVERSUPPORT_DIR)\Include;$(SIMBALICENSE_DIR)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN64;_WIN64;_AMD64_;_DEBUG;_LIB;SIMBA;DO_LICENSE_CHECK;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <MinimalRebuild>false</MinimalRebuild>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level4</WarningLevel>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <Link>
+      <AdditionalOptions>/DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>User32.lib;SimbaDSI_Debug.lib;SimbaODBC_Debug.lib;SimbaSupport_Debug.lib;ociw32.lib;oci.lib;SimbaDriverSupport64.lib;libeay32.lib;License64_Debug.lib</AdditionalDependencies>
+      <OutputFile>$(OutDir)SimbaOracleODBC64_$(Configuration).dll</OutputFile>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\Debug;..\..\..\..\ThirdParty\OracleOCI\VS2010_64\lib;$(DRIVERSUPPORT_DIR)\Lib\$(Platform)\$(Configuration);$(THIRDPARTY_DIR)\openssl\openssl-1.0.0d\VS2010_64\lib;$(SIMBALICENSE_DIR)\Lib\VS2010_64\Debug;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+    </Link>
+    <PostBuildEvent>
+      <Message>copying Libraries</Message>
+      <Command>xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_64\lib\simbaicudt38_64.dll" "$(TargetDir)"
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_64\lib\simbaicuin38_64.dll" "$(TargetDir)"
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_64\lib\simbaicuuc38_64.dll" "$(TargetDir)"
+xcopy /Y /D "..\..\..\..\ThirdParty\OracleOCI\VS2010_64\lib\*.dll" "$(TargetDir)"
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorMessages\en-US"
+xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\openssl-1.0.0d\VS2010_64\bin\libeay32.dll" "$(TargetDir)"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug_Server|x64'">
     <ClCompile>
       <Optimization>Disabled</Optimization>
@@ -368,8 +526,56 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
       <DataExecutionPrevention>
       </DataExecutionPrevention>
       <TargetMachine>MachineX86</TargetMachine>
-      <Profile>true</Profile>
-      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <Profile>false</Profile>
+      <GenerateDebugInformation>
+      </GenerateDebugInformation>
+    </Link>
+    <PostBuildEvent>
+      <Message>copying Libraries</Message>
+      <Command>xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_32\lib\simbaicudt38_32.dll" "$(TargetDir)"
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_32\lib\simbaicuin38_32.dll" "$(TargetDir)"
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_32\lib\simbaicuuc38_32.dll" "$(TargetDir)"
+xcopy /Y /D "..\..\..\..\ThirdParty\OracleOCI\VS2010_32\lib\*.dll" "$(TargetDir)"
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorMessages\en-US"
+xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\openssl-1.0.0d\VS2010_32\bin\libeay32.dll" "$(TargetDir)"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release_RTU|Win32'">
+    <ClCompile>
+      <Optimization>Full</Optimization>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <AdditionalIncludeDirectories>.;.\Config;.\Config\ErrorHandling;.\Core;.\CustomDataTypes;.\CustomDataTypes\Converters;.\CustomDataTypes\DataTypes;.\DataEngine;.\DataEngine\Buffers;.\DataEngine\Metadata;$(SIMBAENGINE_DIR)\Include\DSI;$(SIMBAENGINE_DIR)\Include\DSI\Client;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\Threading;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBAENGINE_DIR)\ThirdParty\Expat;..\..\..\..\ThirdParty\OracleOCI\VS2010_32\include;$(DRIVERSUPPORT_DIR)\Include;$(SIMBALICENSE_DIR)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;SIMBA;DO_LICENSE_CHECK;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>true</StringPooling>
+      <MinimalRebuild>false</MinimalRebuild>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level4</WarningLevel>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <DisableSpecificWarnings>4245</DisableSpecificWarnings>
+    </ClCompile>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <Link>
+      <AdditionalOptions>/DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>SimbaDSI.lib;SimbaODBC.lib;SimbaSupport.lib;oci.lib;ociw32.lib;SimbaDriverSupport32.lib;libeay32.lib;License32_Release.lib</AdditionalDependencies>
+      <OutputFile>$(OutDir)SimbaOracleODBC32.dll</OutputFile>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\Release;..\..\..\..\ThirdParty\OracleOCI\VS2010_32\lib;$(DRIVERSUPPORT_DIR)\Lib\$(Platform)\$(Configuration);$(THIRDPARTY_DIR)\openssl\openssl-1.0.0d\VS2010_32\lib;$(SIMBALICENSE_DIR)\Lib\VS2010_32\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapExports>true</MapExports>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <TargetMachine>MachineX86</TargetMachine>
+      <Profile>false</Profile>
+      <GenerateDebugInformation>
+      </GenerateDebugInformation>
     </Link>
     <PostBuildEvent>
       <Message>copying Libraries</Message>
@@ -460,8 +666,57 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
       <RandomizedBaseAddress>false</RandomizedBaseAddress>
       <DataExecutionPrevention>
       </DataExecutionPrevention>
-      <Profile>true</Profile>
-      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <Profile>false</Profile>
+      <GenerateDebugInformation>
+      </GenerateDebugInformation>
+    </Link>
+    <PostBuildEvent>
+      <Message>copying Libraries</Message>
+      <Command>xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_64\lib\simbaicudt38_64.dll" "$(TargetDir)"
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_64\lib\simbaicuin38_64.dll" "$(TargetDir)"
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ThirdParty\icu\VS2010_64\lib\simbaicuuc38_64.dll" "$(TargetDir)"
+xcopy /Y /D "..\..\..\..\ThirdParty\OracleOCI\VS2010_64\lib\*.dll" "$(TargetDir)"
+xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorMessages\en-US"
+xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\openssl-1.0.0d\VS2010_64\bin\libeay32.dll" "$(TargetDir)"
+</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release_RTU|x64'">
+    <ClCompile>
+      <Optimization>Full</Optimization>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <AdditionalIncludeDirectories>.;.\Config;.\Config\ErrorHandling;.\Core;.\CustomDataTypes;.\CustomDataTypes\Converters;.\CustomDataTypes\DataTypes;.\DataEngine;.\DataEngine\Buffers;.\DataEngine\Metadata;$(SIMBAENGINE_DIR)\Include\DSI;$(SIMBAENGINE_DIR)\Include\DSI\Client;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\Threading;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBAENGINE_DIR)\ThirdParty\Expat;..\..\..\..\ThirdParty\OracleOCI\VS2010_64\include;$(DRIVERSUPPORT_DIR)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN64;_WIN64;_AMD64_;NDEBUG;_LIB;SIMBA;DO_LICENSE_CHECK;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>true</StringPooling>
+      <MinimalRebuild>false</MinimalRebuild>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <DisableSpecificWarnings>4245</DisableSpecificWarnings>
+    </ClCompile>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <Link>
+      <AdditionalOptions>/DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>SimbaDSI.lib;SimbaODBC.lib;SimbaSupport.lib;oci.lib;ociw32.lib;libeay32.lib;SimbaDriverSupport64.lib;License64_Release.lib</AdditionalDependencies>
+      <OutputFile>$(OutDir)SimbaOracle64.dll</OutputFile>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\Release;..\..\..\..\ThirdParty\OracleOCI\VS2010_64\lib;$(DRIVERSUPPORT_DIR)\Lib\$(Platform)\$(Configuration);$(THIRDPARTY_DIR)\openssl\openssl-1.0.0d\VS2010_64\lib;$(SIMBALICENSE_DIR)\Lib\VS2010_64\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapExports>true</MapExports>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <Profile>
+      </Profile>
+      <GenerateDebugInformation>
+      </GenerateDebugInformation>
     </Link>
     <PostBuildEvent>
       <Message>copying Libraries</Message>

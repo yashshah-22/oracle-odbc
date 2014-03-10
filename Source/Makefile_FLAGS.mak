@@ -56,6 +56,17 @@ endif
 
 endif
 
+# Add the license module dependencies. We only link to the release version of the license module.
+ifeq ($(RTU),1)
+CFLAGS := $(CFLAGS) -I$(SIMBALICENSE_DIR)/Include -DDO_LICENSE_CHECK
+
+ifeq ($(OS),Darwin)
+SIMBA_LIBS := $(SIMBA_LIBS),$(SIMBALICENSE_DIR)/Lib/$(PLATFORM)/Release/libLicense_Release.a
+else
+SIMBA_LIBS := $(SIMBA_LIBS),$(SIMBALICENSE_DIR)/Lib/$(PLATFORM)/Release/libLicense$(BITNESS)_Release.a
+endif
+
+endif
 comma := ,
 empty :=
 space := $(empty) $(empty)
