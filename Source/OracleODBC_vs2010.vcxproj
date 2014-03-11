@@ -705,7 +705,7 @@ xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\openssl-1.0.0d\VS2010_64\bin\libeay32.dll
     <Link>
       <AdditionalOptions>/DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
       <AdditionalDependencies>SimbaDSI.lib;SimbaODBC.lib;SimbaSupport.lib;oci.lib;ociw32.lib;libeay32.lib;SimbaDriverSupport64.lib;License64_Release.lib</AdditionalDependencies>
-      <OutputFile>$(OutDir)SimbaOracle64.dll</OutputFile>
+      <OutputFile>$(OutDir)SimbaOracleODBC64.dll</OutputFile>
       <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\Release;..\..\..\..\ThirdParty\OracleOCI\VS2010_64\lib;$(DRIVERSUPPORT_DIR)\Lib\$(Platform)\$(Configuration);$(THIRDPARTY_DIR)\openssl\openssl-1.0.0d\VS2010_64\lib;$(SIMBALICENSE_DIR)\Lib\VS2010_64\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
       <GenerateMapFile>true</GenerateMapFile>
