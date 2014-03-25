@@ -3,7 +3,7 @@
 ///
 ///  Implementation of the Class OCIVarLengthBuffer
 ///
-///  Copyright (C) 2009-2012 Simba Technologies Incorporated.
+///  Copyright (C) 2009-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCIVarLengthBuffer.h"
@@ -16,7 +16,7 @@ using namespace Simba::OracleOCI;
 namespace
 {
     // Used to cap the buffer size at max size of any non LOB/LONG type column in Oracle.
-    const simba_uint32 MAX_BUFF_SIZE = 4000;
+    const simba_uint32 MAX_BUFF_SIZE = 8000;
 }
 
 // Public ==========================================================================================
