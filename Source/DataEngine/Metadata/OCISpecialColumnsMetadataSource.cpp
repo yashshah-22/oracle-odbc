@@ -224,12 +224,7 @@ void OCISpecialColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_
             {
                 case DSI_SCHEMA_NAME_COLUMN_TAG: 
                 {
-                    if (0 != whereClause.GetLength())
-                    {
-                        whereClause += L" AND";
-                    }
-
-                    whereClause += L" OWNER='";
+                    whereClause += L" AND OWNER='";
                     whereClause += iter->second;
                     whereClause += L"'";
                     
@@ -238,12 +233,7 @@ void OCISpecialColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_
                 
                 case DSI_TABLE_NAME_COLUMN_TAG: 
                 {
-                    if (0 != whereClause.GetLength())
-                    {
-                        whereClause += L" AND";
-                    }
-
-                    whereClause += L" TABLE_NAME='";
+                    whereClause += L" AND TABLE_NAME='";
                     whereClause += iter->second;
                     whereClause += L"'";
                     
