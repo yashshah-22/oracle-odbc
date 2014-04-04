@@ -714,7 +714,8 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
                     OCI_T_CLOB,
                     true,
                     TDW_BUFFER_OWNED);
-
+            
+            metadata->SetUserDataType(SQLT_CLOB);
             metadata->SetEncoding(OCI_CHAR_ENCODING);
             
             return metadata;
@@ -859,12 +860,25 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
         }
 
         case OCI_T_BFILEE:       /* binary file lob */
+        {
+            SqlTypeMetadata* metadata = 
+                SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                    SQL_LONGVARBINARY,
+                    true,
+                    TDW_BUFFER_OWNED);
+            metadata->SetUserDataType(SQLT_BFILEE);
+            return metadata;
+        }
+
         case OCI_T_BLOB:         /* Binary lob */
         {
-            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                SQL_LONGVARBINARY,
-                true,
-                TDW_BUFFER_OWNED);
+            SqlTypeMetadata* metadata = 
+                SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                    SQL_LONGVARBINARY,
+                    true,
+                    TDW_BUFFER_OWNED);
+            metadata->SetUserDataType(SQLT_BLOB);
+            return metadata;
         }
 
         case OCI_T_LBI:          /* long binary */
