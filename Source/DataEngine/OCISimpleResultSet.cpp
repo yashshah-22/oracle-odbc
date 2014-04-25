@@ -51,15 +51,12 @@ OCISimpleResultSet::OCISimpleResultSet(
         // Cache the user data type for the column, for use during data retrieval.
         m_userDataTypes.push_back(metadata->GetUserDataType());
     }
-
-    // Remove this call if we can unbind columns in OCI.
-    CreateBuffersForOCI();
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCISimpleResultSet::~OCISimpleResultSet()
 {
-    // Do nothing.
+    ; // Do nothing.
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -118,6 +115,7 @@ bool OCISimpleResultSet::Move(DSIDirection in_direction, simba_signed_native in_
     // before starting the fetch thread if the fetch thread has not started.
     if (m_fetchThread.IsNull())
     {
+        CreateBuffersForOCI();
         m_rowBuffer = new OCIRowSetBuffer(m_rowData);
         m_emptyBuffer = new OCIRowSetBuffer(m_emptyData);
         m_fetchThread.Attach(new OCIFetchThread(
@@ -331,7 +329,6 @@ bool OCISimpleResultSet::RetrieveData(
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCISimpleResultSet::DoCloseCursor()
 {
-    
     if (!m_fetchThread.IsNull())
     {
         m_fetchThread->Stop();
@@ -372,6 +369,9 @@ void OCISimpleResultSet::DoCloseCursor()
         m_currentRowContext.m_currentBuffer = NULL;
         m_currentRowContext.m_currentRowInBuffer = 0;
     }
+
+    m_rowData.DeleteClear();
+    m_emptyData.DeleteClear();
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
