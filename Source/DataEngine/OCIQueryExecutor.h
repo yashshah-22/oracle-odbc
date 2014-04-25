@@ -331,7 +331,7 @@ namespace OracleOCI
         // The OCIContext. (NOT OWN)
         OCIContext* m_context;
 
-        // The results managed by the executor. (NOT OWN)
+        // The results managed by the executor. (OWN)
         AutoPtr<Simba::DSI::IResults> m_results;
 
         // The parameter set buffers. (OWN)
