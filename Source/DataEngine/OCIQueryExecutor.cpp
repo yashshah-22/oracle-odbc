@@ -999,6 +999,26 @@ void OCIQueryExecutor::SetupParamArray(
             break;
         }
 
+        case SQL_INTEGER:
+        {
+            maxValueSize = sizeof(simba_uint32);
+            break;
+        }
+
+        case SQL_REAL:
+        {
+            maxValueSize = sizeof(simba_double32);
+            break;
+        }
+
+        case SQL_FLOAT:
+        case SQL_DOUBLE:
+        {
+            maxValueSize = sizeof(simba_double64);
+            break;
+        }
+
+        // This should be for variable length data types.
         default:
         {
             maxValueSize = in_paramSrc.GetLength();
