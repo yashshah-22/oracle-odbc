@@ -1,13 +1,15 @@
 Release Notes
 
-1.0.3.0004
+1.0.4
+    ORCL-39 - Fixed the issue where the driver sometimes return bad_alloc error for SQLExecute when the statement handles are not freed. 
+    ORCL-33 - Fixed the issue where the driver is not handling query with unicode data and metadata with unicode correctly. 
+1.0.3
     Added connection test in DSN configuration dialog.
     Changed DSN Setup dialog to display driver version number.
-1.0.2.0003
+1.0.2
     ORCL-29 - Fixed issue where driver returns incorrect metadata for result set columns.
     ORCL-28 - Fixed issue where driver returns incorrect metadata for SQLColumns API call.
-
-1.0.1.0002
+1.0.1
     ORCL-25 - Fixed issue where EXPLAIN PLAN query fails.
     ORCL-26 - Fixed issue where SQLTables API call fails when Table Type restrictions are set.
     ORCL-27 - Fixed issue where SQLColumns API return list of columns in the alphabetical order.
