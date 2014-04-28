@@ -1036,9 +1036,9 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
             m_context->m_errorHandle);
         CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
-        colMeta->m_name = simba_wstring(
-            reinterpret_cast<simba_char*>(columnName), 
-            columnNameLen);
+        simba_wstring colNameUtf8(reinterpret_cast<const simba_byte*>(columnName), columnNameLen, ENC_UTF8);
+
+        colMeta->m_name.Swap(colNameUtf8);
 
         colMeta->m_label = colMeta->m_name;
        
@@ -1054,7 +1054,9 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
             m_context->m_errorHandle);
         CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
-        colMeta->m_schemaName = simba_wstring(reinterpret_cast<simba_char*>(schemaName), schemaNameLen);
+        simba_wstring schemaNameUtf8(reinterpret_cast<const simba_byte*>(schemaName), schemaNameLen, ENC_UTF8);
+
+        colMeta->m_schemaName.Swap(schemaNameUtf8);
 
         // Get the nullability of the column.
         ub1 isNullable = 0;

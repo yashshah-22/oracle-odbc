@@ -56,7 +56,7 @@ namespace OracleOCI
     const simba_int32 ORACLEOCI_ERROR = 101;
 
     // Create a define for UTF8 as Oracle doesn't.
-    #define OCI_UTF8ID 178
+    #define OCI_UTF8ID 871
 
     // The error code when an OCI function call is interrupted with OCIBreak().
     #define OCI_OPERATION_CANCELLED_ERROR 01013
