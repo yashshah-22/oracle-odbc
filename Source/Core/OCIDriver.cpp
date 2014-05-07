@@ -49,13 +49,7 @@ OCIDriver::OCIDriver() : DSIDriver()
 
     SetProperty(
         DSI_DRIVER_STRING_DATA_ENCODING,
-        AttributeData::MakeNewInt16AttributeData(
-#if defined (linux)
-            ENC_UTF8
-#else
-            ENC_CP1252
-#endif
-         ));
+        AttributeData::MakeNewInt16AttributeData(OCI_CHAR_ENCODING));
 
     // Optimize for UTF-16. This driver will primarily be used on Windows and unixODBC.
     SetProperty(
