@@ -43,12 +43,6 @@
 
 #include <algorithm>
 
-#if defined(WIN32) || defined(_WIN64)
-#define OCI_CHAR_ENCODING ENC_CP1252
-#else
-#define OCI_CHAR_ENCODING ENC_UTF8
-#endif
-
 using namespace Simba::OracleOCI;
 using namespace Simba::DSI;
 
@@ -662,7 +656,7 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
                         TDW_BUFFER_ATTACHED);
 
                 metadata->SetTypeName(OCI_TN_NCHAR);
-                metadata->SetEncoding(ENC_UTF16_LE);
+                metadata->SetEncoding(OCI_WCHAR_ENCODING);
                 return metadata;
             }
 
@@ -703,7 +697,7 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
 
                 metadata->SetUserDataType(SQLT_CLOB);
                 metadata->SetTypeName(OCI_TN_NCLOB);
-                metadata->SetEncoding(ENC_UTF16_LE);
+                metadata->SetEncoding(OCI_WCHAR_ENCODING);
 
                 return metadata;
             }
@@ -734,7 +728,7 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
 
                 metadata->SetUserDataType(SQLT_LNG);
                 metadata->SetTypeName(OCI_TN_LONG);
-                metadata->SetEncoding(ENC_UTF16_LE);
+                metadata->SetEncoding(OCI_WCHAR_ENCODING);
 
                 return metadata;
             }
@@ -766,7 +760,7 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
                         TDW_BUFFER_ATTACHED);
 
                 metadata->SetTypeName(OCI_TN_NVARCHAR2);
-                metadata->SetEncoding(ENC_UTF16_LE);
+                metadata->SetEncoding(OCI_WCHAR_ENCODING);
                 return metadata;
             }
 
@@ -1036,9 +1030,12 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
             m_context->m_errorHandle);
         CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
-        simba_wstring colNameUtf8(reinterpret_cast<const simba_byte*>(columnName), columnNameLen, ENC_UTF8);
+        simba_wstring colNameW(
+            reinterpret_cast<const simba_byte*>(columnName), 
+            columnNameLen, 
+            OCI_CHAR_ENCODING);
 
-        colMeta->m_name.Swap(colNameUtf8);
+        colMeta->m_name.Swap(colNameW);
 
         colMeta->m_label = colMeta->m_name;
        
@@ -1054,9 +1051,12 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
             m_context->m_errorHandle);
         CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
-        simba_wstring schemaNameUtf8(reinterpret_cast<const simba_byte*>(schemaName), schemaNameLen, ENC_UTF8);
+        simba_wstring schemaNameW(
+            reinterpret_cast<const simba_byte*>(schemaName), 
+            schemaNameLen, 
+            OCI_CHAR_ENCODING);
 
-        colMeta->m_schemaName.Swap(schemaNameUtf8);
+        colMeta->m_schemaName.Swap(schemaNameW);
 
         // Get the nullability of the column.
         ub1 isNullable = 0;

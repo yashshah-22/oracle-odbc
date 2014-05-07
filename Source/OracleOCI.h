@@ -58,6 +58,12 @@ namespace OracleOCI
     // Create a define for UTF8 as Oracle doesn't.
     #define OCI_UTF8ID 871
 
+    // The encoding of character data going into and coming out of the OCI layer.
+    #define OCI_CHAR_ENCODING ENC_UTF8
+
+    // The encoding of wide character data going into and coming out of the OCI layer.
+    #define OCI_WCHAR_ENCODING ENC_UTF16_LE
+
     // The error code when an OCI function call is interrupted with OCIBreak().
     #define OCI_OPERATION_CANCELLED_ERROR 01013
 

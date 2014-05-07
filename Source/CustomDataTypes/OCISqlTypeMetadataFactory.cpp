@@ -113,7 +113,7 @@ bool OCISqlTypeMetadataFactory::SetCustomTypeDefaults(
         case SQL_WLONGVARCHAR:
         {
             SetupStandardMetadata(io_typeMetadata, in_sqlType, true, TDW_BUFFER_OWNED);
-            io_typeMetadata.SetEncoding(ENC_UTF8);
+            io_typeMetadata.SetEncoding(OCI_CHAR_ENCODING);
 
             return true;
         }

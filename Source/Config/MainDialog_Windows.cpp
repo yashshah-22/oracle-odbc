@@ -73,7 +73,7 @@ simba_wstring EscapeRBraceThenEncloseWithBraces(const simba_wstring& in_str)
         reinterpret_cast<const simba_byte*>(
             &resultStr[0]), 
         resultStr.size(), 
-        ENC_UTF8);
+        OCI_CHAR_ENCODING);
 }
 }
 
