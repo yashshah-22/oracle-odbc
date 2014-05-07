@@ -1,2 +1,2 @@
-Version: 1.0.4.1005
+Version: 1.0.5.1006
 OracleODBC
