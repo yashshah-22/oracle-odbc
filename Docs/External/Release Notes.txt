@@ -1,5 +1,7 @@
 Release Notes
 
+1.0.5
+    Fixed issue where Unicode data in VARCHAR/VARCHAR2 columns are not retrieved correctly.
 1.0.4
     ORCL-39 - Fixed the issue where the driver sometimes return bad_alloc error for SQLExecute when the statement handles are not freed. 
     ORCL-33 - Fixed the issue where the driver is not handling query with unicode data and metadata with unicode correctly. 
