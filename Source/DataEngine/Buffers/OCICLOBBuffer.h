@@ -73,8 +73,11 @@ namespace OracleOCI
         // The context for the object. (NOT OWN)
         OCIContext* m_context;
 
-        // The size of a code unit for a wchar character.
-        simba_uint8 m_wCharCodeUnitSize;
+        // The total number of characters available to retrieve for the current cell.
+        oraub8 m_totalNumCharsAvailable;
+
+        // The number of characters retrieved so far for the current cell.
+        oraub8 m_numCharsFetched;
     };
 }
 }

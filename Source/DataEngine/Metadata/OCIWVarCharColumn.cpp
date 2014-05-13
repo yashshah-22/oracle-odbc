@@ -83,8 +83,7 @@ void OCIWVarCharColumn::Set(ub4 in_colNumber)
     CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
     // Adjust the char length for the size.
-    bufferLength = (bufferLength + 1) * 
-        EncodingInfo::GetNumBytesInCodeUnit(simba_wstring::GetDatabaseWCharEncoding());
+    bufferLength = (bufferLength + 1) * OCI_MAX_NUM_BYTES_PER_CHAR;
 
     // Allocate memory for the cell.
     m_cellBinding = new simba_byte[bufferLength];

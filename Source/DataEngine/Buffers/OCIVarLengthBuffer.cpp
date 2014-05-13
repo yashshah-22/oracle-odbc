@@ -33,7 +33,7 @@ OCIVarLengthBuffer::OCIVarLengthBuffer(
         case SQL_VARCHAR:
         case SQL_LONGVARCHAR:
         {
-            m_length = in_columnSize + 1;
+            m_length = (in_columnSize + 1) * OCI_MAX_NUM_BYTES_PER_CHAR;
             m_ociDataType = SQLT_STR;
             break;
         }
@@ -42,8 +42,7 @@ OCIVarLengthBuffer::OCIVarLengthBuffer(
         case SQL_WVARCHAR:
         case SQL_WLONGVARCHAR:
         {
-            m_length = (in_columnSize + 1) * 
-                EncodingInfo::GetNumBytesInCodeUnit(simba_wstring::GetDatabaseWCharEncoding());
+            m_length = (in_columnSize + 1) * OCI_MAX_NUM_BYTES_PER_CHAR;
             m_ociDataType = SQLT_STR;
             break;
         }
@@ -99,6 +98,7 @@ OCIVarLengthBuffer::~OCIVarLengthBuffer()
     ; // Do nothing.
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIVarLengthBuffer::MoveToNextRow()
 {
     m_bufferAtRow = m_bufferAtRow + m_length;
