@@ -608,15 +608,14 @@ simba_int16 OCIDataEngine::GetVarLengthBufferCellSize(
         case SQL_VARCHAR:
         case SQL_LONGVARCHAR:
         {
-            return in_columnSize + 1;
+            return (in_columnSize + 1) * OCI_MAX_NUM_BYTES_PER_CHAR;
         }
 
         case SQL_WCHAR:
         case SQL_WVARCHAR:
         case SQL_WLONGVARCHAR:
         {
-            return (in_columnSize + 1) * 
-                EncodingInfo::GetNumBytesInCodeUnit(simba_wstring::GetDatabaseWCharEncoding());
+            return (in_columnSize + 1) * OCI_MAX_NUM_BYTES_PER_CHAR;
         }
 
         case SQL_REAL:

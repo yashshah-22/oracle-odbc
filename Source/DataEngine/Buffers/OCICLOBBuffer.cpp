@@ -22,11 +22,15 @@ namespace
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 /// @brief Convert from CLOB to char.
 /// 
-/// @param io_data          The target SqlData object. (NOT OWN)
-/// @param io_offset        The offset into the source data, in characters.
-/// @param in_maxSize       The maximum size of the source data to read, in bytes.
-/// @param in_context       The OCIContext to make calls on. (NOT OWN)
-/// @param in_dataBuffer    The source data buffer. (NOT OWN)
+/// @param io_data                          The target SqlData object. (NOT OWN)
+/// @param io_offset                        The offset into the source data, in bytes.
+/// @param in_maxSize                       The maximum size of the source data to read, in bytes.
+/// @param in_totalNumCharsAvailable        The total number of characters available to retrieve for
+///                                         the current cell.
+/// @param in_totalNumCharsFetched          The number of characters fetched so far for the current
+///                                         cell.
+/// @param in_context                       The OCIContext to make calls on. (NOT OWN)
+/// @param in_dataBuffer                    The source data buffer. (NOT OWN)
 ///
 /// @return True if there is more data; false otherwise.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -35,55 +39,65 @@ inline bool ConvertFromCLOB(
     SqlData* io_data, 
     simba_signed_native in_offset,
     simba_signed_native in_maxSize,
-    simba_uint8 in_codeUnitSize,
+    oraub8& in_totalNumCharsAvailable,
+    oraub8& in_totalNumCharsFetched,
     OCIContext* in_context,
     simba_byte* in_dataBuffer)
 {
-    // Length of the whole data in bytes.
-    oraub8 availableDataLength = 0;
+    sword err = 0;
 
-    sword err = OCILobGetLength2(
-        in_context->m_svcHandle, 
-        in_context->m_errorHandle, 
-        *reinterpret_cast<OCILobLocator**>(in_dataBuffer), 
-        &availableDataLength);
-    CHK_OCI_SUCCESS(in_context->m_errorHandle, err);
+    // Initialize to prepare for fetching the new cell.
+    if (0 == in_offset)
+    {
+        in_totalNumCharsFetched = 0;
 
-    // Available data length is in characters, transform to bytes.
-    availableDataLength *= in_codeUnitSize;
+        err = OCILobGetLength2(
+            in_context->m_svcHandle, 
+            in_context->m_errorHandle, 
+            *reinterpret_cast<OCILobLocator**>(in_dataBuffer), 
+            &in_totalNumCharsAvailable);
+        CHK_OCI_SUCCESS(in_context->m_errorHandle, err);
 
-    // Adjust the available data for the amount of offset, which is in bytes.
-    availableDataLength -= in_offset;
+        if (0 >= in_totalNumCharsAvailable)
+        {
+            // Match the Oracle ODBC driver and if there is 0 bytes of data, report it as NULL.
+            io_data->SetNull(true);
+            return false;
+        }
+    }
+
+    // The maximum number of bytes of data left to retrieve.
+    oraub8 maxBytesLeft = 
+        (in_totalNumCharsAvailable - in_totalNumCharsFetched) * OCI_MAX_NUM_BYTES_PER_CHAR;
 
     // Determine how much to fetch, using the minimum of the available data length and the
     // maximum fetch size.
-    oraub8 fetchLength = ((RETRIEVE_ALL_DATA != in_maxSize) && (availableDataLength > in_maxSize)) ?
+    oraub8 bufferSize = ((RETRIEVE_ALL_DATA != in_maxSize) && (maxBytesLeft > in_maxSize)) ?
         in_maxSize :
-        availableDataLength;
+        maxBytesLeft;
 
-    if (0 >= fetchLength)
-    {
-        // Match the Oracle ODBC driver and if there is 0 bytes of data, report it as NULL.
-        io_data->SetNull(true);
-        return false;
-    }
+    // Set the max length that'll be fetched.
+    io_data->SetLength(static_cast<simba_uint32>(bufferSize));
 
-    // Set the length that'll be fetched.
-    io_data->SetLength(static_cast<simba_uint32>(fetchLength));
+    // Initialize the buffer by memsetting to 0 so that we can determine the fetched data length in
+    // bytes later on using strnlen. The lenth in byte is needed to adjuest the SQLData length.
+    memset(io_data->GetBuffer(), 0, bufferSize);
 
-    // in_offset is in bytes, but is expected to be in characters, so convert it to characters.
-    in_offset /= in_codeUnitSize;
+    oraub8 fetchSizeInNumChar = bufferSize / OCI_MAX_NUM_BYTES_PER_CHAR;
+
+    // Fetch at least one character.
+    fetchSizeInNumChar = (0 == fetchSizeInNumChar) ? 1 : fetchSizeInNumChar;
 
     // Fetch the data from the CLOB.
     err = OCILobRead2(
         in_context->m_svcHandle, 
         in_context->m_errorHandle, 
         *reinterpret_cast<OCILobLocator**>(in_dataBuffer), 
-        &fetchLength, 
-        0, 
-        in_offset + 1, 
+        NULL, 
+        &fetchSizeInNumChar, 
+        in_totalNumCharsFetched + 1, 
         io_data->GetBuffer(), 
-        fetchLength, 
+        bufferSize, 
         OCI_ONE_PIECE, 
         NULL, 
         NULL, 
@@ -91,13 +105,14 @@ inline bool ConvertFromCLOB(
         CharSetFormT);
     CHK_OCI_SUCCESS(in_context->m_errorHandle, err);
 
-    // Check to ensure the amount that was fetched was correct.
-    assert(fetchLength == 
-        (((RETRIEVE_ALL_DATA != in_maxSize) && (availableDataLength > in_maxSize)) ? in_maxSize : availableDataLength));
+    // Adjust the SQLData length with the actual number of bytes of data fetched.
+    io_data->SetLength(
+        strnlen(reinterpret_cast<const simba_char*>(io_data->GetBuffer()), bufferSize));
 
-    // Note that fetchLength will have been altered to be the amount of data read, so check if
-    // there is more data available than was fetched.
-    return (fetchLength < availableDataLength);
+    in_totalNumCharsFetched += fetchSizeInNumChar;
+
+    // Check if there are more data.
+    return in_totalNumCharsFetched < in_totalNumCharsAvailable;
 }
 }
 
@@ -106,7 +121,8 @@ inline bool ConvertFromCLOB(
 OCICLOBBuffer::OCICLOBBuffer(OCIContext* in_context, simba_uint16 in_rowSize) : 
     OCIInternalBuffer(), 
     m_context(in_context),
-    m_wCharCodeUnitSize(EncodingInfo::GetNumBytesInCodeUnit(simba_wstring::GetDatabaseWCharEncoding()))
+    m_totalNumCharsAvailable(0),
+    m_numCharsFetched(0)
 {
     m_numRows = in_rowSize;
     m_dataBuffer = new simba_byte[(sizeof(OCILobLocator**) * in_rowSize)];
@@ -142,7 +158,8 @@ bool OCICLOBBuffer::ConvertToLongVarchar(
         io_data, 
         in_offset, 
         in_maxSize, 
-        1,
+        m_totalNumCharsAvailable,
+        m_numCharsFetched,
         m_context, 
         m_bufferAtRow);
 }
@@ -156,8 +173,9 @@ bool OCICLOBBuffer::ConvertToWLongVarchar(
     return ConvertFromCLOB<OCI_UTF16ID, SQLCS_NCHAR>(
         io_data, 
         in_offset, 
-        in_maxSize, 
-        m_wCharCodeUnitSize,
+        in_maxSize,
+        m_totalNumCharsAvailable,
+        m_numCharsFetched,
         m_context, 
         m_bufferAtRow);
 }

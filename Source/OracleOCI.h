@@ -64,6 +64,9 @@ namespace OracleOCI
     // The encoding of wide character data going into and coming out of the OCI layer.
     #define OCI_WCHAR_ENCODING ENC_UTF16_LE
 
+    // The maximum number of bytes needed to encode a Unicode code point.
+    #define OCI_MAX_NUM_BYTES_PER_CHAR 4
+
     // The error code when an OCI function call is interrupted with OCIBreak().
     #define OCI_OPERATION_CANCELLED_ERROR 01013
 
