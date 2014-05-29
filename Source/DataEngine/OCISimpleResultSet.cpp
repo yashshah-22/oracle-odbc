@@ -81,7 +81,7 @@ IColumns* OCISimpleResultSet::GetSelectColumns()
 bool OCISimpleResultSet::Move(DSIDirection in_direction, simba_signed_native in_offset)
 {
 #ifdef _DEBUG
-     ENTRANCE_LOG(m_log, "Simba::OracleOCI", "OCISimpleResultSet", "MoveToNextRow");
+     ENTRANCE_LOG(m_log, "Simba::OracleOCI", "OCISimpleResultSet", "Move");
 #endif
      assert(DSI_DIR_NEXT == in_direction);
 
