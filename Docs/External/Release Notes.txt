@@ -1,5 +1,7 @@
 Release Notes
 
+1.0.6
+    Fix issue where Unicode CLOB and NCLOB data is not retrieved correctly.
 1.0.5
     Fixed issue where Unicode data in VARCHAR/VARCHAR2 columns are not retrieved correctly.
 1.0.4
