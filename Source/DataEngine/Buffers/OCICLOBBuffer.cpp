@@ -13,7 +13,7 @@
 #include "EncodingInfo.h"
 #include "SqlData.h"
 
-#ifndef defined(PLATFORM_DARWIN) 
+#ifndef PLATFORM_DARWIN
 #include <cstring>
 #endif
 
