@@ -13,6 +13,8 @@
 #include "EncodingInfo.h"
 #include "SqlData.h"
 
+#include <cstring>
+
 using namespace Simba::DSI;
 using namespace Simba::OracleOCI;
 
