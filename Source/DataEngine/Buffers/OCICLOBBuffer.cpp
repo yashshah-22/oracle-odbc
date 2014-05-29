@@ -13,7 +13,9 @@
 #include "EncodingInfo.h"
 #include "SqlData.h"
 
+#ifndef defined(PLATFORM_DARWIN) 
 #include <cstring>
+#endif
 
 using namespace Simba::DSI;
 using namespace Simba::OracleOCI;
@@ -21,6 +23,28 @@ using namespace Simba::OracleOCI;
 namespace
 {
 // Helpers =========================================================================================
+#ifdef PLATFORM_DARWIN
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// @brief Find the length of the specified string up to a max length.
+//
+// @param in_str                            The string.
+// @param in_maxLen                         The max length.
+//
+// @return The max length.
+////////////////////////////////////////////////////////////////////////////////////////////////////
+simba_uint32 strnlen(const simba_char* in_str, simba_uint32 in_maxLen)
+{
+    simba_uint32 len = 0;
+    for (; in_maxLen > len; ++len)
+    {
+        if ('\0' == *in_str)
+        {
+            break;
+        }
+    }
+    return len;
+}
+#endif
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 /// @brief Convert from CLOB to char.
 /// 
@@ -106,10 +130,13 @@ inline bool ConvertFromCLOB(
         CharSetT, 
         CharSetFormT);
     CHK_OCI_SUCCESS(in_context->m_errorHandle, err);
-
+    
     // Adjust the SQLData length with the actual number of bytes of data fetched.
     io_data->SetLength(
-        strnlen(reinterpret_cast<const simba_char*>(io_data->GetBuffer()), bufferSize));
+        strnlen(
+            reinterpret_cast<const simba_char*>(
+                io_data->GetBuffer()), 
+                static_cast<simba_uint32>(bufferSize)));
 
     in_totalNumCharsFetched += fetchSizeInNumChar;
 
