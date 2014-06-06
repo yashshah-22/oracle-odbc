@@ -18,7 +18,3 @@ LogPath=
 
 #   iODBC
 ODBCInstLib=libiodbcinst.dylib
-
-#   SimbaDM
-#ODBCInstLib=libodbcinst.dylib
-#ODBCInstLib=libodbcinst.a(odbcinst.dylib)
