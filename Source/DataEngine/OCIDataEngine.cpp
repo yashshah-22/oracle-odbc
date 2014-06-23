@@ -822,6 +822,16 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
         }
 
         case OCI_T_IBFLOAT:      /* binary float canonical */
+        {
+            SqlTypeMetadata* metadata = 
+                SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                SQL_FLOAT);
+            metadata->SetUserDataType(SQLT_IBFLOAT);
+            metadata->SetTypeName(OCI_TN_BINARYFLOAT);
+            return metadata;
+
+        }
+
         case OCI_T_BFLOAT:       /* native binary float */
         {
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
@@ -832,16 +842,23 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
         case OCI_T_BDOUBLE:      /* native binary double */
         case OCI_T_FLT:          /* floating point number */
         {
-            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                SQL_DOUBLE);
+            SqlTypeMetadata* metadata = 
+                SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                    SQL_DOUBLE);
+            metadata->SetUserDataType(SQLT_IBDOUBLE);
+            metadata->SetTypeName(OCI_TN_BINARYDOUBLE);
+            return metadata;
         }
 
         case OCI_T_BIN:          /* binary data */
-        {
-            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+        { 
+            SqlTypeMetadata* metadata = SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                 SQL_BINARY,
                 true,
                 TDW_BUFFER_ATTACHED);
+            metadata->SetTypeName(OCI_TN_RAW);
+
+            return metadata;
         }
 
         case OCI_T_VBI:          /* binary in VCS format */
@@ -871,6 +888,7 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
                     true,
                     TDW_BUFFER_OWNED);
             metadata->SetUserDataType(SQLT_BLOB);
+            metadata->SetTypeName(OCI_TN_BLOB);
             return metadata;
         }
 
@@ -1129,6 +1147,7 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
                         typeMeta.Attach(
                             SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                                 SQL_DOUBLE));
+                        typeMeta->SetTypeName(OCI_TN_NUMBER);
                         break;
                     }
                 }
@@ -1151,6 +1170,8 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
                 {
                     typeMeta->SetPrecision(static_cast<simba_int16>(precision));
                 }
+
+                typeMeta->SetTypeName(OCI_TN_NUMBER);
                 break;
             }
 
