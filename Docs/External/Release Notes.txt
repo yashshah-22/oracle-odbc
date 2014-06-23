@@ -1,5 +1,7 @@
 Release Notes
 
+1.0.7
+	ORCL-43 - Driver reports incorrect type names for result set columns. 
 1.0.6
     Fix issue where Unicode CLOB and NCLOB data is not retrieved correctly.
 1.0.5
