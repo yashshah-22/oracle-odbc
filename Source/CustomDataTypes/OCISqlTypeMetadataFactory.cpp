@@ -181,6 +181,15 @@ void OCISqlTypeMetadataFactory::SetupCustomMetadata(
         }
 
         case OCI_T_DATE:
+		{
+			SetupStandardMetadata(io_typeMetadata, SQL_TYPE_DATE, false, in_bufferOwnership);
+			io_typeMetadata.SetPrecision(DATE_PRECISION);
+			io_typeMetadata.SetTypeName(OCI_TN_DATE);
+			io_typeMetadata.SetLocalTypeName(OCI_TN_DATE);
+
+			break;
+		}
+
         case OCI_T_TIMESTAMP:
         {
             SetupStandardMetadata(io_typeMetadata, SQL_TYPE_TIMESTAMP, false, in_bufferOwnership);
