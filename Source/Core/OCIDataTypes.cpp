@@ -282,4 +282,12 @@ OCIDataTypes::OCIDataTypes()
     dataType->m_columnSize = 2000;
     dataType->m_searchable = DSI_PRED_NONE;
     dataType->m_userDataType = SQLT_RID;
+
+    // Unknown.
+    dataType = &m_dataTypes[OCI_TN_UNKNOWN];
+    dataType->m_typeName = OCI_TN_UNKNOWN;
+    dataType->m_localizedTypeName = OCI_TN_UNKNOWN;
+    dataType->m_sqlType = SQL_WVARCHAR;
+    dataType->m_columnSize = 0;
+    dataType->m_userDataType = SQLT_VCS;
 }
