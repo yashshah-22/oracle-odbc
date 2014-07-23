@@ -3,7 +3,7 @@
 ///
 ///  Implementation of the class OCIColumnsMetadataSource.
 ///
-///  Copyright (C) 2008-2013 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCIColumnsMetadataSource.h"
@@ -155,11 +155,13 @@ bool OCIColumnsMetadataSource::GetMetadata(
                 // Add fractional second precision.
                 if (IsNull(m_dataScale))
                 {
+                    // The default fractional precision is 6.
                     columnSize += 6;
                 }
-                else
+                else if (0 != m_dataScale.first)
                 {
-                    columnSize += m_dataScale.first;
+                    // Add the fractional separator plus the fractional precision.
+                    columnSize += 1 + m_dataScale.first;
                 }
             }
             else
@@ -205,7 +207,7 @@ bool OCIColumnsMetadataSource::GetMetadata(
                 bufferLen = 16;
             }
             else if ((SQL_INTERVAL_YEAR_TO_MONTH == m_dataType) || 
-                (SQL_INTERVAL_DAY_TO_SECOND == m_dataType))
+                     (SQL_INTERVAL_DAY_TO_SECOND == m_dataType))
             {
                 bufferLen = 34;
             }
@@ -258,8 +260,8 @@ bool OCIColumnsMetadataSource::GetMetadata(
         case DSI_NUM_PREC_RADIX_COLUMN_TAG:
         {
             if (m_isTypeFlags[EXACT_NUMERIC_TF] || 
-                m_isTypeFlags[APPROX_NUMERIC_TF] || 
-                SQL_TYPE_TIMESTAMP == m_dataType)
+                m_isTypeFlags[APPROX_NUMERIC_TF] ||
+                SqlDataTypeUtilitiesSingleton::GetInstance()->IsIntegerType(m_dataType))
             {
                 *reinterpret_cast<simba_int16*>(in_data->GetBuffer()) = 10;
             }

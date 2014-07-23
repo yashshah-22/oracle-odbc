@@ -46,15 +46,15 @@ namespace OracleOCI
 
         // The prefix to use for the type when used as a literal. If not applicable for the current 
         // type, it should be left as is.
-        simba_string m_literalPrefix;
+        simba_wstring m_literalPrefix;
 
         // The suffix to use for the type when used as a literal. If not applicable for the current 
         // type, it should be left as is.
-        simba_string m_literalSuffix;
+        simba_wstring m_literalSuffix;
 
         // The parameters to use when creating a column of this type. If not applicable for the 
         // current type, it should be left as is.
-        simba_string m_createParams;
+        simba_wstring m_createParams;
 
         // The nullable-ness of the current type.
         Simba::DSI::DSINullable m_nullable;
@@ -113,14 +113,14 @@ namespace OracleOCI
     typedef std::map<simba_string, OracleDataType> OracleDataTypes;
     typedef OracleDataTypes::iterator OracleDataTypesItr;
 
-	/// @brief Exposes utilities to deal with data type buffers.
+    /// @brief Exposes utilities to deal with data type buffers.
     /// 
     /// NOTE: The data types are hard-coded as there doesn't appear to be a reliable query that
     /// can return all supported data types from an Oracle database.
-	class OCIDataTypes
-	{
+    class OCIDataTypes
+    {
     // Public ======================================================================================
-	public:
+    public:
         /// @brief Constructor
         OCIDataTypes();
 
@@ -142,7 +142,7 @@ namespace OracleOCI
         // MAINTENANCE NOTE: Oracle only stores the string name of the data type in its
         // ALL_TAB_COLUMNS view.
         OracleDataTypes m_dataTypes;
-	};
+    };
 
     // @brief Typedef for the template class. Users of this class must access the instance via
     // OCIDataTypesSingleton::GetInstance().

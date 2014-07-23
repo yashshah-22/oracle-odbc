@@ -8,8 +8,7 @@
 
 #include "OCIVarLengthBuffer.h"
 
-#include "EncodingInfo.h"
-#include "SqlData.h"
+#include "SqlTypeMetadata.h"
 
 using namespace Simba::OracleOCI;
 
@@ -22,12 +21,12 @@ namespace
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIVarLengthBuffer::OCIVarLengthBuffer(
-    simba_int16 in_sqlType, 
+    SqlTypeMetadata* in_sqlMeta, 
     simba_uint32 in_columnSize, 
     simba_uint16 in_rowSize) : 
-    OCIInternalBuffer()
+        OCIInternalBuffer()
 {
-    switch (in_sqlType)
+    switch (in_sqlMeta->GetSqlType())
     {
         case SQL_CHAR:
         case SQL_VARCHAR:
@@ -58,7 +57,17 @@ OCIVarLengthBuffer::OCIVarLengthBuffer(
         case SQL_LONGVARBINARY:
         {
             m_length = in_columnSize;
-            m_ociDataType = SQLT_LVB;
+
+            if (SQLT_BIN == in_sqlMeta->GetUserDataType())
+            {
+                // RAW data is reported as SQL_VARBINARY but should be fetched as fixed binary.
+                m_ociDataType = SQLT_BIN;
+            }
+            else
+            {
+                m_ociDataType = SQLT_LVB;
+            }
+
             break;
         }
 
@@ -88,6 +97,7 @@ OCIVarLengthBuffer::OCIVarLengthBuffer(
     }
 
     m_length = simba_min(MAX_BUFF_SIZE, m_length);
+    m_moveLength = m_length;
     m_dataBuffer = new simba_byte[m_length  * in_rowSize];
     m_bufferAtRow = m_dataBuffer;
 }
@@ -96,10 +106,4 @@ OCIVarLengthBuffer::OCIVarLengthBuffer(
 OCIVarLengthBuffer::~OCIVarLengthBuffer()
 {
     ; // Do nothing.
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIVarLengthBuffer::MoveToNextRow()
-{
-    m_bufferAtRow = m_bufferAtRow + m_length;
 }

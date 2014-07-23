@@ -3,7 +3,7 @@
 ///
 ///  OracleOCI Driver DSIStatement implementation.
 ///
-///  Copyright (C) 2008-2013 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCIStatement.h"
@@ -23,18 +23,18 @@ OCIStatement::OCIStatement(OCIConnection* in_connection) :
     DSIStatement(in_connection),
     m_ociArrayFetchRows(5333)
 {
-    GetLog()->LogFunctionEntrance("Simba::OracleOCI", "OCIStatement", "OCIStatement");
+    ENTRANCE_LOG(GetLog(), LOG_NAMESPACE, "OCIStatement", "OCIStatement");
 
     SetProperty(DSI_STMT_MAX_LENGTH_MAX_LIMIT, AttributeData::MakeNewUIntNativeAttributeData(1024));
 
     OCIEnvironment* ociEnv = in_connection->GetParentOciEnvironment();
-    sword errcode = OCIHandleAlloc(
+    sword errCode = OCIHandleAlloc(
         ociEnv->GetOciEnvHandle(), 
         reinterpret_cast<void**>(&(m_context.m_stmtHandle)), 
         OCI_HTYPE_STMT, 
         0, 
         0);
-    if (OCI_INVALID_HANDLE == errcode)
+    if (OCI_INVALID_HANDLE == errCode)
     {
         OCITHROWGEN("OCIMemAllocErr");
     }
@@ -43,6 +43,7 @@ OCIStatement::OCIStatement(OCIConnection* in_connection) :
     m_context.m_svcHandle = in_connection->GetOciServerContextHandle();
     m_context.m_envHandle = ociEnv->GetOciEnvHandle();
     m_context.m_errorHandle = ociEnv->GetOciErrorHandle();
+    m_context.m_charSet = in_connection->GetCharacterSet();
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -52,7 +53,7 @@ OCIStatement::~OCIStatement()
     if (0 != errcode)
     {
         GetLog()->LogError(
-            "Simba::OracleOCI", 
+            LOG_NAMESPACE, 
             "OCIStatement", 
             "~OCIStatement", 
             ErrorException(DIAG_GENERAL_ERROR, ORACLEOCI_ERROR, L"OCIMemMgmtErr"));
@@ -62,7 +63,7 @@ OCIStatement::~OCIStatement()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 IDataEngine* OCIStatement::CreateDataEngine()
 {
-    GetLog()->LogFunctionEntrance("Simba::OracleOCI", "OCIStatement", "CreateDataEngine");
+    ENTRANCE_LOG(GetLog(), LOG_NAMESPACE, "OCIStatement", "CreateDataEngine");
     m_ociArrayFetchRows = 5333;
     return new OCIDataEngine(this, &m_context);
 }

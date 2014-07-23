@@ -1,134 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE Messages [
-  <!ELEMENT Messages (Package*)>
+    <!ELEMENT Messages (Package*)>
 
-  <!ELEMENT Package (Error*)>
-  <!ATTLIST Package ID CDATA #REQUIRED>
-  <!ATTLIST Package DefaultComponent CDATA #REQUIRED>
+    <!ELEMENT Package (Error*)>
+    <!ATTLIST Package ID CDATA #REQUIRED>
+    <!ATTLIST Package DefaultComponent CDATA #REQUIRED>
 
-  <!ELEMENT Error (#PCDATA)>
-  <!ATTLIST Error Key ID #REQUIRED>
-  <!ATTLIST Error Component CDATA #IMPLIED>
-  <!ATTLIST Error NativeErrorCode CDATA #REQUIRED>
-  <!ATTLIST Error Params CDATA "0">
+    <!ELEMENT Error (#PCDATA)>
+    <!ATTLIST Error Key ID #REQUIRED>
+    <!ATTLIST Error Component CDATA #IMPLIED>
+    <!ATTLIST Error NativeErrorCode CDATA #REQUIRED>
+    <!ATTLIST Error Params CDATA "0">
 ]>
 
 <Messages>
-		<Package ID="101" DefaultComponent="OracleOCI">
+    <Package ID="101" DefaultComponent="OracleOCI">
+        <!-- Error thrown when memory allocation failed. -->
+        <Error Key="OCIMemAllocErr" NativeErrorCode="1">Memory allocation error.</Error>
 
-			<!-- Error thrown when memory allocation failed. -->
-			<Error Key="OCIMemAllocErr" NativeErrorCode="1"> Memory allocation error.</Error>
+        <!-- Error thrown when failed to manage or allocate memory. -->
+        <Error Key="OCIMemMgmtErr" NativeErrorCode="2">Memory management error.</Error>
 
-			<!-- Error thrown when failed to manage or allocate memory. -->
-			<Error Key="OCIMemMgmtErr" NativeErrorCode="2">Memory management error.</Error>
+        <!--Error thrown when a SQL Data Type is not supported. -->
+        <Error Key="OCISQLDataTypeNotSupported" Params="1" NativeErrorCode="14">SQL Data Type is not supported: %1%</Error>
 
-			<!-- Error thrown when an environment variable is not found. -->
-			<Error Key="OCIEnvVarNotFound" NativeErrorCode="3">Environment variable not found.</Error>
+        <!--Error thrown when a requested metadata column cannot be found. -->
+        <Error Key="OCIMetadataColumnNotFound" NativeErrorCode="17">Requested metadata column cannot be found.</Error>
 
-			<!-- Error thrown when the Oracle OCI library failed to load. -->
-			<Error Key="OCILibFailedToLoad" NativeErrorCode="4">OracleOCI libary failed to load.</Error>
+        <!--Error thrown when the SQL statement is not supported by the driver. -->
+        <Error Key="OCISQLStmtNotSupported" Params="1" NativeErrorCode="26">The SQL statement type (%1%) is not supported.</Error>
 
-			<!-- Error thrown when the DBCHINI, DBCHCL and DBCHCLN functions were not found in the OracleOCI library. -->
-			<Error Key="OCIFailedToFindFunctions" NativeErrorCode="5">Could not find functions in Oracle OCI library.</Error>
+        <!-- Error thrown when an invalid handle is passed to an OCI function. -->
+        <Error Key="OCIInvalidHandle" NativeErrorCode="31">Invalid OCI handle.</Error>
 
-			<!-- Error thrown when a Oracle OCI function failed. -->
-			<Error Key="OCIOCIFunctionFailed" NativeErrorCode="6">A OracleOCI function call failed.</Error>
+        <!-- Error thrown when an invalid table type is passed to an OCI function. -->
+        <Error Key="OCIInvalidTableType" Params="1" NativeErrorCode="32">Invalid table type: %1%</Error>
 
-			<!-- Error thrown when the Driver cannot be cast to a OCIDriver. -->
-			<Error Key="OCICastToOCIDriverFailed" NativeErrorCode="7">The driver cannot be dynamically casted to a OCIDriver.</Error>
+        <!-- Error thrown when unknown exception was catched. -->
+        <Error Key="OCIUnknownError" NativeErrorCode="35">Unknown error.</Error>
 
-			<!--Error thrown when driver changed an optional connection setting to a similar value. -->
-			<Error Key="OCIConnOptSettingChanged" NativeErrorCode="8">Connection optional setting changed.</Error>
+        <!-- Error thrown when oci is still executing. -->
+        <Error Key="OCIStillExecuting" NativeErrorCode="36">OCI is still executing.</Error>
+      
+    <!-- Configuration dialog error messages. -->
+        <!-- Error thrown when an unknown error occurs while trying to connect. -->
+        <Error Key="OCIConnectionErrorGen" NativeErrorCode="1000">Unknown error occurred while trying to connect.</Error>
 
-			<!-- General warning: state 01000. -->
-			<Error Key="OCIGeneralWarning" NativeErrorCode="9"> General warning. State 01000. </Error>
+        <!-- Error thrown when an error occurs while trying to connect. -->
+        <Error Key="OCIConnectionError" Params="1" NativeErrorCode="1010">Error occurred while trying to connect: %1%</Error>
 
-			<!-- Error thrown when a connection setting cannot be found. -->
-			<Error Key="OCIConnSettingNotFound" NativeErrorCode="10">Connection setting cannot be found.</Error>
+        <!-- Error thrown when an error occurs while trying to load a string resource for the dialog. -->
+        <Error Key="OCIStringResourceError" Params="1" NativeErrorCode="1020">String resource %1% not found.</Error>
 
-			<!--Error thrown when driver receives bad user information and tries to authenticate. -->
-			<Error Key="OCIInvalidUserAuth" NativeErrorCode="11"> Invalid user authentication.</Error>
-
-			<!--Error thrown when an error has occurred in the PromptDialog box. -->
-			<Error Key="OCIPromptDialogFailed" NativeErrorCode="12">Prompt Dialog Box Failed.</Error>
-
-			<!--Error thrown when a custom property cannot be found. -->
-			<Error Key="OCICustomPropNotFound" NativeErrorCode="13">Custom property cannot be found.</Error>
-
-			<!--Error thrown when a SQL Data Type is not supported. -->
-			<Error Key="OCISQLDataTypeNotSupported" NativeErrorCode="14">SQL Data Type is not supported.</Error>
-
-			<!--Error thrown when the metadata source ID is invalid or not supported. -->
-			<Error Key="OCIMetadataSourceIDNotSupported" NativeErrorCode="15"> The metadata source ID is not supported.</Error>
-
-			<!--Error thrown when the result set has no results.  Only result-set generating queries are supported in this prototype implementation. -->
-			<Error Key="OCINoResultsNotSupported" NativeErrorCode="16">This prototype implementation only supports result set-generating queries.</Error>
-
-			<!--Error thrown when a requested metadata column cannot be found. -->
-			<Error Key="OCIMetadataColumnNotFound" NativeErrorCode="17"> Requested metadata column cannot be found.</Error>
-
-			<!--Error thrown when an unexpected column data type is found. -->
-			<Error Key="OCIUnexpectedDataType" NativeErrorCode="18">Unexpected SQL data type found in the column.</Error>
-
-			<!--Error thrown when multiple results are found in a result set. Simba currently only supports one result set. -->
-			<Error Key="OCIExactlyOneResultNotFound" NativeErrorCode="19">Number of results is not exactly 1.</Error>
-
-			<!--Error thrown when the row count is unknown. -->
-			<Error Key="OCIRowCountUnknown" NativeErrorCode="20">The row count is unknown.</Error>
-
-			<!--Error thrown when a row set has no columns. -->
-			<Error Key="OCINoColumnsFound" NativeErrorCode="21">No columns were found in the row set.</Error>
-			
-			<!--Error thrown when result set traversal direction is not supported. -->
-			<Error Key="OCIResultSetTraversalDirNotSupported" NativeErrorCode="22"> Result set traversal direction is not supported. </Error>
-
-			<!--Error thrown when the max number of bytes to retrieve is too small. -->
-			<Error Key="OCIMaxSizeToCopyTooSmall" NativeErrorCode="23">The maximum number of bytes to retrieve is too small.</Error>
-			
-			<!--Error thrown when parsing error is detected. -->
-			<Error Key="OCIInsertValListColListMismatch" NativeErrorCode="24"> The number of values inserted did not match the degree of the derived table. </Error>
-
-			<!--Error thrown when the SQL statement cannot be processed. -->
-			<Error Key="OCIInvalidSQLStmt" NativeErrorCode="25"> Invalid SQL statement form. </Error>
-
-			<!--Error thrown when the SQL statement is not supported by the driver. -->
-			<Error Key="OCISQLStmtNotSupported" NativeErrorCode="26"> The SQL statement is not supported. </Error>
-				
-			<!--Error thrown when auto population of IPD is not allowed for the current SQL statement. -->
-			<Error Key="OCIInvalidSQLStmtInAutoPop" NativeErrorCode="27"> Invalid SQL statement used for parameter auto population. </Error>
-
-			<!--Error thrown when an unsupported database character encoding has been detected. -->
-			<Error Key="OCIDatabaseCharEncodingNotSupported" NativeErrorCode="28"> Unsupported database character encoding. </Error>
-
-      <!--Error thrown when a SQL Data Type is not supported. -->
-			<Error Key="OCISQLDataTypeConversionNotSupported" NativeErrorCode="29">Invalid SQL Data Type conversion from Oracle column to output.</Error>
-
-      <!-- Error thrown when result set traversal direction is not supported. -->
-      <Error Key="OCIResultSetTraverseDirNotSupported" NativeErrorCode="30">Result set traversal direction is not supported.</Error>
-
-      <!-- Error thrown when an invalid handle is passed to an OCI function. -->
-      <Error Key="OCIInvalidHandle" NativeErrorCode="31">Invalid OCI handle.</Error>
-
-      <!-- Error thrown when an invalid table type is passed to an OCI function. -->
-      <Error Key="OCIInvalidTableType" NativeErrorCode="32">Invalid table type.</Error>
-
-      <!-- Error thrown when catalog is passed to an SQLTables function. -->
-      <Error Key="OCIFunctionalityNotSupported" NativeErrorCode="33">Functionality not supported.</Error>
-
-      <!-- Error thrown when catalog is passed to an SQLTables function. -->
-      <Error Key="OCIWrongParamType" NativeErrorCode="34">Invalid internal parameter type.</Error>
-
-      <!-- Error thrown when unknown exception was catched. -->
-      <Error Key="OCIUnknownError" NativeErrorCode="35">Unknown error.</Error>
-
-      <!-- Error thrown when oci is still executing. -->
-      <Error Key="OCIStillExecuting" NativeErrorCode="36">OCI is still executing.</Error>
-
-      <!-- Error maps to SQL_NO_DATA. -->
-      <Error Key="OCINoData" NativeErrorCode="37">OCI NO DATA.</Error>
-
-      <!-- Error maps to SQL_NEED_DATA. -->
-      <Error Key="OCINeedData" NativeErrorCode="38">OCI NEED DATA.</Error>
+        <!-- Error thrown when an error occurs while trying to load a cursor resource.. -->
+        <Error Key="OCICursorResourceError" Params="1" NativeErrorCode="1030">An error occurred while attempting to load a cursor: %1%</Error>
 
     </Package>
 </Messages>

@@ -119,7 +119,7 @@ namespace OracleOCI
         OCIContext* m_context;
 
         // Connection settings.
-        OCISettings& m_settings;
+        const OCISettings& m_settings;
     };
 }
 }

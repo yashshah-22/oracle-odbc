@@ -1,0 +1,462 @@
+//==================================================================================================
+///  @file OCIMainDialog.cpp
+///
+///  Implementation of the class OCIMainDialog.
+///
+///  Copyright (C) 2014 Simba Technologies Incorporated.
+//==================================================================================================
+
+#include "OCIMainDialog.h"
+
+#include "ILogger.h"
+#include "NumberConverter.h"
+#include "OCIDialogConsts.h"
+#include "OCILoggingDialog.h"
+#include "OCIResourceHelper.h"
+#include "OCISetupException.h"
+#include "OracleODBCProductVersion.h"
+#include "resource.h"
+
+#include <shlobj.h>
+
+using namespace Simba::OracleOCI;
+using namespace std; 
+
+// Public ==========================================================================================
+////////////////////////////////////////////////////////////////////////////////////////////////////
+bool OCIMainDialog::Show(
+    HWND in_parentWindow, 
+    OCIDSNConfiguration& in_configSettings, 
+    bool in_onlyRequired /* = false */)
+{
+    in_configSettings.GetLog()->LogFunctionEntrance(LOG_NAMESPACE, "OCIMainDialog", "Show");
+
+    DialogSettings settings(in_configSettings, in_onlyRequired);
+
+    // Use the windows functions to show a dialog box which returns true if the user OK'ed it, 
+    // false otherwise.
+
+    // Show the dialog box and get if the user pressed OK or cancel.
+    // MAINTENANCE NOTE: "false !=" is added to avoid compiler warning:
+    // warning C4800: 'INT_PTR' : forcing value to bool 'true' or 'false' (performance warning)
+    return (false != DialogBoxParam(
+        OCIResourceHelper::GetModuleInstance(),
+        MAKEINTRESOURCE(IDD_DIALOG_DSN_CONFIG),
+        in_parentWindow,
+        reinterpret_cast<DLGPROC>(ActionProc),
+        reinterpret_cast<LPARAM>(&settings)));
+}
+
+// Private =========================================================================================
+////////////////////////////////////////////////////////////////////////////////////////////////////
+INT_PTR OCIMainDialog::ActionProc(
+    HWND hwndDlg,
+    UINT message,
+    WPARAM wParam,
+    LPARAM lParam)
+{
+    INT_PTR returnValue = static_cast<INT_PTR> (true);
+
+    try
+    {
+        // Switch through the different messages that can be sent to the dialog by Windows and take 
+        // the appropriate action.
+        switch (message) 
+        { 
+            case WM_INITDIALOG:
+            {
+                Initialize(hwndDlg, lParam);
+                break;
+            }
+
+            case WM_COMMAND:
+            {
+                // The user has done some action on the dialog box.
+                switch (LOWORD(wParam))
+                {
+                    case IDOK:
+                    {
+                        // OK button pressed.
+                        DoOkAction(hwndDlg);
+                        break;
+                    }
+
+                    case IDCANCEL:
+                    {
+                        // Cancel button pressed.
+                        DoCancelAction(hwndDlg);
+                        break;
+                    }
+
+                    case IDC_BUTTON_LOGGING:
+                    {
+                        DoLoggingDialogAction(hwndDlg);
+                        break;
+                    }
+
+                    case IDC_BUTTON_TEST:
+                    {
+                        DoTestAction(hwndDlg);
+                        break;
+                    }
+
+                    case IDC_EDIT_DSN:
+                    case IDC_EDIT_HOST:
+                    case IDC_EDIT_PORT:
+                    case IDC_EDIT_PWD:
+                    case IDC_EDIT_UID:
+                    case IDC_EDIT_SVCNAME:
+                    {
+                        // Only changes to required fields will be checked for disabling/enabling of 
+                        // OK button.
+                        if (EN_CHANGE == HIWORD(wParam))
+                        {
+                            // Enable/Disable the OK button if required fields are filled/empty.
+                            CheckEnableButtons(hwndDlg);
+                        }
+
+                        break;
+                    }
+
+                    default:
+                    {
+                        // Unknown command.
+                        returnValue = static_cast<INT_PTR> (false);
+                        break;
+                    }
+                }
+                break;
+            }
+
+            case WM_DESTROY:
+            case WM_NCDESTROY:
+            {
+                // WM_DESTROY - Destroy the dialog box. No action needs to be taken.
+                // WM_NCDESTROY - Sent after the dialog box has been destroyed.  No action needs to 
+                // be taken.
+                break;
+            }
+
+            default:
+            {
+                // Unrecognized message.
+                returnValue = static_cast<INT_PTR> (false);
+                break;
+            }
+        }
+    }
+    catch (OCISetupException& e)
+    {
+        const simba_wstring wErrMsg = e.GetErrorMsg();
+        const simba_string errMsg = wErrMsg.GetAsUTF8();
+
+        OCIDSNConfiguration* config = GET_CONFIG(hwndDlg, OCIDSNConfiguration);
+        assert(config);
+        config->GetLog()->LogError(
+            LOG_NAMESPACE,
+            "OCIMainDialog",
+            "ActionProc",
+            "%s",
+            errMsg.c_str());
+        ShowErrorDialog(hwndDlg, wErrMsg);
+    }
+    catch (ErrorException& e)
+    {
+        OCIDSNConfiguration* config = GET_CONFIG(hwndDlg, OCIDSNConfiguration);
+        assert(config);
+        config->GetLog()->LogError(
+            LOG_NAMESPACE,
+            "OCIMainDialog",
+            "ActionProc",
+            e);
+        ShowErrorDialog(hwndDlg, e);
+    }
+
+    return returnValue;
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIMainDialog::CheckEnableButtons(HWND in_dialogHandle)
+{
+    OCIDSNConfiguration* config = GET_CONFIG(in_dialogHandle, OCIDSNConfiguration);
+    assert(config);
+
+    bool enableOK = !IsEditEmpty(in_dialogHandle, IDC_EDIT_DSN);
+    enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_HOST);
+    enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_UID);
+    enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_SVCNAME);
+    enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_PWD);
+
+    // If any required fields are empty, then disable the OK and test button.
+    EnableWindow(GetDlgItem(in_dialogHandle, IDOK), enableOK);
+    EnableWindow(GetDlgItem(in_dialogHandle, IDC_BUTTON_TEST), enableOK);
+}
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIMainDialog::DoCancelAction(HWND in_dialogHandle)
+{
+    OCIDSNConfiguration* config = GET_CONFIG(in_dialogHandle, OCIDSNConfiguration);
+    assert(config);
+
+    config->GetLog()->LogFunctionEntrance(LOG_NAMESPACE, "OCIMainDialog", "DoCancelAction");
+
+    EndDialog(in_dialogHandle, false);
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIMainDialog::DoLoggingDialogAction(HWND in_dialogHandle)
+{
+    OCIDSNConfiguration* config = GET_CONFIG(in_dialogHandle, OCIDSNConfiguration);
+    assert(config);
+
+    config->GetLog()->LogFunctionEntrance(LOG_NAMESPACE, "OCIMainDialog", "DoLoggingDialogAction");
+
+    OCILoggingDialog loggingDialog;
+    loggingDialog.Show(in_dialogHandle, *config);
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIMainDialog::DoOkAction(HWND in_dialogHandle)
+{
+    OCIDSNConfiguration* config = GET_CONFIG(in_dialogHandle, OCIDSNConfiguration);
+    assert(config);
+
+    config->GetLog()->LogFunctionEntrance(LOG_NAMESPACE, "OCIMainDialog", "DoOkAction");
+
+    try
+    {
+        config->SetDSN(GetEditText(in_dialogHandle, IDC_EDIT_DSN));
+        config->SetDescription(GetEditText(in_dialogHandle, IDC_EDIT_DESC));
+        config->SetHost(GetEditText(in_dialogHandle, IDC_EDIT_HOST));
+        config->SetPort(GetEditText(in_dialogHandle, IDC_EDIT_PORT));
+        config->SetServiceName(GetEditText(in_dialogHandle, IDC_EDIT_SVCNAME));
+        config->SetUser(GetEditText(in_dialogHandle, IDC_EDIT_UID));
+        config->SetPassword(GetEditText(in_dialogHandle, IDC_EDIT_PWD));
+
+        EndDialog(in_dialogHandle, true);
+    }
+    catch (OCISetupException& e)
+    {
+        const simba_wstring wErrMsg = e.GetErrorMsg();
+        const simba_string errMsg = wErrMsg.GetAsUTF8();
+
+        config->GetLog()->LogError(
+            LOG_NAMESPACE, 
+            "OCIMainDialog", 
+            "DoOkAction",
+            "%s",
+            errMsg.c_str());
+        ShowErrorDialog(in_dialogHandle, wErrMsg);
+    }
+    catch (ErrorException& e)
+    {
+        config->GetLog()->LogError(
+            LOG_NAMESPACE, 
+            "OCIMainDialog", 
+            "DoOkAction",
+            e);
+        ShowErrorDialog(in_dialogHandle, e);
+    }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIMainDialog::DoTestAction(HWND in_dialogHandle)
+{
+    OCIDSNConfiguration* config = GET_CONFIG(in_dialogHandle, OCIDSNConfiguration);
+    assert(config);
+
+    config->GetLog()->LogFunctionEntrance(LOG_NAMESPACE, "OCIMainDialog", "DoTestAction");
+
+    try
+    {
+        TestSettings testSettings = GetSettings(in_dialogHandle);
+
+        OCITestResultDialog testDialog;
+        testDialog.Show(in_dialogHandle, testSettings);
+    }
+    catch (OCISetupException& e)
+    {
+        config->GetLog()->LogError(
+            LOG_NAMESPACE,
+            "OCIMainDialog",
+            "DoTestAction",
+            "%s",
+            e.GetErrorMsg());
+        OCIBaseDialog::ShowErrorDialog(in_dialogHandle, e.GetErrorMsg());
+    }
+    catch (ErrorException& e)
+    {
+        config->GetLog()->LogError(
+            LOG_NAMESPACE,
+            "OCIMainDialog",
+            "DoTestAction",
+            e);
+        ShowErrorDialog(in_dialogHandle, e);
+    }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+TestSettings OCIMainDialog::GetSettings(HWND in_dialogHandle)
+{
+    OCIDSNConfiguration* config = GET_CONFIG(in_dialogHandle, OCIDSNConfiguration);
+    assert(config);
+
+    config->GetLog()->LogFunctionEntrance(LOG_NAMESPACE, "OCIMainDialog", "GetSettings");
+
+    TestSettings settings;
+
+    settings.m_log = config->GetLog();
+    settings.m_host = GetEditText(in_dialogHandle, IDC_EDIT_HOST);
+    settings.m_port = GetEditText(in_dialogHandle, IDC_EDIT_PORT);
+    settings.m_user = GetEditText(in_dialogHandle, IDC_EDIT_UID);
+    settings.m_password = GetEditText(in_dialogHandle, IDC_EDIT_PWD);
+    settings.m_serviceName = GetEditText(in_dialogHandle, IDC_EDIT_SVCNAME);
+
+    return settings;
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIMainDialog::Initialize(HWND in_dialogHandle, LPARAM in_lParam)
+{
+    // Store handle to connect information.
+    DialogSettings* dialogSettings = reinterpret_cast<DialogSettings*>(in_lParam);
+    assert(dialogSettings);
+
+    OCIDSNConfiguration* settings = &dialogSettings->m_configSettings;
+    SetProp(in_dialogHandle, CONF_PROP, reinterpret_cast<HANDLE>(settings));
+
+    settings->GetLog()->LogFunctionEntrance(LOG_NAMESPACE, "OCIMainDialog", "Initialize");
+
+    OCIBaseDialog::CenterDialog(in_dialogHandle);
+    OCIBaseDialog::SetIcon(in_dialogHandle, IDI_ICON1);
+    InitializeText(in_dialogHandle, (CT_CONNECTION == settings->GetConfigType()));
+
+    // Restrict the length of the DSN edit box.
+    SendDlgItemMessage(
+        in_dialogHandle,
+        IDC_EDIT_DSN,
+        EM_SETLIMITTEXT,
+        OCIDialogConsts::MaxDsnLength,
+        0);
+
+    // Restrict the length of the description edit box.
+    SendDlgItemMessage(
+        in_dialogHandle,
+        IDC_EDIT_DESC,
+        EM_SETLIMITTEXT,
+        OCIDialogConsts::MaxDescLength,
+        0);
+
+    // Set the text boxes.
+    SetEditText(in_dialogHandle, IDC_EDIT_DSN, settings->GetDSN());
+    SetEditText(in_dialogHandle, IDC_EDIT_DESC, settings->GetDescription());
+    SetEditText(in_dialogHandle, IDC_EDIT_HOST, settings->GetHost());
+    SetEditText(in_dialogHandle, IDC_EDIT_PORT, settings->GetPort());
+    SetEditText(in_dialogHandle, IDC_EDIT_SVCNAME, settings->GetServiceName());
+    SetEditText(in_dialogHandle, IDC_EDIT_UID, settings->GetUser());
+    SetEditText(in_dialogHandle, IDC_EDIT_PWD, settings->GetPassword());
+
+    if (CT_EXISTING_DSN == settings->GetConfigType())
+    {
+        settings->GetLog()->LogTrace(
+            LOG_NAMESPACE,
+            "OCIMainDialog",
+            "Initialize",
+            "Modifying existing DSN.");
+
+        // Disable editing the DSN name when not creating a new DSN.
+        EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_DSN), FALSE);
+    }
+    else if (CT_NEW_DSN == settings->GetConfigType())
+    {
+        settings->GetLog()->LogTrace(
+            LOG_NAMESPACE,
+            "OCIMainDialog",
+            "Initialize",
+            "Creating a new DSN.");
+    }
+    else
+    {
+        settings->GetLog()->LogTrace(
+            LOG_NAMESPACE,
+            "OCIMainDialog",
+            "Initialize",
+            "Showing a connection dialog.");
+
+        // Hide some of the configuration settings and disable others if this is a connection
+        // dialog.
+        EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_DSN), FALSE);
+        EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_DESC), FALSE);
+        ShowWindow(GetDlgItem(in_dialogHandle, IDC_BUTTON_TEST), SW_HIDE);
+        ShowWindow(GetDlgItem(in_dialogHandle, IDC_BUTTON_LOGGING), SW_HIDE);
+
+        if (dialogSettings->m_onlyRequired)
+        {
+            // Port is an optional setting.
+            EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_PORT), FALSE);
+        }
+    }
+
+    // Check to make sure that the required fields are filled.
+    CheckEnableButtons(in_dialogHandle);
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIMainDialog::InitializeText(HWND in_dialogHandle, bool in_isConnDialog)
+{
+    CString string;
+
+    if (in_isConnDialog)
+    {
+        OCIResourceHelper::LoadStringResource(IDS_CONN_MAIN_TITLE, string);
+    }
+    else
+    {
+        OCIResourceHelper::LoadStringResource(IDS_MAIN_TITLE, string);
+    }
+    SetWindowText(in_dialogHandle, string);
+
+    OCIResourceHelper::LoadStringResource(IDS_STATIC_DSN, string);
+    SetDlgItemText(in_dialogHandle, IDC_STATIC_DSN, string);
+
+    OCIResourceHelper::LoadStringResource(IDS_STATIC_DESC, string);
+    SetDlgItemText(in_dialogHandle, IDC_STATIC_DESC, string);
+
+    OCIResourceHelper::LoadStringResource(IDS_STATIC_HOST, string);
+    SetDlgItemText(in_dialogHandle, IDC_STATIC_HOST, string);
+
+    OCIResourceHelper::LoadStringResource(IDS_STATIC_PORT, string);
+    SetDlgItemText(in_dialogHandle, IDC_STATIC_PORT, string);
+
+    OCIResourceHelper::LoadStringResource(IDS_STATIC_SVCNAME, string);
+    SetDlgItemText(in_dialogHandle, IDC_STATIC_SVCNAME, string);
+
+    OCIResourceHelper::LoadStringResource(IDS_STATIC_CREDENTIALS, string);
+    SetDlgItemText(in_dialogHandle, IDC_STATIC_CREDENTIALS, string);
+
+    OCIResourceHelper::LoadStringResource(IDS_STATIC_UID, string);
+    SetDlgItemText(in_dialogHandle, IDC_STATIC_UID, string);
+
+    OCIResourceHelper::LoadStringResource(IDS_STATIC_PWD, string);
+    SetDlgItemText(in_dialogHandle, IDC_STATIC_PWD, string);
+
+    CString version("v");
+    version += VER_PRODUCTVERSION_STR;
+#if (1 == PLATFORM_IS_64_BIT)
+    OCIResourceHelper::LoadStringResource(IDS_STATIC_VERSION_64, string);
+#else
+    OCIResourceHelper::LoadStringResource(IDS_STATIC_VERSION_32, string);
+#endif
+    version += string;
+    SetDlgItemText(in_dialogHandle, IDC_STATIC_VERSION, version);
+
+    OCIResourceHelper::LoadStringResource(IDS_BUTTON_TEST, string);
+    SetDlgItemText(in_dialogHandle, IDC_BUTTON_TEST, string);
+
+    OCIResourceHelper::LoadStringResource(IDS_BUTTON_OK, string);
+    SetDlgItemText(in_dialogHandle, IDOK, string);
+
+    OCIResourceHelper::LoadStringResource(IDS_BUTTON_CANCEL, string);
+    SetDlgItemText(in_dialogHandle, IDCANCEL, string);
+}

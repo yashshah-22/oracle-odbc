@@ -3,13 +3,14 @@
 ///
 ///  Implementation of the class OCIDataEngine.
 ///
-///  Copyright (C) 2008-2013 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCIDataEngine.h"
 
 #include "OracleOCI.h"
 #include "DSIColumnMetadata.h"
+#include "DSIEmptyMetadataSource.h"
 #include "DSIException.h"
 #include "DSIResults.h"
 #include "DSIResultSetColumn.h"
@@ -70,7 +71,7 @@ OCIDataEngine::OCIDataEngine(IStatement* in_statement, OCIContext* in_context):
     m_context(in_context),
     m_settings(reinterpret_cast<OCIConnection*>(in_statement->GetParentConnection())->GetSettings())
 {
-    GetLog()->LogFunctionEntrance("Simba::OracleOCI", "OCIDataEngine", "OCIDataEngine");
+   ENTRANCE_LOG(GetLog(), LOG_NAMESPACE, "OCIDataEngine", "OCIDataEngine");
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -87,8 +88,11 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
     const simba_wstring& in_identifierQuoteChar, 
     bool in_filterAsIdentifier)
 {
-    GetLog()->LogFunctionEntrance("Simba::OracleOCI", "OCIDataEngine", "MakeNewMetadataTable");
+    ENTRANCE_LOG(GetLog(), LOG_NAMESPACE, "OCIDataEngine", "MakeNewMetadataTable");
 #pragma message (__FILE__ "(" MACRO_TO_STRING(__LINE__) ") : ToDo: Use new arguments to optimize table creation")
+
+    // Ensure the character set has been initialized.
+    reinterpret_cast<OCIConnection*>(m_statement->GetParentConnection())->InitializeDBCharset();
 
     switch (in_metadataTableID)
     {
@@ -167,7 +171,7 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
 
         default:
         {
-            OCITHROWGEN(L"OCIMetadataSourceIDNotSupported");
+            return new DSIEmptyMetadataSource(in_restrictions);
         }
     }
 }
@@ -175,7 +179,7 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
 {
-    GetLog()->LogFunctionEntrance("Simba::OracleOCI", "OCIDataEngine", "Prepare");
+    ENTRANCE_LOG(GetLog(), LOG_NAMESPACE, "OCIDataEngine", "Prepare");
 
     simba_string sqlQuery(in_sqlQuery.GetAsUTF8());
     simba_uint16 paramCount = 0;
@@ -467,7 +471,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
 
                         statement->SetArrayFetchRows(tempArrayFetchRows);
                         GetLog()->LogDebug(
-                            "Simba::OracleOCI", 
+                            LOG_NAMESPACE, 
                             "OCIDataEngine", 
                             "Prepare",
                             "Recalculating rows: buffer memory limit: %u divided by row size: %u equals array fetch row value of: %u",  
@@ -478,7 +482,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                 }
                 
                 GetLog()->LogDebug(
-                    "Simba::OracleOCI", 
+                    LOG_NAMESPACE, 
                     "OCIDataEngine", 
                     "Prepare",
                     "Array Fetch Rows are set to %u",  
@@ -531,7 +535,9 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
 
         default:
         {
-            OCITHROWGEN("OCISQLStmtNotSupported");
+            OCITHROWGEN1(
+                "OCISQLStmtNotSupported", 
+                NumberConverter::ConvertUInt32ToWString(stmtType));
         }
     }
 
@@ -587,7 +593,7 @@ simba_uint32 OCIDataEngine::GetRowSize(DSIResultSetColumns* in_columns) const
             default:
             {
                 rowSize += GetVarLengthBufferCellSize(
-                    metadata->GetSqlType(), 
+                    metadata->GetSqlType(),
                     column->GetColumnSize());
                 break;
             }
@@ -607,10 +613,6 @@ simba_int16 OCIDataEngine::GetVarLengthBufferCellSize(
         case SQL_CHAR:
         case SQL_VARCHAR:
         case SQL_LONGVARCHAR:
-        {
-            return (in_columnSize + 1) * OCI_MAX_NUM_BYTES_PER_CHAR;
-        }
-
         case SQL_WCHAR:
         case SQL_WVARCHAR:
         case SQL_WLONGVARCHAR:
@@ -646,7 +648,7 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
     {
         case OCI_T_AFC:          /* ansi fixed char */
         {
-            if (873 != in_charsetID)
+            if (OCI_AL32UTF8 != in_charsetID)
             {
                 SqlTypeMetadata* metadata = 
                     SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
@@ -686,7 +688,7 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
 
         case OCI_T_CLOB:         /* character lob */
         {
-            if (873 != in_charsetID)
+            if (OCI_AL32UTF8 != in_charsetID)
             {
                 SqlTypeMetadata* metadata = 
                     SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
@@ -717,7 +719,7 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
         case OCI_T_LNG:          /* long */
         case OCI_T_LVC:          /* longer long (char) */
         {
-            if(873 != in_charsetID)
+            if (OCI_AL32UTF8 != in_charsetID)
             {
                 SqlTypeMetadata* metadata =
                     SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
@@ -750,7 +752,7 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
         case OCI_T_VCS:          /* variable character string */
         case OCI_T_AVC:          /* ansi variable char */
         {
-            if (873 != in_charsetID)
+            if (OCI_AL32UTF8 != in_charsetID)
             {
                 SqlTypeMetadata* metadata = 
                     SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
@@ -774,7 +776,13 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
             return metadata;
         }
 
+        case OCI_T_DAT:          /* date in oracle format */
+        case OCI_T_ODT:          /* OCIDate type */
+        case OCI_T_DATE:         /* ANSI date */
+        case OCI_T_TIME:         /* Time */
+        case OCI_T_TIME_TZ:      /* Time with time zone */
         case OCI_T_TIMESTAMP:    /* Timestamp */
+        case OCI_T_TIMESTAMP_LTZ:/* Timestamp with local time zone */
         {
             // ToDo: review type here
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
@@ -786,18 +794,6 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
             // ToDo: review type here
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                 OCI_T_TIMESTAMP_TZ);
-        }
-
-        case OCI_T_DAT:          /* date in oracle format */
-        case OCI_T_ODT:          /* OCIDate type */
-        case OCI_T_DATE:         /* ANSI date */
-        case OCI_T_TIME:         /* Time */
-        case OCI_T_TIME_TZ:      /* Time with time zone */
-        case OCI_T_TIMESTAMP_LTZ:/* Timestamp with local time zone */
-        {
-            // ToDo: review type here
-            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                OCI_T_DATE);
         }
 
         case OCI_T_INTERVAL_YM:  /* interval year to month */
@@ -825,7 +821,7 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
         {
             SqlTypeMetadata* metadata = 
                 SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                SQL_FLOAT);
+                SQL_REAL);
             metadata->SetUserDataType(SQLT_IBFLOAT);
             metadata->SetTypeName(OCI_TN_BINARYFLOAT);
             return metadata;
@@ -849,14 +845,17 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
             metadata->SetTypeName(OCI_TN_BINARYDOUBLE);
             return metadata;
         }
-
+            
         case OCI_T_BIN:          /* binary data */
-        { 
+        {
+            // Note that although OCI_T_BIN is technically fixed length binary, OCI returns this data
+            // type for RAW, which is a variable length type.
             SqlTypeMetadata* metadata = SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                SQL_BINARY,
+                SQL_VARBINARY,
                 true,
                 TDW_BUFFER_ATTACHED);
             metadata->SetTypeName(OCI_TN_RAW);
+            metadata->SetUserDataType(SQLT_BIN);
 
             return metadata;
         }
@@ -911,6 +910,15 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
                 TDW_BUFFER_ATTACHED);
         }
 
+        case OCI_T_NTY:          /* named object */
+        {
+            // Report this type as binary, but we won't return anything properly.
+            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                SQL_LONGVARBINARY,
+                true,
+                TDW_BUFFER_ATTACHED);
+        }
+
         case OCI_T_CFILEE:       /* character file lob */
         case OCI_T_STR:          /* zero terminated string */
         case OCI_T_VST:          /* OCIString type */
@@ -920,14 +928,13 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
         case OCI_T_CUR:          /* cursor */
         case OCI_T_LAB:          /* label */
         case OCI_T_OSL:          /* os label */
-        case OCI_T_NTY:          /* named object */
         case OCI_T_REF:          /* ref */
         case OCI_T_RSET:         /* result set */
         case OCI_T_NCO:          /* named collection (varray or nested table) */
         case OCI_T_PNTY:         /* pl/sql representation of named types */
         default:
         {
-            OCITHROWGEN("OCISQLDataTypeNotSupported");
+            OCITHROWGEN1("OCISQLDataTypeNotSupported", NumberConverter::ConvertToWString(in_type));
         }
     }
 }
@@ -1129,7 +1136,7 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
                 CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
 
-                if(-127 == scale)
+                if (-127 == scale)
                 {
                     if (0 == precision)
                     {
@@ -1151,7 +1158,8 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
                         break;
                     }
                 }
-                else if(scale > precision)
+                else if ((38 != precision) &&
+                         (scale > precision))
                 {
                     typeMeta->SetScale(precision);
                 }
@@ -1218,12 +1226,6 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
                     m_context->m_errorHandle);
                 CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
-                if (0 == leadingPrecision)
-                {
-                    // 0 is an invalid leading precision, use 1 instead.
-                    leadingPrecision = 1;
-                }
-
                 errCode = OCIAttrGet(
                     columnHandle,
                     OCI_DTYPE_PARAM,
@@ -1240,9 +1242,10 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
 
             case OCI_T_RDD:
             {
-                // The length is not the same as the reported size since it's converted to
-                // char.
-                colMeta->m_charOrBinarySize = typeMeta->GetLengthOrIntervalPrecision();
+                // The length is not the same as the reported size since it's converted to char.
+                assert(SIMBA_UINT32_MAX >= typeMeta->GetLengthOrIntervalPrecision());
+                colMeta->m_charOrBinarySize = 
+                    static_cast<simba_uint32>(typeMeta->GetLengthOrIntervalPrecision());
                 break;
             }
 

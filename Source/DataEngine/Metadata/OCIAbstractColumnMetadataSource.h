@@ -3,7 +3,7 @@
 ///
 ///  Definition of the class OCIAbstractColumnMetadataSource.
 ///
-///  Copyright (C) 2012-2013 Simba Technologies Incorporated.
+///  Copyright (C) 2012-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #ifndef _SIMBA_ORACLEOCI_OCIABSTRACTCOLUMNMETADATASOURCE_H_
@@ -79,8 +79,8 @@ namespace OracleOCI
         // It is the responsibility of the subclass to bind this buffer to the appropriate column.
         OCIStringColumn m_dataTypeCell;
 
-        // Cache the data type name. (NOT OWN)
-        simba_char* m_dataTypeName;
+        // Cache the data type name.
+        simba_string m_dataTypeName;
 
         // Cache the data type.
         simba_int16 m_dataType;
@@ -100,11 +100,6 @@ namespace OracleOCI
         //         m_isTypeFlags[4]: Is wide character type?
         //         m_isTypeFlags[5]: Is LOB type?
         bool m_isTypeFlags[NUM_TYPE_FLAGS];
-
-    // Private =====================================================================================
-    private:
-        // @brief Initializes the type flags array.
-        void InitializeTypeFlags();
     };
 }
 }

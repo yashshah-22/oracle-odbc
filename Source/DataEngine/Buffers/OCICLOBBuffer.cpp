@@ -3,7 +3,7 @@
 ///
 ///  Implementation of the Class OCICLOBBuffer
 ///
-///  Copyright (C) 2009-2012 Simba Technologies Incorporated.
+///  Copyright (C) 2009-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCICLOBBuffer.h"
@@ -106,7 +106,7 @@ inline bool ConvertFromCLOB(
     io_data->SetLength(static_cast<simba_uint32>(bufferSize));
 
     // Initialize the buffer by memsetting to 0 so that we can determine the fetched data length in
-    // bytes later on using strnlen. The lenth in byte is needed to adjuest the SQLData length.
+    // bytes later on using strnlen. The length in byte is needed to adjust the SQLData length.
     memset(io_data->GetBuffer(), 0, bufferSize);
 
     oraub8 fetchSizeInNumChar = bufferSize / OCI_MAX_NUM_BYTES_PER_CHAR;
@@ -134,9 +134,8 @@ inline bool ConvertFromCLOB(
     // Adjust the SQLData length with the actual number of bytes of data fetched.
     io_data->SetLength(
         strnlen(
-            reinterpret_cast<const simba_char*>(
-                io_data->GetBuffer()), 
-                static_cast<simba_uint32>(bufferSize)));
+            reinterpret_cast<const simba_char*>(io_data->GetBuffer()), 
+            static_cast<simba_uint32>(bufferSize)));
 
     in_totalNumCharsFetched += fetchSizeInNumChar;
 
@@ -154,7 +153,8 @@ OCICLOBBuffer::OCICLOBBuffer(OCIContext* in_context, simba_uint16 in_rowSize) :
     m_numCharsFetched(0)
 {
     m_numRows = in_rowSize;
-    m_dataBuffer = new simba_byte[(sizeof(OCILobLocator**) * in_rowSize)];
+    m_moveLength = sizeof(OCILobLocator**);
+    m_dataBuffer = new simba_byte[m_moveLength * in_rowSize];
     m_bufferAtRow = m_dataBuffer;
 
     sword err = OCIArrayDescriptorAlloc(
@@ -207,9 +207,4 @@ bool OCICLOBBuffer::ConvertToWLongVarchar(
         m_numCharsFetched,
         m_context, 
         m_bufferAtRow);
-}
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCICLOBBuffer::MoveToNextRow()
-{
-    m_bufferAtRow = m_bufferAtRow + sizeof(OCILobLocator**);
 }

@@ -24,7 +24,7 @@ OCIAbstractColumnMetadataSource::OCIAbstractColumnMetadataSource(
         m_dataTypeCell(in_context),
         m_dataTypeUtilities(SqlDataTypeUtilitiesSingleton::GetInstance())
 {
-    InitializeTypeFlags();
+    memset(&m_isTypeFlags[0], 0, NUM_TYPE_FLAGS);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -44,11 +44,46 @@ bool OCIAbstractColumnMetadataSource::Move(
         // Now convert the data type name to the corresponding SQL type id and cache it.
         m_dataTypeName = m_dataTypeCell.GetString();
 
-        OracleDataTypesItr dataTypes = OCIDataTypesSingleton::GetInstance()->GetTypeInfo(m_dataTypeName);
-        m_dataType = dataTypes->second.m_sqlType;
-        m_userDataType = dataTypes->second.m_userDataType;
+        if (OCI_AL32UTF8 != m_context->m_charSet)
+        {
+            // Ensure consistency in character data types when the type would be changed to a wide
+            // character type in the result sets.
+            if (OCI_TN_CHAR == m_dataTypeName)
+            {
+                m_dataTypeName = OCI_TN_NCHAR;
+            }
+            else if (OCI_TN_VARCHAR2 == m_dataTypeName)
+            {
+                m_dataTypeName = OCI_TN_NVARCHAR2;
+            }
+            else if (OCI_TN_CLOB == m_dataTypeName)
+            {
+                m_dataTypeName = OCI_TN_NCLOB;
+            }
+        }
 
-        InitializeTypeFlags();
+        OracleDataTypesItr dataTypeItr = OCIDataTypesSingleton::GetInstance()->GetTypeInfo(m_dataTypeName);
+        m_dataType = dataTypeItr->second.m_sqlType;
+        m_userDataType = dataTypeItr->second.m_userDataType;
+
+        // Modify the type names to remove the precision.
+        if ((SQL_TYPE_TIMESTAMP == m_dataType) && 
+            (0 == m_dataTypeName.find(OCI_TN_TIMESTAMP)))
+        {
+            m_dataTypeName = OCI_TN_TIMESTAMP;
+        }
+        else if (SQL_INTERVAL_YEAR_TO_MONTH == m_dataType)
+        {
+            assert(0 == m_dataTypeName.find(OCI_TN_INTERVALYEAR));
+            m_dataTypeName = OCI_TN_INTERVALYEAR;
+        }
+        else if (SQL_INTERVAL_DAY_TO_SECOND == m_dataType)
+        {
+            assert(0 == m_dataTypeName.find(OCI_TN_INTERVALDAY));
+            m_dataTypeName = OCI_TN_INTERVALDAY;
+        }
+
+        memset(&m_isTypeFlags[0], 0, NUM_TYPE_FLAGS);
 
         // Populate the m_isTypeFlags array.
         if (m_dataTypeUtilities->IsCharacterOrBinaryType(m_dataType))
@@ -77,11 +112,4 @@ bool OCIAbstractColumnMetadataSource::Move(
     }
 
     return false;
-}
-
-// Private =========================================================================================
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIAbstractColumnMetadataSource::InitializeTypeFlags()
-{
-    memset(&m_isTypeFlags[0], 0, NUM_TYPE_FLAGS); 
 }

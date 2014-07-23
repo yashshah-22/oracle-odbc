@@ -196,6 +196,9 @@ namespace OracleOCI
         // Cached user data types for use during data retrieval.
         std::vector<simba_uint16> m_userDataTypes;
 
+        // Cached TDW types for use during data retrieval.
+        std::vector<TDWType> m_tdwTypes;
+
         // Number of rows in the buffer to allocate for array fetching.
         simba_uint16 m_ociArrayFetchRows;
     };

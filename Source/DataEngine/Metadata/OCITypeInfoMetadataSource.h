@@ -63,11 +63,14 @@ namespace OracleOCI
 
     // Private =====================================================================================
     private:
-        // Map of supported Oracle data types. (NOT OWN)
-        OracleDataTypes* m_dataTypes;
+        /// @brief Initialize the order to navigate through the types.
+        void InitializeTypeOrder();
+
+        // Collection of supported Oracle data types, in traversal order.
+        std::vector<OracleDataType> m_dataTypes;
 
         // Iterator to the current data type.
-        OracleDataTypesItr m_curDataTypeItr;
+        std::vector<OracleDataType>::const_iterator m_curDataTypeItr;
 
         // Indicates whether Move() has been called yet.
         bool m_hasStartedFetch;

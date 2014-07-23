@@ -190,8 +190,8 @@ void OCIQueryExecutor::PopulateParameters(IParameterManager* in_paramManager)
     for (simba_uint32 paramNumber = 1; m_numParams >= paramNumber; ++paramNumber)
     {
         // Populate with a dummy VARCHAR(999) to match the Instant Client behavior.
-        // FIXME: Instant client version 11.2.3.0 appears to return the right metatdata for
-        // SQLDescribeParam. See if there is a way to retrieve param metadata from oci. 
+        // FIXME: Instant client version 11.2.3.0 appears to return the right metadata for
+        // SQLDescribeParam. See if there is a way to retrieve param metadata from OCI. 
         IParameterSource* paramSource = in_paramManager->RegisterParameter(paramNumber);
         assert(paramSource);
 
@@ -353,22 +353,29 @@ void OCIQueryExecutor::Execute(
     m_results->Reset();
 
     // Get the total number of parameter sets.
-    simba_unsigned_native numParamSets = in_inputParamSetIter->GetParameterSetCount();
-
-    bool hasOutputParam = false;
+    simba_unsigned_native numParamSets = (in_inputParamSetIter) ?
+        in_inputParamSetIter->GetParameterSetCount() :
+        0u;
 
     // Bypass locking, parameter iteration, and any parameter-related checks or operations if 
     // there are no parameters.
     if (!m_numParams)
     {
-        // The application can still use multiple parameter sets, even if they don't have
-        // parameters in the query. In this case, just call Execute for each parameter set.
-        while (in_inputParamSetIter->Next())
+        if (!in_inputParamSetIter)
         {
-            in_paramSetStatusSet->SetStatus(
-                TO_ZERO_BASED_IDX(in_inputParamSetIter->GetParameterSetIndex()), 
-                DSI_PARAMSET_SUCCESS);
-            ExecuteQuery(numParamSets);
+            ExecuteQuery(0);
+        }
+        else
+        {
+            // The application can still use multiple parameter sets, even if they don't have
+            // parameters in the query. In this case, just call Execute for each parameter set.
+            while (in_inputParamSetIter->Next())
+            {
+                in_paramSetStatusSet->SetStatus(
+                    TO_ZERO_BASED_IDX(in_inputParamSetIter->GetParameterSetIndex()),
+                    DSI_PARAMSET_SUCCESS);
+                ExecuteQuery(numParamSets);
+            }
         }
     }
     else
@@ -380,6 +387,7 @@ void OCIQueryExecutor::Execute(
 
         IParameterSet* outputParamSet = in_outputParamSetIter->GetParameterSet();
         IParamSourceVector outputParamSources;
+        bool hasOutputParam = false;
 
         // We assume there are the same number of input and output parameter sets.
         while (in_inputParamSetIter->Next())
@@ -403,7 +411,7 @@ void OCIQueryExecutor::Execute(
                 {
                     if (0 == zeroBasedParamSetIndex)
                     {
-                        // Noly need to setup the parameter array buffer once, the rest of the
+                        // Only need to setup the parameter array buffer once, the rest of the
                         // parameter sets use the same buffer.
                         SetupParamArray(*inputSrc, numParamSets, zeroBasedParamNum);
                     }
@@ -425,8 +433,8 @@ void OCIQueryExecutor::Execute(
 
             outputParamSet->GetParamSources(outputParamSources);
             for (paramSrcItr = outputParamSources.begin(); 
-                    paramSrcItr != outputParamSources.end(); 
-                    ++paramSrcItr) 
+                 paramSrcItr != outputParamSources.end(); 
+                 ++paramSrcItr) 
             { 
                 IParameterSource* outputSrc = *paramSrcItr;
                 simba_uint16 zeroBasedParamNum = TO_ZERO_BASED_IDX(outputSrc->GetParameterNumber());
@@ -452,7 +460,7 @@ void OCIQueryExecutor::Execute(
                     }
                 }
                 else if ((0 == zeroBasedParamSetIndex) && 
-                    (outputSrc->GetParameterType() == DSI_PARAM_INPUT_OUTPUT))
+                         (outputSrc->GetParameterType() == DSI_PARAM_INPUT_OUTPUT))
                 {
                     hasOutputParam = true;
                 }
@@ -472,7 +480,7 @@ void OCIQueryExecutor::Execute(
                     BindOneParamSet(i, zeroBasedParamSetIndex);
 
                     in_paramSetStatusSet->SetStatus(
-                        TO_ONE_BASED_IDX(zeroBasedParamSetIndex), 
+                        TO_ONE_BASED_IDX(zeroBasedParamSetIndex),
                         DSI_PARAMSET_SUCCESS);
                 }
 
@@ -480,8 +488,8 @@ void OCIQueryExecutor::Execute(
 
                 // Copy output parameters.
                 for (paramSrcItr = outputParamSources.begin(); 
-                    paramSrcItr != outputParamSources.end(); 
-                    ++paramSrcItr) 
+                     paramSrcItr != outputParamSources.end(); 
+                     ++paramSrcItr) 
                 {
                     IParameterSource* outputSrc = *paramSrcItr;
                     ub4 zeroBasedParamNum = TO_ZERO_BASED_IDX(outputSrc->GetParameterNumber());
@@ -512,16 +520,14 @@ void OCIQueryExecutor::Execute(
 
             for (simba_unsigned_native i = 0; numParamSets > i; i++)
             {
-                in_paramSetStatusSet->SetStatus(
-                    TO_ONE_BASED_IDX(i), 
-                    DSI_PARAMSET_SUCCESS);
+                in_paramSetStatusSet->SetStatus(TO_ONE_BASED_IDX(i), DSI_PARAMSET_SUCCESS);
             }
 
             ExecuteQuery(numParamSets);
         }
     }
 
-    // Clear the datatime buffers as all of the data has been sent to server.
+    // Clear the datetime buffers as all of the data has been sent to server.
     m_dateTimes.DeleteClear();
 }
 
@@ -556,7 +562,7 @@ void OCIQueryExecutor::NotifyAutoCommitChanged(bool in_isAutoCommitEnabled)
 void OCIQueryExecutor::ExecuteQuery(simba_unsigned_native in_numParamSets)
 {
     // Logging the query.
-    m_log->LogInfo("Simba::OracleOCI", "OCIQueryExecutor", "ExecuteQuery", m_query.c_str());
+    m_log->LogInfo(LOG_NAMESPACE, "OCIQueryExecutor", "ExecuteQuery", m_query.c_str());
 
     switch (m_stmtType)
     {
@@ -651,7 +657,9 @@ void OCIQueryExecutor::ExecuteQuery(simba_unsigned_native in_numParamSets)
 
         default:
         {
-            OCITHROWGEN("OCISQLStmtNotSupported");
+            OCITHROWGEN1(
+                "OCISQLStmtNotSupported",
+                NumberConverter::ConvertUInt32ToWString(m_stmtType));
         }
     } 
 }
@@ -677,7 +685,7 @@ void OCIQueryExecutor::BindAllParamSets(simba_uint16 in_zeroBasedParamNum)
             0,
             OCI_DEFAULT);
         CHK_OCI_SUCCESS(m_context->m_errorHandle, err);
-        paramArray.SetBoud();
+        paramArray.SetBound();
     }
 }
 
@@ -944,10 +952,8 @@ void OCIQueryExecutor::CopyInputParamToParamArrayBuffer(
 
             default:
             {
-                in_paramArray.InsertValue(
-                    in_data, 
-                    in_dataLen, 
-                    in_zeroBasedParamSetIndex);
+                in_paramArray.InsertValue(in_data, in_dataLen, in_zeroBasedParamSetIndex);
+                break;
             }
         }
     }
@@ -1022,6 +1028,7 @@ void OCIQueryExecutor::SetupParamArray(
         default:
         {
             maxValueSize = in_paramSrc.GetLength();
+            break;
         }
     }
 
@@ -1052,7 +1059,7 @@ void OCIQueryExecutor::CopyOCIOutputDataToSqlData(
     }
     else
     {
-        outputData->SetNull(false);
+        assert(!outputData->IsNull());
         simba_byte* paramData = paramArray.GetValueBuff(in_zeroBasedParamSetIndex);
 
         switch (outputData->GetMetadata()->GetSqlType())
@@ -1186,6 +1193,8 @@ void OCIQueryExecutor::CopyOCIOutputDataToSqlData(
                     outputData->GetMetadata()->IsUnsigned() ? OCI_NUMBER_UNSIGNED : OCI_NUMBER_SIGNED,
                     outputData->GetBuffer());
                 CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+                break;
             }
 
             // No conversion between OCI and SqlData required for remaining types.
@@ -1196,10 +1205,8 @@ void OCIQueryExecutor::CopyOCIOutputDataToSqlData(
                     outputData->SetLength(paramArray.GetValueLen(in_zeroBasedParamSetIndex));
                 }
 
-                memcpy(
-                    outputData->GetBuffer(), 
-                    paramData,
-                    outputData->GetLength());
+                memcpy(outputData->GetBuffer(), paramData, outputData->GetLength());
+                break;
             }
         }
     }

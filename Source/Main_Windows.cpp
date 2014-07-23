@@ -3,7 +3,7 @@
 ///
 ///  Implementation of the DllMain() and DSIDriverFactory() for Windows platforms.
 ///
-///  Copyright (C) 2008-2013 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "DSIDriverFactory.h"
@@ -12,12 +12,7 @@
 #include "OracleODBCUtils.h"
 #include "SimbaSettingReader.h"
 
-#ifdef SERVERTARGET
-#include "SimbaServer.h"
-#endif
-
 using namespace Simba::OracleOCI;
-
 using namespace Simba::DriverSupport;
 using namespace Simba::DSI;
 
@@ -35,7 +30,7 @@ BOOL APIENTRY DllMain(HINSTANCE in_module, DWORD in_reasonForCall, LPVOID in_res
 {
     if (DLL_PROCESS_ATTACH == in_reasonForCall)
     {
-        DSProductHelper::SetModuleId(reinterpret_cast<simba_handle> (in_module));
+        DSProductHelper::SetModuleId(reinterpret_cast<simba_handle>(in_module));
         OracleODBCUtils::SetProductInfo();
     }
 
@@ -54,7 +49,7 @@ BOOL APIENTRY DllMain(HINSTANCE in_module, DWORD in_reasonForCall, LPVOID in_res
 IDriver* Simba::DSI::DSIDriverFactory(simba_handle& out_instanceID)
 {
     out_instanceID = DSProductHelper::GetModuleId();
-    SimbaSettingReader::SetConfigurationBranding(OracleODBCUtils::OracleODBCGetConfigBranding());
+    SimbaSettingReader::SetConfigurationBranding(OracleODBCUtils::GetConfigBranding());
 #ifdef SERVERTARGET
     Simba::Server::SetServiceName(_T("SimbaOracleService"), _T("SimbaOracleService"));
 #endif
