@@ -50,10 +50,8 @@ void OCIMetadataSource::CloseCursor()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 bool OCIMetadataSource::Move(DSIDirection in_direction, simba_signed_native in_offset)
 {
-    if (DSI_DIR_NEXT != in_direction)
-    {
-        OCITHROWGEN("OCIResultSetTraverseDirNotSupported");
-    }
+    UNUSED(in_offset);
+    assert(DSI_DIR_NEXT == in_direction);
 
     // Fetch the next row.
     sword errCode = OCIStmtFetch2(

@@ -3,7 +3,7 @@
 ///
 ///  Definition of the Abstract class OCIInternalBuffer
 ///
-///  Copyright (C) 2006-2012 Simba Technologies Incorporated.
+///  Copyright (C) 2006-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #ifndef _SIMBA_ORACLEOCI_OCIINTERNALBUFFER_H_
@@ -34,6 +34,32 @@ namespace OracleOCI
             return m_bufferAtRow;
         }
 
+        /// @brief Returns the cell length of the respective cell.
+        ///
+        /// @param in_cell                           The index in the vector corresponding to the cell.
+        ///
+        /// @return unsigned short representation of the cell length.
+        ub2 GetCellLengthArrayAt(simba_int16 in_cell) const
+        {
+            return m_cellLengths[in_cell];
+        }
+
+        /// @brief Returns a pointer to the first element of the cell length indicator vector.
+        ///
+        /// @return Pointer to the first element of the cell length indicator vector.
+        ub2* GetFirstCellLengthElement()
+        {
+            return &m_cellLengths[0];
+        }
+
+        /// @brief Returns a pointer to the first element of the row indicator vector.
+        ///
+        /// @return Pointer to the first element of the row indicator vector.
+        sb2* GetFirstRowIndicatorElement()
+        {
+            return &m_rowIndicator[0];
+        }
+
         /// @brief Returns length of the buffer in # of bytes. This will be the value set using 
         ///        SetLength() for variable-length types, and a constant value for fixed-length 
         ///        types.
@@ -52,49 +78,14 @@ namespace OracleOCI
             return m_ociDataType;
         }
 
-        /// @brief Moves the current row position pointer forward in the buffer.
-        virtual void MoveToNextRow() = 0;
-
-        /// @brief Resets the current row position pointer to the beginning of the buffer.
-        void ResetToFirstBufferPosition()
-        {
-            m_bufferAtRow = m_dataBuffer;
-        }
-
         /// @brief Returns the row indicator of the respective row.
         ///
         /// @param in_row                            The index in the vector corresponding to the row.
         ///
         /// @return signed short representation of the row indicator.
-        sb2 GetRowIndicatorArrayAt(simba_int16 in_row)
+        sb2 GetRowIndicatorArrayAt(simba_int16 in_row) const
         {
             return m_rowIndicator[in_row];
-        }
-
-        /// @brief Returns the cell length of the respective cell.
-        ///
-        /// @param in_cell                           The index in the vector corresponding to the cell.
-        ///
-        /// @return unsigned short representation of the cell length.
-        ub2 GetCellLengthArrayAt(simba_int16 in_cell)
-        {
-            return m_cellLengths[in_cell];
-        }
-
-        /// @brief Returns a pointer to the first element of the row indicator vector.
-        ///
-        /// @return Pointer to the first element of the row indicator vector.
-        sb2* GetFirstRowIndicatorElement()
-        {
-            return &m_rowIndicator[0];
-        }
-
-        /// @brief Returns a pointer to the first element of the cell length indicator vector.
-        ///
-        /// @return Pointer to the first element of the cell length indicator vector.
-        ub2* GetFirstCellLengthElement()
-        {
-            return &m_cellLengths[0];
         }
 
         /// @brief Allocate memory for row and cell length indicators.
@@ -104,16 +95,41 @@ namespace OracleOCI
             m_cellLengths.resize(in_arrayFetchRows);
         }
 
+        /// @brief Moves the current row position pointer forward in the buffer.
+        void MoveToNextRow()
+        {
+            m_bufferAtRow += m_moveLength;
+        }
+
+        /// @brief Resets the current row position pointer to the beginning of the buffer.
+        void ResetToFirstBufferPosition()
+        {
+            m_bufferAtRow = m_dataBuffer;
+        }
+
     // Protected ===================================================================================
     protected:
         /// @brief Constructor.
-        OCIInternalBuffer() : m_ociDataType(SQL_UNKNOWN_TYPE), m_length(0), m_dataBuffer(NULL) {}
+        OCIInternalBuffer() : 
+            m_ociDataType(SQL_UNKNOWN_TYPE), 
+            m_length(0),
+            m_moveLength(0),
+            m_dataBuffer(NULL),
+            m_bufferAtRow(NULL),
+            m_numRows(0)
+        {
+            ; // Do nothing.
+        }
 
         // The type of the data for use when binding to OCI. Default is zero.
         ub2 m_ociDataType;
 
         // The length of the type in bytes.
         simba_uint32 m_length;
+
+        // The number of bytes to move for each MoveToNextRow() call, not the same as m_length.
+        // Note that this _MUST BE SET_ by the subclasses.
+        simba_size_t m_moveLength;
 
         // The buffer for the type. (OWN)
         simba_byte* m_dataBuffer;

@@ -3,7 +3,7 @@
 ///
 ///  DSIEnvironment implementation.
 ///
-///  Copyright (C) 2008-2013 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCIEnvironment.h"
@@ -23,6 +23,7 @@ OCIEnvironment::OCIEnvironment(IDriver* in_driver) :
     m_ociEnv(NULL), 
     m_ociError(NULL)
 {
+    ENTRANCE_LOG(GetLog(), LOG_NAMESPACE, "OCIConnection", "OCIEnvironment");
     CreateOracleOCIEnv();
 }
 
@@ -33,7 +34,7 @@ OCIEnvironment::~OCIEnvironment()
     if (0 != errcode)
     {
         GetLog()->LogError(
-            "Simba::OracleOCI", 
+            LOG_NAMESPACE, 
             "OCIEnvironment", 
             "~OCIEnvironment", 
             ErrorException(DIAG_GENERAL_ERROR, ORACLEOCI_ERROR, L"OCIMemMgmtErr"));
@@ -43,7 +44,7 @@ OCIEnvironment::~OCIEnvironment()
     if (0 != errcode)
     {
         GetLog()->LogError(
-            "Simba::OracleOCI", 
+            LOG_NAMESPACE, 
             "OCIEnvironment", 
             "~OCIEnvironment", 
             ErrorException(DIAG_GENERAL_ERROR, ORACLEOCI_ERROR, L"OCIMemMgmtErr"));
@@ -53,7 +54,7 @@ OCIEnvironment::~OCIEnvironment()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 IConnection* OCIEnvironment::CreateConnection()
 {
-    GetLog()->LogFunctionEntrance("Simba::OracleOCI", "OCIConnection", "CreateConnection");
+    ENTRANCE_LOG(GetLog(), LOG_NAMESPACE, "OCIConnection", "CreateConnection");
     return new OCIConnection(this);
 }
 

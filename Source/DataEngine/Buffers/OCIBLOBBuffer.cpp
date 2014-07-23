@@ -3,7 +3,7 @@
 ///
 ///  Implementation of the Class OCIBLOBBuffer
 ///
-///  Copyright (C) 2009-2012 Simba Technologies Incorporated.
+///  Copyright (C) 2009-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCIBLOBBuffer.h"
@@ -121,12 +121,16 @@ inline bool ConvertFromBLOB(
 
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-OCIBLOBBuffer::OCIBLOBBuffer(SqlTypeMetadata* in_metadata, OCIContext* in_context, simba_uint16 in_rowSize) : 
-    OCIInternalBuffer(), 
-    m_context(in_context)
+OCIBLOBBuffer::OCIBLOBBuffer(
+    SqlTypeMetadata* in_metadata, 
+    OCIContext* in_context, 
+    simba_uint16 in_rowSize) : 
+        OCIInternalBuffer(), 
+        m_context(in_context)
 {
     m_numRows = in_rowSize;
-    m_dataBuffer = new simba_byte[(sizeof(OCILobLocator**) * in_rowSize)];
+    m_moveLength = sizeof(OCILobLocator**);
+    m_dataBuffer = new simba_byte[m_moveLength * in_rowSize];
     m_bufferAtRow = m_dataBuffer;
 
     switch (in_metadata->GetUserDataType())
@@ -208,9 +212,4 @@ bool OCIBLOBBuffer::ConvertToLongVarbinary(
     simba_signed_native in_maxSize)
 {
     return ConvertFromBLOB(io_data, in_offset, in_maxSize, m_context, m_bufferAtRow);
-}
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIBLOBBuffer::MoveToNextRow()
-{
-    m_bufferAtRow = m_bufferAtRow + sizeof(OCILobLocator**);
 }

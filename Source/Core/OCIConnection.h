@@ -3,7 +3,7 @@
 ///
 ///  OracleOCI Driver DSIConnection implementation.
 ///
-///  Copyright (C) 2008-2013 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #ifndef _SIMBA_ORACLEOCI_OCICONNECTION_H_
@@ -82,6 +82,14 @@ namespace OracleOCI
         /// the database. 
         virtual void Disconnect();
 
+        /// @brief Get the NLS character set for the database.
+        ///
+        /// @return The character set.
+        ub2 GetCharacterSet() const
+        {
+            return m_charSet;
+        }
+
         /// @brief Gets the ILogger for the connection.
         ///
         /// @return ILogger instance. (NOT OWN)
@@ -101,6 +109,25 @@ namespace OracleOCI
         OCIEnvironment* GetParentOciEnvironment() const
         {
             return reinterpret_cast<OCIEnvironment*>(m_environment);
+        }
+
+        /// @brief Return a reference to the OCI connection settings.
+        ///
+        /// @return A reference to the OCI connection settings.
+        inline const OCISettings& GetSettings() const
+        {
+            return m_settings;
+        }
+
+        /// @brief Fetch and initialize the database character set.
+        void InitializeDBCharset();
+
+        /// @brief  Indicates if auto-commit is enabled on this connection.
+        ///
+        /// @return True if auto-commit is enabled. False otherwise.
+        bool IsAutoCommitEnabled() const
+        {
+            return m_isAutoCommitEnabled;
         }
 
         /// @brief Displays a dialog box that prompts the user for settings for this connection. 
@@ -184,14 +211,6 @@ namespace OracleOCI
             const Simba::DSI::DSIConnSettingRequestMap& in_connectionSettings,
             Simba::DSI::DSIConnSettingResponseMap& out_connectionSettings);
 
-        /// @brief  Indicates if auto-commit is enabled on this connection.
-        ///
-        /// @return True if auto-commit is enabled. False otherwise.
-        bool IsAutoCommitEnabled() const
-        {
-            return m_isAutoCommitEnabled;
-        }
-
         /// @brief  Register an auto-commit listener to this connection.
         ///
         /// @param  The listener to register.
@@ -201,14 +220,6 @@ namespace OracleOCI
         ///
         // @param   The listener to unregister.
         void UnregisterAutoCommitListener(IAutoCommitChangedListener* in_listener);
-
-        /// @brief Return a reference to the OCI connection settings.
-        ///
-        /// @return A reference to the OCI connection settings.
-        inline OCISettings& GetSettings()
-        {
-            return m_settings;
-        }
 
     // Private =====================================================================================
     private:
@@ -252,6 +263,9 @@ namespace OracleOCI
         // Mode for starting a transaction. Depends on if the connection's access mode is read-only
         // or read-write.
         ub4 m_transactionMode;
+
+        // The character set for the database that is connected.
+        ub2 m_charSet;
 
         // Indicated if auto-commit is enabled on this connection.
         bool m_isAutoCommitEnabled;

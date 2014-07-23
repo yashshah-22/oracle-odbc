@@ -3,7 +3,7 @@
 ///
 ///  Implementation of the Class OCITimestampBuffer
 ///
-///  Copyright (C) 2009-2013 Simba Technologies Incorporated.
+///  Copyright (C) 2009-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCITimestampBuffer.h"
@@ -21,8 +21,9 @@ OCITimestampBuffer::OCITimestampBuffer(
         m_type(in_type)
 {
     m_numRows = in_rowSize;
+    m_moveLength = sizeof(OCIDateTime**);
     // NOTE: m_dataBuffer will be treated as an OCIDateTime**.
-    m_dataBuffer = new simba_byte[(sizeof(OCIDateTime**) * in_rowSize)];
+    m_dataBuffer = new simba_byte[m_moveLength * in_rowSize];
     m_bufferAtRow = m_dataBuffer;
 
     // Alloc a descriptor for each cell corresponding to a new row in this buffer.
@@ -76,6 +77,7 @@ OCITimestampBuffer::OCITimestampBuffer(
         default:
         {
             assert(false);
+            break;
         }
     }
 }
@@ -119,6 +121,7 @@ OCITimestampBuffer::~OCITimestampBuffer()
         default:
         {
             assert(false);
+            break;
         }
     }
 }
@@ -141,10 +144,4 @@ void OCITimestampBuffer::ConvertFromTimestamp(const TDWTimestamp& in_timestamp)
         0);
 
     CHK_OCI_SUCCESS(m_context->m_errorHandle, err);
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCITimestampBuffer::MoveToNextRow()
-{
-    m_bufferAtRow = m_bufferAtRow + sizeof(OCIDateTime**);
 }

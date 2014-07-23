@@ -24,18 +24,18 @@ OCIFetchThread::OCIFetchThread(
     Simba::DSI::DSIResultSetColumns* in_columns, 
     simba_uint16 in_arrayFetchRows, 
     ILogger* in_logger) :
-    Thread(),
-    m_context(in_context),
-    m_statement(in_statement),
-    m_logger(in_logger),
-    m_bufferFetchIndex(0),
-    m_bufferCacheIndex(0),
-    m_hasCachedRows(false),
-    m_currentNumFetchedRows(0),
-    m_columns(in_columns),
-    m_ociArrayFetchRows(in_arrayFetchRows)
+        Thread(),
+        m_context(in_context),
+        m_statement(in_statement),
+        m_logger(in_logger),
+        m_bufferFetchIndex(0),
+        m_bufferCacheIndex(0),
+        m_hasCachedRows(false),
+        m_currentNumFetchedRows(0),
+        m_columns(in_columns),
+        m_ociArrayFetchRows(in_arrayFetchRows)
 {
-    m_logger->LogFunctionEntrance("Simba::OracleOCI", "OCIFetchThread", "OCIFetchThread");
+    m_logger->LogFunctionEntrance(LOG_NAMESPACE, "OCIFetchThread", "OCIFetchThread");
     m_cachedBuffers[0] = *in_rowBuffer;
     m_cachedBuffers[1] = *in_emptyBuffer;
     m_columnCount = m_columns->GetColumnCount();
@@ -45,7 +45,7 @@ OCIFetchThread::OCIFetchThread(
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIFetchThread::~OCIFetchThread()
 {
-    m_logger->LogFunctionEntrance("Simba::OracleOCI", "OCIFetchThread", "OCIFetchThread");
+    ; // Do nothing.
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -150,7 +150,6 @@ void OCIFetchThread::DoExecute()
                     m_context->m_errorHandle);
                 CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
             }
-
         }
 
         // If the current buffer being used does not have any cached rows, check if we 
@@ -158,37 +157,51 @@ void OCIFetchThread::DoExecute()
         // was less than the maximum number of rows allowed in the buffer; this means that the last
         // fetch to retrieve the data has already been performed; the fetch thread is stopped here.
         // Otherwise, continue fetching rows into the local buffer.  Set the member variables
-        // of the current buffer accordingly to indicated whether the buffer has cached rows,
+        // of the current buffer accordingly to indicate whether the buffer has cached rows,
         // and whether the server has more rows to be retrieved.  If the current buffer already 
         // had cached rows, then increment the current row number variable.  If the server has no 
         // more rows left to retrieve, stop the thread.  Otherwise, set the cache buffer index
         // variable correctly for the next buffer switch.
         if (!m_cachedBuffers[m_bufferCacheIndex].m_hasCachedRows)
         {
-            if ((m_currentNumFetchedRows < m_ociArrayFetchRows) && (m_currentNumFetchedRows > 0))
+            if ((m_currentNumFetchedRows < m_ociArrayFetchRows) && 
+                (m_currentNumFetchedRows > 0))
             {
                 m_cachedBuffers[m_bufferCacheIndex].m_serverHasMoreRows = false;
                 Stop();
                 return;
             }
 
-            sword err = OCIStmtFetch2(
-                m_context->m_stmtHandle, 
-                m_context->m_errorHandle, 
-                m_ociArrayFetchRows,
-                OCI_FETCH_NEXT,
-                0, 
-                OCI_DEFAULT);
-            CheckStmtExecute(m_context->m_errorHandle, err, m_statement->GetWarningListener());
+            try
+            {
+                sword err = OCIStmtFetch2(
+                    m_context->m_stmtHandle,
+                    m_context->m_errorHandle,
+                    m_ociArrayFetchRows,
+                    OCI_FETCH_NEXT,
+                    0,
+                    OCI_DEFAULT);
+                CheckStmtExecute(m_context->m_errorHandle, err, m_statement->GetWarningListener());
 
-            sword error = OCIAttrGet (
-                m_context->m_stmtHandle, 
-                OCI_HTYPE_STMT, 
-                (void*)&m_currentNumFetchedRows, 
-                NULL, 
-                OCI_ATTR_ROWS_FETCHED, 
-                m_context->m_errorHandle);
-            CHK_OCI_SUCCESS(m_context->m_errorHandle, error);
+                sword error = OCIAttrGet(
+                    m_context->m_stmtHandle,
+                    OCI_HTYPE_STMT,
+                    (void*)&m_currentNumFetchedRows,
+                    NULL,
+                    OCI_ATTR_ROWS_FETCHED,
+                    m_context->m_errorHandle);
+                CHK_OCI_SUCCESS(m_context->m_errorHandle, error);
+            }
+            catch (ErrorException& e)
+            {
+                if (m_statement->GetWarningListener())
+                {
+                    m_statement->GetWarningListener()->PostError(e);
+                }
+
+                // Stop the fetch.
+                m_currentNumFetchedRows = 0;
+            }
       
             m_cachedBuffers[m_bufferCacheIndex].m_numRows = m_currentNumFetchedRows;
 

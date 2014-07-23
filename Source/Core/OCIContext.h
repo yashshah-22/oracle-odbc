@@ -3,7 +3,7 @@
 ///
 ///  Definition of the struct OCIContext.
 ///
-///  Copyright (C) 2012-2013 Simba Technologies Incorporated.
+///  Copyright (C) 2012-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #ifndef _SIMBA_ORACLEOCI_OCICONTEXT_H_
@@ -29,8 +29,16 @@ namespace OracleOCI
         // The OCI Statement handle. (NOT OWN)
         OCIStmt* m_stmtHandle;
 
+        // The NLS character set for the database.
+        ub2 m_charSet;
+
         // @brief Constructor.
-        OCIContext() : m_svcHandle(NULL), m_envHandle(NULL), m_errorHandle(NULL), m_stmtHandle(NULL)
+        OCIContext() : 
+            m_svcHandle(NULL), 
+            m_envHandle(NULL), 
+            m_errorHandle(NULL), 
+            m_stmtHandle(NULL),
+            m_charSet(OCI_AL32UTF8)
         {
             ; // Do nothing.
         }

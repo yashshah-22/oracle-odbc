@@ -19,7 +19,6 @@
 #include "OCINumericBuffer.h"
 #include "OCIStatement.h"
 #include "OCITimestampBuffer.h"
-#include "OCIVarLengthBuffer.h"
 
 using namespace Simba::OracleOCI;
 using namespace Simba::DSI;

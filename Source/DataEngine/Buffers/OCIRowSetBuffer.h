@@ -19,35 +19,40 @@ namespace OracleOCI
     /// @brief The structure for storing result set rows fetched from the Oracle database.
     struct OCIRowSetBuffer
     {
-        /// Constructor to initialize some of the fields.
+        /// @brief Constructor.
         OCIRowSetBuffer() :
             m_currentRowNumber(0),
             m_numRows(0),
+            m_serverHasMoreRows(true),
             m_hasCachedRows(false)
         {
             ; // Do nothing.
         }
 
-        /// Override constructor.  Used to pass in a buffer that is being used.
-        OCIRowSetBuffer(const std::vector<OCIInternalBuffer*> &in_rowSetBuffer) :
+        /// @brief Override constructor.
+        ///
+        /// Used to pass in a buffer that is being used.
+        OCIRowSetBuffer(const std::vector<OCIInternalBuffer*>& in_rowSetBuffer) :
+            m_rowSetBuffer(in_rowSetBuffer),
             m_currentRowNumber(0),
             m_numRows(0),
-            m_hasCachedRows(false),
-            m_rowSetBuffer(in_rowSetBuffer)
+            m_serverHasMoreRows(true),
+            m_hasCachedRows(false)
         {
-            ;
+            ; // Do nothing.
         } 
-        // The buffer used if successfully connect to an Oracle database.(NOT OWN)
+
+        // The buffer used if successfully connect to an Oracle database. (NOT OWN)
         std::vector<OCIInternalBuffer*> m_rowSetBuffer;
 
-        // Indicate whether there are more rows waiting to be fetched from the Oracle database.
-        bool m_serverHasMoreRows;
+        // The current row number in the buffer.
+        simba_size_t m_currentRowNumber;
 
         // The number of rows in the buffer.
         simba_size_t m_numRows;
 
-        // The current row number in the buffer.
-        simba_size_t m_currentRowNumber;
+        // Indicate whether there are more rows waiting to be fetched from the Oracle database.
+        bool m_serverHasMoreRows;
 
         // Indicate whether or not the buffer has any cached rows.
         bool m_hasCachedRows;

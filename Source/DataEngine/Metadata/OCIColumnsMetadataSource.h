@@ -15,21 +15,21 @@ namespace Simba
 {
 namespace OracleOCI
 {
-	/// @brief Metadata source for column information about the database.
-	class OCIColumnsMetadataSource : public OCIAbstractColumnMetadataSource
-	{
+    /// @brief Metadata source for column information about the database.
+    class OCIColumnsMetadataSource : public OCIAbstractColumnMetadataSource
+    {
     // Public ======================================================================================
-	public:
+    public:
         /// @brief Constructor.
         /// 
         /// @param in_restrictions      Restrictions that may be applied to the metadata table
         /// @param in_context           The OCI context. (NOT OWN)
-		OCIColumnsMetadataSource(
-			Simba::DSI::DSIMetadataRestrictions& in_restrictions,
+        OCIColumnsMetadataSource(
+            Simba::DSI::DSIMetadataRestrictions& in_restrictions,
             OCIContext* in_context);
 
         /// @brief Destructor.
-		virtual ~OCIColumnsMetadataSource();
+        virtual ~OCIColumnsMetadataSource();
 
         /// @brief Fills in in_data with data for the given column in the current row. 
         /// 
@@ -49,15 +49,15 @@ namespace OracleOCI
             simba_signed_native in_maxSize);
 
     // Private =====================================================================================
-	private:
+    private:
         /// @brief Generate the query based on search keywords.
         ///
         /// @param in_restrictions      The restrictions to use to create the query.
-		void GenerateQuery(Simba::DSI::DSIMetadataRestrictions& in_restrictions);
-		
-		/// @brief Retrieve metadata about tables and store them in the member data variables (for
-		/// the provided rows limit)
-		void InitializeData();
+        void GenerateQuery(Simba::DSI::DSIMetadataRestrictions& in_restrictions);
+        
+        /// @brief Retrieve metadata about tables and store them in the member data variables (for
+        /// the provided rows limit)
+        void InitializeData();
 
         // The current schema name in the list.
         OCIWVarCharColumn m_schemaName;
@@ -88,7 +88,7 @@ namespace OracleOCI
 
         // The current column id in the list.
         IntCell m_columnID;
-	};
+    };
 }
 }
 

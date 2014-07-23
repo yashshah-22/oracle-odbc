@@ -3,7 +3,7 @@
 ///
 ///  Definition of the Class OCITimestampBuffer
 ///
-///  Copyright (C) 2009-2012 Simba Technologies Incorporated.
+///  Copyright (C) 2009-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #ifndef _SIMBA_ORACLEOCI_OCITIMESTAMPBUFFER_H_
@@ -53,6 +53,7 @@ namespace OracleOCI
         ///
         /// @param in_context       The context to use to create the object. (NOT OWN)
         /// @param in_type          The type of timestamp buffer to create.
+        /// @param in_rowSize       The number of rows to be stored in the buffer per fetch.
         OCITimestampBuffer(
             OCIContext* in_context,
             TimestampType in_type = TS_NORMAL,

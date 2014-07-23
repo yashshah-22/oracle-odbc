@@ -13,7 +13,6 @@
 
 #include "AutoPtr.h"
 #include "OCIContext.h"
-#include "OCIVarLengthBuffer.h"
 
 namespace Simba
 {

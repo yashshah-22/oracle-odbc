@@ -33,7 +33,7 @@ namespace OracleOCI
     // @brief Get pointer to beginning of an element in a collection.
     //
     // @param in_collection                 The collection.
-    // @param in_position                   The posision of the element.
+    // @param in_position                   The position of the element.
     //
     // @return The pointer to the beginning of the requested element in collection. (NOT OWN)
     template <typename CollectionT, typename ElementT>
@@ -55,8 +55,17 @@ namespace OracleOCI
 
     const simba_int32 ORACLEOCI_ERROR = 101;
 
+    // The error messages file to use.
+    #define ERROR_MESSAGES_FILE "OCIMessages"
+
+    // The logging namespace.
+    #define LOG_NAMESPACE "Simba::OracleOCI"
+
     // Create a define for UTF8 as Oracle doesn't.
     #define OCI_UTF8ID 871
+
+    // Create a define for the Oracle version of UTF8 as Oracle doesn't.
+    #define OCI_AL32UTF8 873
 
     // The encoding of character data going into and coming out of the OCI layer.
     #define OCI_CHAR_ENCODING ENC_UTF8
@@ -104,7 +113,7 @@ namespace OracleOCI
     static const simba_wstring SERVICE_KEY(L"SVC");
 
     // Optional upper limit for the amount of bytes the driver's buffers are to be bound by
-    static const simba_wstring MEM_LIMIT(L"MEMLIM");
+    static const simba_wstring MEM_LIMIT_KEY(L"MEMLIM");
 
     // Default the maximum memory limit to 100MB.
     #define DEFAULT_MEM_LIMIT 104857600
@@ -213,9 +222,21 @@ namespace OracleOCI
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 /// MACRO Definition
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-#define OCITHROWGEN(...)                                                                           \
-{                                                                                                  \
-    throw ErrorException(DIAG_GENERAL_ERROR, ORACLEOCI_ERROR, __VA_ARGS__);                        \
+/// Macros to facilitate exception throwing in the OracleOCI DSII.
+// Throw an ErrorException with state key DIAG_GENERAL_ERROR, component id ORACLEOCI_ERROR, and the 
+// given message id.  Row number and column number may also be specified.
+#define OCITHROWGEN(...)                                                                \
+{                                                                                       \
+    throw Simba::Support::ErrorException(Simba::Support::DIAG_GENERAL_ERROR, ORACLEOCI_ERROR, __VA_ARGS__); \
+}
+
+// Throw an ErrorException with state key DIAG_GENERAL_ERROR, component id ORACLEOCI_ERROR, and the 
+// given message id and message parameter.
+#define OCITHROWGEN1(id, param)                                                         \
+{                                                                                       \
+    std::vector<simba_wstring> msgParams;                                               \
+    msgParams.push_back(param);                                                         \
+    throw Simba::Support::ErrorException(Simba::Support::DIAG_GENERAL_ERROR, ORACLEOCI_ERROR, id, msgParams);\
 }
 
 /// @brief Defines a macro for validating that the previous OCI function call is ok, and

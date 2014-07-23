@@ -3,7 +3,7 @@
 ///
 ///  Implementation of the Class OCINumericBuffer
 ///
-///  Copyright (C) 2009-2012 Simba Technologies Incorporated.
+///  Copyright (C) 2009-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCINumericBuffer.h"
@@ -16,11 +16,11 @@ using namespace Simba::OracleOCI;
 
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-OCINumericBuffer::OCINumericBuffer(OCIContext* in_context, SqlTypeMetadata* in_metadata, simba_uint16 in_rowSize) : 
-    OCIInternalBuffer(),
-    m_context(in_context)
+OCINumericBuffer::OCINumericBuffer(SqlTypeMetadata* in_metadata, simba_uint16 in_rowSize) : 
+    OCIInternalBuffer()
 {
     m_length = in_metadata->GetPrecision() + 50;
+    m_moveLength = m_length;
     m_ociDataType = SQLT_VNU;
     m_dataBuffer = new simba_byte[(m_length * in_rowSize)];
     m_bufferAtRow = m_dataBuffer;
@@ -30,9 +30,4 @@ OCINumericBuffer::OCINumericBuffer(OCIContext* in_context, SqlTypeMetadata* in_m
 OCINumericBuffer::~OCINumericBuffer()
 {
     ; // Do nothing.
-}
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCINumericBuffer::MoveToNextRow()
-{
-    m_bufferAtRow = m_bufferAtRow + m_length;
 }

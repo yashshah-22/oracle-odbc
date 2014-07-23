@@ -1,6 +1,6 @@
 #===================================================================================================
 # Simba Technologies Inc.
-# Copyright (C) 2012 Simba Technologies Incorporated
+# Copyright (C) 2012-2014 Simba Technologies Incorporated
 #
 # Defines FLAGS (CFLAGS, LDFLAGS, etc) for the project.
 #===================================================================================================
@@ -17,6 +17,7 @@ COMMON_CFLAGS = $(DMFLAGS) \
 -I./DataEngine \
 -I./DataEngine/Buffers \
 -I./DataEngine/Metadata \
+-I./Resources \
 -I../../../../ThirdParty/OracleOCI/$(PLATFORM)/include \
 -I$(DRIVERSUPPORT_DIR)/Include \
 -I$(SIMBAENGINE_DIR)/Include/DSI \

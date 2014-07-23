@@ -25,16 +25,14 @@ namespace OracleOCI
 
     // Defines the valid values for Statistics Index Name column.
     const simba_string STATISTICS_INDEXNAME(" ");
-    
-    // The number of supported oracle object types.5
-    const simba_uint16 NUM_OBJECT_TYPES = 2;
 
     // Column Metadata Information Query:
     // Part 1: (Before WHERE clause)
     const simba_wstring SQLCOLUMNS_QUERY1(
-        L"SELECT NVL(OWNER,' '),NVL(TABLE_NAME,' '),NVL(COLUMN_NAME,' '),NVL(DATA_TYPE,' '),NVL(CHAR_LENGTH,-100),\
-        NVL(DATA_LENGTH,-100), NVL(DATA_PRECISION,-100),NVL(DATA_SCALE,-100),CASE WHEN NULLABLE = 'Y'\
-        THEN 1 WHEN NULLABLE = 'N' THEN 0 ELSE 2 END as NULLABLE,CASE WHEN NULLABLE = 'Y' THEN 'YES'\
+        L"SELECT NVL(OWNER,' '),NVL(TABLE_NAME,' '),NVL(COLUMN_NAME,' '),NVL(DATA_TYPE,' '),CASE WHEN \
+        DATA_TYPE = 'ROWID' THEN 18 ELSE NVL(CHAR_LENGTH,-100) END, NVL(DATA_LENGTH,-100), \
+        NVL(DATA_PRECISION,-100),NVL(DATA_SCALE,-100),CASE WHEN NULLABLE = 'Y' THEN 1 WHEN \
+        NULLABLE = 'N' THEN 0 ELSE 2 END as NULLABLE,CASE WHEN NULLABLE = 'Y' THEN 'YES'\
         WHEN NULLABLE = 'N' THEN 'NO' ELSE NULL END as IS_NULLABLE, \
         NVL(COLUMN_ID,-100) FROM ALL_TAB_COLUMNS ");
 

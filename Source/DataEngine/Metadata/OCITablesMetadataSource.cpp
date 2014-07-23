@@ -3,7 +3,7 @@
 ///
 ///  Implementation of the class OCITablesMetadataSource.
 ///
-///  Copyright (C) 2008-2013 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCITablesMetadataSource.h"
@@ -12,6 +12,8 @@
 #include "OCIContext.h"
 #include "OCIDataEngineUtilities.h"
 #include "SqlData.h"
+
+#include <algorithm>
 
 using namespace Simba::OracleOCI;
 using namespace Simba::DSI;
@@ -121,147 +123,96 @@ void OCITablesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restrict
 
     // By default, select all table types
     typeFlags[TABLE] = typeFlags[VIEW] = true;
-    
-    // first loop through the restrictions to see if DSI_TABLE_TYPE has been specified
-    // if we find there is, then set the type flags so we know what to do later
-    for(DSIMetadataRestrictions::iterator iter = in_restrictions.begin();
-        iter != in_restrictions.end();
-        ++iter)
+
+
+    DSIMetadataRestrictions::const_iterator itr = in_restrictions.find(DSI_TABLE_TYPE_COLUMN_TAG);
+    if (itr != in_restrictions.end())
     {
-        if(iter->first == DSI_TABLE_TYPE_COLUMN_TAG)
+        // We need to search the message in upper case in order to match correctly with the 
+        // TABLE_TYPE constants
+        simba_wstring tableTypeList = itr->second;
+        tableTypeList.ToUpper();
+
+        // Search for the "TABLE" string.
+        typeFlags[TABLE] = (tableTypeList.Find(TABLE_TYPE_TABLE) != SIMBA_NPOS);
+
+        // Search for the "VIEW" string.
+        typeFlags[VIEW] = (tableTypeList.Find(TABLE_TYPE_VIEW) != SIMBA_NPOS);
+
+        // Make sure that some table type is true, because if this restriction exists then the 
+        // TABLE_TYPE field was not empty.
+        if ((typeFlags + sizeof(typeFlags)) == std::find(typeFlags, typeFlags + sizeof(typeFlags), true))
         {
-            // we need to search the message in upper case in order to match correctly with the TABLE_TYPE constants
-            simba_wstring secondAsUpper = iter->second.ToUpper();
-
-            // we know that the user specified something, so reset the flags
-            typeFlags[TABLE] = typeFlags[VIEW] = false;
-
-            // search for the "TABLE" string
-            if(secondAsUpper.Find(TABLE_TYPE_TABLE) != SIMBA_NPOS)
-            {
-                typeFlags[TABLE] = true;
-            }
-
-            // search for the "VIEW" string
-            if(secondAsUpper.Find(TABLE_TYPE_VIEW) != SIMBA_NPOS)
-            {
-                typeFlags[VIEW] = true;
-            }
-
-            // Make sure that some table type is true, because if this restriction exists then the TABLE_TYPE field was not empty			
-            bool hasType = false;
-            for(int i = 0; i < sizeof(typeFlags); i++)
-            {
-                
-                if(typeFlags[i] == true)
-                {
-                    hasType = true;
-                }			
-            }
-
-            // if there is no true value in the type flags, then the user entered some unsupported type and we should throw an error
-            if(!hasType)
-            {
-                OCITHROWGEN("OCIInvalidTableType");
-            }
+            // If there is no true value in the type flags, then the user entered some unsupported 
+            // type and we should throw an error.
+            OCITHROWGEN1("OCIInvalidTableType", tableTypeList);
         }
     }
 
-    simba_wstring ownerClause(L"");
-    simba_wstring tableNameClause(L"");
-    simba_wstring whereClause(L"");
-
-    // Create the where clause by looping through the other restrictions
-    for(DSIMetadataRestrictions::iterator iter = in_restrictions.begin();
-        iter != in_restrictions.end();
-        ++iter)
+    // Append the schema restriction if it's present.
+    simba_wstring whereClause;
+    itr = in_restrictions.find(DSI_SCHEMA_NAME_COLUMN_TAG);
+    if (itr != in_restrictions.end())
     {
-        switch (iter->first)
+        if (!itr->second.IsEmpty())
         {
-            case DSI_SCHEMA_NAME_COLUMN_TAG: 
-            {
-                // if the where clause exists from a previous loop iteration, we need to add an AND to it
-                if(0 != whereClause.GetLength())
-                {
-                    whereClause += L" AND ";
-                }
-
-                // now we can add the owner clause if its not empty
-                if (0 != iter->second.GetLength())
-                {
-                    ownerClause += L"OWNER LIKE '";
-                    ownerClause += iter->second;
-                    ownerClause += "'";
-                    whereClause += ownerClause;
-                }
-                    
-                break;
-            }
-                
-            case DSI_TABLE_NAME_COLUMN_TAG: 
-            {
-                // if the where clause exists from a previous loop iteration, we need to add an AND to it
-                if(0 != whereClause.GetLength())
-                {
-                    whereClause += L" AND ";
-                }
-
-                // now we can add the owner clause if its not empty
-                if (0 != iter->second.GetLength())
-                {
-                    tableNameClause += L"TABLE_NAME LIKE '";
-                    tableNameClause += iter->second;
-                    tableNameClause += "'";
-                    whereClause += tableNameClause;
-                }
-                    
-                break;
-            }
-                
-            default:
-            {
-                break;
-            }
+            whereClause += L"OWNER LIKE '";
+            simba_wstring schema = itr->second;
+            schema.Replace("'", "''");
+            whereClause += schema;
+            whereClause += "'";
         }
     }
 
-    // if the where clause is not empty, add WHERE to the beginning
-    if(0 != whereClause.GetLength())
+    // Append the table restriction if it's present.
+    itr = in_restrictions.find(DSI_TABLE_NAME_COLUMN_TAG);
+    if (itr != in_restrictions.end())
+    {
+        if (!itr->second.IsEmpty())
+        {
+            if (!whereClause.IsEmpty())
+            {
+                // Append an AND to join to the previous condition.
+                whereClause += L" AND ";
+            }
+
+            whereClause += L"TABLE_NAME LIKE '";
+            simba_wstring table = itr->second;
+            table.Replace("'", "''");
+            whereClause += table;
+            whereClause += "'";
+        }
+    }
+
+    // If the where clause is not empty, add WHERE to the beginning.
+    if (!whereClause.IsEmpty())
     {
         whereClause = "WHERE " + whereClause;
     }
 
-    // now we construct the query
-
+    // Now we construct the query.
     m_query = SQLTABLES_BEGINQUERY;
 
-    // keep a count of how many clauses have been added. If its more than 0, we need to add a UNION clause
-    bool firstClause = true;
-
-    // try to add the SELECT - FROM ALL_TABLES clause 
-    if(typeFlags[TABLE])
+    // Add the SELECT - FROM ALL_TABLES clause.
+    if (typeFlags[TABLE])
     {
-        // add the main select statement and where clause
+        // Add the main select statement and where clause.
         m_query += SQLTABLES_QUERY_ALL_TABLES;
         m_query += whereClause;
-
-        firstClause = false;
     }
 
-    // try to add the SELECT - FROM ALL_VIEWS clause
-    if(typeFlags[VIEW])
+    // Add the SELECT - FROM ALL_VIEWS clause.
+    if (typeFlags[VIEW])
     {
-        // add a UNION clause if this isn't the first case
-        if(!firstClause)
+        // Add a UNION clause if this isn't the first case.
+        if (typeFlags[TABLE])
         {
             m_query += " UNION ";
         }
 
-        // add the main select statement and where clause
+        // Add the main select statement and where clause.
         m_query += SQLTABLES_QUERY_ALL_VIEWS;
         m_query += whereClause.Replace(L"TABLE_NAME", "VIEW_NAME");
-
-        firstClause = false;
     }
 
     m_query += SQLTABLES_ENDQUERY;

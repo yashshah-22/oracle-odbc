@@ -73,7 +73,7 @@ namespace OracleOCI
             }
 
             // If the parameter set size increased we have to allocate larger vectors for array
-            // element lenth indicators, null indicators, and value offset indicators. Also we have
+            // element length indicators, null indicators, and value offset indicators. Also we have
             // to bind against OCI again as the previous bind bay be invalid after the resize.
             if (m_numParamSets <in_numParamSets)
             {
@@ -87,7 +87,7 @@ namespace OracleOCI
             std::fill(m_valueLens.begin(), m_valueLens.end(), 0);
             std::fill(m_nullIndicators.begin(), m_nullIndicators.end(), OCI_IND_NULL);
 
-            // The previous offets are invalid if the max value size changes and/or the number of
+            // The previous offsets are invalid if the max value size changes and/or the number of
             // paramsets increases. 
             const bool isUpdateValueBuffOffsets = 
                 (m_numParamSets < in_numParamSets) || 
@@ -117,7 +117,7 @@ namespace OracleOCI
         /// @brief Gets the max size in bytes of any value in the parameter array.
         /// 
         /// @return The max size in bytes of any value in the parameter array.
-        sb4 GetMaxDataSize()
+        sb4 GetMaxDataSize() const
         {
             return m_maxValueSize;
         }
@@ -127,8 +127,8 @@ namespace OracleOCI
         ///
         /// @param in_zeroBasedParamSetNum  The zero based parameter set index.
         /// 
-        /// @return The NULL value indicator for the specified paramester value.
-        sb2 GetNullIndicator(simba_unsigned_native in_zeroBasedParamSetNum)
+        /// @return The NULL value indicator for the specified parameter value.
+        sb2 GetNullIndicator(simba_unsigned_native in_zeroBasedParamSetNum) const
         {
             return m_nullIndicators[in_zeroBasedParamSetNum];
         }
@@ -144,7 +144,7 @@ namespace OracleOCI
         /// @brief Gets the OCI SQL type of the parameter.
         ///
         /// @return The OCI SQL type of the parameter.
-        ub2 GetOciSqlType()
+        ub2 GetOciSqlType() const
         {
             return m_ociSqlType;
         }
@@ -154,7 +154,7 @@ namespace OracleOCI
         /// @param in_zeroBasedParamSetNum  The index into the parameter array.
         ///
         /// @return The actual length of the specified value in the parameter array.
-        ub2 GetValueLen(simba_unsigned_native in_zeroBasedParamSetNum)
+        ub2 GetValueLen(simba_unsigned_native in_zeroBasedParamSetNum) const
         {
             return m_valueLens[in_zeroBasedParamSetNum];
         }
@@ -202,29 +202,29 @@ namespace OracleOCI
         /// @brief Check to see if the parameter array is bound against OCI.
         ///
         /// @return True if it's bound, false otherwise.
-        bool IsBound()
+        bool IsBound() const
         {
             return m_isBound;
         }
 
         /// @brief Set to indicate the parameter array is bound against OCI.
-        void SetBoud()
+        void SetBound()
         {
             m_isBound = true;
         }
 
         /// @brief Set the NULL indicator to NOTNULL for the specified value in the parameter array.
         /// 
-        /// @param in_zeroBasedParamSetNum  Specify which value in the paraeter array to set for.
+        /// @param in_zeroBasedParamSetNum  Specify which value in the parameter array to set for.
         void SetNotNull(simba_unsigned_native in_zeroBasedParamSetNum)
         {
             m_nullIndicators[in_zeroBasedParamSetNum] = OCI_IND_NOTNULL;
         }
 
-        /// @brief Set the actaul lenth for the specified value in the parameter array.
+        /// @brief Set the actual length for the specified value in the parameter array.
         ///
-        /// @param in_zeroBasedParamSetNum  Specify which value in the paraeter array to set for.
-        /// @param in_len                   The actaul length to set.
+        /// @param in_zeroBasedParamSetNum  Specify which value in the parameter array to set for.
+        /// @param in_len                   The actual length to set.
         void SetValueLen(simba_unsigned_native in_zeroBasedParamSetNum, simba_uint32 in_len)
         {
             m_valueLens[in_zeroBasedParamSetNum] = in_len;
@@ -268,7 +268,7 @@ namespace OracleOCI
         // The OCI SQL type of the parameter.
         const ub2 m_ociSqlType;
 
-        // Indicate whether the paraemter array is bound against OCI.
+        // Indicate whether the parameter array is bound against OCI.
         bool m_isBound;
     };
 
@@ -285,7 +285,7 @@ namespace OracleOCI
             ; // Do nothing.
         }
 
-        /// @brief Descrictor.
+        /// @brief Destructor.
         ~OCIPushedParamValuePiece()
         {
             delete [] m_data;
@@ -312,7 +312,7 @@ namespace OracleOCI
         const OCIPushedParamValuePiece& operator=(const OCIPushedParamValuePiece& in_rhs);
     };
 
-    /// @brief Prepresents a pushed parameter value which consists of zero or more 
+    /// @brief Represents a pushed parameter value which consists of zero or more 
     /// OCIPushedParamValuePiece.
     struct OCIPushedParamValue
     {

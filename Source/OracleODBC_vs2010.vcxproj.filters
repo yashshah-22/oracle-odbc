@@ -25,17 +25,26 @@
     <Filter Include="CustomDataTypes\Converters">
       <UniqueIdentifier>{dc20321c-4caf-4802-9d94-280ec58937d6}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Config">
-      <UniqueIdentifier>{014029e4-abe0-4249-ac18-8b16e09812e6}</UniqueIdentifier>
+    <Filter Include="Resources">
+      <UniqueIdentifier>{dce25483-5140-4b99-95d6-548fb1780d18}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Config\ErrorHandling">
-      <UniqueIdentifier>{de69a792-d638-4c96-9db4-fb9625080bd7}</UniqueIdentifier>
+    <Filter Include="Setup">
+      <UniqueIdentifier>{aba957e8-b447-47f9-8ea1-20e9358f234a}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Config\ErrorHandling\Include">
-      <UniqueIdentifier>{03acf223-50cb-4974-9473-fa41ac2ebf81}</UniqueIdentifier>
+    <Filter Include="ErrorMessages\en-US">
+      <UniqueIdentifier>{4062d75c-80c6-4927-b732-b45a0d43c416}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Config\Include">
-      <UniqueIdentifier>{3658e70d-fafb-4eba-844d-9a324e858f00}</UniqueIdentifier>
+    <Filter Include="Core\Include">
+      <UniqueIdentifier>{6924a792-0b1c-4ba0-9afe-2cd39cfdbac9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Setup\Include">
+      <UniqueIdentifier>{81b61c01-ebe2-4f6c-8f10-853196dd32a9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="DataEngine\Metadata\Include">
+      <UniqueIdentifier>{eef6a92f-34d7-47b0-b11e-c5797e5323dc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="DataEngine\Buffers\Include">
+      <UniqueIdentifier>{480a74d2-2df5-4f63-af2d-7bf5ae813483}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -175,45 +184,42 @@
     <ClCompile Include="CustomDataTypes\Converters\OCISTCRealToBinaryCvt.cpp">
       <Filter>CustomDataTypes\Converters</Filter>
     </ClCompile>
-    <ClCompile Include="Config\ConfigSettings_Windows.cpp">
-      <Filter>Config</Filter>
-    </ClCompile>
-    <ClCompile Include="Config\MainDialog_Windows.cpp">
-      <Filter>Config</Filter>
-    </ClCompile>
-    <ClCompile Include="Config\ErrorHandling\ConfigDialogException.cpp">
-      <Filter>Config\ErrorHandling</Filter>
-    </ClCompile>
-    <ClCompile Include="Config\ConfigMessageSource.cpp">
-      <Filter>Config\ErrorHandling</Filter>
+    <ClCompile Include="DataEngine\OCINonArraySimpleResultSet.cpp">
+      <Filter>DataEngine</Filter>
     </ClCompile>
     <ClCompile Include="DataEngine\OCIFetchThread.cpp">
       <Filter>DataEngine</Filter>
     </ClCompile>
-    <ClCompile Include="DataEngine\OCINonArraySimpleResultSet.cpp">
-      <Filter>DataEngine</Filter>
-    </ClCompile>
-    <ClCompile Include="Config\ConfigDSN.cpp">
-      <Filter>Config</Filter>
-    </ClCompile>
     <ClCompile Include="OracleODBCUtils.cpp" />
+    <ClCompile Include="Setup\ConfigDSN.cpp">
+      <Filter>Setup</Filter>
+    </ClCompile>
+    <ClCompile Include="Setup\OCIBaseDialog.cpp">
+      <Filter>Setup</Filter>
+    </ClCompile>
+    <ClCompile Include="Setup\OCIDSNConfiguration.cpp">
+      <Filter>Setup</Filter>
+    </ClCompile>
+    <ClCompile Include="Setup\OCILoggingDialog.cpp">
+      <Filter>Setup</Filter>
+    </ClCompile>
+    <ClCompile Include="Setup\OCIMainDialog.cpp">
+      <Filter>Setup</Filter>
+    </ClCompile>
+    <ClCompile Include="Setup\OCIResourceHelper.cpp">
+      <Filter>Setup</Filter>
+    </ClCompile>
+    <ClCompile Include="Setup\OCISetupException.cpp">
+      <Filter>Setup</Filter>
+    </ClCompile>
+    <ClCompile Include="Setup\OCITestResultDialog.cpp">
+      <Filter>Setup</Filter>
+    </ClCompile>
+    <ClCompile Include="Setup\ODBCConnection.cpp">
+      <Filter>Setup</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Core\OCIConnection.h">
-      <Filter>Core</Filter>
-    </ClInclude>
-    <ClInclude Include="Core\OCIContext.h">
-      <Filter>Core</Filter>
-    </ClInclude>
-    <ClInclude Include="Core\OCIDriver.h">
-      <Filter>Core</Filter>
-    </ClInclude>
-    <ClInclude Include="Core\OCIEnvironment.h">
-      <Filter>Core</Filter>
-    </ClInclude>
-    <ClInclude Include="Core\OCIStatement.h">
-      <Filter>Core</Filter>
-    </ClInclude>
     <ClInclude Include="DataEngine\OCIDataEngine.h">
       <Filter>DataEngine</Filter>
     </ClInclude>
@@ -226,71 +232,7 @@
     <ClInclude Include="DataEngine\OCISimpleResultSet.h">
       <Filter>DataEngine</Filter>
     </ClInclude>
-    <ClInclude Include="DataEngine\Metadata\OCIColumnPrivilegesMetadataSource.h">
-      <Filter>DataEngine\Metadata</Filter>
-    </ClInclude>
-    <ClInclude Include="DataEngine\Metadata\OCIColumnsMetadataSource.h">
-      <Filter>DataEngine\Metadata</Filter>
-    </ClInclude>
-    <ClInclude Include="DataEngine\Metadata\OCIForeignKeysMetadataSource.h">
-      <Filter>DataEngine\Metadata</Filter>
-    </ClInclude>
-    <ClInclude Include="DataEngine\Metadata\OCIPrimaryKeysMetadataSource.h">
-      <Filter>DataEngine\Metadata</Filter>
-    </ClInclude>
-    <ClInclude Include="DataEngine\Metadata\OCIProcedureColumnsMetadataSource.h">
-      <Filter>DataEngine\Metadata</Filter>
-    </ClInclude>
-    <ClInclude Include="DataEngine\Metadata\OCIProceduresMetadataSource.h">
-      <Filter>DataEngine\Metadata</Filter>
-    </ClInclude>
-    <ClInclude Include="DataEngine\Metadata\OCISchemaOnlyMetadataSource.h">
-      <Filter>DataEngine\Metadata</Filter>
-    </ClInclude>
-    <ClInclude Include="DataEngine\Metadata\OCISpecialColumnsMetadataSource.h">
-      <Filter>DataEngine\Metadata</Filter>
-    </ClInclude>
-    <ClInclude Include="DataEngine\Metadata\OCIStatisticsMetadataSource.h">
-      <Filter>DataEngine\Metadata</Filter>
-    </ClInclude>
-    <ClInclude Include="DataEngine\Metadata\OCITablePrivilegesMetadataSource.h">
-      <Filter>DataEngine\Metadata</Filter>
-    </ClInclude>
-    <ClInclude Include="DataEngine\Metadata\OCITablesMetadataSource.h">
-      <Filter>DataEngine\Metadata</Filter>
-    </ClInclude>
-    <ClInclude Include="DataEngine\Metadata\OCITypeInfoMetadataSource.h">
-      <Filter>DataEngine\Metadata</Filter>
-    </ClInclude>
     <ClInclude Include="OracleOCI.h" />
-    <ClInclude Include="resource.h" />
-    <ClInclude Include="Core\OCIDataTypes.h">
-      <Filter>Core</Filter>
-    </ClInclude>
-    <ClInclude Include="DataEngine\Metadata\OCIMetadataSource.h">
-      <Filter>DataEngine\Metadata</Filter>
-    </ClInclude>
-    <ClInclude Include="DataEngine\Metadata\OCIAbstractColumnMetadataSource.h">
-      <Filter>DataEngine\Metadata</Filter>
-    </ClInclude>
-    <ClInclude Include="Core\OCIConnectionDialog.h">
-      <Filter>Core</Filter>
-    </ClInclude>
-    <ClInclude Include="Core\IAutoCommitChangedListener.h">
-      <Filter>Core</Filter>
-    </ClInclude>
-    <ClInclude Include="DataEngine\Buffers\OCIInternalBuffer.h">
-      <Filter>DataEngine\Buffers</Filter>
-    </ClInclude>
-    <ClInclude Include="DataEngine\Buffers\OCINumericBuffer.h">
-      <Filter>DataEngine\Buffers</Filter>
-    </ClInclude>
-    <ClInclude Include="DataEngine\Buffers\OCITimestampBuffer.h">
-      <Filter>DataEngine\Buffers</Filter>
-    </ClInclude>
-    <ClInclude Include="DataEngine\Buffers\OCIVarLengthBuffer.h">
-      <Filter>DataEngine\Buffers</Filter>
-    </ClInclude>
     <ClInclude Include="CustomDataTypes\OCISqlConverterFactory.h">
       <Filter>CustomDataTypes</Filter>
     </ClInclude>
@@ -308,18 +250,6 @@
     </ClInclude>
     <ClInclude Include="CustomDataTypes\DataTypes\OCICustomNumeric.h">
       <Filter>CustomDataTypes\DataTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="DataEngine\Metadata\OCIStringColumn.h">
-      <Filter>DataEngine\Metadata</Filter>
-    </ClInclude>
-    <ClInclude Include="DataEngine\Metadata\OCIWVarCharColumn.h">
-      <Filter>DataEngine\Metadata</Filter>
-    </ClInclude>
-    <ClInclude Include="DataEngine\Buffers\OCIBLOBBuffer.h">
-      <Filter>DataEngine\Buffers</Filter>
-    </ClInclude>
-    <ClInclude Include="DataEngine\Buffers\OCICLOBBuffer.h">
-      <Filter>DataEngine\Buffers</Filter>
     </ClInclude>
     <ClInclude Include="CustomDataTypes\DataTypes\OCICustomTimestamp.h">
       <Filter>CustomDataTypes\DataTypes</Filter>
@@ -348,44 +278,162 @@
     <ClInclude Include="CustomDataTypes\Converters\OCISTCRealToBinaryCvt.h">
       <Filter>CustomDataTypes\Converters</Filter>
     </ClInclude>
-    <ClInclude Include="Config\ConfigSettings.h">
-      <Filter>Config\Include</Filter>
-    </ClInclude>
-    <ClInclude Include="Config\MainDialog.h">
-      <Filter>Config\Include</Filter>
-    </ClInclude>
-    <ClInclude Include="Config\ConfigMessageSource.h">
-      <Filter>Config\ErrorHandling\Include</Filter>
-    </ClInclude>
-    <ClInclude Include="Config\ErrorHandling\ConfigDialogException.h">
-      <Filter>Config\ErrorHandling\Include</Filter>
-    </ClInclude>
     <ClInclude Include="DataEngine\OCIFetchThread.h">
       <Filter>DataEngine</Filter>
-    </ClInclude>
-    <ClInclude Include="DataEngine\Buffers\OCIRowSetBuffer.h">
-      <Filter>DataEngine\Buffers</Filter>
     </ClInclude>
     <ClInclude Include="DataEngine\OCINonArraySimpleResultSet.h">
       <Filter>DataEngine</Filter>
     </ClInclude>
-    <ClInclude Include="DataEngine\Buffers\OCIBufferHelpers.h">
-      <Filter>DataEngine\Buffers</Filter>
+    <ClInclude Include="OracleODBCUtils.h" />
+    <ClInclude Include="Resources\OracleODBCProductVersion.h">
+      <Filter>Resources</Filter>
+    </ClInclude>
+    <ClInclude Include="Resources\resource.h">
+      <Filter>Resources</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\IAutoCommitChangedListener.h">
+      <Filter>Core\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\OCIConnection.h">
+      <Filter>Core\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\OCIConnectionDialog.h">
+      <Filter>Core\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\OCIContext.h">
+      <Filter>Core\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\OCIDataTypes.h">
+      <Filter>Core\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\OCIDriver.h">
+      <Filter>Core\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\OCIEnvironment.h">
+      <Filter>Core\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\OCIStatement.h">
+      <Filter>Core\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="Setup\OCIBaseDialog.h">
+      <Filter>Setup\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="Setup\OCIDialogConsts.h">
+      <Filter>Setup\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="Setup\OCIDSNConfiguration.h">
+      <Filter>Setup\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="Setup\OCILoggingDialog.h">
+      <Filter>Setup\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="Setup\OCIMainDialog.h">
+      <Filter>Setup\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="Setup\OCIResourceHelper.h">
+      <Filter>Setup\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="Setup\OCISetupException.h">
+      <Filter>Setup\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="Setup\OCITestResultDialog.h">
+      <Filter>Setup\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="Setup\ODBCConnection.h">
+      <Filter>Setup\Include</Filter>
     </ClInclude>
     <ClInclude Include="DataEngine\OCIParameterSets.h">
       <Filter>DataEngine</Filter>
     </ClInclude>
-    <ClInclude Include="OracleODBCProductVersion.h" />
-    <ClInclude Include="OracleODBCUtils.h" />
+    <ClInclude Include="DataEngine\Metadata\OCIAbstractColumnMetadataSource.h">
+      <Filter>DataEngine\Metadata\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Metadata\OCIColumnPrivilegesMetadataSource.h">
+      <Filter>DataEngine\Metadata\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Metadata\OCIColumnsMetadataSource.h">
+      <Filter>DataEngine\Metadata\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Metadata\OCIForeignKeysMetadataSource.h">
+      <Filter>DataEngine\Metadata\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Metadata\OCIMetadataSource.h">
+      <Filter>DataEngine\Metadata\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Metadata\OCIPrimaryKeysMetadataSource.h">
+      <Filter>DataEngine\Metadata\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Metadata\OCIProcedureColumnsMetadataSource.h">
+      <Filter>DataEngine\Metadata\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Metadata\OCIProceduresMetadataSource.h">
+      <Filter>DataEngine\Metadata\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Metadata\OCISchemaOnlyMetadataSource.h">
+      <Filter>DataEngine\Metadata\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Metadata\OCISpecialColumnsMetadataSource.h">
+      <Filter>DataEngine\Metadata\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Metadata\OCIStatisticsMetadataSource.h">
+      <Filter>DataEngine\Metadata\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Metadata\OCIStringColumn.h">
+      <Filter>DataEngine\Metadata\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Metadata\OCITablePrivilegesMetadataSource.h">
+      <Filter>DataEngine\Metadata\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Metadata\OCITablesMetadataSource.h">
+      <Filter>DataEngine\Metadata\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Metadata\OCITypeInfoMetadataSource.h">
+      <Filter>DataEngine\Metadata\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Metadata\OCIWVarCharColumn.h">
+      <Filter>DataEngine\Metadata\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Buffers\OCIVarLengthBuffer.h">
+      <Filter>DataEngine\Buffers\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Buffers\OCITimestampBuffer.h">
+      <Filter>DataEngine\Buffers\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Buffers\OCIRowSetBuffer.h">
+      <Filter>DataEngine\Buffers\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Buffers\OCIInternalBuffer.h">
+      <Filter>DataEngine\Buffers\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Buffers\OCINumericBuffer.h">
+      <Filter>DataEngine\Buffers\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Buffers\OCICLOBBuffer.h">
+      <Filter>DataEngine\Buffers\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Buffers\OCIBufferHelpers.h">
+      <Filter>DataEngine\Buffers\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="DataEngine\Buffers\OCIBLOBBuffer.h">
+      <Filter>DataEngine\Buffers\Include</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="exports.def" />
-    <None Include="Readme.txt" />
-    <None Include="..\ErrorMessages\en-US\OCIMessages.xml">
-      <Filter>ErrorMessages</Filter>
-    </None>
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="OracleOCI.rc" />
+    <ResourceCompile Include="Resources\OracleOCI.rc">
+      <Filter>Resources</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Resources\simba.ico">
+      <Filter>Resources</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <Xml Include="..\ErrorMessages\en-US\OCIMessages.xml">
+      <Filter>ErrorMessages\en-US</Filter>
+    </Xml>
   </ItemGroup>
 </Project>
