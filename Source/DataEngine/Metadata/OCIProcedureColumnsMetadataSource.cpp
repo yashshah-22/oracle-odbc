@@ -100,7 +100,15 @@ bool OCIProcedureColumnsMetadataSource::GetMetadata(
         {
             simba_int32 columnSize = 0;
 
-            if (m_isTypeFlags[EXACT_NUMERIC_TF])
+            if ((SQL_DOUBLE == m_dataType) || (SQL_FLOAT == m_dataType))
+            {
+                columnSize = DOUBLE_FLOAT_PRECISION;
+            }
+            else if (SQL_REAL == m_dataType)
+            {
+                columnSize = REAL_PRECISION;
+            }
+            else if (m_isTypeFlags[EXACT_NUMERIC_TF])
             {
                 columnSize = (IsNull(m_dataPrecision)) ? 38 : m_dataPrecision.first;
             }
@@ -125,6 +133,46 @@ bool OCIProcedureColumnsMetadataSource::GetMetadata(
                     columnSize = TIMESTAMP_WITH_FRAC_PREC_DISPLAY_SIZE + m_dataScale.first;
                 }
             }
+            else if (SQL_INTERVAL_YEAR_TO_MONTH == m_dataType)
+            {
+                columnSize = 3;
+
+                // Add day year precision.
+                if (IsNull(m_dataPrecision))
+                {
+                    columnSize += 2;
+                }
+                else
+                {
+                    columnSize += m_dataPrecision.first;
+                }
+            }
+            else if (SQL_INTERVAL_DAY_TO_SECOND == m_dataType)
+            {
+                columnSize = 9;
+
+                // Add day precision.
+                if (IsNull(m_dataPrecision))
+                {
+                    columnSize += 2;
+                }
+                else
+                {
+                    columnSize += m_dataPrecision.first;
+                }
+
+                // Add fractional second precision.
+                if (IsNull(m_dataScale))
+                {
+                    // The default fractional precision is 6.
+                    columnSize += 6;
+                }
+                else if (0 != m_dataScale.first)
+                {
+                    // Add the fractional separator plus the fractional precision.
+                    columnSize += 1 + m_dataScale.first;
+                }
+            }
             else if (IsNull(m_dataPrecision))
             {
                 in_data->SetNull(true);
@@ -137,23 +185,29 @@ bool OCIProcedureColumnsMetadataSource::GetMetadata(
 
         case DSI_BUFFER_LENGTH_COLUMN_TAG:
         {
-            if (m_isTypeFlags[EXACT_NUMERIC_TF])
+            simba_int32 bufferLen = 0;
+
+            if ((SQL_DOUBLE == m_dataType) || (SQL_FLOAT == m_dataType))
             {
-                *reinterpret_cast<simba_int32*>(in_data->GetBuffer()) = 
-                    (IsNull(m_dataPrecision)) ? 40 : (m_dataPrecision.first + 2);
-            }
-            else if (SQL_TYPE_TIMESTAMP == m_dataType)
-            {
-                *reinterpret_cast<simba_int32*>(in_data->GetBuffer()) = 16;
-            }
-            else if ((SQL_FLOAT == m_dataType) ||
-                (SQL_DOUBLE == m_dataType))
-            {
-                *reinterpret_cast<simba_int32*>(in_data->GetBuffer()) = 8;
+                bufferLen = 8;
             }
             else if (SQL_REAL == m_dataType)
             {
-                *reinterpret_cast<simba_int32*>(in_data->GetBuffer()) = 4;
+                bufferLen = 4;
+            }
+            else if (m_isTypeFlags[EXACT_NUMERIC_TF])
+            {
+                bufferLen = (IsNull(m_dataPrecision) ? 38 : m_dataPrecision.first);
+                bufferLen += 2;
+            }
+            else if (OCI_IS_TIMESTAMP(m_dataType))
+            {
+                bufferLen = 16;
+            }
+            else if ((SQL_INTERVAL_YEAR_TO_MONTH == m_dataType) || 
+                     (SQL_INTERVAL_DAY_TO_SECOND == m_dataType))
+            {
+                bufferLen = 34;
             }
             else
             {
@@ -163,9 +217,10 @@ bool OCIProcedureColumnsMetadataSource::GetMetadata(
                     return false;
                 }
 
-                *reinterpret_cast<simba_int32*>(in_data->GetBuffer()) = m_dataLength.first;
+                bufferLen = m_dataLength.first;
             }
 
+            *reinterpret_cast<simba_int32*>(in_data->GetBuffer()) = bufferLen;
             return false;
         }
 
@@ -207,12 +262,14 @@ bool OCIProcedureColumnsMetadataSource::GetMetadata(
 
         case DSI_NUM_PREC_RADIX_COLUMN_TAG:
         {
-            // TODO: Check if this is correct
-            if (m_isTypeFlags[EXACT_NUMERIC_TF] || 
-                m_isTypeFlags[APPROX_NUMERIC_TF] || 
-                (SQL_TYPE_TIMESTAMP == m_dataType))
+            if (m_isTypeFlags[APPROX_NUMERIC_TF])
             {
-                *reinterpret_cast<simba_int16*>(in_data->GetBuffer()) = 10;
+                *reinterpret_cast<simba_int16*>(in_data->GetBuffer()) = NUMPREC_BITS;
+            }
+            else if (m_isTypeFlags[EXACT_NUMERIC_TF] ||
+                     SqlDataTypeUtilitiesSingleton::GetInstance()->IsIntegerType(m_dataType))
+            {
+                *reinterpret_cast<simba_int16*>(in_data->GetBuffer()) = NUMPREC_EXACT;
             }
             else
             {

@@ -183,12 +183,17 @@ namespace OracleOCI
 
                 // Convert from ASCII to a Unicode string.
                 assert(in_maxSize <= SIMBA_INT32_MAX);
-                return m_wStringCvt->ConvertFromASCIIString(
+                bool wasTruncated = m_wStringCvt->ConvertFromASCIIString(
                     in_source.c_str(),
                     static_cast<simba_int32>(in_maxSize),
                     io_target->GetBuffer(),
                     bufferLength,
                     m_targetEncoding);
+
+                // Remove the NULL indicator from the value.
+                io_target->SetLength(bufferLength - m_targetCodeUnitSize);
+
+                return wasTruncated;
             }
 
             const simba_uint32 bufferLength = (length + 1) * m_targetCodeUnitSize;
@@ -201,6 +206,9 @@ namespace OracleOCI
                 io_target->GetBuffer(),
                 bufferLength,
                 m_targetEncoding);
+
+            // Remove the NULL indicator from the value.
+            io_target->SetLength(bufferLength - m_targetCodeUnitSize);
 
             return false;
         }

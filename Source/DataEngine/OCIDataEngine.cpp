@@ -777,8 +777,18 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
         }
 
         case OCI_T_DAT:          /* date in oracle format */
-        case OCI_T_ODT:          /* OCIDate type */
         case OCI_T_DATE:         /* ANSI date */
+        {
+            // ToDo: review type here
+            SqlTypeMetadata* typeMeta = SqlTypeMetadataFactorySingleton::GetInstance()->
+                CreateNewSqlTypeMetadata(OCI_T_TIMESTAMP);
+            typeMeta->SetTypeName(OCI_TN_DATE);
+            typeMeta->SetLocalTypeName(OCI_TN_DATE);
+
+            return typeMeta;
+        }
+
+        case OCI_T_ODT:          /* OCIDate type */
         case OCI_T_TIME:         /* Time */
         case OCI_T_TIME_TZ:      /* Time with time zone */
         case OCI_T_TIMESTAMP:    /* Timestamp */
@@ -824,14 +834,21 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
                 SQL_REAL);
             metadata->SetUserDataType(SQLT_IBFLOAT);
             metadata->SetTypeName(OCI_TN_BINARYFLOAT);
+            metadata->SetNumPrecRadix(NUMPREC_BITS);
+            metadata->SetColumnSize(REAL_PRECISION);
+            metadata->SetPrecision(REAL_PRECISION);
             return metadata;
-
         }
 
         case OCI_T_BFLOAT:       /* native binary float */
         {
-            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+            SqlTypeMetadata* metadata =
+                SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                 SQL_REAL);
+            metadata->SetNumPrecRadix(NUMPREC_BITS);
+            metadata->SetColumnSize(REAL_PRECISION);
+            metadata->SetPrecision(REAL_PRECISION);
+            return metadata;
         }
 
         case OCI_T_IBDOUBLE:     /* binary double canonical */
@@ -843,6 +860,9 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
                     SQL_DOUBLE);
             metadata->SetUserDataType(SQLT_IBDOUBLE);
             metadata->SetTypeName(OCI_TN_BINARYDOUBLE);
+            metadata->SetNumPrecRadix(NUMPREC_BITS);
+            metadata->SetColumnSize(DOUBLE_FLOAT_PRECISION);
+            metadata->SetPrecision(DOUBLE_FLOAT_PRECISION);
             return metadata;
         }
             
@@ -1154,7 +1174,10 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
                         typeMeta.Attach(
                             SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                                 SQL_DOUBLE));
-                        typeMeta->SetTypeName(OCI_TN_NUMBER);
+                        typeMeta->SetTypeName(OCI_TN_FLOAT);
+                        typeMeta->SetNumPrecRadix(NUMPREC_BITS);
+                        typeMeta->SetColumnSize(DOUBLE_FLOAT_PRECISION);
+                        typeMeta->SetPrecision(DOUBLE_FLOAT_PRECISION);
                         break;
                     }
                 }
@@ -1258,6 +1281,7 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
             case OCI_T_CFILEE:
             {
                 colMeta->m_charOrBinarySize = SIMBA_INT32_MAX;
+                typeMeta->SetLengthOrIntervalPrecision(SIMBA_INT32_MAX);
                 break;
             }
 

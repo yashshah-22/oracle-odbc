@@ -70,7 +70,14 @@ bool OCIAbstractColumnMetadataSource::Move(
         if ((SQL_TYPE_TIMESTAMP == m_dataType) && 
             (0 == m_dataTypeName.find(OCI_TN_TIMESTAMP)))
         {
-            m_dataTypeName = OCI_TN_TIMESTAMP;
+            if (simba_string::npos != m_dataTypeName.find("WITH TIME ZONE"))
+            {
+                m_dataTypeName = OCI_TN_TIMESTAMP_WTZ;
+            }
+            else
+            {
+                m_dataTypeName = OCI_TN_TIMESTAMP;
+            }
         }
         else if (SQL_INTERVAL_YEAR_TO_MONTH == m_dataType)
         {

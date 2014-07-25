@@ -6,8 +6,8 @@
 ///  Copyright (C) 2008-2013 Simba Technologies Incorporated.
 // =================================================================================================
 
-#ifndef _SIMBA_ORACLEOCI_TRSQLDATAFACTORY_H_
-#define _SIMBA_ORACLEOCI_TRSQLDATAFACTORY_H_
+#ifndef _SIMBA_ORACLEOCI_OCISQLDATAFACTORY_H_
+#define _SIMBA_ORACLEOCI_OCISQLDATAFACTORY_H_
 
 #include "SqlDataFactory.h"
 
