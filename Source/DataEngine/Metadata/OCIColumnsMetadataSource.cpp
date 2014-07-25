@@ -88,11 +88,11 @@ bool OCIColumnsMetadataSource::GetMetadata(
 
             if ((SQL_DOUBLE == m_dataType) || (SQL_FLOAT == m_dataType))
             {
-                columnSize = 15;
+                columnSize = DOUBLE_FLOAT_PRECISION;
             }
             else if (SQL_REAL == m_dataType)
             {
-                columnSize = 7;
+                columnSize = REAL_PRECISION;
             }
             else if (m_isTypeFlags[EXACT_NUMERIC_TF])
             {
@@ -199,7 +199,12 @@ bool OCIColumnsMetadataSource::GetMetadata(
                 }
                 else
                 {
-                    bufferLen = m_dataLength.first;
+                    bufferLen = m_charLength.first;
+                }
+
+                if (m_isTypeFlags[WIDE_CHARACTER_TF])
+                {
+                    bufferLen *= m_targetCodeUnitSize;
                 }
             }
             else if (OCI_IS_TIMESTAMP(m_dataType))
@@ -259,11 +264,14 @@ bool OCIColumnsMetadataSource::GetMetadata(
 
         case DSI_NUM_PREC_RADIX_COLUMN_TAG:
         {
-            if (m_isTypeFlags[EXACT_NUMERIC_TF] || 
-                m_isTypeFlags[APPROX_NUMERIC_TF] ||
-                SqlDataTypeUtilitiesSingleton::GetInstance()->IsIntegerType(m_dataType))
+            if (m_isTypeFlags[APPROX_NUMERIC_TF])
             {
-                *reinterpret_cast<simba_int16*>(in_data->GetBuffer()) = 10;
+                *reinterpret_cast<simba_int16*>(in_data->GetBuffer()) = NUMPREC_BITS;
+            }
+            else if (m_isTypeFlags[EXACT_NUMERIC_TF] ||
+                     SqlDataTypeUtilitiesSingleton::GetInstance()->IsIntegerType(m_dataType))
+            {
+                *reinterpret_cast<simba_int16*>(in_data->GetBuffer()) = NUMPREC_EXACT;
             }
             else
             {
@@ -335,7 +343,12 @@ bool OCIColumnsMetadataSource::GetMetadata(
                 }
                 else
                 {
-                    charOctetLen = m_dataLength.first;
+                    charOctetLen = m_charLength.first;
+                }
+
+                if (m_isTypeFlags[WIDE_CHARACTER_TF])
+                {
+                    charOctetLen *= m_targetCodeUnitSize;
                 }
             }
             else
