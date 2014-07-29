@@ -831,12 +831,10 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
         {
             SqlTypeMetadata* metadata = 
                 SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                SQL_REAL);
+                    SQL_REAL);
             metadata->SetUserDataType(SQLT_IBFLOAT);
             metadata->SetTypeName(OCI_TN_BINARYFLOAT);
-            metadata->SetNumPrecRadix(NUMPREC_BITS);
             metadata->SetColumnSize(REAL_PRECISION);
-            metadata->SetPrecision(REAL_PRECISION);
             return metadata;
         }
 
@@ -844,10 +842,8 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
         {
             SqlTypeMetadata* metadata =
                 SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                SQL_REAL);
-            metadata->SetNumPrecRadix(NUMPREC_BITS);
+                    SQL_REAL);
             metadata->SetColumnSize(REAL_PRECISION);
-            metadata->SetPrecision(REAL_PRECISION);
             return metadata;
         }
 
@@ -860,9 +856,7 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
                     SQL_DOUBLE);
             metadata->SetUserDataType(SQLT_IBDOUBLE);
             metadata->SetTypeName(OCI_TN_BINARYDOUBLE);
-            metadata->SetNumPrecRadix(NUMPREC_BITS);
             metadata->SetColumnSize(DOUBLE_FLOAT_PRECISION);
-            metadata->SetPrecision(DOUBLE_FLOAT_PRECISION);
             return metadata;
         }
             
@@ -1175,9 +1169,7 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
                             SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                                 SQL_DOUBLE));
                         typeMeta->SetTypeName(OCI_TN_FLOAT);
-                        typeMeta->SetNumPrecRadix(NUMPREC_BITS);
                         typeMeta->SetColumnSize(DOUBLE_FLOAT_PRECISION);
-                        typeMeta->SetPrecision(DOUBLE_FLOAT_PRECISION);
                         break;
                     }
                 }
