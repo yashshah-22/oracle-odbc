@@ -171,7 +171,7 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
 
         default:
         {
-            return new DSIEmptyMetadataSource(in_restrictions);
+            return NULL;
         }
     }
 }
