@@ -121,7 +121,7 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
 
         case DSI_COLUMNS_METADATA:
         {
-            return new OCIColumnsMetadataSource(in_restrictions, m_context);
+            return new OCIColumnsMetadataSource(in_restrictions, m_context, IsODBCVersion3());
         }
 
         case DSI_COLUMN_PRIVILEGES_METADATA:
@@ -136,7 +136,7 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
 
         case DSI_PROCEDURES_COLUMNS_METADATA:
         {
-            return new OCIProcedureColumnsMetadataSource(in_restrictions, m_context);
+            return new OCIProcedureColumnsMetadataSource(in_restrictions, m_context, IsODBCVersion3());
         }
 
         case DSI_PRIMARY_KEYS_METADATA:
@@ -166,7 +166,7 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
 
         case DSI_SPECIAL_COLUMNS_METADATA:
         {
-            return new OCISpecialColumnsMetadataSource(in_restrictions, m_context);
+            return new OCISpecialColumnsMetadataSource(in_restrictions, m_context, IsODBCVersion3());
         }
 
         default:

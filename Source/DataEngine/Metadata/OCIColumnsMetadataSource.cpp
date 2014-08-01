@@ -23,8 +23,9 @@ using namespace Simba::DSI;
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIColumnsMetadataSource::OCIColumnsMetadataSource(
     DSIMetadataRestrictions& in_restrictions,
-    OCIContext* in_context) :
-        OCIAbstractColumnMetadataSource(in_restrictions, in_context),
+    OCIContext* in_context,
+    bool in_isODBC3x) :
+        OCIAbstractColumnMetadataSource(in_restrictions, in_context, in_isODBC3x),
         m_schemaName(in_context),
         m_tableName(in_context),
         m_columnName(in_context),

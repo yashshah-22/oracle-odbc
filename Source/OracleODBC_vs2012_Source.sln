@@ -17,7 +17,7 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SimbaSupport", "..\..\..\..
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{341E4087-0942-4D79-B9C7-735933847C90}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "DriverSupport", "..\..\..\..\..\DriverShared\DriverSupport\Maintenance\1.0\Source\DriverSupport_vs2012.vcxproj", "{F223488A-354C-4933-B318-6FA09EC26109}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "DriverSupport", "..\..\..\..\..\DriverShared\DriverSupport\Maintenance\9.3\Source\DriverSupport_vs2012.vcxproj", "{F223488A-354C-4933-B318-6FA09EC26109}"
 	ProjectSection(ProjectDependencies) = postProject
 		{227D4E9A-7785-4181-A538-DE13AE8A344D} = {227D4E9A-7785-4181-A538-DE13AE8A344D}
 	EndProjectSection

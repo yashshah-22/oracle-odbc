@@ -3,7 +3,7 @@
 ///
 ///  Definition of the class OCIProcedureColumnsMetadataSource.
 ///
-///  Copyright (C) 2008-2013 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #ifndef _SIMBA_ORACLEOCI_OCIPROCEDURECOLUMNSMETADATASOURCE_H_
@@ -15,21 +15,23 @@ namespace Simba
 {
 namespace OracleOCI
 {
-	/// @brief Metadata source for stored procedure column information about the database.
-	class OCIProcedureColumnsMetadataSource :  public OCIAbstractColumnMetadataSource
-	{
+    /// @brief Metadata source for stored procedure column information about the database.
+    class OCIProcedureColumnsMetadataSource :  public OCIAbstractColumnMetadataSource
+    {
     // Public ======================================================================================
-	public:
+    public:
         /// @brief Constructor.
         /// 
         /// @param in_restrictions      Restrictions that may be applied to the metadata table
         /// @param in_context           The data engine context. (NOT OWN)
-		OCIProcedureColumnsMetadataSource(
-			Simba::DSI::DSIMetadataRestrictions& in_restrictions, 
-            OCIContext* in_context);
+        /// @param in_isODBC3x          Flag indicating the driver is in ODBC 3x mode or not.
+        OCIProcedureColumnsMetadataSource(
+            Simba::DSI::DSIMetadataRestrictions& in_restrictions, 
+            OCIContext* in_context,
+            bool in_isODBC3x);
 
         /// @brief Destructor.
-		virtual ~OCIProcedureColumnsMetadataSource();
+        virtual ~OCIProcedureColumnsMetadataSource();
 
         /// @brief Fills in in_data with data for the given column in the current row. 
         /// 
@@ -49,15 +51,15 @@ namespace OracleOCI
             simba_signed_native in_maxSize);
 
     // Private =====================================================================================
-	private:
+    private:
         /// @brief Generate the query based on search keywords.
         ///
         /// @param in_restrictions          The restrictions to use to create the query.
-		void GenerateQuery(Simba::DSI::DSIMetadataRestrictions& in_restrictions);
-		
-		/// @brief Retrieve metadata about tables and store them in the member data variables (for
-		/// the provided rows limit)
-		void InitializeData();
+        void GenerateQuery(Simba::DSI::DSIMetadataRestrictions& in_restrictions);
+        
+        /// @brief Retrieve metadata about tables and store them in the member data variables (for
+        /// the provided rows limit)
+        void InitializeData();
 
         // The current schema name in the list.
         OCIWVarCharColumn m_schemaName;
@@ -82,7 +84,7 @@ namespace OracleOCI
 
         // The current column argument name in the list.
         OCIWVarCharColumn m_argumentName;
-	};
+    };
 }
 }
 
