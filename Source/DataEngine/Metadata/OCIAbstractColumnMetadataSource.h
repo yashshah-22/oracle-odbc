@@ -57,9 +57,11 @@ namespace OracleOCI
         /// 
         /// @param in_restrictions      Restrictions that may be applied to the metadata table
         /// @param in_context           The OCI context. (NOT OWN)
+        /// @param in_isODBC3x          Flag indicating the driver is in ODBC 3x mode or not.
         OCIAbstractColumnMetadataSource(
             Simba::DSI::DSIMetadataRestrictions& in_restrictions,
-            OCIContext* in_context);
+            OCIContext* in_context,
+            bool in_isODBC3x);
 
         /// @brief Destructor.
         virtual ~OCIAbstractColumnMetadataSource();
@@ -100,6 +102,9 @@ namespace OracleOCI
         //         m_isTypeFlags[4]: Is wide character type?
         //         m_isTypeFlags[5]: Is LOB type?
         bool m_isTypeFlags[NUM_TYPE_FLAGS];
+
+        // Flag indicating if the driver is in a 3x mode or not.
+        bool m_isODBC3x;
     };
 }
 }

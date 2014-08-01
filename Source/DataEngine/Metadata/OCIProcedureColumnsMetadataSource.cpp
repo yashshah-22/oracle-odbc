@@ -3,7 +3,7 @@
 ///
 ///  Implementation of the class OCIProcedureColumnsMetadataSource.
 ///
-///  Copyright (C) 2008-2013 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCIProcedureColumnsMetadataSource.h"
@@ -23,8 +23,9 @@ using namespace Simba::DSI;
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIProcedureColumnsMetadataSource::OCIProcedureColumnsMetadataSource(
     DSIMetadataRestrictions& in_restrictions, 
-    OCIContext* in_context) :
-        OCIAbstractColumnMetadataSource(in_restrictions, in_context),
+    OCIContext* in_context,
+    bool in_isODBC3x) :
+        OCIAbstractColumnMetadataSource(in_restrictions, in_context, in_isODBC3x),
         m_schemaName(in_context),
         m_procedureName(in_context),
         m_argumentName(in_context)

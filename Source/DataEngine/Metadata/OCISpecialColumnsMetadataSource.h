@@ -3,7 +3,7 @@
 ///
 ///  Definition of the class OCISpecialColumnsMetadataSource.
 ///
-///  Copyright (C) 2008-2013 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #ifndef _SIMBA_ORACLEOCI_OCISPECIALCOLUMNSMETADATASOURCE_H_
@@ -24,9 +24,11 @@ namespace OracleOCI
         /// 
         /// @param in_restrictions      Restrictions that may be applied to the metadata table
         /// @param in_context           The data engine context. (NOT OWN)
+        /// @param in_isODBC3x          Flag indicating the driver is in ODBC 3x mode or not.
         OCISpecialColumnsMetadataSource(
             Simba::DSI::DSIMetadataRestrictions& in_restrictions, 
-            OCIContext* in_context);
+            OCIContext* in_context,
+            bool in_isODBC3x);
 
         /// @brief Destructor.
         virtual ~OCISpecialColumnsMetadataSource();

@@ -3,7 +3,7 @@
 ///
 ///  Implementation of the class OCIAbstractColumnMetadataSource.
 ///
-///  Copyright (C) 2012-2013 Simba Technologies Incorporated.
+///  Copyright (C) 2012-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCIAbstractColumnMetadataSource.h"
@@ -19,10 +19,12 @@ using namespace Simba::DSI;
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIAbstractColumnMetadataSource::OCIAbstractColumnMetadataSource(
     DSIMetadataRestrictions& in_restrictions,
-    OCIContext* in_context) :
+    OCIContext* in_context,
+    bool in_isODBC3x) :
         OCIMetadataSource(in_restrictions, in_context),
         m_dataTypeCell(in_context),
-        m_dataTypeUtilities(SqlDataTypeUtilitiesSingleton::GetInstance())
+        m_dataTypeUtilities(SqlDataTypeUtilitiesSingleton::GetInstance()),
+        m_isODBC3x(in_isODBC3x)
 {
     memset(&m_isTypeFlags[0], 0, NUM_TYPE_FLAGS);
 }
@@ -113,6 +115,23 @@ bool OCIAbstractColumnMetadataSource::Move(
         else if (m_dataTypeUtilities->IsIntervalType(m_dataType))
         {
             m_isTypeFlags[INTERVAL_TF] = true;
+        }
+
+        if (!m_isODBC3x &&
+            m_dataTypeUtilities->IsDatetimeType(m_dataType))
+        {
+            if (SQL_TYPE_DATE == m_dataType)
+            {
+                m_dataType = SQL_DATE;
+            }
+            else if (SQL_TYPE_TIME == m_dataType)
+            {
+                m_dataType = SQL_TIME;
+            }
+            else if (SQL_TYPE_TIMESTAMP == m_dataType)
+            {
+                m_dataType = SQL_TIMESTAMP;
+            }
         }
 
         return true;
