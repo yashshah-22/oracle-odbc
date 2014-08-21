@@ -8,6 +8,8 @@
 
 #include "OracleODBCUtils.h"
 
+#include "DSProductHelper.h"
+
 using namespace Simba::OracleOCI;
 using namespace Simba::DriverSupport;
 
@@ -43,6 +45,6 @@ simba_wstring OracleODBCUtils::GetConfigBranding()
 #if defined(WIN32) || defined(_WIN64)
     return DSProductHelper::GetVendorName() + DS_PATH_SEPARATOR + DSProductHelper::GetDriverName();
 #else
-    return (GetVendorName() + L".oracleodbc.ini").ToLower();
+    return (DSProductHelper::GetVendorName() + L".oracleodbc.ini").ToLower();
 #endif
 }
