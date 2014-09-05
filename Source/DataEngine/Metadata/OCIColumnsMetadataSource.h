@@ -15,21 +15,23 @@ namespace Simba
 {
 namespace OracleOCI
 {
-	/// @brief Metadata source for column information about the database.
-	class OCIColumnsMetadataSource : public OCIAbstractColumnMetadataSource
-	{
+    /// @brief Metadata source for column information about the database.
+    class OCIColumnsMetadataSource : public OCIAbstractColumnMetadataSource
+    {
     // Public ======================================================================================
-	public:
+    public:
         /// @brief Constructor.
         /// 
         /// @param in_restrictions      Restrictions that may be applied to the metadata table
         /// @param in_context           The OCI context. (NOT OWN)
-		OCIColumnsMetadataSource(
-			Simba::DSI::DSIMetadataRestrictions& in_restrictions,
-            OCIContext* in_context);
+        /// @param in_isODBC3x          Flag indicating the driver is in ODBC 3x mode or not.
+        OCIColumnsMetadataSource(
+            Simba::DSI::DSIMetadataRestrictions& in_restrictions,
+            OCIContext* in_context,
+            bool in_isODBC3x);
 
         /// @brief Destructor.
-		virtual ~OCIColumnsMetadataSource();
+        virtual ~OCIColumnsMetadataSource();
 
         /// @brief Fills in in_data with data for the given column in the current row. 
         /// 
@@ -49,15 +51,15 @@ namespace OracleOCI
             simba_signed_native in_maxSize);
 
     // Private =====================================================================================
-	private:
+    private:
         /// @brief Generate the query based on search keywords.
         ///
         /// @param in_restrictions      The restrictions to use to create the query.
-		void GenerateQuery(Simba::DSI::DSIMetadataRestrictions& in_restrictions);
-		
-		/// @brief Retrieve metadata about tables and store them in the member data variables (for
-		/// the provided rows limit)
-		void InitializeData();
+        void GenerateQuery(Simba::DSI::DSIMetadataRestrictions& in_restrictions);
+        
+        /// @brief Retrieve metadata about tables and store them in the member data variables (for
+        /// the provided rows limit)
+        void InitializeData();
 
         // The current schema name in the list.
         OCIWVarCharColumn m_schemaName;
@@ -68,7 +70,7 @@ namespace OracleOCI
         // The current column name in the list.
         OCIWVarCharColumn m_columnName;
 
-        // The current character length in the list.
+        // The maximum length in bytes or number of characters depending on the char semantics.
         IntCell m_charLength;
 
         // The current data length in the list.
@@ -88,10 +90,7 @@ namespace OracleOCI
 
         // The current column id in the list.
         IntCell m_columnID;
-
-        // The current maximum length in bytes of a character or binary data type in the list.
-        IntCell m_charOctetLength;
-	};
+    };
 }
 }
 

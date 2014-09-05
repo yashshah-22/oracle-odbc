@@ -3,7 +3,7 @@
 ///
 ///  Implementation of the class OCIDataTypes.
 ///
-///  Copyright (C) 2008-2013 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCIDataTypes.h"
@@ -12,28 +12,6 @@
 
 using namespace Simba::OracleOCI;
 using namespace Simba::DSI;
-
-// Helpers =========================================================================================
-////////////////////////////////////////////////////////////////////////////////////////////////////
-static inline void ResetType(OracleDataType& io_typeInfo)
-{
-    io_typeInfo.m_userDataType = UDT_STANDARD_SQL_TYPE;
-    io_typeInfo.m_typeName = "";
-    io_typeInfo.m_localizedTypeName = "";
-    io_typeInfo.m_columnSize = 1;
-    io_typeInfo.m_literalPrefix = "";
-    io_typeInfo.m_literalSuffix = "";
-    io_typeInfo.m_createParams = "";
-    io_typeInfo.m_nullable = DSI_NULLABLE;
-    io_typeInfo.m_isCaseSensitive = false;
-    io_typeInfo.m_searchable = DSI_SEARCHABLE;
-    io_typeInfo.m_isUnsigned = false;
-    io_typeInfo.m_hasFixedPrecionAndScale = false;
-    io_typeInfo.m_isAutoUnique = SQL_NULL_DATA;
-    io_typeInfo.m_minScale = 0;
-    io_typeInfo.m_maxScale = 0;
-    io_typeInfo.m_intervalPrecision = SQL_NULL_DATA;
-}
 
 // Public Static ===================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -47,7 +25,6 @@ OracleDataTypesItr OCIDataTypes::GetTypeInfo(const simba_string& in_dataTypeName
 {
     // Check the default type map first.
     OracleDataTypesItr itr = m_dataTypes.find(in_dataTypeName);
-
     if (itr != m_dataTypes.end())
     {
         return itr;
@@ -85,8 +62,7 @@ OCIDataTypes::OCIDataTypes()
     // divulge type information.
 
     // BLOB
-    OracleDataType* dataType;
-    dataType = &m_dataTypes[OCI_TN_BLOB];
+    OracleDataType* dataType = &m_dataTypes[OCI_TN_BLOB];
     dataType->m_typeName = OCI_TN_BLOB;
     dataType->m_localizedTypeName = OCI_TN_BLOB;
     dataType->m_sqlType = SQL_LONGVARBINARY;
@@ -127,6 +103,8 @@ OCIDataTypes::OCIDataTypes()
     dataType->m_localizedTypeName = OCI_TN_CLOB;
     dataType->m_sqlType = SQL_LONGVARCHAR;
     dataType->m_columnSize = SIMBA_INT32_MAX;
+    dataType->m_literalPrefix = "'";
+    dataType->m_literalSuffix = "'";
     dataType->m_isCaseSensitive = SQL_TRUE;
     dataType->m_searchable = DSI_PRED_NONE;
     dataType->m_userDataType = SQLT_CLOB;
@@ -137,6 +115,8 @@ OCIDataTypes::OCIDataTypes()
     dataType->m_localizedTypeName = OCI_TN_LONG;
     dataType->m_sqlType = SQL_LONGVARCHAR;
     dataType->m_columnSize = SIMBA_INT32_MAX;
+    dataType->m_literalPrefix = "'";
+    dataType->m_literalSuffix = "'";
     dataType->m_isCaseSensitive = SQL_TRUE;
     dataType->m_searchable = DSI_PRED_NONE;
     dataType->m_userDataType = SQLT_LVC;
@@ -147,7 +127,9 @@ OCIDataTypes::OCIDataTypes()
     dataType->m_localizedTypeName = OCI_TN_CHAR;
     dataType->m_sqlType = SQL_CHAR;
     dataType->m_columnSize = 2000;
-    dataType->m_createParams = "max length";
+    dataType->m_literalPrefix = "'";
+    dataType->m_literalSuffix = "'";
+    dataType->m_createParams = "length";
     dataType->m_isCaseSensitive = SQL_TRUE;
     dataType->m_userDataType = SQLT_AFC;
 
@@ -159,6 +141,7 @@ OCIDataTypes::OCIDataTypes()
     dataType->m_columnSize = 38;
     dataType->m_createParams = "precision,scale";
     dataType->m_maxScale = 38;
+    dataType->m_isAutoUnique = SQL_FALSE;
     dataType->m_userDataType = SQLT_NUM;
 
     // BINARY_FLOAT
@@ -166,7 +149,8 @@ OCIDataTypes::OCIDataTypes()
     dataType->m_typeName = OCI_TN_BINARYFLOAT;
     dataType->m_localizedTypeName = OCI_TN_BINARYFLOAT;
     dataType->m_sqlType = SQL_REAL;
-    dataType->m_columnSize = 7;
+    dataType->m_columnSize = REAL_COLUMN_SIZE;
+    dataType->m_isAutoUnique = SQL_FALSE;
     dataType->m_userDataType = SQLT_BFLOAT;
 
     // BINARY_DOUBLE
@@ -175,6 +159,7 @@ OCIDataTypes::OCIDataTypes()
     dataType->m_localizedTypeName = OCI_TN_BINARYDOUBLE;
     dataType->m_sqlType = SQL_DOUBLE;
     dataType->m_columnSize = DOUBLE_FLOAT_COLUMN_SIZE;
+    dataType->m_isAutoUnique = SQL_FALSE;
     dataType->m_userDataType = SQLT_BDOUBLE;
 
     // FLOAT
@@ -183,6 +168,7 @@ OCIDataTypes::OCIDataTypes()
     dataType->m_localizedTypeName = OCI_TN_FLOAT;
     dataType->m_sqlType = SQL_DOUBLE;
     dataType->m_columnSize = DOUBLE_FLOAT_COLUMN_SIZE;
+    dataType->m_isAutoUnique = SQL_FALSE;
     dataType->m_userDataType = SQLT_FLT;
 
     // DATE
@@ -190,7 +176,19 @@ OCIDataTypes::OCIDataTypes()
     dataType->m_typeName = OCI_TN_DATE;
     dataType->m_localizedTypeName = OCI_TN_DATE;
     dataType->m_sqlType = SQL_TYPE_TIMESTAMP;
-    dataType->m_columnSize = 19;
+    dataType->m_columnSize = TIMESTAMP_NO_FRAC_PREC_DISPLAY_SIZE;
+    dataType->m_literalPrefix = "{ts '";
+    dataType->m_literalSuffix = "'}";
+    dataType->m_userDataType = SQLT_DATE;
+
+    // TIMESTAMP
+    dataType = &m_dataTypes[OCI_TN_TIMESTAMP];
+    dataType->m_typeName = OCI_TN_TIMESTAMP;
+    dataType->m_localizedTypeName = OCI_TN_TIMESTAMP;
+    dataType->m_sqlType = SQL_TYPE_TIMESTAMP;
+    dataType->m_columnSize = TIMESTAMP_WITH_FRAC_PREC_DISPLAY_SIZE + 9;
+    dataType->m_literalPrefix = "{ts '";
+    dataType->m_literalSuffix = "'}";
     dataType->m_userDataType = SQLT_DATE;
 
     // VARCHAR2
@@ -199,6 +197,8 @@ OCIDataTypes::OCIDataTypes()
     dataType->m_localizedTypeName = OCI_TN_VARCHAR2;
     dataType->m_sqlType = SQL_VARCHAR;
     dataType->m_columnSize = 4000;
+    dataType->m_literalPrefix = "'";
+    dataType->m_literalSuffix = "'";
     dataType->m_createParams = "max length";
     dataType->m_isCaseSensitive = SQL_TRUE;
     dataType->m_userDataType = SQLT_VCS;
@@ -209,8 +209,9 @@ OCIDataTypes::OCIDataTypes()
     dataType->m_localizedTypeName = OCI_TN_NCHAR;
     dataType->m_sqlType = SQL_WCHAR;
     dataType->m_columnSize = 1000;
-    dataType->m_literalPrefix = "N";
-    dataType->m_createParams = "max length";
+    dataType->m_literalPrefix = "N'";
+    dataType->m_literalSuffix = "'";
+    dataType->m_createParams = "length";
     dataType->m_isCaseSensitive = SQL_TRUE;
     dataType->m_userDataType = SQLT_CHR;
 
@@ -220,7 +221,8 @@ OCIDataTypes::OCIDataTypes()
     dataType->m_localizedTypeName = OCI_TN_NVARCHAR2;
     dataType->m_sqlType = SQL_WVARCHAR;
     dataType->m_columnSize = 2000;
-    dataType->m_literalPrefix = "N";
+    dataType->m_literalPrefix = "N'";
+    dataType->m_literalSuffix = "'";
     dataType->m_createParams = "max length";
     dataType->m_isCaseSensitive = SQL_TRUE;
     dataType->m_userDataType = SQLT_VCS;
@@ -231,8 +233,8 @@ OCIDataTypes::OCIDataTypes()
     dataType->m_localizedTypeName = OCI_TN_NCLOB;
     dataType->m_sqlType = SQL_WLONGVARCHAR;
     dataType->m_columnSize = SIMBA_INT32_MAX;
-    dataType->m_literalPrefix = "N";
-    dataType->m_createParams = "max length";
+    dataType->m_literalPrefix = "N'";
+    dataType->m_literalSuffix = "'";
     dataType->m_isCaseSensitive = SQL_TRUE;
     dataType->m_searchable = DSI_PRED_NONE;
     dataType->m_userDataType = SQLT_CLOB;
@@ -282,4 +284,12 @@ OCIDataTypes::OCIDataTypes()
     dataType->m_columnSize = 2000;
     dataType->m_searchable = DSI_PRED_NONE;
     dataType->m_userDataType = SQLT_RID;
+
+    // Unknown.
+    dataType = &m_dataTypes[OCI_TN_UNKNOWN];
+    dataType->m_typeName = OCI_TN_UNKNOWN;
+    dataType->m_localizedTypeName = OCI_TN_UNKNOWN;
+    dataType->m_sqlType = SQL_UNKNOWN_TYPE;
+    dataType->m_columnSize = 0;
+    dataType->m_userDataType = 0;
 }

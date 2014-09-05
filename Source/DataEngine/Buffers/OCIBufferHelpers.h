@@ -3,7 +3,7 @@
 ///
 ///  Definition of the Class OCIFetchThread
 ///
-///  Copyright (C) 2013 Simba Technologies Incorporated
+///  Copyright (C) 2013-2014 Simba Technologies Incorporated
 //==================================================================================================
 
 #ifndef _SIMBA_ORACLEOCI_OCIBUFFERHELPERS_H_
@@ -26,8 +26,8 @@ namespace Simba
 {
 namespace OracleOCI
 {
-    // Helpers =========================================================================================
-    ////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Helpers =====================================================================================
+    ////////////////////////////////////////////////////////////////////////////////////////////////
     /// @brief Inline helper function to attach variable length data from the given
     /// source buffer to the given destination buffer.
     /// 
@@ -40,7 +40,7 @@ namespace OracleOCI
     ///                     yet).
     /// 
     /// @return True if the data was truncated, false otherwise.
-    ////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////
     inline bool AttachVarLengthData(
         OCIInternalBuffer* in_source, 
         SqlData* in_dest, 
@@ -67,7 +67,7 @@ namespace OracleOCI
         return true;
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////
     /// @brief Create the internal OCI buffers used for data retrieval.
     ///
     /// @param in_context       The context for allocating descriptors on. (NOT OWN)
@@ -77,7 +77,7 @@ namespace OracleOCI
     /// 
     /// @return The OCIInternalBuffer for the given SqlTypeMetadata; NULL if the given type is not
     ///         supported by the DSII. (OWN)
-    ////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////
     inline OCIInternalBuffer* CreateOCIDataBuffer(
         OCIContext* in_context, 
         SqlTypeMetadata* in_metadata, 
@@ -88,7 +88,7 @@ namespace OracleOCI
         {
             case SQLT_NUM:
             {
-                return new OCINumericBuffer(in_context, in_metadata, in_rowSize);
+                return new OCINumericBuffer(in_metadata, in_rowSize);
             }
 
             case SQLT_TIMESTAMP_TZ:
@@ -105,7 +105,7 @@ namespace OracleOCI
             case SQLT_INTERVAL_DS:
             case SQLT_INTERVAL_YM:
             {
-                return new OCIVarLengthBuffer(in_metadata->GetSqlType(), 50, in_rowSize);
+                return new OCIVarLengthBuffer(in_metadata, 50, in_rowSize);
             }
 
             case SQLT_CLOB:
@@ -121,9 +121,7 @@ namespace OracleOCI
 
             default:
             {
-                return new OCIVarLengthBuffer(
-                    in_metadata->GetSqlType(), 
-                    in_columnSize, in_rowSize);
+                return new OCIVarLengthBuffer(in_metadata, in_columnSize, in_rowSize);
             }
         }
     }

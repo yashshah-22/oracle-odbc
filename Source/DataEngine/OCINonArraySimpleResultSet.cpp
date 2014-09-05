@@ -19,7 +19,6 @@
 #include "OCINumericBuffer.h"
 #include "OCIStatement.h"
 #include "OCITimestampBuffer.h"
-#include "OCIVarLengthBuffer.h"
 
 using namespace Simba::OracleOCI;
 using namespace Simba::DSI;
@@ -104,7 +103,7 @@ bool OCINonArraySimpleResultSet::RetrieveData(
 {
     assert((in_column >= 0) && (in_column < m_columns->GetColumnCount()));
 
-    if (-1 == m_rowIndicator[in_column])
+    if (OCI_IND_NULL == m_rowIndicator[in_column])
     {
         in_data->SetNull(true);
         return false;

@@ -3,11 +3,12 @@
 ///
 ///  OCIDriver implementation.
 ///
-///  Copyright (C) 2008-2013 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCIDriver.h"
 
+#include "DSProductHelper.h"
 #include "OCIDataTypes.h"
 #include "OCIEnvironment.h"
 #include "OCISqlDataFactory.h"
@@ -15,20 +16,22 @@
 
 using namespace Simba::OracleOCI;
 using namespace Simba::DSI;
+using namespace Simba::DriverSupport;
 
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-OCIDriver::OCIDriver() : DSIDriver()
+OCIDriver::OCIDriver() : DSIDriver(), m_driverLog("oracle_driver.log")
 {
-    // Register the OCIMessages.xml error messages file for handling by DSIMessageSource.
-    m_msgSrc.RegisterMessages("OCIMessages", ORACLEOCI_ERROR);
+    ENTRANCE_LOG(&m_driverLog, LOG_NAMESPACE, "OCIDriver", "OCIDriver");
 
+    // Register the OCIMessages.xml error messages file for handling by DSIMessageSource.
+    m_msgSrc.RegisterMessages(ERROR_MESSAGES_FILE, ORACLEOCI_ERROR);
+    m_msgSrc.SetVendorName(DSProductHelper::GetVendorName());
+
+    SetProperty(DSI_DRIVER_ACTIVE_ENVIRONMENTS, AttributeData::MakeNewUInt16AttributeData(1));
     SetProperty(
-        DSI_DRIVER_ACTIVE_ENVIRONMENTS,
-        AttributeData::MakeNewUInt16AttributeData(1));
-    SetProperty(
-	    DSI_DRIVER_DRIVER_NAME, 
-        AttributeData::MakeNewWStringAttributeData(new simba_wstring("OracleOCI")));
+        DSI_DRIVER_DRIVER_NAME, 
+        AttributeData::MakeNewWStringAttributeData(DSProductHelper::GetDriverName()));
     SetProperty(
         DSI_DRIVER_STANDARD_CLI_CONFORMANCE,
         AttributeData::MakeNewUInt32AttributeData(
@@ -39,18 +42,12 @@ OCIDriver::OCIDriver() : DSIDriver()
         AttributeData::MakeNewInt16AttributeData(DSI_RETRIEVE_DATA_ANY_ORDER));
 
     SetProperty(
-        DSI_DRIVER_VER,
-        AttributeData::MakeNewWStringAttributeData(new simba_wstring("1.0.0.0001", 10)));
+        DSI_DRIVER_VER, 
+        AttributeData::MakeNewWStringAttributeData(DSProductHelper::GetVersionNumber()));
 
     SetProperty(
         DSI_DRIVER_STRING_DATA_ENCODING,
-        AttributeData::MakeNewInt16AttributeData(
-#if defined (linux)
-            ENC_UTF8
-#else
-            ENC_CP1252
-#endif
-         ));
+        AttributeData::MakeNewInt16AttributeData(OCI_CHAR_ENCODING));
 
     // Optimize for UTF-16. This driver will primarily be used on Windows and unixODBC.
     SetProperty(
@@ -84,13 +81,19 @@ OCIDriver::~OCIDriver()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 IEnvironment* OCIDriver::CreateEnvironment()
 {
-    GetDriverLog()->LogFunctionEntrance("Simba::OCI", "OCIDriver", "CreateEnvironment");
+    ENTRANCE_LOG(&m_driverLog, LOG_NAMESPACE, "OCIDriver", "CreateEnvironment");
     return new OCIEnvironment(this);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 AutoPtr<UtilityFactory> OCIDriver::CreateUtilityFactory()
 {
-    GetDriverLog()->LogFunctionEntrance("Simba::OCI", "OCIDriver", "CreateUtilityFactory");
+    ENTRANCE_LOG(&m_driverLog, LOG_NAMESPACE, "OCIDriver", "CreateUtilityFactory");
     return AutoPtr<UtilityFactory>(new OCIUtilityFactory());
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+ILogger* OCIDriver::GetDriverLog()
+{
+    return &m_driverLog;
 }

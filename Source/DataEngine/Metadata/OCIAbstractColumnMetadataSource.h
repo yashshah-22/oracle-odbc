@@ -3,7 +3,7 @@
 ///
 ///  Definition of the class OCIAbstractColumnMetadataSource.
 ///
-///  Copyright (C) 2012-2013 Simba Technologies Incorporated.
+///  Copyright (C) 2012-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #ifndef _SIMBA_ORACLEOCI_OCIABSTRACTCOLUMNMETADATASOURCE_H_
@@ -23,6 +23,20 @@ namespace Simba
 {
 namespace OracleOCI
 {
+    // @brief Enum for indexing into an array of type flags.
+    enum TYPE_FLAG
+    {
+        EXACT_NUMERIC_TF = 0,
+        CHARACTER_OR_BINARY_TF = 1,
+        APPROX_NUMERIC_TF = 2,
+        INTERVAL_TF = 3,
+        WIDE_CHARACTER_TF = 4,
+        LOB_TF = 5
+    };
+
+    // The number of type flags.
+    static const simba_uint32 NUM_TYPE_FLAGS = 6;
+
     /// @brief Base metadata source class for OCI metadata source implementations for 'column'
     /// metadata sources.
     /// 
@@ -43,9 +57,11 @@ namespace OracleOCI
         /// 
         /// @param in_restrictions      Restrictions that may be applied to the metadata table
         /// @param in_context           The OCI context. (NOT OWN)
+        /// @param in_isODBC3x          Flag indicating the driver is in ODBC 3x mode or not.
         OCIAbstractColumnMetadataSource(
             Simba::DSI::DSIMetadataRestrictions& in_restrictions,
-            OCIContext* in_context);
+            OCIContext* in_context,
+            bool in_isODBC3x);
 
         /// @brief Destructor.
         virtual ~OCIAbstractColumnMetadataSource();
@@ -65,8 +81,8 @@ namespace OracleOCI
         // It is the responsibility of the subclass to bind this buffer to the appropriate column.
         OCIStringColumn m_dataTypeCell;
 
-        // Cache the data type name. (NOT OWN)
-        simba_char* m_dataTypeName;
+        // Cache the data type name.
+        simba_string m_dataTypeName;
 
         // Cache the data type.
         simba_int16 m_dataType;
@@ -84,7 +100,11 @@ namespace OracleOCI
         //         m_isTypeFlags[2]: Is approximate numeric?
         //         m_isTypeFlags[3]: Is interval type?
         //         m_isTypeFlags[4]: Is wide character type?
-        bool m_isTypeFlags[5];
+        //         m_isTypeFlags[5]: Is LOB type?
+        bool m_isTypeFlags[NUM_TYPE_FLAGS];
+
+        // Flag indicating if the driver is in a 3x mode or not.
+        bool m_isODBC3x;
     };
 }
 }

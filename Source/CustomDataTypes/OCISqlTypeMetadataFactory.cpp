@@ -39,16 +39,17 @@ SqlTypeMetadata* OCISqlTypeMetadataFactory::CreateNewCustomSqlTypeMetadata(
 
     switch (in_sqlType)
     {
-        case SQLT_BFILEE:
-        case SQLT_BLOB:
-        case SQLT_CLOB:
-        case SQLT_DATE:
-        case SQLT_NUM:
-        case SQLT_RDD:
-        case SQLT_TIMESTAMP:
-        case SQLT_TIMESTAMP_TZ:
-        case SQLT_INTERVAL_DS:
-        case SQLT_INTERVAL_YM:
+        case OCI_T_BFILEE:
+        case OCI_T_BLOB:
+        case OCI_T_CLOB:
+        case OCI_T_DATE:
+        case OCI_T_NUM:
+        case OCI_T_RDD:
+        case OCI_T_TIMESTAMP:
+        case OCI_T_TIMESTAMP_TZ:
+        case OCI_T_INTERVAL_DS:
+        case OCI_T_INTERVAL_YM:
+        case OCI_T_LNG:
         {
             AutoPtr<OCISqlTypeMetadata> typeMetadata(new OCISqlTypeMetadata());
             SetupCustomMetadata(*typeMetadata, in_sqlType, in_bufferOwnership);
@@ -112,7 +113,7 @@ bool OCISqlTypeMetadataFactory::SetCustomTypeDefaults(
         case SQL_WLONGVARCHAR:
         {
             SetupStandardMetadata(io_typeMetadata, in_sqlType, true, TDW_BUFFER_OWNED);
-            io_typeMetadata.SetEncoding(ENC_UTF8);
+            io_typeMetadata.SetEncoding(OCI_CHAR_ENCODING);
 
             return true;
         }
@@ -134,7 +135,7 @@ void OCISqlTypeMetadataFactory::SetupCustomMetadata(
 {
     switch (in_sqlType)
     {
-        case SQLT_NUM:
+        case OCI_T_NUM:
         {
             SetupStandardMetadata(io_typeMetadata, SQL_DECIMAL, false, in_bufferOwnership);
             io_typeMetadata.SetTypeName(OCI_TN_NUMBER);
@@ -143,7 +144,16 @@ void OCISqlTypeMetadataFactory::SetupCustomMetadata(
             break;
         }
 
-        case SQLT_CLOB:
+        case OCI_T_LNG:
+        {
+            SetupStandardMetadata(io_typeMetadata, SQL_LONGVARCHAR, false, in_bufferOwnership);
+            io_typeMetadata.SetTypeName(OCI_TN_LONG);
+            io_typeMetadata.SetLocalTypeName(OCI_TN_LONG);
+            break;
+        }
+
+
+        case OCI_T_CLOB:
         {
             SetupStandardMetadata(io_typeMetadata, SQL_LONGVARCHAR, false, in_bufferOwnership);
             io_typeMetadata.SetTypeName(OCI_TN_CLOB);
@@ -152,7 +162,7 @@ void OCISqlTypeMetadataFactory::SetupCustomMetadata(
             break;
         }
 
-        case SQLT_BLOB:
+        case OCI_T_BLOB:
         {
             SetupStandardMetadata(io_typeMetadata, SQL_LONGVARBINARY, false, in_bufferOwnership);
             io_typeMetadata.SetTypeName(OCI_TN_BLOB);
@@ -161,7 +171,7 @@ void OCISqlTypeMetadataFactory::SetupCustomMetadata(
             break;
         }
 
-        case SQLT_BFILEE:
+        case OCI_T_BFILEE:
         {
             SetupStandardMetadata(io_typeMetadata, SQL_LONGVARBINARY, false, in_bufferOwnership);
             io_typeMetadata.SetTypeName(OCI_TN_BFILE);
@@ -170,8 +180,17 @@ void OCISqlTypeMetadataFactory::SetupCustomMetadata(
             break;
         }
 
-        case SQLT_DATE:
-        case SQLT_TIMESTAMP:
+        case OCI_T_DATE:
+        {
+            SetupStandardMetadata(io_typeMetadata, SQL_TYPE_DATE, false, in_bufferOwnership);
+            io_typeMetadata.SetPrecision(DATE_PRECISION);
+            io_typeMetadata.SetTypeName(OCI_TN_DATE);
+            io_typeMetadata.SetLocalTypeName(OCI_TN_DATE);
+
+            break;
+        }
+
+        case OCI_T_TIMESTAMP:
         {
             SetupStandardMetadata(io_typeMetadata, SQL_TYPE_TIMESTAMP, false, in_bufferOwnership);
 
@@ -182,7 +201,7 @@ void OCISqlTypeMetadataFactory::SetupCustomMetadata(
             break;
         }
 
-        case SQLT_TIMESTAMP_TZ:
+        case OCI_T_TIMESTAMP_TZ:
         {
             SetupStandardMetadata(io_typeMetadata, SQL_TYPE_TIMESTAMP, false, in_bufferOwnership);
 
@@ -198,7 +217,7 @@ void OCISqlTypeMetadataFactory::SetupCustomMetadata(
             break;
         }
 
-        case SQLT_INTERVAL_DS:
+        case OCI_T_INTERVAL_DS:
         {
             SetupStandardMetadata(io_typeMetadata, SQL_INTERVAL_DAY_TO_SECOND, false, in_bufferOwnership);
             io_typeMetadata.SetTypeName(OCI_TN_INTERVALDAY);
@@ -207,7 +226,7 @@ void OCISqlTypeMetadataFactory::SetupCustomMetadata(
             break;
         }
 
-        case SQLT_INTERVAL_YM:
+        case OCI_T_INTERVAL_YM:
         {
             SetupStandardMetadata(io_typeMetadata, SQL_INTERVAL_YEAR_TO_MONTH, false, in_bufferOwnership);
             io_typeMetadata.SetTypeName(OCI_TN_INTERVALYEAR);
@@ -216,7 +235,7 @@ void OCISqlTypeMetadataFactory::SetupCustomMetadata(
             break;
         }
 
-        case SQLT_RDD:
+        case OCI_T_RDD:
         {
             SetupStandardMetadata(io_typeMetadata, SQL_CHAR, false, in_bufferOwnership);
             io_typeMetadata.SetLengthOrIntervalPrecision(18);
@@ -233,5 +252,5 @@ void OCISqlTypeMetadataFactory::SetupCustomMetadata(
     }
 
     // Set the common properties at the bottom, after the type defaults have been set.
-    io_typeMetadata.SetUserDataType(in_sqlType);
+    io_typeMetadata.SetUserDataType(in_sqlType - OCI_T_SHIFT_FACTOR);
 }

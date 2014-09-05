@@ -3,7 +3,7 @@
 ///
 ///  Implementation of the class OCISimpleResultSet
 ///
-///  Copyright (C) 2008-2013 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCISimpleResultSet.h"
@@ -19,10 +19,10 @@
 #include "OCINumericBuffer.h"
 #include "OCIStatement.h"
 #include "OCITimestampBuffer.h"
-#include "OCIVarLengthBuffer.h"
 
 using namespace Simba::OracleOCI;
 using namespace Simba::DSI;
+
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCISimpleResultSet::OCISimpleResultSet(
@@ -41,6 +41,7 @@ OCISimpleResultSet::OCISimpleResultSet(
 {
     const simba_uint16 columnCount = m_columns->GetColumnCount();
     m_userDataTypes.reserve(columnCount);
+    m_tdwTypes.reserve(columnCount);
     
     for (simba_uint16 i = 0; i < columnCount; ++i)
     {
@@ -49,16 +50,14 @@ OCISimpleResultSet::OCISimpleResultSet(
 
         // Cache the user data type for the column, for use during data retrieval.
         m_userDataTypes.push_back(metadata->GetUserDataType());
+        m_tdwTypes.push_back(metadata->GetTDWType());
     }
-
-    // Remove this call if we can unbind columns in OCI.
-    CreateBuffersForOCI();
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCISimpleResultSet::~OCISimpleResultSet()
 {
-    // Do nothing.
+    ; // Do nothing.
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -82,11 +81,10 @@ IColumns* OCISimpleResultSet::GetSelectColumns()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 bool OCISimpleResultSet::Move(DSIDirection in_direction, simba_signed_native in_offset)
 {
-
-     ENTRANCE_LOG(m_log, "Simba::OracleOCI", "OCISimpleResultSet", "MoveToNextRow");
+#ifdef _DEBUG
+     ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCISimpleResultSet", "Move");
+#endif
      assert(DSI_DIR_NEXT == in_direction);
-
-     
 
      // If the buffers have been created and all rows in the buffer have been retrieved, 
      // indicate there are no more cached rows and move the row pointer of the buffer 
@@ -98,15 +96,17 @@ bool OCISimpleResultSet::Move(DSIDirection in_direction, simba_signed_native in_
             (m_currentRowContext.m_currentBuffer->m_numRows - 1)) 
         {
             m_currentRowContext.m_currentBuffer->m_hasCachedRows = false;
+            const simba_uint16 numColumns = m_tdwTypes.size();
 
-            for (int columnNum = 0; columnNum < m_columns->GetColumnCount(); columnNum++)
+            for (simba_uint16 columnNum = 0; columnNum < numColumns; ++columnNum)
             {
                 m_currentRowContext.m_currentBuffer->m_rowSetBuffer[columnNum]->ResetToFirstBufferPosition();
             }
         }
-        else  if (m_currentRowContext.m_currentBuffer->m_numRows > 0) 
+        else if (0 < m_currentRowContext.m_currentBuffer->m_numRows)
         {
-            for (int columnNum = 0; columnNum < m_columns->GetColumnCount(); columnNum++)
+            const simba_uint16 numColumns = m_tdwTypes.size();
+            for (simba_uint16 columnNum = 0; columnNum < numColumns; ++columnNum)
             {
                 m_currentRowContext.m_currentBuffer->m_rowSetBuffer[columnNum]->MoveToNextRow();
             }
@@ -116,6 +116,7 @@ bool OCISimpleResultSet::Move(DSIDirection in_direction, simba_signed_native in_
     // before starting the fetch thread if the fetch thread has not started.
     if (m_fetchThread.IsNull())
     {
+        CreateBuffersForOCI();
         m_rowBuffer = new OCIRowSetBuffer(m_rowData);
         m_emptyBuffer = new OCIRowSetBuffer(m_emptyData);
         m_fetchThread.Attach(new OCIFetchThread(
@@ -133,17 +134,18 @@ bool OCISimpleResultSet::Move(DSIDirection in_direction, simba_signed_native in_
             return false;
         }
     }
-    else if (++m_currentRowContext.m_currentRowInBuffer >= 
-        m_currentRowContext.m_currentBuffer->m_numRows)
+    else if (++m_currentRowContext.m_currentRowInBuffer >= m_currentRowContext.m_currentBuffer->m_numRows)
     {
         if (!m_fetchThread->GetNextBuffer(m_currentRowContext.m_currentBuffer))
         {
             // No more rows.
             return false;
         }
+
         // Point the cursor to the first row of this new set of result data.
         m_currentRowContext.m_currentRowInBuffer = 0;
     }
+
     return true;
 }
 
@@ -156,80 +158,68 @@ bool OCISimpleResultSet::RetrieveData(
 {
     assert((in_column >= 0) && (in_column < m_columns->GetColumnCount()));
 
-
-    if (-1 == 
-        m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column]->GetRowIndicatorArrayAt(
-        m_currentRowContext.m_currentRowInBuffer))
+    OCIInternalBuffer* ociBuffer = m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column];
+    if (OCI_IND_NULL == ociBuffer->GetRowIndicatorArrayAt(m_currentRowContext.m_currentRowInBuffer))
     {
         in_data->SetNull(true);
         return false;
     }
 
-    switch (in_data->GetMetadata()->GetTDWType())
+    assert(m_tdwTypes[in_column] == in_data->GetMetadata()->GetTDWType());
+    switch (m_tdwTypes[in_column])
     {
         case TDW_SQL_WCHAR:
         case TDW_SQL_CHAR:
         {
              return AttachVarLengthData(
-                m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column], 
+                ociBuffer, 
                 in_data, 
                 in_offset,
                 in_maxSize, 
-                m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column]->GetCellLengthArrayAt(
-                m_currentRowContext.m_currentRowInBuffer));
+                ociBuffer->GetCellLengthArrayAt(m_currentRowContext.m_currentRowInBuffer));
         }
 
         case TDW_SQL_VARCHAR:
         case TDW_SQL_LONGVARCHAR:
         {
-
-             if (SQLT_CLOB == m_userDataTypes[in_column])
+            if (SQLT_CLOB == m_userDataTypes[in_column])
             {               
-                return reinterpret_cast<OCICLOBBuffer*>(m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column]->GetBuffer())->ConvertToLongVarchar(
+                return reinterpret_cast<OCICLOBBuffer*>(ociBuffer->GetBuffer())->ConvertToLongVarchar(
                     in_data, 
                     in_offset, 
                     in_maxSize);
             }
 
             return AttachVarLengthData(
-                m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column], 
+                ociBuffer, 
                 in_data, 
                 in_offset,
                 in_maxSize, 
-                m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column]->GetCellLengthArrayAt(
-                m_currentRowContext.m_currentRowInBuffer));
+                ociBuffer->GetCellLengthArrayAt(m_currentRowContext.m_currentRowInBuffer));
         }
 
         case TDW_SQL_UINTEGER:
         {
-            memcpy(in_data->GetBuffer(), 
-                m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column]->GetBuffer(), 
-                sizeof(simba_uint32));
+            memcpy(in_data->GetBuffer(), ociBuffer->GetBuffer(), sizeof(simba_uint32));
             return false;
         }
 
         case TDW_SQL_SINTEGER:
         {
-            memcpy(in_data->GetBuffer(), 
-                m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column]->GetBuffer(), 
-                sizeof(simba_int32));
+            memcpy(in_data->GetBuffer(), ociBuffer->GetBuffer(), sizeof(simba_int32));
             return false;
         }
 
         case TDW_SQL_REAL:
         {
-            memcpy(in_data->GetBuffer(), 
-                m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column]->GetBuffer(), 
-                sizeof(simba_double32));
+            memcpy(in_data->GetBuffer(), ociBuffer->GetBuffer(), sizeof(simba_double32));
             return false;
         }
 
         case TDW_SQL_FLOAT:
         case TDW_SQL_DOUBLE:
         {
-            memcpy(in_data->GetBuffer(), 
-                m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column]->GetBuffer(), 
-                sizeof(simba_double64));
+            memcpy(in_data->GetBuffer(), ociBuffer->GetBuffer(), sizeof(simba_double64));
             return false;
         }
 
@@ -238,26 +228,25 @@ bool OCISimpleResultSet::RetrieveData(
         {
             if (SQLT_CLOB == m_userDataTypes[in_column])
             {               
-                return reinterpret_cast<OCICLOBBuffer*>(m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column]->GetBuffer())->ConvertToWLongVarchar(
+                return reinterpret_cast<OCICLOBBuffer*>(ociBuffer->GetBuffer())->ConvertToWLongVarchar(
                     in_data, 
                     in_offset, 
                     in_maxSize);
             }
 
             return AttachVarLengthData(
-                m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column], 
+                ociBuffer, 
                 in_data, 
                 in_offset, 
                 in_maxSize,
-                m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column]->GetCellLengthArrayAt(
-                m_currentRowContext.m_currentRowInBuffer));
+                ociBuffer->GetCellLengthArrayAt(m_currentRowContext.m_currentRowInBuffer));
         }
 
         case TDW_SQL_DECIMAL:
         case TDW_SQL_NUMERIC:
         {
             reinterpret_cast<OCICustomNumeric*>(in_data)->SetInternalBuffer(
-                reinterpret_cast<OCINumericBuffer*>(m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column]));
+                reinterpret_cast<OCINumericBuffer*>(ociBuffer));
 
             return false;
         }
@@ -268,7 +257,7 @@ bool OCISimpleResultSet::RetrieveData(
         {
             if (SQLT_BLOB == m_userDataTypes[in_column])
             {               
-                return reinterpret_cast<OCIBLOBBuffer*>(m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column])->ConvertToLongVarbinary(
+                return reinterpret_cast<OCIBLOBBuffer*>(ociBuffer)->ConvertToLongVarbinary(
                     in_data, 
                     in_offset, 
                     in_maxSize);
@@ -276,25 +265,24 @@ bool OCISimpleResultSet::RetrieveData(
 
             if (SQLT_BFILEE == m_userDataTypes[in_column])
             {               
-                return reinterpret_cast<OCIBLOBBuffer*>(m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column])->ConvertBFileToLongVarbinary(
+                return reinterpret_cast<OCIBLOBBuffer*>(ociBuffer)->ConvertBFileToLongVarbinary(
                     in_data, 
                     in_offset, 
                     in_maxSize);
             }
 
             return AttachVarLengthData(
-                m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column], 
+                ociBuffer, 
                 in_data,
                 in_offset, 
                 in_maxSize, 
-                m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column]->GetCellLengthArrayAt(
-                m_currentRowContext.m_currentRowInBuffer));
+                ociBuffer->GetCellLengthArrayAt(m_currentRowContext.m_currentRowInBuffer));
         }
 
         case TDW_SQL_TYPE_TIMESTAMP:
         {
             reinterpret_cast<OCICustomTimestamp*>(in_data)->SetInternalBuffer(
-                reinterpret_cast<OCITimestampBuffer*>(m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column]));
+                reinterpret_cast<OCITimestampBuffer*>(ociBuffer));
             return false;
         }
 
@@ -304,9 +292,9 @@ bool OCISimpleResultSet::RetrieveData(
 
             // Note: These casts are necessary on Linux.
             targetBuffer->Set(
-                reinterpret_cast<simba_char*>(m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column]->GetBuffer()), 
-                static_cast<simba_size_t>(m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column]->GetCellLengthArrayAt(
-                m_currentRowContext.m_currentRowInBuffer)),
+                reinterpret_cast<simba_char*>(ociBuffer->GetBuffer()), 
+                static_cast<simba_size_t>(ociBuffer->GetCellLengthArrayAt(
+                    m_currentRowContext.m_currentRowInBuffer)),
                 in_data->GetMetadata()->GetLengthOrIntervalPrecision(),
                 in_data->GetMetadata()->GetPrecision(),
                 true);
@@ -320,9 +308,9 @@ bool OCISimpleResultSet::RetrieveData(
             
             // Note: These casts are necessary on Linux.
             targetBuffer->Set(
-                reinterpret_cast<simba_char*>(m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column]->GetBuffer()), 
-                static_cast<simba_size_t>(m_currentRowContext.m_currentBuffer->m_rowSetBuffer[in_column]->GetCellLengthArrayAt(
-                m_currentRowContext.m_currentRowInBuffer)),
+                reinterpret_cast<simba_char*>(ociBuffer->GetBuffer()), 
+                static_cast<simba_size_t>(ociBuffer->GetCellLengthArrayAt(
+                    m_currentRowContext.m_currentRowInBuffer)),
                 in_data->GetMetadata()->GetLengthOrIntervalPrecision(),
                 true);
 
@@ -341,7 +329,6 @@ bool OCISimpleResultSet::RetrieveData(
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCISimpleResultSet::DoCloseCursor()
 {
-    
     if (!m_fetchThread.IsNull())
     {
         m_fetchThread->Stop();
@@ -383,12 +370,14 @@ void OCISimpleResultSet::DoCloseCursor()
         m_currentRowContext.m_currentRowInBuffer = 0;
     }
 
+    m_rowData.DeleteClear();
+    m_emptyData.DeleteClear();
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 bool OCISimpleResultSet::MoveToNextRow()
 {
-    ENTRANCE_LOG(m_log, "Simba::OracleOCI", "OCISimpleResultSet", "MoveToNextRow");
+    ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCISimpleResultSet", "MoveToNextRow");
 
     return true;
 }
@@ -398,13 +387,13 @@ bool OCISimpleResultSet::MoveToNextRow()
 void OCISimpleResultSet::CreateBuffersForOCI()
 {
     // Create new OCI data buffers and allocate the necessary memory.
-    const simba_uint16 columnCount = m_columns->GetColumnCount();
+    const simba_uint16 columnCount = m_tdwTypes.size();
     m_rowData.reserve(columnCount);
     m_emptyData.reserve(columnCount);
 
-     for (simba_uint16 i = 0; i < columnCount; ++i)
+    for (simba_uint16 i = 0; i < columnCount; ++i)
     {
-         IColumn* column = m_columns->GetColumn(i);
+        IColumn* column = m_columns->GetColumn(i);
         SqlTypeMetadata* metadata = column->GetMetadata();
 
         // Cell buffer hasn't been created yet, so create it.
@@ -413,11 +402,11 @@ void OCISimpleResultSet::CreateBuffersForOCI()
             metadata, 
             column->GetColumnSize(), 
             m_ociArrayFetchRows);
+        m_rowData.push_back(data);
         OCIInternalBuffer* emptyData = CreateOCIDataBuffer(m_context,
             metadata, 
             column->GetColumnSize(),
             m_ociArrayFetchRows);
         m_emptyData.push_back(emptyData);
-        m_rowData.push_back(data);
      }
 }

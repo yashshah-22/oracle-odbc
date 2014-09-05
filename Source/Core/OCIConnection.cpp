@@ -3,20 +3,29 @@
 ///
 ///  OCIConnection implementation.
 ///
-///  Copyright (C) 2008-2013 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCIConnection.h"
 
 #include "ConnectionSetting.h"
 #include "DSIDriver.h"
-#include "DSILog.h"
 #include "DSIPropertyUtilities.h"
+#include "DSProductHelper.h"
 #include "DSIPropertyValues.h"
 #include "IAutoCommitChangedListener.h"
+#include "IDataEngine.h"
+#include "ILogger.h"
+#include "IQueryExecutor.h"
+#include "IResult.h"
+#include "IResults.h"
 #include "NumberConverter.h"
 #include "OCIEnvironment.h"
 #include "OCIStatement.h"
+#include "SqlTypeMetadata.h"
+#include "SqlTypeMetadataFactory.h"
+#include "SqlData.h"
+#include "SqlDataFactory.h"
 
 #include <algorithm>
 #include <functional>
@@ -26,8 +35,12 @@
     #include "OCIConnectionDialog.h"
 #endif
 
+// Statics =========================================================================================
+static const simba_wstring CHARSET_QUERY(L"SELECT NLS_CHARSET_ID(VALUE) FROM NLS_DATABASE_PARAMETERS WHERE PARAMETER = 'NLS_CHARACTERSET'");
+
 using namespace Simba::OracleOCI;
 using namespace Simba::DSI;
+using namespace Simba::DriverSupport;
 
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -37,14 +50,15 @@ OCIConnection::OCIConnection(OCIEnvironment* in_environment) :
     m_ociService(NULL),
     m_ociTxn(NULL),
     m_transactionMode(OCI_TRANS_READWRITE),
+    m_charSet(0),
     m_isAutoCommitEnabled(false)
 {
+    ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "OCIConnection");
+
     // Set log's locale to this connection's locale.
     m_log->SetLocale(GetLocale());
 
-    GetLog()->LogFunctionEntrance("Simba::OracleOCI", "OCIConnection", "OCIConnection");
-
-	SetConnectionPropertyValues();     
+    SetConnectionPropertyValues();     
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -56,6 +70,8 @@ OCIConnection::~OCIConnection()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIConnection::BeginTransaction()
 {
+    ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "BeginTransaction");
+
     OCIError* ociError = GetParentOciEnvironment()->GetOciErrorHandle();
     sword errCode = OCITransStart(m_ociService, ociError, 0, m_transactionMode);
     CHK_OCI_SUCCESS(ociError, errCode);
@@ -64,6 +80,8 @@ void OCIConnection::BeginTransaction()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIConnection::Commit()
 {
+    ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "Commit");
+
     OCIError* ociError = GetParentOciEnvironment()->GetOciErrorHandle();
     sword errCode = OCITransCommit(m_ociService, ociError, OCI_DEFAULT);
     CHK_OCI_SUCCESS(ociError, errCode);
@@ -72,7 +90,9 @@ void OCIConnection::Commit()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSettings)
 {
-    m_log->LogFunctionEntrance("Simba::OracleOCI", "OCIConnection", "Connect");
+    ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "Connect");
+
+    DSProductHelper::CheckLicense();
 
     // Store the connection settings in case they are needed later.
     m_connectionSettingsMap = in_connectionSettings;
@@ -82,7 +102,7 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
     simba_string password = GetRequiredSetting(PWD_KEY, in_connectionSettings).GetStringValue();
     const Variant* bufferMemorySetting = NULL;
 
-    if (GetOptionalSetting(MEM_LIMIT, in_connectionSettings, &bufferMemorySetting))
+    if (GetOptionalSetting(MEM_LIMIT_KEY, in_connectionSettings, &bufferMemorySetting))
     {
         try
         {
@@ -90,12 +110,8 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
         }
         catch (...)
         {
-            m_settings.m_bufferMemoryLimit = 0;
+            ; // Just use the default value.
         } 
-    }
-    else
-    {
-        m_settings.m_bufferMemoryLimit = 0;
     }
 
     // Create the connection string.
@@ -153,14 +169,14 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 IStatement* OCIConnection::CreateStatement()
 {
-    m_log->LogFunctionEntrance("Simba::OracleOCI", "OCIConnection", "CreateStatement");
+    ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "CreateStatement");
     return new OCIStatement(this);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIConnection::Disconnect()
 {
-    m_log->LogFunctionEntrance("Simba::OracleOCI", "OCIConnection", "Disconnect");
+    ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "Disconnect");
 
     if (NULL != m_ociService)
     {
@@ -180,13 +196,42 @@ ILogger* OCIConnection::GetLog()
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIConnection::InitializeDBCharset()
+{
+    if (0 == m_charSet)
+    {
+        // Get the database charset by issuing a query. Create the necessary plumbing to execute the
+        // query.
+        AutoPtr<IStatement> statement(CreateStatement());
+        AutoPtr<IDataEngine> dataEngine(statement->CreateDataEngine());
+        AutoPtr<IQueryExecutor> executor(dataEngine->Prepare(CHARSET_QUERY));
+        executor->Execute(GetWarningListener(), NULL, NULL, NULL);
+
+        // Get the results and move to the first row.
+        IResult* result = executor->GetResults()->GetCurrentResult();
+
+        // Use the default charset if there are no rows.
+        if (result->Move(DSI_DIR_NEXT, 1))
+        {
+            // Retrieve the charset.
+            AutoPtr<SqlTypeMetadata> typeMeta(
+                SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(OCI_T_NUM));
+            AutoPtr<SqlData> data(SqlDataFactorySingleton::GetInstance()->CreateNewSqlData(typeMeta.Get()));
+            result->RetrieveData(0, data.Get(), 0, RETRIEVE_ALL_DATA);
+
+            m_charSet = reinterpret_cast<TDWExactNumericType*>(data->GetBuffer())->GetUInt16();
+        }
+    }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
 bool OCIConnection::PromptDialog(
     DSIConnSettingResponseMap& in_connResponseMap,
     DSIConnSettingRequestMap& io_connectionSettings,
     HWND in_parentWindow,
     PromptType in_promptType)
 {
-    m_log->LogFunctionEntrance("Simba::OracleOCI", "OCIConnection", "PromptDialog");
+    ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "PromptDialog");
 
     // Avoid compiler warnings.
     UNUSED(in_connResponseMap);
@@ -194,6 +239,7 @@ bool OCIConnection::PromptDialog(
 #if defined(WIN32) || defined(_WIN64)
     return OCIConnectionDialog::Prompt(
         io_connectionSettings,
+        m_log,
         in_parentWindow,
         (PROMPT_REQUIRED == in_promptType));
 #else
@@ -208,6 +254,8 @@ bool OCIConnection::PromptDialog(
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIConnection::Rollback()
 {
+    ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "Rollback");
+
     OCIError* ociError = GetParentOciEnvironment()->GetOciErrorHandle();
     sword errCode = OCITransRollback(m_ociService, ociError, OCI_DEFAULT);
     CHK_OCI_SUCCESS(ociError, errCode);
@@ -224,8 +272,8 @@ void OCIConnection::SetProperty(DSIConnPropertyKey in_key, AttributeData* in_val
         m_isAutoCommitEnabled = in_value->GetUInt32Value() == DSI_PROP_AUTOCOMMIT_ON;
 
         for (std::vector<IAutoCommitChangedListener*>::iterator iter = m_autoCommitListeners.begin();
-            m_autoCommitListeners.end() != iter;
-            ++iter)
+             m_autoCommitListeners.end() != iter;
+             ++iter)
         {
             (*iter)->NotifyAutoCommitChanged(m_isAutoCommitEnabled);
         }
@@ -273,7 +321,7 @@ void OCIConnection::ToNativeSQL(const simba_wstring& in_string, simba_wstring& o
             // Check if there's a return value parameter. Skip it and the assignment operation
             // if there is one.
             bool hasRetVal = out_string.CharAt(1) == L'?';
-            simba_size_t startOfCall = 0;
+            simba_int32 startOfCall = 0;
             if (hasRetVal)
             {
                 startOfCall = out_string.Find("C", 1);
@@ -329,13 +377,14 @@ void OCIConnection::UpdateConnectionSettings(
     const DSIConnSettingRequestMap& in_connectionSettings,
     DSIConnSettingResponseMap& out_connectionSettings)
 {
-    m_log->LogFunctionEntrance("Simba::OracleOCI", "OCIConnection", "UpdateConnectionSettings");
+    ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "UpdateConnectionSettings");
 
     VerifyRequiredSetting(UID_KEY, in_connectionSettings, out_connectionSettings);
     VerifyRequiredSetting(PWD_KEY, in_connectionSettings, out_connectionSettings);
     VerifyRequiredSetting(HOST_KEY, in_connectionSettings, out_connectionSettings);
     VerifyRequiredSetting(PORT_KEY, in_connectionSettings, out_connectionSettings);
     VerifyRequiredSetting(SERVICE_KEY, in_connectionSettings, out_connectionSettings);
+    VerifyOptionalSetting(MEM_LIMIT_KEY, in_connectionSettings, out_connectionSettings);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -381,11 +430,11 @@ void OCIConnection::SetConnectedPropertyValues(
     SetProperty(
         DSI_CONN_USER_NAME,
         AttributeData::MakeNewWStringAttributeData(
-            new simba_wstring(GetRequiredSetting(UID_KEY, in_connectionSettings).GetWStringValue())));
+            GetRequiredSetting(UID_KEY, in_connectionSettings).GetWStringValue()));
     SetProperty(
         DSI_CONN_SERVER_NAME,
         AttributeData::MakeNewWStringAttributeData(
-            new simba_wstring(GetRequiredSetting(SERVICE_KEY, in_connectionSettings).GetWStringValue())));
+            GetRequiredSetting(SERVICE_KEY, in_connectionSettings).GetWStringValue()));
 
     // Get the DBMS version.
     OraText buffer[256];
@@ -429,9 +478,7 @@ void OCIConnection::SetConnectedPropertyValues(
         serverVersion.end());
 
     // Set the DBMS version.
-    SetProperty(
-        DSI_CONN_DBMS_VER,
-        AttributeData::MakeNewWStringAttributeData(new simba_wstring(serverVersion)));
+    SetProperty(DSI_CONN_DBMS_VER, AttributeData::MakeNewWStringAttributeData(serverVersion));
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -441,9 +488,7 @@ void OCIConnection::SetConnectionPropertyValues()
     DSIPropertyUtilities::SetReadOnly(this, false);
     DSIPropertyUtilities::SetTransactionSupport(this, DSI_TC_DDL_COMMIT);
 
-    SetProperty(
-        DSI_CONN_ALTER_DOMAIN,
-        AttributeData::MakeNewUInt32AttributeData(0));
+    SetProperty(DSI_CONN_ALTER_DOMAIN, AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
         DSI_CONN_ALTER_TABLE,
         AttributeData::MakeNewUInt32AttributeData(
@@ -457,18 +502,10 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_AT_CONSTRAINT_INITIALLY_IMMEDIATE |
             DSI_AT_CONSTRAINT_DEFERRABLE |
             DSI_AT_CONSTRAINT_NON_DEFERRABLE));
-    SetProperty(
-        DSI_CONN_CATALOG_LOCATION,
-        AttributeData::MakeNewUInt16AttributeData(DSI_CL_END));
-    SetProperty(
-        DSI_CONN_CATALOG_NAME,
-        AttributeData::MakeNewWStringAttributeData(new simba_wstring(L"N")));
-    SetProperty(
-        DSI_CONN_CATALOG_NAME_SEPARATOR,
-        AttributeData::MakeNewWStringAttributeData(new simba_wstring("@")));
-    SetProperty(
-        DSI_CONN_CATALOG_TERM,
-        AttributeData::MakeNewWStringAttributeData(new simba_wstring(L"Database Link")));
+    SetProperty(DSI_CONN_CATALOG_LOCATION, AttributeData::MakeNewUInt16AttributeData(DSI_CL_END));
+    SetProperty(DSI_CONN_CATALOG_NAME, AttributeData::MakeNewWStringAttributeData(L"N"));
+    SetProperty(DSI_CONN_CATALOG_NAME_SEPARATOR, AttributeData::MakeNewWStringAttributeData("@"));
+    SetProperty(DSI_CONN_CATALOG_TERM, AttributeData::MakeNewWStringAttributeData(L"Database Link"));
     SetProperty(
         DSI_CONN_CATALOG_USAGE,
         AttributeData::MakeNewUInt32AttributeData(
@@ -511,30 +548,16 @@ void OCIConnection::SetConnectionPropertyValues()
     SetProperty(
         DSI_CONN_CURSOR_SENSITIVITY,
         AttributeData::MakeNewUIntNativeAttributeData(DSI_INSENSITIVE));
-    SetProperty(
-        DSI_CONN_DATETIME_LITERALS,
-        AttributeData::MakeNewUInt32AttributeData(0));
-    SetProperty(
-        DSI_CONN_DBMS_NAME,
-        AttributeData::MakeNewWStringAttributeData(new simba_wstring("Oracle")));
+    SetProperty(DSI_CONN_DATETIME_LITERALS, AttributeData::MakeNewUInt32AttributeData(0));
+    SetProperty(DSI_CONN_DBMS_NAME, AttributeData::MakeNewWStringAttributeData("Oracle"));
     SetProperty(
         DSI_CONN_DEFAULT_TXN_ISOLATION,
         AttributeData::MakeNewUInt32AttributeData(DSI_TXN_READ_COMMITTED));
-    SetProperty(
-        DSI_CONN_DESCRIBE_PARAMETER,
-        AttributeData::MakeNewWStringAttributeData(new simba_wstring("Y")));
-    SetProperty(
-        DSI_CONN_DROP_TABLE,
-        AttributeData::MakeNewUInt32AttributeData(DSI_DT_DROP_TABLE));
-    SetProperty(
-        DSI_CONN_DROP_VIEW,
-        AttributeData::MakeNewUInt32AttributeData(DSI_DV_DROP_VIEW));
-    SetProperty(
-        DSI_CONN_IDENTIFIER_CASE,
-        AttributeData::MakeNewUInt16AttributeData(DSI_IC_UPPER));
-    SetProperty(
-        DSI_CONN_INDEX_KEYWORDS,
-        AttributeData::MakeNewUInt32AttributeData(DSI_IK_ASC));
+    SetProperty(DSI_CONN_DESCRIBE_PARAMETER, AttributeData::MakeNewWStringAttributeData("Y"));
+    SetProperty(DSI_CONN_DROP_TABLE, AttributeData::MakeNewUInt32AttributeData(DSI_DT_DROP_TABLE));
+    SetProperty(DSI_CONN_DROP_VIEW, AttributeData::MakeNewUInt32AttributeData(DSI_DV_DROP_VIEW));
+    SetProperty(DSI_CONN_IDENTIFIER_CASE, AttributeData::MakeNewUInt16AttributeData(DSI_IC_UPPER));
+    SetProperty(DSI_CONN_INDEX_KEYWORDS, AttributeData::MakeNewUInt32AttributeData(DSI_IK_ASC));
     SetProperty(
         DSI_CONN_INFO_SCHEMA_VIEWS,
         AttributeData::MakeNewUInt32AttributeData(
@@ -542,40 +565,18 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_ISV_TABLE_PRIVILEGES));
     SetProperty(
         DSI_CONN_KEYWORDS,
-        AttributeData::MakeNewWStringAttributeData(new simba_wstring("ACCESS,AUDIT,BLOB,BFILE,CLOB,NCLOB,CLUSTER,COMMENT,COMPRESS,EXCLUSIVE,FILE,IDENTIFIED,INCREMENT,INITIAL,LOCK,LONG,MAXEXTENTS,MINUS,MODE,MODIFY,NOAUDIT,NOCOMPRESS,NOWAIT,NUMBER,OFFLINE,ONLINE,PCTFREE,RAW,RENAME,RESOURCE,ROW,ROWID,ROWLABEL,ROWNUM,SHARE,START,SUCCESSFUL,SYNONYM,SYSDATE,TRIGGER,UID,VAL")));
-    SetProperty(
-        DSI_CONN_MAX_COLUMN_NAME_LEN,
-        AttributeData::MakeNewUInt16AttributeData(30));
-    SetProperty(
-        DSI_CONN_MAX_COLUMNS_IN_SELECT,
-        AttributeData::MakeNewUInt16AttributeData(1000));
-    SetProperty(
-        DSI_CONN_MAX_COLUMNS_IN_TABLE,
-        AttributeData::MakeNewUInt16AttributeData(1000));
-    SetProperty(
-        DSI_CONN_MAX_CURSOR_NAME_LEN,
-        AttributeData::MakeNewUInt16AttributeData(30));
-    SetProperty(
-        DSI_CONN_MAX_IDENTIFIER_LEN,
-        AttributeData::MakeNewUInt16AttributeData(30));
-    SetProperty(
-        DSI_CONN_MAX_INDEX_SIZE,
-        AttributeData::MakeNewUInt32AttributeData(123));
-    SetProperty(
-        DSI_CONN_MAX_PROCEDURE_NAME_LEN,
-        AttributeData::MakeNewUInt16AttributeData(92));
-    SetProperty(
-        DSI_CONN_MAX_SCHEMA_NAME_LEN,
-        AttributeData::MakeNewUInt16AttributeData(30));
-    SetProperty(
-        DSI_CONN_MAX_TABLE_NAME_LEN,
-        AttributeData::MakeNewUInt16AttributeData(30));
-    SetProperty(
-        DSI_CONN_MAX_USER_NAME_LEN,
-        AttributeData::MakeNewUInt16AttributeData(30));
-    SetProperty(
-        DSI_CONN_MULT_RESULT_SETS,
-        AttributeData::MakeNewWStringAttributeData(new simba_wstring("Y")));
+        AttributeData::MakeNewWStringAttributeData("ACCESS,AUDIT,BLOB,BFILE,CLOB,NCLOB,CLUSTER,COMMENT,COMPRESS,EXCLUSIVE,FILE,IDENTIFIED,INCREMENT,INITIAL,LOCK,LONG,MAXEXTENTS,MINUS,MODE,MODIFY,NOAUDIT,NOCOMPRESS,NOWAIT,NUMBER,OFFLINE,ONLINE,PCTFREE,RAW,RENAME,RESOURCE,ROW,ROWID,ROWLABEL,ROWNUM,SHARE,START,SUCCESSFUL,SYNONYM,SYSDATE,TRIGGER,UID,VAL"));
+    SetProperty(DSI_CONN_MAX_COLUMN_NAME_LEN, AttributeData::MakeNewUInt16AttributeData(30));
+    SetProperty(DSI_CONN_MAX_COLUMNS_IN_SELECT, AttributeData::MakeNewUInt16AttributeData(1000));
+    SetProperty(DSI_CONN_MAX_COLUMNS_IN_TABLE, AttributeData::MakeNewUInt16AttributeData(1000));
+    SetProperty(DSI_CONN_MAX_CURSOR_NAME_LEN, AttributeData::MakeNewUInt16AttributeData(30));
+    SetProperty(DSI_CONN_MAX_IDENTIFIER_LEN, AttributeData::MakeNewUInt16AttributeData(30));
+    SetProperty(DSI_CONN_MAX_INDEX_SIZE, AttributeData::MakeNewUInt32AttributeData(123));
+    SetProperty(DSI_CONN_MAX_PROCEDURE_NAME_LEN, AttributeData::MakeNewUInt16AttributeData(92));
+    SetProperty(DSI_CONN_MAX_SCHEMA_NAME_LEN, AttributeData::MakeNewUInt16AttributeData(30));
+    SetProperty(DSI_CONN_MAX_TABLE_NAME_LEN, AttributeData::MakeNewUInt16AttributeData(30));
+    SetProperty(DSI_CONN_MAX_USER_NAME_LEN, AttributeData::MakeNewUInt16AttributeData(30));
+    SetProperty(DSI_CONN_MULT_RESULT_SETS, AttributeData::MakeNewWStringAttributeData("Y"));
     SetProperty(
         DSI_CONN_NON_NULLABLE_COLUMNS,
         AttributeData::MakeNewUInt16AttributeData(DSI_NNC_NON_NULL));
@@ -606,21 +607,11 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_OJ_NOT_ORDERED |
             DSI_OJ_INNER |
             DSI_OJ_ALL_COMPARISON_OPS));
-    SetProperty(
-        DSI_CONN_PROCEDURE_TERM,
-        AttributeData::MakeNewWStringAttributeData(new simba_wstring(L"Procedure")));
-    SetProperty(
-        DSI_CONN_ROW_UPDATES,
-        AttributeData::MakeNewWStringAttributeData(new simba_wstring("Y")));
-    SetProperty(
-        DSI_CONN_SCHEMA_TERM,
-        AttributeData::MakeNewWStringAttributeData(new simba_wstring(L"Owner")));
-    SetProperty(
-        DSI_CONN_SPECIAL_CHARACTERS,
-        AttributeData::MakeNewWStringAttributeData(new simba_wstring("$#")));
-    SetProperty(
-        DSI_CONN_SQL92_DATETIME_FUNCTIONS,
-        AttributeData::MakeNewUInt32AttributeData(0));
+    SetProperty(DSI_CONN_PROCEDURE_TERM, AttributeData::MakeNewWStringAttributeData(L"Procedure"));
+    SetProperty(DSI_CONN_ROW_UPDATES, AttributeData::MakeNewWStringAttributeData("Y"));
+    SetProperty(DSI_CONN_SCHEMA_TERM, AttributeData::MakeNewWStringAttributeData(L"Owner"));
+    SetProperty(DSI_CONN_SPECIAL_CHARACTERS, AttributeData::MakeNewWStringAttributeData("$#"));
+    SetProperty(DSI_CONN_SQL92_DATETIME_FUNCTIONS, AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
         DSI_CONN_SQL92_PREDICATES,
         AttributeData::MakeNewUInt32AttributeData(
@@ -647,7 +638,7 @@ void OCIConnection::SetConnectionPropertyValues()
         DSI_CONN_SQL92_VALUE_EXPRESSIONS,
         AttributeData::MakeNewUInt32AttributeData(DSI_SVE_CASE));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_BIGINT_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_BIGINT_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_VARCHAR | 
@@ -662,10 +653,10 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_FLOAT | 
             DSI_CVT_REAL));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_BINARY_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_BINARY_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_BIT_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_BIT_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_NUMERIC | 
@@ -680,7 +671,7 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_TINYINT | 
             DSI_CVT_BIGINT));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_CHAR_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_CHAR_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_NUMERIC | 
@@ -697,17 +688,17 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_DATE | 
             DSI_CVT_TIMESTAMP));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_GUID_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_GUID_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_DATE_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_DATE_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_VARCHAR |
             DSI_CVT_DATE | 
             DSI_CVT_TIMESTAMP));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_DECIMAL_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_DECIMAL_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_NUMERIC | 
@@ -722,7 +713,7 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_TINYINT | 
             DSI_CVT_BIGINT));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_DOUBLE_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_DOUBLE_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_NUMERIC | 
@@ -737,7 +728,7 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_TINYINT | 
             DSI_CVT_BIGINT));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_FLOAT_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_FLOAT_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_NUMERIC | 
@@ -752,7 +743,7 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_TINYINT | 
             DSI_CVT_BIGINT));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_INTEGER_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_INTEGER_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_NUMERIC | 
@@ -767,19 +758,19 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_TINYINT | 
             DSI_CVT_BIGINT));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_INTERVAL_YEAR_MONTH_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_INTERVAL_YEAR_MONTH_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_INTERVAL_DAY_TIME_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_INTERVAL_DAY_TIME_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_LONGVARBINARY_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_LONGVARBINARY_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_LONGVARCHAR_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_LONGVARCHAR_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_NUMERIC_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_NUMERIC_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_NUMERIC | 
@@ -794,7 +785,7 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_TINYINT | 
             DSI_CVT_BIGINT));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_REAL_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_REAL_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_NUMERIC | 
@@ -809,7 +800,7 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_TINYINT | 
             DSI_CVT_BIGINT));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_SMALLINT_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_SMALLINT_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_NUMERIC | 
@@ -824,17 +815,17 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_TINYINT | 
             DSI_CVT_BIGINT));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_TIME_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_TIME_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_TIMESTAMP_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_TIMESTAMP_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_VARCHAR |
             DSI_CVT_DATE | 
             DSI_CVT_TIMESTAMP));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_TINYINT_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_TINYINT_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData( 
             DSI_CVT_CHAR | 
             DSI_CVT_NUMERIC | 
@@ -849,10 +840,10 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_TINYINT | 
             DSI_CVT_BIGINT));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_VARBINARY_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_VARBINARY_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_VARCHAR_CONVERSIONS, 
+        DSI_CONN_SUPPORTED_SQL_VARCHAR_CONVERSIONS, 
         AttributeData::MakeNewUInt32AttributeData(
             DSI_CVT_CHAR | 
             DSI_CVT_NUMERIC | 
@@ -869,25 +860,23 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_CVT_DATE | 
             DSI_CVT_TIMESTAMP));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_WCHAR_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_WCHAR_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_WLONGVARCHAR_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_WLONGVARCHAR_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
-		DSI_CONN_SUPPORTED_SQL_WVARCHAR_CONVERSIONS,
+        DSI_CONN_SUPPORTED_SQL_WVARCHAR_CONVERSIONS,
         AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
-		DSI_CONN_AUTO_IPD, 
+        DSI_CONN_AUTO_IPD, 
         AttributeData::MakeNewUInt32AttributeData(SQL_TRUE));
     SetProperty(
         DSI_CONN_SYSTEM_FUNCTIONS,
         AttributeData::MakeNewUInt32AttributeData(
             DSI_FN_SYS_USERNAME |
             DSI_FN_SYS_IFNULL));
-    SetProperty(
-        DSI_CONN_TABLE_TERM,
-        AttributeData::MakeNewWStringAttributeData(new simba_wstring("Table")));
+    SetProperty(DSI_CONN_TABLE_TERM, AttributeData::MakeNewWStringAttributeData("Table"));
     SetProperty(
         DSI_CONN_TIMEDATE_ADD_INTERVALS,
         AttributeData::MakeNewUInt32AttributeData(0));

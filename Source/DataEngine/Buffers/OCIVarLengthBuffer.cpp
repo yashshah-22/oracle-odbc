@@ -3,31 +3,36 @@
 ///
 ///  Implementation of the Class OCIVarLengthBuffer
 ///
-///  Copyright (C) 2009-2012 Simba Technologies Incorporated.
+///  Copyright (C) 2009-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCIVarLengthBuffer.h"
 
-#include "EncodingInfo.h"
-#include "SqlData.h"
+#include "SqlTypeMetadata.h"
 
 using namespace Simba::OracleOCI;
+
+namespace
+{
+    // Used to cap the buffer size at max size of any non LOB/LONG type column in Oracle.
+    const simba_uint32 MAX_BUFF_SIZE = 8000;
+}
 
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIVarLengthBuffer::OCIVarLengthBuffer(
-    simba_int16 in_sqlType, 
+    SqlTypeMetadata* in_sqlMeta, 
     simba_uint32 in_columnSize, 
     simba_uint16 in_rowSize) : 
-    OCIInternalBuffer()
+        OCIInternalBuffer()
 {
-    switch (in_sqlType)
+    switch (in_sqlMeta->GetSqlType())
     {
         case SQL_CHAR:
         case SQL_VARCHAR:
         case SQL_LONGVARCHAR:
         {
-            m_length = in_columnSize + 1;
+            m_length = (in_columnSize + 1) * OCI_MAX_NUM_BYTES_PER_CHAR;
             m_ociDataType = SQLT_STR;
             break;
         }
@@ -36,24 +41,33 @@ OCIVarLengthBuffer::OCIVarLengthBuffer(
         case SQL_WVARCHAR:
         case SQL_WLONGVARCHAR:
         {
-            m_length = (in_columnSize + 1) * 
-                EncodingInfo::GetNumBytesInCodeUnit(simba_wstring::GetDatabaseWCharEncoding());
+            m_length = (in_columnSize + 1) * OCI_MAX_NUM_BYTES_PER_CHAR;
             m_ociDataType = SQLT_STR;
             break;
         }
 
         case SQL_BINARY:
-		{
-			m_length = in_columnSize;
-			m_ociDataType = SQLT_BIN;
-			break;
-		}
+        {
+            m_length = in_columnSize;
+            m_ociDataType = SQLT_BIN;
+            break;
+        }
 
         case SQL_VARBINARY:
         case SQL_LONGVARBINARY:
         {
-			m_length = in_columnSize;
-            m_ociDataType = SQLT_LVB;
+            m_length = in_columnSize;
+
+            if (SQLT_BIN == in_sqlMeta->GetUserDataType())
+            {
+                // RAW data is reported as SQL_VARBINARY but should be fetched as fixed binary.
+                m_ociDataType = SQLT_BIN;
+            }
+            else
+            {
+                m_ociDataType = SQLT_LVB;
+            }
+
             break;
         }
 
@@ -76,13 +90,15 @@ OCIVarLengthBuffer::OCIVarLengthBuffer(
         {
             // Miscellaneous types. It's possible to bind non-character and binary types as strings.
             // Intervals are an example.
-			m_length = in_columnSize;
+            m_length = in_columnSize;
             m_ociDataType = SQLT_STR;
             break;
         }
     }
 
-    m_dataBuffer = new simba_byte[(m_length  * in_rowSize)];
+    m_length = simba_min(MAX_BUFF_SIZE, m_length);
+    m_moveLength = m_length;
+    m_dataBuffer = new simba_byte[m_length  * in_rowSize];
     m_bufferAtRow = m_dataBuffer;
 }
 
@@ -90,9 +106,4 @@ OCIVarLengthBuffer::OCIVarLengthBuffer(
 OCIVarLengthBuffer::~OCIVarLengthBuffer()
 {
     ; // Do nothing.
-}
-
-void OCIVarLengthBuffer::MoveToNextRow()
-{
-    m_bufferAtRow = m_bufferAtRow + m_length;
 }

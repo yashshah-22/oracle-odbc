@@ -3,14 +3,16 @@
 ///
 ///  OracleOCI Driver DSIDriver implementation.
 ///
-///  Copyright (C) 2008-2013 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #ifndef _SIMBA_ORACLEOCI_OCIDRIVER_H_
 #define _SIMBA_ORACLEOCI_OCIDRIVER_H_
 
 #include "OracleOCI.h"
+
 #include "DSIDriver.h"
+#include "DSIFileLogger.h"
 
 namespace Simba
 {
@@ -39,6 +41,16 @@ namespace OracleOCI
         /// 
         /// @return A new UtilityFactory. (OWN)
         virtual AutoPtr<UtilityFactory> CreateUtilityFactory();
+
+        /// @brief Gets the driver-wide logging interface.
+        ///
+        /// @return The driver-wide logging interface. (NOT OWN)
+        virtual ILogger* GetDriverLog();
+
+    // Private =====================================================================================
+    private:
+        // Driver-wide ILogger.
+        Simba::DSI::DSIFileLogger m_driverLog;
     };
 }
 }

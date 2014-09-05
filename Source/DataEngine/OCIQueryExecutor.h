@@ -15,7 +15,7 @@
 #include "OracleOCI.h"
 #include "CriticalSection.h"
 #include "AutoPtr.h"
-#include "AutoVector.h"
+#include "OCIParameterSets.h"
 #include "OCITimestampBuffer.h"
 #include "IResults.h"
 
@@ -34,9 +34,14 @@ namespace Simba
 {
 namespace OracleOCI
 {
-	class OCIQueryExecutor : public Simba::DSI::IQueryExecutor,
+    /// This is the statement type for EXPLAIN PLAN statements. This is not defined in oci.h but is
+    /// returned by OCIAttrGet for OCI_ATTR_STMT_TYPE on a statment handle.
+    #define OCI_STMT_EXPLAINPLAN 15
+
+    /// @brief Carry out tasks related to query execution.
+    class OCIQueryExecutor : public Simba::DSI::IQueryExecutor,
                              public IAutoCommitChangedListener
-	{
+    {
     // Public ======================================================================================
     public:
         /// @brief Constructor.
@@ -47,7 +52,7 @@ namespace OracleOCI
         /// @param in_query
         /// @param in_stmtType
         /// @param in_numParams
-		OCIQueryExecutor(
+        OCIQueryExecutor(
             OCIStatement* in_statement, 
             OCIContext* in_context,
             Simba::DSI::IResults* in_results, 
@@ -261,75 +266,61 @@ namespace OracleOCI
 
     // Private =====================================================================================
     private:
-        /// @brief  Helper function to bind dynamic parameters to OCI queries.
-        /// 
-        /// @param  param_Type          Type of the parameter
-        /// @param  in_paramIter        Iterator over input parameters. (NOT OWN)
-        /// @param  in_paramSetIndex    Index of the current parameter set (0 based).
-        /// @param  in_paramNumber      Index of the current parameter (0 based).
-        /// @param  in_mode             Bind mode.
-        void BindOCIParameters(
-            Simba::DSI::IParameterSource* in_paramIter, 
-            simba_unsigned_native in_paramSetIndex, 
-            simba_uint16 in_paramNumber, 
-            ub4 in_mode = OCI_DEFAULT);
+        // @brief  Helper function to bind a parameter array to OCI.
+        // 
+        // @param  in_zeroBasedParamNum     Indicate which parameter to bind.
+        void BindAllParamSets(simba_uint16 in_zeroBasedParamNum);
+
+        // @brief  Helper function to bind a parameter value for a particular parameter set to OCI.
+        // 
+        // @param in_zeroBasedParamNum      Indicate which parameter to bind.
+        // @param in_zeroBasedParamSetIdx   Indicate which parameter set to bind.
+        void BindOneParamSet(
+            simba_uint16 in_zeroBasedParamNum, 
+            simba_unsigned_native in_zeroBasedParamSetIdx);
             
-        /// @brief  Helper function to copy data that need to be converted to local buffers.
-        ///
-        /// @param  in_paramSrc         The IParameterSource* into which the parameter set or parameter 
-        ///                             combination will be pushed.
-        /// @param  in_paramSetIndex    Index of the current parameter set (0 based).
-        /// @param  in_paramNumber      Index of the current parameter (0 based).
-        void CopyInputParamToOCIBuffer(
-            Simba::DSI::IParameterSource* in_paramSrc, 
-            simba_unsigned_native in_paramSetIndex, 
-            simba_uint16 in_paramNumber);
+        // @brief Helper function to copy data that need to be converted to the parameter array 
+        // buffers.
+        //
+        // @param in_sqlType                The standard SQL type of the parameter.
+        // @param in_zeroBasedParamSetIndex Indicate which parameter set to copy the value for.
+        // @param in_zeroBasedParamNum      Indicate which parameter to copy the value for.
+        // @param in_data                   The source data to copy from. (NOT OWN)
+        // @param in_dataLen                The source data size in bytes.
+        // @param in_paramArray             The param array to copy the value to.
+        // @param in_isUnsigned             Indicate whehter the value is unsigned.
+        void CopyInputParamToParamArrayBuffer(
+            simba_int16 in_sqlType,
+            simba_unsigned_native in_zeroBasedParamSetIndex, 
+            simba_uint16 in_zeroBasedParamNum,
+            const simba_byte* in_data,
+            simba_uint32 in_dataLen,
+            OCIParamArray& in_paramArray,
+            bool in_isUnsigned);
 
-        /// @brief  Helper function to create buffers binding output parameters to OCI.
-        ///
-        /// @param  in_paramSrc         The IParameterSource* into which the parameter set or parameter 
-        ///                             combination will be pushed.
-        /// @param  in_paramSetIndex    Index of the current parameter set (0 based).
-        /// @param  in_paramNumber      Index of the current parameter (0 based).
-        void CreateOutputParamOCIBuffer(
-            Simba::DSI::IParameterSource* in_paramSrc, 
-            simba_unsigned_native in_paramSetIndex, 
-            simba_uint16 in_paramNumber);
+        // @brief Setup the parameter array buffer.
+        //
+        // @param in_paramSrc               The parameter source for the particular parameter.
+        // @param in_numParamSets           The number of parameter sets.
+        // @param in_zeroBasedParamNum      Indicate which parameter to setup the buffer for.
+        void SetupParamArray(
+            Simba::DSI::IParameterSource& in_paramSrc, 
+            simba_unsigned_native in_numParamSets,
+            simba_uint16 in_zeroBasedParamNum);
 
-        /// @brief  Helper function to copy data from an OCI bound parameter to a SqlData.
-        ///
-        /// @param  in_paramSrc         The IParameterSource* into which the parameter set or parameter 
-        ///                             combination will be pushed.
-        /// @param  in_paramSetIndex    Index of the current parameter set (0 based).
-        /// @param  in_paramNumber      Index of the current parameter (0 based).
+        // @brief Helper function to copy data from an OCI bound parameter to a SqlData.
+        //
+        // @param in_paramSrc               The parameter source where the out parameter value is to
+        //                                  be copied to.
+        // @param in_zeroBasedParamSetIndex Indicate which parameter set.
+        // @param in_zeroBasedParamNumber   Indicate which parameter.
         void CopyOCIOutputDataToSqlData(
             Simba::DSI::IParameterSource* in_paramSrc, 
-            simba_unsigned_native in_paramSetIndex, 
-            simba_uint16 in_paramNumber);
+            simba_unsigned_native in_zeroBasedParamSetIndex, 
+            simba_uint16 in_zeroBasedParamNumber);
 
         /// @brief Helper function to execute the query.
-        void ExecuteQuery();
-
-        /// @brief Clean-up memory associated with parameters bound to OCI.
-        void CleanupParameters();
-
-        // Represents a chunk of parameter data being cached until execute.
-        struct ParamData
-        {
-            // The byte data. (OWN). Always allocated with new[].
-            simba_byte* m_data;
-
-            // The length of the data.
-            simba_uint32 m_length;
-
-            /// @brief  Constructor.
-            ParamData() :
-                m_data(NULL),
-                m_length(0)
-            {
-                ; // Do nothing.
-            }
-        };
+        void ExecuteQuery(simba_unsigned_native in_numParamSets);
 
         // The parent DSI log. (NOT OWN)
         ILogger* m_log;
@@ -340,26 +331,20 @@ namespace OracleOCI
         // The OCIContext. (NOT OWN)
         OCIContext* m_context;
 
-        // The results managed by the executor. (NOT OWN)
+        // The results managed by the executor. (OWN)
         AutoPtr<Simba::DSI::IResults> m_results;
 
-        // 2D vector of parameters. The data held in each element is (OWN).
-        std::vector<OCIIOV> m_paramArray;
+        // The parameter set buffers. (OWN)
+        AutoVector<OCIParamArray> m_paramSets;
 
-        // 2D vector of pushed data caches. (OWN).
-        std::vector<std::vector<ParamData> > m_pushedDataArray;
+        // The pushed parameter set buffers.
+        OCIPushedParamSets m_pushedParamSets;
 
         // Number of dynamic parameters.
         simba_uint16 m_numParams;
         
         // The current query.
         simba_string m_query;
-        
-        // Temp buffer for indicator variables.
-        std::vector<sb2> m_indicators;
-
-        // Temp buffer for output length variables.
-        std::vector<ub2> m_outParamLengths;
 
         // OCI bind variables. (NOT OWN).
         std::vector<OCIBind*> m_bindings;
@@ -375,7 +360,7 @@ namespace OracleOCI
 
         // Critical section to protect parameter cleanup.
         CriticalSection m_paramLock;
-	};
+    };
 }
 }
 

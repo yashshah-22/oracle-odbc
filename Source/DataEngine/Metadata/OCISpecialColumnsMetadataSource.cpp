@@ -3,7 +3,7 @@
 ///
 ///  Implementation of the class OCISpecialColumnsMetadataSource.
 ///
-///  Copyright (C) 2008-2013 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCISpecialColumnsMetadataSource.h"
@@ -22,8 +22,9 @@ using namespace Simba::DSI;
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCISpecialColumnsMetadataSource::OCISpecialColumnsMetadataSource(
     DSIMetadataRestrictions& in_restrictions, 
-    OCIContext* in_context) :
-        OCIAbstractColumnMetadataSource(in_restrictions, in_context),
+    OCIContext* in_context,
+    bool in_isODBC3x) :
+        OCIAbstractColumnMetadataSource(in_restrictions, in_context, in_isODBC3x),
         m_schemaName(in_context),
         m_tableName(in_context),
         m_columnName(in_context)
@@ -40,10 +41,10 @@ OCISpecialColumnsMetadataSource::~OCISpecialColumnsMetadataSource()
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 bool OCISpecialColumnsMetadataSource::GetMetadata(
-	DSIOutputMetadataColumnTag in_columnTag, 
-	SqlData* in_data, 
-	simba_signed_native in_offset, 
-	simba_signed_native in_maxSize)
+    DSIOutputMetadataColumnTag in_columnTag, 
+    SqlData* in_data, 
+    simba_signed_native in_offset, 
+    simba_signed_native in_maxSize)
 {
     switch (in_columnTag)
     {
@@ -73,13 +74,13 @@ bool OCISpecialColumnsMetadataSource::GetMetadata(
         {
             simba_int32 columnSize = 0;
 
-            if (m_isTypeFlags[0])
+            if (m_isTypeFlags[EXACT_NUMERIC_TF])
             {
-                columnSize = (-1 == m_dataPrecision.second) ? 15 : m_dataPrecision.first;
+                columnSize = (IsNull(m_dataPrecision)) ? 38 : m_dataPrecision.first;
             }
-            else if (m_isTypeFlags[1])
+            else if (m_isTypeFlags[CHARACTER_OR_BINARY_TF])
             {
-                if (-1 == m_dataLength.second)
+                if (IsNull(m_dataLength))
                 {
                     in_data->SetNull(true);
                     return false;
@@ -89,11 +90,16 @@ bool OCISpecialColumnsMetadataSource::GetMetadata(
             }
             else if (SQL_TYPE_TIMESTAMP == m_dataType)
             {
-                columnSize = (-1 == m_dataPrecision.second) ? 
-                    TIMESTAMP_NO_FRAC_PREC_DISPLAY_SIZE : 
-                    m_dataPrecision.first + TIME_WITH_FRAC_PREC_DISPLAY_SIZE;
+                if (IsNull(m_dataScale) || (0 == m_dataScale.first))
+                {
+                    columnSize = TIMESTAMP_NO_FRAC_PREC_DISPLAY_SIZE;
+                }
+                else
+                {
+                    columnSize = TIMESTAMP_WITH_FRAC_PREC_DISPLAY_SIZE + m_dataScale.first;
+                }
             }
-            else if (-1 == m_dataPrecision.second)
+            else if (IsNull(m_dataPrecision))
             {
                 in_data->SetNull(true);
                 return false;
@@ -105,23 +111,27 @@ bool OCISpecialColumnsMetadataSource::GetMetadata(
 
         case DSI_BUFFER_LENGTH_COLUMN_TAG:
         {
-            if (m_isTypeFlags[0])
+            if (m_isTypeFlags[EXACT_NUMERIC_TF])
             {
                 *reinterpret_cast<simba_int32*>(in_data->GetBuffer()) = 
-                    (-1 == m_dataPrecision.second) ? 40 : (m_dataPrecision.first + 2);
+                    (IsNull(m_dataPrecision)) ? 40 : (m_dataPrecision.first + 2);
             }
             else if (SQL_TYPE_TIMESTAMP == m_dataType)
             {
                 *reinterpret_cast<simba_int32*>(in_data->GetBuffer()) = 16;
             }
             else if ((SQL_FLOAT == m_dataType) ||
-                     (SQL_DOUBLE == m_dataType))
+                (SQL_DOUBLE == m_dataType))
             {
                 *reinterpret_cast<simba_int32*>(in_data->GetBuffer()) = 8;
             }
+            else if (SQL_REAL == m_dataType)
+            {
+                *reinterpret_cast<simba_int32*>(in_data->GetBuffer()) = 4;
+            }
             else
             {
-                if (-1 == m_dataLength.second)
+                if (IsNull(m_dataLength))
                 {
                     in_data->SetNull(true);
                     return false;
@@ -135,17 +145,37 @@ bool OCISpecialColumnsMetadataSource::GetMetadata(
 
         case DSI_DECIMAL_DIGITS_COLUMN_TAG:
         {
-            if ((SQL_TYPE_TIMESTAMP == m_dataType) || 
-                m_isTypeFlags[0] ||
-                m_isTypeFlags[3])
+            simba_int16 decimalDigits = 0;
+            if (OCI_IS_TIMESTAMP(m_dataType) || 
+                (m_dataType == SQL_INTERVAL_DAY_TO_SECOND) || 
+                m_isTypeFlags[EXACT_NUMERIC_TF])
             {
-                ConvertIntTo<simba_int16>(m_dataScale, in_data);
+                if (IsNull(m_dataScale))
+                {
+                    // Date type.
+                    decimalDigits = 0;
+                }
+                else
+                {
+                    decimalDigits = m_dataScale.first;
+
+                    if (m_isTypeFlags[EXACT_NUMERIC_TF] && !IsNull(m_dataPrecision))
+                    {
+                        decimalDigits = simba_min(decimalDigits, m_dataPrecision.first);
+                    }
+                }
+            }
+            else if (m_dataType == SQL_INTERVAL_YEAR_TO_MONTH)
+            {
+                decimalDigits = 0;
             }
             else
             {
                 in_data->SetNull(true);
+                return false;
             }
 
+            *reinterpret_cast<simba_int16*>(in_data->GetBuffer()) = decimalDigits;
             return false;
         }
 

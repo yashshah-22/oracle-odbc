@@ -3,7 +3,7 @@
 ///
 ///  Implementation of the class OCISTCNumericToCharCvt.
 ///
-///  Copyright (C) 2012-2013 Simba Technologies Incorporated.
+///  Copyright (C) 2012-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCISTCNumericToCharCvt.h"
@@ -18,6 +18,20 @@ using namespace Simba::OracleOCI;
 
 namespace
 {
+static const simba_char s_digitPairs[201] =
+{
+    "00010203040506070809"
+    "10111213141516171819"
+    "20212223242526272829"
+    "30313233343536373839"
+    "40414243444546474849"
+    "50515253545556575859"
+    "60616263646566676869"
+    "70717273747576777879"
+    "80818283848586878889"
+    "90919293949596979899"
+};
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 /// @brief Get the length of the negative sign, if there is one.
 ///
@@ -53,8 +67,15 @@ inline void ConvertDigits(simba_char*& io_targetPtr, simba_byte in_value)
 {
     in_value -= 1u;
 
-    *(io_targetPtr++) = '0' + ((in_value / 10u) % 10u);
-    *(io_targetPtr++) = '0' + (in_value % 10u);
+#if defined(WIN32) || defined(linux) || defined(PLATFORM_DARWIN)
+    // This will only work on systems that allow unaligned memory access.
+    *reinterpret_cast<simba_int16*>(io_targetPtr) =
+        *reinterpret_cast<const simba_int16*>(s_digitPairs + (2 * (in_value % 100u)));
+#else
+    memcpy(io_targetPtr, s_digitPairs + (2 * (in_value % 100u)), 2);
+#endif
+
+    io_targetPtr += 2;
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -65,8 +86,15 @@ inline void ConvertDigits<false>(simba_char*& io_targetPtr, simba_byte in_value)
 {
     in_value = 101u - in_value;
 
-    *(io_targetPtr++) = '0' + ((in_value / 10u) % 10u);
-    *(io_targetPtr++) = '0' + (in_value % 10u);
+#if defined(WIN32) || defined(linux) || defined(PLATFORM_DARWIN)
+    // This will only work on systems that allow unaligned memory access.
+    *reinterpret_cast<simba_int16*>(io_targetPtr) =
+        *reinterpret_cast<const simba_int16*>(s_digitPairs + (2 * (in_value % 100u)));
+#else
+    memcpy(io_targetPtr, s_digitPairs + (2 * (in_value % 100u)), 2);
+#endif
+
+    io_targetPtr += 2;
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -107,7 +135,7 @@ inline void SetNegativeSign<false>(
 /// @param in_length        The length of the source buffer.
 /// @param in_scale         The scale of the source numeric.
 /// @param in_codeUnitSize  The size of a code unit for the encoding of the SqlCData.
-/// @param io_targetBuffer  The buffer to write the ASCII data to. (NOT OWN).
+/// @param io_targetBuffer  The buffer to write the ASCII data to. (NOT OWN)
 /// @param in_target        The target SqlCData buffer.
 ///
 /// @return The result of the conversion. (OWN)
@@ -157,7 +185,6 @@ ConversionResult* ConvertToChar(
 
     // Calculate the total length of the string.
     simba_int32 numWholeDigits = static_cast<simba_int32>(charBufferPtr - charBuffer);
-    simba_int32 numDigits = numWholeDigits;
     if (('0' == charBuffer[0]) &&
         (-in_scale < numWholeDigits))
     {
@@ -165,7 +192,6 @@ ConversionResult* ConvertToChar(
         // there is an odd number of digits then the leading digit will be 0. For example, 345 would
         // be reported as 0345.
         --numWholeDigits;
-        --numDigits;
         charBufferPtr = charBuffer + 1;
     }
     else
@@ -173,6 +199,7 @@ ConversionResult* ConvertToChar(
         charBufferPtr = charBuffer;
     }
 
+    simba_int32 numDigits = numWholeDigits;
     simba_int32 length = numWholeDigits + GetSignLength<SignT>();
     simba_int32 numFractionalDigits = 0;
     if (in_scale >= 0)
@@ -225,9 +252,6 @@ ConversionResult* ConvertToChar(
 
     in_target.SetLength((length + 1) * in_codeUnitSize);
 
-    // Null terminate the value.
-    io_targetBuffer[simba_min(length, capacity / in_codeUnitSize)] = '\0';
-
     // Set the negative sign, if there is one.
     SetNegativeSign<SignT>(io_targetBuffer, capacity, in_codeUnitSize);
 
@@ -236,6 +260,7 @@ ConversionResult* ConvertToChar(
 
     if (0 == in_scale)
     {
+        io_targetBuffer[numWholeDigits] = '\0';
         return NULL;
     }
 
@@ -243,6 +268,7 @@ ConversionResult* ConvertToChar(
     {
         // Copy the trailing zeros.
         memset(io_targetBuffer + numDigits, '0', in_scale);
+        io_targetBuffer[numWholeDigits + in_scale] = '\0';
 
         return NULL;
     }
@@ -350,7 +376,29 @@ ConversionResult* OCISTCNumericToCharCvt::Convert(
     const simba_byte* buffer = reinterpret_cast<OCICustomNumeric*>(&in_source)->GetInternalBuffer();
     assert(buffer);
 
-    // Don't do a NULL check here as it was done earlier.
+    SqlCTypeMetadata* targetMetadata = in_target.GetMetadata();
+    if (targetMetadata != m_targetMeta)
+    {
+        // Only set the code unit size if the target metadata has changed, otherwise assume the
+        // target encoding remains constant.
+        m_targetMeta = targetMetadata;
+        m_codeUnitSize = EncodingInfo::GetNumBytesInCodeUnit(targetMetadata->GetEncoding());
+    }
+
+    // Encodings with a code unit size of 1 can be copied directly into the data buffer the
+    // application supplies (in_target.GetBufferAtOffset()) because they degenerate to ASCII.
+    simba_char* targetBuffer;
+    if (1 == m_codeUnitSize)
+    {
+        targetBuffer = reinterpret_cast<simba_char*>(in_target.GetBufferAtOffset());
+    }
+    else
+    {
+        // Code unit sizes larger than 1 do not degenerate to ASCII. Do conversion instead.
+        m_asciiBuffer.resize(targetMetadata->GetCapacity() / m_codeUnitSize);
+        targetBuffer = (!m_asciiBuffer.empty() ? &m_asciiBuffer[0] : NULL);
+    }
+
     const simba_uint8 length = *buffer;
 
     // Next byte is the Exponent. The MSB is the sign bit: 1 for positive numbers, 0 for
@@ -360,27 +408,7 @@ ConversionResult* OCISTCNumericToCharCvt::Convert(
     // Get the base-100 digit for the exponent.
     simba_int8 scale = *reinterpret_cast<const simba_int8*>(buffer);
 
-
-    SqlCTypeMetadata* targetMetadata = in_target.GetMetadata();
-    simba_int32 codeUnitSize = 
-        EncodingInfo::GetNumBytesInCodeUnit(targetMetadata->GetEncoding());
-
     ConversionResult* result = NULL;
-    simba_char* targetBuffer;
-
-    // Encodings with a code unit size of 1 can be copied directly into the data buffer the
-    // application supplies (in_target.GetBufferAtOffset()) because they degenerate to ASCII.
-    if (1 == codeUnitSize)
-    {
-        targetBuffer = reinterpret_cast<simba_char*>(in_target.GetBufferAtOffset());
-    }
-    else
-    {
-        // Code unit sizes larger than 1 do not degenerate to ASCII. Do conversion instead.
-        m_asciiBuffer.resize(targetMetadata->GetCapacity() / codeUnitSize);
-        targetBuffer = (!m_asciiBuffer.empty() ? &m_asciiBuffer[0] : NULL);
-    }
-
     if (sign)
     {
         // Calculate the exponent and set the scale. The exponent is a base-100 digit with an 
@@ -396,7 +424,7 @@ ConversionResult* OCISTCNumericToCharCvt::Convert(
             buffer, 
             length - 1, 
             (scale - length + 2) * 2,
-            codeUnitSize,
+            m_codeUnitSize,
             targetBuffer,
             in_target);
     }
@@ -416,17 +444,17 @@ ConversionResult* OCISTCNumericToCharCvt::Convert(
             buffer, 
             length - 2, 
             (scale - length + 3) * 2, 
-            codeUnitSize,
+            m_codeUnitSize,
             targetBuffer,
             in_target);
     }
 
-    if (1 < codeUnitSize)
+    if (1 < m_codeUnitSize)
     {
         // Conversion is required.
         Platform::GetPlatform()->GetWStringConverter()->ConvertFromASCIIString(
             targetBuffer,
-            (in_target.GetLength()-1) / codeUnitSize,
+            (in_target.GetLength() - 1) / m_codeUnitSize,
             in_target.GetBufferAtOffset(),
             targetMetadata->GetCapacity(),
             targetMetadata->GetEncoding());

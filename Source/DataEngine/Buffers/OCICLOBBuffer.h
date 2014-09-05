@@ -3,7 +3,7 @@
 ///
 ///  Definition of the Class OCICLOBBuffer
 ///
-///  Copyright (C) 2009-2012 Simba Technologies Incorporated.
+///  Copyright (C) 2009-2014 Simba Technologies Incorporated.
 // =================================================================================================
 
 #ifndef _SIMBA_ORACLEOCI_OCICLOBBUFFER_H_
@@ -65,16 +65,16 @@ namespace OracleOCI
             simba_signed_native in_offset,
             simba_signed_native in_maxSize);
 
-        /// @brief Moves the current row position pointer forward in the buffer.
-        void MoveToNextRow();
-
     // Private =====================================================================================
     private:
         // The context for the object. (NOT OWN)
         OCIContext* m_context;
 
-        // The size of a code unit for a wchar character.
-        simba_uint8 m_wCharCodeUnitSize;
+        // The total number of characters available to retrieve for the current cell.
+        oraub8 m_totalNumCharsAvailable;
+
+        // The number of characters retrieved so far for the current cell.
+        oraub8 m_numCharsFetched;
     };
 }
 }

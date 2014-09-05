@@ -18,7 +18,6 @@
 #include "IWStringConverter.h"
 #include "OCIContext.h"
 #include "OCIStringColumn.h"
-#include "OCIVarLengthBuffer.h"
 #include "OCIWVarCharColumn.h"
 #include "SqlData.h"
 
@@ -26,8 +25,22 @@ namespace Simba
 {
 namespace OracleOCI
 {
+    // OCI can't fetch null value from the database. So we use -100 as the null value for integer. 
+    //Note: THIS MUST ONLY BE USED FOR THE CATALOG FUNCTIONS.
+    #define OCI_MD_RS_NULL_VALUE -100
+
     // Typedef for an integer with an indicator.
     typedef std::pair<simba_int32, sb2> IntCell;
+
+    // @brief Helper function to check whether the specified IntCell has NULL value.
+    //
+    // @param in_intCell                    The IntCell.
+    //
+    // @return True if it has NULL value, false other wise.
+    static inline bool IsNull(const IntCell& in_intCell)
+    {
+        return (OCI_IND_NULL == in_intCell.second) || (OCI_MD_RS_NULL_VALUE == in_intCell.first);
+    }
 
     /// @brief Inline helper function to convert an integer to a SqlData object.
     ///
@@ -37,7 +50,7 @@ namespace OracleOCI
     void ConvertIntTo(IntCell& in_source, SqlData* io_target)
     {
         assert(io_target);
-        if (-1 == in_source.second)
+        if (IsNull(in_source))
         {
             io_target->SetNull(true);
         }
@@ -98,7 +111,7 @@ namespace OracleOCI
         {
             assert(io_target);
 
-            if (-1 == in_source.m_cellIndicator)
+            if (OCI_IND_NULL == in_source.m_cellIndicator)
             {
                 io_target->SetNull(true);
                 return false;
@@ -114,13 +127,15 @@ namespace OracleOCI
             // sensitive code.
             if (static_cast<simba_signed_native>(length) > in_maxSize)
             {
-                const simba_uint32 bufferLength = (in_maxSize + 1) * m_targetCodeUnitSize;
+                const simba_uint32 bufferLength =
+                    static_cast<simba_uint32>((in_maxSize + 1) * m_targetCodeUnitSize);
                 io_target->SetLength(bufferLength);
 
                 // Convert from ASCII to a Unicode string.
+                assert(in_maxSize <= SIMBA_INT32_MAX);
                 return m_wStringCvt->ConvertFromASCIIString(
                     sourceBuffer,
-                    in_maxSize,
+                    static_cast<simba_int32>(in_maxSize),
                     io_target->GetBuffer(),
                     bufferLength,
                     m_targetEncoding);
@@ -143,36 +158,42 @@ namespace OracleOCI
         /// @brief Inline helper function to convert an ASCII string to a NUL-terminated unicode
         /// string.
         ///
-        /// @param in_sourceBuffer      The source ASCII buffer. (NOT OWN)
+        /// @param in_sourceBuffer      The source ASCII buffer.
         /// @param in_maxSize           The maximum size to fetch, in bytes.
         /// @param io_target            The target SqlData object. (NOT OWN)
         ///
         /// @return true if an error occurred; false otherwise.
         inline bool ConvertASCIIToUnicode(
-            const simba_char* in_source,
+            const simba_string& in_source,
             simba_signed_native in_maxSize,
             SqlData* io_target)
         {
-            assert(in_source);
             assert(io_target);
 
-            simba_uint32 length = static_cast<simba_uint32>(strlen(in_source));
+            simba_uint32 length = static_cast<simba_uint32>(in_source.size());
 
             // MAINTENANCE NOTE: Note that the two branches below are essentially the same, except
             // they use different string length variables to avoid some assignments in performance
             // sensitive code.
             if (static_cast<simba_signed_native>(length) > in_maxSize)
             {
-                const simba_uint32 bufferLength = (in_maxSize + 1) * m_targetCodeUnitSize;
+                const simba_uint32 bufferLength = 
+                    static_cast<simba_uint32>((in_maxSize + 1) * m_targetCodeUnitSize);
                 io_target->SetLength(bufferLength);
 
                 // Convert from ASCII to a Unicode string.
-                return m_wStringCvt->ConvertFromASCIIString(
-                    in_source,
-                    in_maxSize,
+                assert(in_maxSize <= SIMBA_INT32_MAX);
+                bool wasTruncated = m_wStringCvt->ConvertFromASCIIString(
+                    in_source.c_str(),
+                    static_cast<simba_int32>(in_maxSize),
                     io_target->GetBuffer(),
                     bufferLength,
                     m_targetEncoding);
+
+                // Remove the NULL indicator from the value.
+                io_target->SetLength(bufferLength - m_targetCodeUnitSize);
+
+                return wasTruncated;
             }
 
             const simba_uint32 bufferLength = (length + 1) * m_targetCodeUnitSize;
@@ -180,11 +201,14 @@ namespace OracleOCI
 
             // Convert from ASCII to a Unicode string.
             m_wStringCvt->ConvertFromASCIIString(
-                in_source,
+                in_source.c_str(),
                 length,
                 io_target->GetBuffer(),
                 bufferLength,
                 m_targetEncoding);
+
+            // Remove the NULL indicator from the value.
+            io_target->SetLength(bufferLength - m_targetCodeUnitSize);
 
             return false;
         }
@@ -212,7 +236,7 @@ namespace OracleOCI
             simba_signed_native in_offset,
             simba_signed_native in_maxSize)
         {
-            if (-1 == in_source.m_cellIndicator)
+            if (OCI_IND_NULL == in_source.m_cellIndicator)
             {
                 in_dest->SetNull(true);
                 return false;

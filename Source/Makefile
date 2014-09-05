@@ -8,12 +8,36 @@
 ## -------------------------------------------------------------------------------------------------
 ## PROJECT defines the project name. This is required for dependency inclusion.
 ## -------------------------------------------------------------------------------------------------
-PROJECT = OracleDSII
+PROJECT = OracleODBC
 
 MAKEFILE_PATH = ../Makefiles
 
-TARGET_SO_PATH = ../Bin/$(PLATFORM)
-TARGET_SO = $(TARGET_SO_PATH)/lib$(PROJECT)_<TARGET>.$(SO_SUFFIX)
+ifeq ($(RTU),1)
+BUILD_VARIANT = _RTU
+endif
+
+ifeq ($(BUILDSERVER),exe)
+
+TARGET_BIN_PATH = ../Bin/$(PLATFORM)$(BUILD_VARIANT)
+TARGET_BIN = $(TARGET_BIN_PATH)/simbaoracleodbc_server_<TARGET>
+
+else
+
+TARGET_SO_PATH = ../Bin/$(PLATFORM)$(BUILD_VARIANT)
+ifeq ($(ARCH),universal)
+
+TARGET_SO = $(TARGET_SO_PATH)/libsimbaoracleodbc_<TARGET>.$(SO_SUFFIX)
+
+else
+TARGET_SONAME = libsimbaoracleodbc$(BITNESS)_<TARGET>.$(SO_SUFFIX)
+
+TARGET_SONAME_RELEASE  = $(subst _<TARGET>,,$(TARGET_SONAME))
+TARGET_SONAME_DEBUG    = $(subst _<TARGET>,_debug,$(TARGET_SONAME))
+
+TARGET_SO = $(TARGET_SO_PATH)/$(TARGET_SONAME)
+
+endif 
+endif
 
 ## -------------------------------------------------------------------------------------------------
 ## Sources used to build this library.
