@@ -19,6 +19,7 @@
 #include "IQueryExecutor.h"
 #include "IResult.h"
 #include "IResults.h"
+#include "MapUtilities.h" // DELETE ME
 #include "NumberConverter.h"
 #include "OCIEnvironment.h"
 #include "OCIStatement.h"
@@ -35,12 +36,18 @@
     #include "OCIConnectionDialog.h"
 #endif
 
+using namespace Simba::OracleOCI; // DELETE ME
+
 // Statics =========================================================================================
 static const simba_wstring CHARSET_QUERY(L"SELECT NLS_CHARSET_ID(VALUE) FROM NLS_DATABASE_PARAMETERS WHERE PARAMETER = 'NLS_CHARACTERSET'");
+// DELETE ME -->
+std::map<simba_int32, Simba::Support::AttributeType> OCIConnection::s_customConnPropertyKeys = InitializeCustomConnPropertyKeys();
+// <-- DELETE ME
 
 using namespace Simba::OracleOCI;
 using namespace Simba::DSI;
 using namespace Simba::DriverSupport;
+using namespace std; // DELETE ME
 
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -189,6 +196,28 @@ void OCIConnection::Disconnect()
     m_settings = OCISettings();
 }
 
+// DELETE ME -->
+////////////////////////////////////////////////////////////////////////////////////////////////////
+AttributeData* OCIConnection::GetCustomProperty(simba_int32 in_key)
+{
+    map<simba_int32, AttributeData*>::iterator itr = m_customConnProperties.find(in_key);
+	assert(m_customConnProperties.end() != itr);
+
+    return itr->second;
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+AttributeType OCIConnection::GetCustomPropertyType(simba_int32 in_key)
+{
+    // This code shows how to implement a custom connection property. It can be removed if no custom
+    // connection properties are needed.
+    map<simba_int32, Simba::Support::AttributeType>::iterator itr = s_customConnPropertyKeys.find(in_key);
+	assert(s_customConnPropertyKeys.end() != itr);
+
+    return itr->second;
+}
+// <-- DELETE ME
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 ILogger* OCIConnection::GetLog()
 {
@@ -223,6 +252,14 @@ void OCIConnection::InitializeDBCharset()
         }
     }
 }
+
+// DELETE ME -->
+////////////////////////////////////////////////////////////////////////////////////////////////////
+bool OCIConnection::IsCustomProperty(simba_int32 in_key)
+{
+    return (s_customConnPropertyKeys.end() != s_customConnPropertyKeys.find(in_key));
+}
+// <-- DELETE ME
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 bool OCIConnection::PromptDialog(
@@ -260,6 +297,16 @@ void OCIConnection::Rollback()
     sword errCode = OCITransRollback(m_ociService, ociError, OCI_DEFAULT);
     CHK_OCI_SUCCESS(ociError, errCode);
 }
+
+// DELETE ME -->
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIConnection::SetCustomProperty(simba_int32 in_key, AttributeData* in_value)
+{
+    AutoPtr<AttributeData> value(in_value);
+
+    MapUtilities::InsertOrUpdate(m_customConnProperties, in_key, value);
+}
+// <-- DELETE ME
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIConnection::SetProperty(DSIConnPropertyKey in_key, AttributeData* in_value)
@@ -420,6 +467,21 @@ simba_string OCIConnection::CreateConnectionString(
 
     return connString;
 }
+
+// DELETE ME -->
+////////////////////////////////////////////////////////////////////////////////////////////////////
+std::map<simba_int32, AttributeType> OCIConnection::InitializeCustomConnPropertyKeys()
+{
+    // This code shows how to implement a custom connection property. It can be removed if no custom
+    // connection properties are needed.
+    std::map<simba_int32, Simba::Support::AttributeType> map;
+
+    map.insert(std::make_pair(1041, ATTR_WSTRING));
+    map.insert(std::make_pair(1042, ATTR_WSTRING));
+
+    return map;
+}
+// <-- DELETE ME
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIConnection::SetConnectedPropertyValues(
