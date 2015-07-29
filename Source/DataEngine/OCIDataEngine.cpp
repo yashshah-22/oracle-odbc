@@ -50,6 +50,25 @@ using namespace Simba::DSI;
 // Helpers =========================================================================================
 namespace
 {
+    // @brief Checks to see if the column contains unicode data.
+    //
+    // @param in_ociCtx                     The OCI context. (NOT OWN)
+    // @param in_columnHdl                  The column handle. (NOT OWN)
+    //
+    // @return True if the column contains unicode data, false otherwise.
+    inline bool HasUnicodeData(OCIContext* in_ociCtx, OCIParam* in_columnHdl)
+    {
+        ub1 charSetForm = SQLCS_IMPLICIT;
+        sword errCode = OCIAttrGet(
+            in_columnHdl,
+            OCI_DTYPE_PARAM,
+            &charSetForm,
+            NULL,
+            OCI_ATTR_CHARSET_FORM,
+            in_ociCtx->m_errorHandle);
+        return SQLCS_NCHAR == charSetForm;
+    }
+
     /// @brief  Returns true if c is an alpha numeric character.
     ///
     /// @param  c   The character to test.
@@ -641,14 +660,14 @@ simba_int16 OCIDataEngine::GetVarLengthBufferCellSize(
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int16 in_charsetID)
+SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, OCIParam* in_columnHdl)
 {
     // Oracle OCI data types are defined in the OCI Header ocidfn.h
     switch (in_type)
     {
         case OCI_T_AFC:          /* ansi fixed char */
         {
-            if (OCI_AL32UTF8 != in_charsetID)
+            if (HasUnicodeData(m_context, in_columnHdl))
             {
                 SqlTypeMetadata* metadata = 
                     SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
@@ -688,7 +707,7 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
 
         case OCI_T_CLOB:         /* character lob */
         {
-            if (OCI_AL32UTF8 != in_charsetID)
+            if (HasUnicodeData(m_context, in_columnHdl))
             {
                 SqlTypeMetadata* metadata = 
                     SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
@@ -719,7 +738,7 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
         case OCI_T_LNG:          /* long */
         case OCI_T_LVC:          /* longer long (char) */
         {
-            if (OCI_AL32UTF8 != in_charsetID)
+            if (HasUnicodeData(m_context, in_columnHdl))
             {
                 SqlTypeMetadata* metadata =
                     SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
@@ -752,7 +771,7 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, simba_int1
         case OCI_T_VCS:          /* variable character string */
         case OCI_T_AVC:          /* ansi variable char */
         {
-            if (OCI_AL32UTF8 != in_charsetID)
+            if (HasUnicodeData(m_context, in_columnHdl))
             {
                 SqlTypeMetadata* metadata = 
                     SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
@@ -1045,17 +1064,6 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
             CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
         }
 
-        // Check charsetID
-        ub2 charsetID = 0;
-        errCode = OCIAttrGet(
-            columnHandle, 
-            OCI_DTYPE_PARAM, 
-            &charsetID, 
-            NULL, 
-            OCI_ATTR_CHARSET_ID, 
-            m_context->m_errorHandle);
-        CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
-
         // Get the name of the column.
         text* columnName = NULL;
         ub4 columnNameLen = 0;
@@ -1120,7 +1128,7 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
         dataType += OCI_T_SHIFT_FACTOR;
 
         // Create the SQLTypeMetadata object.
-        AutoPtr<SqlTypeMetadata> typeMeta(GetTypeMetadata(dataType, charsetID));
+        AutoPtr<SqlTypeMetadata> typeMeta(GetTypeMetadata(dataType, columnHandle));
 
         // Populate type-specific fields.
         switch (dataType)
