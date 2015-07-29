@@ -43,7 +43,6 @@ OCIStatement::OCIStatement(OCIConnection* in_connection) :
     m_context.m_svcHandle = in_connection->GetOciServerContextHandle();
     m_context.m_envHandle = ociEnv->GetOciEnvHandle();
     m_context.m_errorHandle = ociEnv->GetOciErrorHandle();
-    m_context.m_charSet = in_connection->GetCharacterSet();
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -29,16 +29,12 @@ namespace OracleOCI
         // The OCI Statement handle. (NOT OWN)
         OCIStmt* m_stmtHandle;
 
-        // The NLS character set for the database.
-        ub2 m_charSet;
-
         // @brief Constructor.
         OCIContext() : 
             m_svcHandle(NULL), 
             m_envHandle(NULL), 
             m_errorHandle(NULL), 
-            m_stmtHandle(NULL),
-            m_charSet(OCI_AL32UTF8)
+            m_stmtHandle(NULL)
         {
             ; // Do nothing.
         }

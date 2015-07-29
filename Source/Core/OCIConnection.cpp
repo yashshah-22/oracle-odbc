@@ -201,7 +201,7 @@ void OCIConnection::Disconnect()
 AttributeData* OCIConnection::GetCustomProperty(simba_int32 in_key)
 {
     map<simba_int32, AttributeData*>::iterator itr = m_customConnProperties.find(in_key);
-	assert(m_customConnProperties.end() != itr);
+    assert(m_customConnProperties.end() != itr);
 
     return itr->second;
 }
@@ -212,7 +212,7 @@ AttributeType OCIConnection::GetCustomPropertyType(simba_int32 in_key)
     // This code shows how to implement a custom connection property. It can be removed if no custom
     // connection properties are needed.
     map<simba_int32, Simba::Support::AttributeType>::iterator itr = s_customConnPropertyKeys.find(in_key);
-	assert(s_customConnPropertyKeys.end() != itr);
+    assert(s_customConnPropertyKeys.end() != itr);
 
     return itr->second;
 }

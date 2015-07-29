@@ -92,8 +92,8 @@ namespace OracleOCI
             return m_charSet;
         }
 
-		// DELETE ME -->
-		/// @brief Retrieves a custom property value.
+        // DELETE ME -->
+        /// @brief Retrieves a custom property value.
         ///
         /// @param in_key   ODBC attribute key.
         ///
@@ -111,7 +111,7 @@ namespace OracleOCI
         /// 
         /// @exception ErrorException if the custom property key cannot be found.
         virtual Simba::Support::AttributeType GetCustomPropertyType(simba_int32 in_key);
-		// <-- DELETE ME
+        // <-- DELETE ME
 
         /// @brief Gets the ILogger for the connection.
         ///
@@ -153,15 +153,15 @@ namespace OracleOCI
             return m_isAutoCommitEnabled;
         }
 
-		// DELETE ME -->
-		/// @brief Determine if the property associated with the key is custom.
+        // DELETE ME -->
+        /// @brief Determine if the property associated with the key is custom.
         /// 
         /// @param in_key   ODBC attribute key.
         ///
         /// @return True if in_key is associated with a custom connection property 
         /// recognized by the DSII; false otherwise.
         virtual bool IsCustomProperty(simba_int32 in_key);
-		// <-- DELETE ME
+        // <-- DELETE ME
 
         /// @brief Displays a dialog box that prompts the user for settings for this connection. 
         ///
@@ -194,8 +194,8 @@ namespace OracleOCI
         /// @brief Through this call, the DSII rolls back the transaction within this connection.
         virtual void Rollback();
 
-		// DELETE ME -->
-		/// @brief Sets the custom connection property with the given ODBC attribute key to the
+        // DELETE ME -->
+        /// @brief Sets the custom connection property with the given ODBC attribute key to the
         /// given value.  
         /// 
         /// If the value is modified before saving it, an OPT_VAL_CHANGED warning should be 
@@ -210,7 +210,7 @@ namespace OracleOCI
         virtual void SetCustomProperty(
             simba_int32 in_key,
             Simba::Support::AttributeData* in_value);
-		// <-- DELETE ME
+        // <-- DELETE ME
 
         /// @brief Sets the connection property with the given key to the given value.
         /// 
@@ -288,10 +288,10 @@ namespace OracleOCI
         simba_string CreateConnectionString(
             const Simba::DSI::DSIConnSettingRequestMap& in_connectionSettings);
 
-		// DELETE ME -->
-		/// @brief Initializes the map of custom connection property keys.
+        // DELETE ME -->
+        /// @brief Initializes the map of custom connection property keys.
         static std::map<simba_int32, Simba::Support::AttributeType> InitializeCustomConnPropertyKeys();
-		// <-- DELETE ME
+        // <-- DELETE ME
 
         /// @brief Set the connection's default connected property values.
         /// 
@@ -329,11 +329,11 @@ namespace OracleOCI
         // Connection settings struct
         OCISettings m_settings;
 
-		// DELETE ME -->
-		static std::map<simba_int32, Simba::Support::AttributeType> s_customConnPropertyKeys;
+        // DELETE ME -->
+        static std::map<simba_int32, Simba::Support::AttributeType> s_customConnPropertyKeys;
 
-		std::map<simba_int32, Simba::Support::AttributeData*> m_customConnProperties;
-		// <-- DELETE ME
+        std::map<simba_int32, Simba::Support::AttributeData*> m_customConnProperties;
+        // <-- DELETE ME
     };
 }
 }

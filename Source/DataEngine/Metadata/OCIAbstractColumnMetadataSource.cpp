@@ -45,26 +45,8 @@ bool OCIAbstractColumnMetadataSource::Move(
     {
         // Now convert the data type name to the corresponding SQL type id and cache it.
         m_dataTypeName = m_dataTypeCell.GetString();
-
-        if (OCI_AL32UTF8 != m_context->m_charSet)
-        {
-            // Ensure consistency in character data types when the type would be changed to a wide
-            // character type in the result sets.
-            if (OCI_TN_CHAR == m_dataTypeName)
-            {
-                m_dataTypeName = OCI_TN_NCHAR;
-            }
-            else if (OCI_TN_VARCHAR2 == m_dataTypeName)
-            {
-                m_dataTypeName = OCI_TN_NVARCHAR2;
-            }
-            else if (OCI_TN_CLOB == m_dataTypeName)
-            {
-                m_dataTypeName = OCI_TN_NCLOB;
-            }
-        }
-
-        OracleDataTypesItr dataTypeItr = OCIDataTypesSingleton::GetInstance()->GetTypeInfo(m_dataTypeName);
+        OracleDataTypesItr dataTypeItr = 
+            OCIDataTypesSingleton::GetInstance()->GetTypeInfo(m_dataTypeName);
         m_dataType = dataTypeItr->second.m_sqlType;
         m_userDataType = dataTypeItr->second.m_userDataType;
 
