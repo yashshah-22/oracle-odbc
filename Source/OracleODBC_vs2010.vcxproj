@@ -123,7 +123,7 @@
       <AdditionalOptions>/DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
       <AdditionalDependencies>User32.lib;SimbaDSI_$(Configuration).lib;SimbaODBC_$(Configuration).lib;SimbaSupport_$(Configuration).lib;ociw32.lib;oci.lib;SimbaDriverSupport$(PlatformArchitecture).lib;libeay32.lib</AdditionalDependencies>
       <OutputFile>$(OutDir)$(TargetFileName)</OutputFile>
-      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\$(Configuration);..\..\..\..\ThirdParty\OracleOCI\VS2012_$(PlatformArchitecture)\lib;$(DRIVERSUPPORT_DIR)\Lib\$(Platform)\$(Configuration);$(THIRDPARTY_DIR)\openssl\openssl-1.0.0m\VS2012_$(PlatformArchitecture)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\$(Configuration);..\..\..\..\ThirdParty\OracleOCI\VS2012_$(PlatformArchitecture)\lib;$(DRIVERSUPPORT_DIR)\Lib\$(Platform)\$(Configuration);$(THIRDPARTY_DIR)\openssl\openssl-1.0.0\VS2010_$(PlatformArchitecture)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <RandomizedBaseAddress>false</RandomizedBaseAddress>
@@ -168,7 +168,7 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
       <AdditionalOptions>/DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
       <AdditionalDependencies>User32.lib;SimbaDSI_$(Configuration).lib;SimbaODBC_$(Configuration).lib;SimbaSupport_$(Configuration).lib;ociw32.lib;oci.lib;SimbaDriverSupport$(PlatformArchitecture).lib;libeay32.lib</AdditionalDependencies>
       <OutputFile>$(OutDir)$(TargetFileName)</OutputFile>
-      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\$(Configuration);..\..\..\..\ThirdParty\OracleOCI\VS2012_$(PlatformArchitecture)\lib;$(DRIVERSUPPORT_DIR)\Lib\$(Platform)\$(Configuration);$(THIRDPARTY_DIR)\openssl\openssl-1.0.0m\VS2012_$(PlatformArchitecture)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\$(Configuration);..\..\..\..\ThirdParty\OracleOCI\VS2012_$(PlatformArchitecture)\lib;$(DRIVERSUPPORT_DIR)\Lib\$(Platform)\$(Configuration);$(THIRDPARTY_DIR)\openssl\openssl-1.0.0\VS2010_$(PlatformArchitecture)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <RandomizedBaseAddress>false</RandomizedBaseAddress>
@@ -212,7 +212,7 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
       <AdditionalOptions>/DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
       <AdditionalDependencies>SimbaDSI.lib;SimbaODBC.lib;SimbaSupport.lib;oci.lib;ociw32.lib;SimbaDriverSupport$(PlatformArchitecture).lib;libeay32.lib</AdditionalDependencies>
       <OutputFile>$(OutDir)$(TargetFileName)</OutputFile>
-      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\$(Configuration);..\..\..\..\ThirdParty\OracleOCI\VS2012_$(PlatformArchitecture)\lib;$(DRIVERSUPPORT_DIR)\Lib\$(Platform)\$(Configuration);$(THIRDPARTY_DIR)\openssl\openssl-1.0.0m\VS2012_$(PlatformArchitecture)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\$(Configuration);..\..\..\..\ThirdParty\OracleOCI\VS2012_$(PlatformArchitecture)\lib;$(DRIVERSUPPORT_DIR)\Lib\$(Platform)\$(Configuration);$(THIRDPARTY_DIR)\openssl\openssl-1.0.0\VS2010_$(PlatformArchitecture)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
       <GenerateMapFile>true</GenerateMapFile>
       <MapExports>true</MapExports>
@@ -261,7 +261,7 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
       <AdditionalOptions>/DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
       <AdditionalDependencies>SimbaDSI.lib;SimbaODBC.lib;SimbaSupport.lib;oci.lib;ociw32.lib;SimbaDriverSupport$(PlatformArchitecture).lib;libeay32.lib</AdditionalDependencies>
       <OutputFile>$(OutDir)$(TargetFileName)</OutputFile>
-      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\$(Configuration);..\..\..\..\ThirdParty\OracleOCI\VS2012_$(PlatformArchitecture)\lib;$(DRIVERSUPPORT_DIR)\Lib\$(Platform)\$(Configuration);$(THIRDPARTY_DIR)\openssl\openssl-1.0.0m\VS2012_$(PlatformArchitecture)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(Platform)\$(Configuration);..\..\..\..\ThirdParty\OracleOCI\VS2012_$(PlatformArchitecture)\lib;$(DRIVERSUPPORT_DIR)\Lib\$(Platform)\$(Configuration);$(THIRDPARTY_DIR)\openssl\openssl-1.0.0\VS2010_$(PlatformArchitecture)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
       <GenerateMapFile>true</GenerateMapFile>
       <MapExports>true</MapExports>
