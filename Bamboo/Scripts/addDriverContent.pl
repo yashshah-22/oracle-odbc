@@ -1,20 +1,11 @@
 #!/usr/bin/perl
 
 use File::Copy;
-use File::Path;
-use File::Basename;
-use Cwd;
-
-# This script creates odbc.ini, odbcinst.ini, and simba.ini.
 
 
-# write the three files, using your arguments.
-# $driver_dir is where driver was installed, has lib and ErrorMessages subdirs.
-# $driver_dir is often "$basedir/_driver".
-# $bitness is usually 32 or 64.
-# $libvar is _debug, when needed.
-# $outdir is where the .ini files should be written, often '.'
-# NOT indented, as the EOF trick would copy the indent.
+
+#Copies additional content to the driver bundle directory
+#Assume caller already included the require for RecursiveGlobCopyWrapper
 sub addDrvContent {
 	my($drv_bundle_dir)  = @_;
 	
@@ -22,6 +13,7 @@ sub addDrvContent {
 	
 	my $outdir = calculateOutdirFromArch($ENV{bamboo_ARCH},$ENV{bamboo_COMPILER});
 	my $drv_thirdparty_dir = "../Drivers/OracleODBC/ThirdParty/OracleOCI/";
+	my $thirdparty_dir = $ENV{SIMBAENGINE_THIRDPARTY_DIR};
     my $inst_bundle_dir = "./_inst_bundle";
 	
 	
@@ -30,7 +22,8 @@ sub addDrvContent {
 		"$drv_bundle_dir/lib");
 	RecursiveGlobCopyWrapper("$drv_thirdparty_dir${outdir}/lib/*.{so.11.1,dll.11.1,dylib.11.1}",
 		"$drv_bundle_dir/lib");
-		
+	RecursiveGlobCopyWrapper("$ $thirdparty_dir/openssl/openssl-1.0.0/Darwin_universal/lib/*.dylib",
+		"$drv_bundle_dir/lib");	
 
 	if($ENV{bamboo_ARCH} eq "Win32")
 	{
