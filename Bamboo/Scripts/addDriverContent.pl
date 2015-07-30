@@ -22,7 +22,7 @@ sub addDrvContent {
 		"$drv_bundle_dir/lib");
 	RecursiveGlobCopyWrapper("$drv_thirdparty_dir${outdir}/lib/*.{so.11.1,dll.11.1,dylib.11.1}",
 		"$drv_bundle_dir/lib");
-	RecursiveGlobCopyWrapper("$ $thirdparty_dir/openssl/openssl-1.0.0/Darwin_universal/lib/*.dylib",
+	RecursiveGlobCopyWrapper("${thirdparty_dir}/openssl/openssl-1.0.0/Darwin_universal/lib/*.dylib",
 		"$drv_bundle_dir/lib");	
 
 	if($ENV{bamboo_ARCH} eq "Win32")
