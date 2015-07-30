@@ -73,7 +73,7 @@ sub addDmgDarwin {
 	createIniFiles($ENV{bamboo_DRV_REL_INSTALL_DIR},"","","${install_dir}/Setup","dylib");
 	
 	#change branding for welcome page and EULA
-	RecursiveCopyWrapper("./_instfiles/Branding/$ENV{bamboo_DRV_BRAND}/$ENV{bamboo_DRV_BRAND}OracleODBC-Welcome.rtf",$resource_dir);
+	RecursiveCopyWrapper("./_instfiles/Branding/$ENV{bamboo_DRV_BRAND}/Installer/Darwin/$ENV{bamboo_DRV_BRAND}OracleODBC-Welcome.rtf",$resource_dir);
 	RecursiveCopyWrapper("./_instfiles/Branding/$ENV{bamboo_DRV_BRAND}/EULA/EULA.rtf",$resource_dir);
 	
 	#create Distribution.xml file used by productbuild
