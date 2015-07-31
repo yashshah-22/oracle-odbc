@@ -13,7 +13,6 @@ sub addDrvContent {
 	
 	my $outdir = calculateOutdirFromArch($ENV{bamboo_ARCH},$ENV{bamboo_COMPILER});
 	my $drv_thirdparty_dir = "../Drivers/OracleODBC/ThirdParty/OracleOCI/";
-	my $thirdparty_dir = $ENV{SIMBAENGINE_THIRDPARTY_DIR};
     my $inst_bundle_dir = "./_inst_bundle";
 	
 	
@@ -22,9 +21,12 @@ sub addDrvContent {
 		"$drv_bundle_dir/lib");
 	RecursiveGlobCopyWrapper("$drv_thirdparty_dir${outdir}/lib/*.{so.11.1,dll.11.1,dylib.11.1}",
 		"$drv_bundle_dir/lib");
-	RecursiveGlobCopyWrapper("${thirdparty_dir}/openssl/openssl-1.0.0/Darwin_universal/lib/*.dylib",
-		"$drv_bundle_dir/lib");	
 
+	# remove not needed libs
+	
+	# this came from OracleODBC/ThirdParty/OracleOCI
+	unlink("${drv_bundle_dir}/lib/libocijdbc11.dylib");
+		
 	if($ENV{bamboo_ARCH} eq "Win32")
 	{
 		unlink("${drv_bundle_dir}/lib/mfc71.dll");
