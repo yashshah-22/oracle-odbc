@@ -48,6 +48,11 @@ sub addDmgDarwin {
 	RecursiveGlobCopyWrapper("./_driver/lib/*","${install_dir}/lib/");
 	RecursiveGlobCopyWrapper("./_driver/ErrorMessages/en-US/*","${install_dir}/ErrorMessages/en-US/");
 	
+	#copy documents
+	RecursiveGlobCopyWrapper("./_instfiles/Branding/$ENV{bamboo_DRV_BRAND}/Docs/External/$ENV{bamboo_DRV_BRAND} ODBC Driver for Oracle Install Guide.pdf","${install_dir}/");
+	RecursiveGlobCopyWrapper("./_instfiles/Branding/$ENV{bamboo_DRV_BRAND}/Docs/External/Release Notes.pdf","${install_dir}/");
+	RecursiveGlobCopyWrapper("./_instfiles/Branding/$ENV{bamboo_DRV_BRAND}/Docs/External/Release Notes.txt","${install_dir}/");
+	RecursiveGlobCopyWrapper("./_instfiles/Branding/$ENV{bamboo_DRV_BRAND}/EULA/EULA.txt","${install_dir}/");
 
 	# Grab branded postinstall script
 	RecursiveCopyWrapper("./_instfiles/Branding/$ENV{bamboo_DRV_BRAND}/".
@@ -75,6 +80,9 @@ sub addDmgDarwin {
 	#change branding for welcome page and EULA
 	RecursiveCopyWrapper("./_instfiles/Branding/$ENV{bamboo_DRV_BRAND}/Installer/Darwin/$ENV{bamboo_DRV_BRAND}OracleODBC-Welcome.rtf",$resource_dir);
 	RecursiveCopyWrapper("./_instfiles/Branding/$ENV{bamboo_DRV_BRAND}/EULA/EULA.rtf",$resource_dir);
+	
+
+	
 	
 	#create Distribution.xml file used by productbuild
 	my $xml_file = "${staging_dir}/Distribution.xml";
