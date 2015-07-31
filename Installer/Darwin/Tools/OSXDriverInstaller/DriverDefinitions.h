@@ -5,7 +5,7 @@
 // The Setup key is optional. Note that \0 characters delimit keys, and \0\0 is used to terminate the "string".
 
 #define DRIVER_PATH_STRING  "/opt/simba/oracleodbc/lib/universal/libsimbaoracleodbc.dylib"
-#define DRIVER_DEF_STRING   "Simba Hive ODBC Driver\0Driver=/opt/simba/oracleodbc/lib/universal/libsimbaoracleodbc.dylib\0\0"
+#define DRIVER_DEF_STRING   "Simba Oracle ODBC Driver\0Driver=/opt/simba/oracleodbc/lib/universal/libsimbaoracleodbc.dylib\0\0"
 
 #endif
 
