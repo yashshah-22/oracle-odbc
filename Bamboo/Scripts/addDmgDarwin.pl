@@ -40,14 +40,12 @@ sub addDmgDarwin {
 	unlink(glob("$driver_dir/lib_ssl/*.la"));
 	
 	#remove copied symlink
-	unlink("${driver_dir}/lib_ssl/libcrypto.dylib");
-	unlink("${driver_dir}/lib_ssl/libssl.dylib");
-	unlink("${driver_dir}/lib/libz.1.dylib");
-	unlink("${driver_dir}/lib/libz.dylib");
+	unlink("${driver_dir}/lib/libclntsh.dylib");
+	unlink("${driver_dir}/lib/libocci.dylib");
 	
 	#copy driver libraries, and did file
-	RecursiveGlobCopyWrapper("./_instfiles/Branding/$ENV{bamboo_DRV_BRAND}/*.did","${install_dir}/lib/");
-	RecursiveGlobCopyWrapper("./_driver/lib/*","${install_dir}/lib/");
+	RecursiveGlobCopyWrapper("./_instfiles/Branding/$ENV{bamboo_DRV_BRAND}/*.did","${install_dir}/lib/universal/");
+	RecursiveGlobCopyWrapper("./_driver/lib/*","${install_dir}/lib/universal/");
 	RecursiveGlobCopyWrapper("./_driver/ErrorMessages/en-US/*","${install_dir}/ErrorMessages/en-US/");
 	
 	#copy documents
@@ -70,10 +68,10 @@ sub addDmgDarwin {
 		
 		
 	#change dir to avoid including the relative path in the symlinks 
-	chdir("${install_dir}/lib");
+	chdir("${install_dir}/lib/universal");
 	#recreate symlinks for the libraries
-	symlink("libcrypto.1.0.0.dylib","libcrypto.dylib");		
-	symlink("libssl.1.0.0.dylib","libssl.dylib");	
+	symlink("libclntsh.dylib.11.1","libclntsh.dylib");		
+	symlink("libocci.dylib.11.1","libocci.dylib");	
 	chdir($basedir);
 
 	#create ini files
