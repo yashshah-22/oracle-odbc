@@ -93,7 +93,7 @@ sub addDmgDarwin {
 <installer-gui-script minSpecVersion="1">
     <title>$ENV{bamboo_DRV_REL_BRAND_NAME} $ENV{bamboo_DRV_PUBLICNAME} ODBC Driver</title>
 	<pkg-ref id="${package_id}"/>
-    <options customize="never" require-scripts="false"/>
+    <options customize="never" require-scripts="true"/>
     <choices-outline>
         <line choice="default">
             <line choice="${package_id}"/>
