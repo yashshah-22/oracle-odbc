@@ -11,7 +11,7 @@ if [ ! -d "$IODBCINST_DIR" ]; then
   mkdir "$IODBCINST_DIR"
 fi
 
-/opt/simba/oracleodbc/Tools/DriverInstaller > /tmp/hiveodbc_postinstall.log
+/opt/simba/oracleodbc/Tools/DriverInstaller > /tmp/oracleodbc_postinstall.log
 
 if [ ! -f "$HOME/Library/ODBC/odbcinst.ini" ]; then
 	cp "/opt/simba/oracleodbc/Setup/odbcinst.ini" "$HOME/Library/ODBC/"
