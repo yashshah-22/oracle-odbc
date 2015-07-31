@@ -25,6 +25,8 @@ sub addDmgDarwin {
 	my $outdir = calculateOutdirFromArch($ENV{bamboo_ARCH},$ENV{bamboo_COMPILER});
 	my $bitness = getBitness($outdir);
 
+	my $installguide = 
+	
 	#create directories
 	File::Copy::Recursive::pathrmdir($install_dir);
 	File::Path::mkpath($install_dir);
@@ -49,10 +51,10 @@ sub addDmgDarwin {
 	RecursiveGlobCopyWrapper("./_driver/ErrorMessages/en-US/*","${install_dir}/ErrorMessages/en-US/");
 	
 	#copy documents
-	RecursiveGlobCopyWrapper("./_instfiles/Branding/$ENV{bamboo_DRV_BRAND}/Docs/External/$ENV{bamboo_DRV_BRAND} ODBC Driver for Oracle Install Guide.pdf","${install_dir}/");
-	RecursiveGlobCopyWrapper("./_instfiles/Branding/$ENV{bamboo_DRV_BRAND}/Docs/External/Release Notes.pdf","${install_dir}/");
-	RecursiveGlobCopyWrapper("./_instfiles/Branding/$ENV{bamboo_DRV_BRAND}/Docs/External/Release Notes.txt","${install_dir}/");
-	RecursiveGlobCopyWrapper("./_instfiles/Branding/$ENV{bamboo_DRV_BRAND}/EULA/EULA.txt","${install_dir}/");
+	RecursiveCopyWrapper("./_instfiles/Branding/$ENV{bamboo_DRV_BRAND}/Docs/External/$ENV{bamboo_DRV_BRAND} ODBC Driver for Oracle Install Guide.pdf","${install_dir}/");
+	RecursiveCopyWrapper("./_instfiles/Branding/$ENV{bamboo_DRV_BRAND}/Docs/External/Release Notes.pdf","${install_dir}/");
+	RecursiveCopyWrapper("./_instfiles/Branding/$ENV{bamboo_DRV_BRAND}/Docs/External/Release Notes.txt","${install_dir}/");
+	RecursiveCopyWrapper("./_instfiles/Branding/$ENV{bamboo_DRV_BRAND}/EULA/EULA.txt","${install_dir}/");
 
 	# Grab branded postinstall script
 	RecursiveCopyWrapper("./_instfiles/Branding/$ENV{bamboo_DRV_BRAND}/".
