@@ -136,7 +136,7 @@
       <Command>xcopy /Y /D "$(THIRDPARTY_DIR)\icu\icu-3.8.1\VS2012_$(PlatformArchitecture)\lib\simbaicudt38_$(PlatformArchitecture).dll" "$(TargetDir)"
 xcopy /Y /D "$(THIRDPARTY_DIR)\icu\icu-3.8.1\VS2012_$(PlatformArchitecture)\lib\simbaicuin38_$(PlatformArchitecture).dll" "$(TargetDir)"
 xcopy /Y /D "$(THIRDPARTY_DIR)\icu\icu-3.8.1\VS2012_$(PlatformArchitecture)\lib\simbaicuuc38_$(PlatformArchitecture).dll" "$(TargetDir)"
-xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\openssl-1.0.0m\VS2012_$(PlatformArchitecture)\bin\libeay32.dll" "$(TargetDir)"
+xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\openssl-1.0.0\VS2012_$(PlatformArchitecture)\bin\libeay32.dll" "$(TargetDir)"
 
 xcopy /Y /D "..\..\..\..\ThirdParty\OracleOCI\VS2012_$(PlatformArchitecture)\lib\msvcr71.dll" "$(TargetDir)"
 xcopy /Y /D "..\..\..\..\ThirdParty\OracleOCI\VS2012_$(PlatformArchitecture)\lib\oci.dll" "$(TargetDir)"
@@ -180,7 +180,7 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
       <Command>xcopy /Y /D "$(THIRDPARTY_DIR)\icu\icu-3.8.1\VS2012_$(PlatformArchitecture)\lib\simbaicudt38_$(PlatformArchitecture).dll" "$(TargetDir)"
 xcopy /Y /D "$(THIRDPARTY_DIR)\icu\icu-3.8.1\VS2012_$(PlatformArchitecture)\lib\simbaicuin38_$(PlatformArchitecture).dll" "$(TargetDir)"
 xcopy /Y /D "$(THIRDPARTY_DIR)\icu\icu-3.8.1\VS2012_$(PlatformArchitecture)\lib\simbaicuuc38_$(PlatformArchitecture).dll" "$(TargetDir)"
-xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\openssl-1.0.0m\VS2012_$(PlatformArchitecture)\bin\libeay32.dll" "$(TargetDir)"
+xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\openssl-1.0.0\VS2012_$(PlatformArchitecture)\bin\libeay32.dll" "$(TargetDir)"
 
 xcopy /Y /D "..\..\..\..\ThirdParty\OracleOCI\VS2012_$(PlatformArchitecture)\lib\oci.dll" "$(TargetDir)"
 xcopy /Y /D "..\..\..\..\ThirdParty\OracleOCI\VS2012_$(PlatformArchitecture)\lib\oraociei11.dll" "$(TargetDir)"
@@ -228,7 +228,7 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
       <Command>xcopy /Y /D "$(THIRDPARTY_DIR)\icu\icu-3.8.1\VS2012_$(PlatformArchitecture)\lib\simbaicudt38_$(PlatformArchitecture).dll" "$(TargetDir)"
 xcopy /Y /D "$(THIRDPARTY_DIR)\icu\icu-3.8.1\VS2012_$(PlatformArchitecture)\lib\simbaicuin38_$(PlatformArchitecture).dll" "$(TargetDir)"
 xcopy /Y /D "$(THIRDPARTY_DIR)\icu\icu-3.8.1\VS2012_$(PlatformArchitecture)\lib\simbaicuuc38_$(PlatformArchitecture).dll" "$(TargetDir)"
-xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\openssl-1.0.0m\VS2012_$(PlatformArchitecture)\bin\libeay32.dll" "$(TargetDir)"
+xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\openssl-1.0.0\VS2012_$(PlatformArchitecture)\bin\libeay32.dll" "$(TargetDir)"
 
 xcopy /Y /D "..\..\..\..\ThirdParty\OracleOCI\VS2012_$(PlatformArchitecture)\lib\msvcr71.dll" "$(TargetDir)"
 xcopy /Y /D "..\..\..\..\ThirdParty\OracleOCI\VS2012_$(PlatformArchitecture)\lib\oci.dll" "$(TargetDir)"
@@ -276,7 +276,7 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
       <Command>xcopy /Y /D "$(THIRDPARTY_DIR)\icu\icu-3.8.1\VS2012_$(PlatformArchitecture)\lib\simbaicudt38_$(PlatformArchitecture).dll" "$(TargetDir)"
 xcopy /Y /D "$(THIRDPARTY_DIR)\icu\icu-3.8.1\VS2012_$(PlatformArchitecture)\lib\simbaicuin38_$(PlatformArchitecture).dll" "$(TargetDir)"
 xcopy /Y /D "$(THIRDPARTY_DIR)\icu\icu-3.8.1\VS2012_$(PlatformArchitecture)\lib\simbaicuuc38_$(PlatformArchitecture).dll" "$(TargetDir)"
-xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\openssl-1.0.0m\VS2012_$(PlatformArchitecture)\bin\libeay32.dll" "$(TargetDir)"
+xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\openssl-1.0.0\VS2012_$(PlatformArchitecture)\bin\libeay32.dll" "$(TargetDir)"
 
 xcopy /Y /D "..\..\..\..\ThirdParty\OracleOCI\VS2012_$(PlatformArchitecture)\lib\oci.dll" "$(TargetDir)"
 xcopy /Y /D "..\..\..\..\ThirdParty\OracleOCI\VS2012_$(PlatformArchitecture)\lib\oraociei11.dll" "$(TargetDir)"
