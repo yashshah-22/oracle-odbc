@@ -1,0 +1,22 @@
+#!/bin/bash
+
+IODBCINST_DIR=`iodbc-config --odbcinstini | sed -e 's/odbcinst.ini//'`
+IODBCINST_FILE=`iodbc-config --odbcinstini`
+
+if [ ! -d "$HOME/Library/ODBC" ]; then
+  mkdir "$HOME/Library/ODBC"
+fi
+
+if [ ! -d "$IODBCINST_DIR" ]; then
+  mkdir "$IODBCINST_DIR"
+fi
+
+/opt/simba/oracleodbc/Tools/DriverInstaller > /tmp/oracleodbc_postinstall.log
+
+if [ ! -f "$HOME/Library/ODBC/odbcinst.ini" ]; then
+	cp "/opt/simba/oracleodbc/Setup/odbcinst.ini" "$HOME/Library/ODBC/"
+fi
+
+if [ ! -f "$IODBCINST_FILE" ]; then
+	cp "/opt/simba/oracleodbc/Setup/odbcinst.ini" "$IODBCINST_DIR"
+fi

@@ -104,10 +104,11 @@ namespace OracleOCI
 
         /// @brief Utility function for retrieving the metadata for a datatype.
         /// 
-        /// @param in_type      The data type identifier.
+        /// @param in_type                  The data type identifier.
+        /// @param in_columnHdl             The column handle. (NOT OWN)
         ///
         /// @return The SqlTypeMetadata for the given type. (OWN)
-        SqlTypeMetadata* GetTypeMetadata(simba_uint16 in_type, simba_int16 in_charsetID);
+        SqlTypeMetadata* GetTypeMetadata(simba_uint16 in_type, OCIParam* in_columnHdl);
 
         /// @brief This utility function constructs the select list metadata columns for Select
         /// statements.

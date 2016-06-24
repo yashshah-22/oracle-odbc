@@ -57,7 +57,13 @@ OCISimpleResultSet::OCISimpleResultSet(
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCISimpleResultSet::~OCISimpleResultSet()
 {
-    ; // Do nothing.
+    if (!m_fetchThread.IsNull())
+    {
+        // Make sure that any running fetch thread is terminated properly if the table is being
+        // destroyed.
+        m_fetchThread->Stop();
+        m_fetchThread->Join();
+    }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
