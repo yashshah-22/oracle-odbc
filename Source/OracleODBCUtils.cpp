@@ -30,7 +30,7 @@ void OracleODBCUtils::SetProductInfo()
     if (!s_isProductInfoInitialized)
     {
         DSProductHelper::SetProductInfo(
-            L"SimbaOracleODBC.did",
+            L"OracleODBC.did",
             "SimbaOracleODBCDriver.lic",
             "Simba Oracle ODBC Driver",
             VER_PRODUCTVERSION_WSTR,

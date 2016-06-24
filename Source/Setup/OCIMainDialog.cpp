@@ -15,11 +15,13 @@
 #include "OCIResourceHelper.h"
 #include "OCISetupException.h"
 #include "OracleODBCProductVersion.h"
+#include "DSProductHelper.h"
 #include "resource.h"
 
 #include <shlobj.h>
 
 using namespace Simba::OracleOCI;
+using namespace Simba::DriverSupport;
 using namespace std; 
 
 // Public ==========================================================================================
@@ -329,7 +331,11 @@ void OCIMainDialog::Initialize(HWND in_dialogHandle, LPARAM in_lParam)
     settings->GetLog()->LogFunctionEntrance(LOG_NAMESPACE, "OCIMainDialog", "Initialize");
 
     OCIBaseDialog::CenterDialog(in_dialogHandle);
-    OCIBaseDialog::SetIcon(in_dialogHandle, IDI_ICON1);
+	if (DSProductHelper::GetVendorName().IsEqual("Simba"))
+	{
+		// Only set the icon to the Simba one if the Vendor is Simba.
+		OCIBaseDialog::SetIcon(in_dialogHandle, IDI_ICON1);
+	}
     InitializeText(in_dialogHandle, (CT_CONNECTION == settings->GetConfigType()));
 
     // Restrict the length of the DSN edit box.
@@ -415,6 +421,7 @@ void OCIMainDialog::InitializeText(HWND in_dialogHandle, bool in_isConnDialog)
     {
         OCIResourceHelper::LoadStringResource(IDS_MAIN_TITLE, string);
     }
+	string = CString((DSProductHelper::GetDriverName() + " ").GetAsPlatformString().c_str()) + string;
     SetWindowText(in_dialogHandle, string);
 
     OCIResourceHelper::LoadStringResource(IDS_STATIC_DSN, string);
