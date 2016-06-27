@@ -13,11 +13,13 @@
 #include "OCIDialogConsts.h"
 #include "OCIResourceHelper.h"
 #include "OCISetupException.h"
+#include "DSProductHelper.h"
 #include "resource.h"
 
 #include <atlstr.h>
 
 using namespace Simba::OracleOCI;
+using namespace Simba::DriverSupport;
 using namespace std; 
 
 // Static ==========================================================================================
@@ -269,7 +271,11 @@ void OCILoggingDialog::Initialize(HWND in_dialogHandle, LPARAM in_lParam)
     settings->GetLog()->LogFunctionEntrance(LOG_NAMESPACE, "OCILoggingDialog", "Initialize");
 
     OCIBaseDialog::CenterDialog(in_dialogHandle);
-    OCIBaseDialog::SetIcon(in_dialogHandle, IDI_ICON1);
+	if (DSProductHelper::GetVendorName().IsEqual("Simba"))
+	{
+		// Only set the icon to the Simba one if the Vendor is Simba.
+		OCIBaseDialog::SetIcon(in_dialogHandle, IDI_ICON1);
+	}
     InitializeText(in_dialogHandle);
 
     // Clear the contents of the log level combo-box.

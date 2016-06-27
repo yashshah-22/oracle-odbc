@@ -155,7 +155,11 @@ void OCITestResultDialog::Initialize(HWND in_dialogHandle, LPARAM in_lParam)
     settings->m_log->LogFunctionEntrance(LOG_NAMESPACE, "OCITestResultDialog", "Initialize");
 
     OCIBaseDialog::CenterDialog(in_dialogHandle);
-    OCIBaseDialog::SetIcon(in_dialogHandle, IDI_ICON1);
+	if (DSProductHelper::GetVendorName().IsEqual("Simba"))
+	{
+		// Only set the icon to the Simba one if the Vendor is Simba.
+		OCIBaseDialog::SetIcon(in_dialogHandle, IDI_ICON1);
+	}
     InitializeText(in_dialogHandle);
 
     simba_wstring resultDetail;
