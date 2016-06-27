@@ -19,17 +19,17 @@ endif
 ifeq ($(BUILDSERVER),exe)
 
 TARGET_BIN_PATH = ../Bin/$(PLATFORM)$(BUILD_VARIANT)
-TARGET_BIN = $(TARGET_BIN_PATH)/simbaoracleodbc_server_<TARGET>
+TARGET_BIN = $(TARGET_BIN_PATH)/oracleodbc_server_<TARGET>
 
 else
 
 TARGET_SO_PATH = ../Bin/$(PLATFORM)$(BUILD_VARIANT)
 ifeq ($(ARCH),universal)
 
-TARGET_SO = $(TARGET_SO_PATH)/libsimbaoracleodbc_<TARGET>.$(SO_SUFFIX)
+TARGET_SO = $(TARGET_SO_PATH)/liboracleodbc_<TARGET>.$(SO_SUFFIX)
 
 else
-TARGET_SONAME = libsimbaoracleodbc$(BITNESS)_<TARGET>.$(SO_SUFFIX)
+TARGET_SONAME = liboracleodbc$(BITNESS)_<TARGET>.$(SO_SUFFIX)
 
 TARGET_SONAME_RELEASE  = $(subst _<TARGET>,,$(TARGET_SONAME))
 TARGET_SONAME_DEBUG    = $(subst _<TARGET>,_debug,$(TARGET_SONAME))
