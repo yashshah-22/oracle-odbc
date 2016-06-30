@@ -325,6 +325,7 @@ ConversionResult* ConvertToChar(
 
         // Set the numeric.
         memcpy(io_targetBuffer, charBufferPtr, numDigits);
+        io_targetBuffer[numDigits] = '\0';
     }
     else
     {
@@ -353,6 +354,7 @@ ConversionResult* ConvertToChar(
         }
 
         memcpy(io_targetBuffer, charBufferPtr + numWholeDigits, numFractionalDigits);
+        io_targetBuffer[numFractionalDigits] = '\0';
     }
 
     return result;
