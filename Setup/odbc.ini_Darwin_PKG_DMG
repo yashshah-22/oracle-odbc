@@ -1,0 +1,29 @@
+[ODBC]
+# Specify any global ODBC configuration here such as ODBC tracing.
+
+[ODBC Data Sources]
+Sample Simba Oracle DSN=Simba Oracle ODBC Driver
+
+[Sample Simba Oracle DSN]
+
+# Description: DSN Description.
+# This key is not necessary and is only to give a description of the data source.
+Description=Simba Oracle ODBC Driver DSN
+
+# Driver: The location where the ODBC driver is installed to.
+Driver=/opt/simba/oracleodbc/lib/universal/libsimbaoracleodbc.dylib
+
+# The DriverUnicodeEncoding setting is only used for SimbaDM
+# When set to 1, SimbaDM runs in UTF-16 mode.
+# When set to 2, SimbaDM runs in UTF-8 mode.
+#DriverUnicodeEncoding=2
+
+# Values for HOST, PORT, KrbFQDN, and KrbServiceName should be set here.
+# They can also be specified on the connection string.
+DSN=Sample Simba Oracle DSN
+HOST=[HOST]
+PORT=[PORT]
+PWD=[PASSWORD]
+SVC=[SERVICE NAME]
+UID=[USERNAME]
+DriverUnicodeEncoding=2

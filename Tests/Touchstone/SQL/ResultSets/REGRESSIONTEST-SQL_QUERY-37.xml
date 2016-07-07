@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[VALUE1]]></Name>
+      <SQLType Type="SQL_INTERVAL_YEAR_TO_MONTH" Precision="12" Scale="0" />
+      <CType Type="SQL_C_WCHAR" BufferSize="1000" />
+    </Column>
+    <Column>
+      <Name><![CDATA[VALUE2]]></Name>
+      <SQLType Type="SQL_INTERVAL_DAY_TO_SECOND" Precision="28" Scale="6" />
+      <CType Type="SQL_C_WCHAR" BufferSize="1000" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="10">
+    <Row RowNumber="1">
+      <Cell><![CDATA[1-01]]></Cell><Cell><![CDATA[4 05:12:10.222000000]]></Cell>
+    </Row>
+    <Row RowNumber="2">
+      <Cell><![CDATA[4-02]]></Cell><Cell><![CDATA[0 03:00:00.000000000]]></Cell>
+    </Row>
+    <Row RowNumber="3">
+      <Cell><![CDATA[5-03]]></Cell><Cell><![CDATA[0 00:00:30.123500000]]></Cell>
+    </Row>
+    <Row RowNumber="4">
+      <Cell><![CDATA[123-02]]></Cell><Cell><![CDATA[400 05:00:00.000000000]]></Cell>
+    </Row>
+    <Row RowNumber="5">
+      <Cell><![CDATA[12345-08]]></Cell><Cell><![CDATA[4 05:12:00.000000000]]></Cell>
+    </Row>
+    <Row RowNumber="6">
+      <Cell><![CDATA[999999999-11]]></Cell><Cell><![CDATA[0 00:40:00.000000000]]></Cell>
+    </Row>
+    <Row RowNumber="7">
+      <Cell><![CDATA[3-05]]></Cell><Cell><![CDATA[8 08:23:23.888888888]]></Cell>
+    </Row>
+    <Row RowNumber="8">
+      <Cell><![CDATA[8-00]]></Cell><Cell><![CDATA[0 04:56:25.181818000]]></Cell>
+    </Row>
+    <Row RowNumber="9">
+      <Cell><![CDATA[252525252-00]]></Cell><Cell><![CDATA[5 05:00:00.000000000]]></Cell>
+    </Row>
+    <Row RowNumber="10">
+      <Cell><![CDATA[41-08]]></Cell><Cell><![CDATA[11 11:11:00.000000000]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>

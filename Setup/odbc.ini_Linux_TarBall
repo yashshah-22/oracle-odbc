@@ -1,0 +1,58 @@
+# To use this INI file, replace [INSTALLDIR] with the 
+# directory the tarball was extracted to.
+
+[ODBC]
+# Specify any global ODBC configuration here such as ODBC tracing.
+
+[ODBC Data Sources]
+Sample Simba Oracle DSN 32=Simba Oracle ODBC Driver 32-bit
+Sample Simba Oracle DSN 64=Simba Oracle ODBC Driver 64-bit
+
+[Sample Simba Oracle DSN 32]
+
+# Description: DSN Description.
+# This key is not necessary and is only to give a description of the data source.
+Description=Simba Oracle ODBC Driver (32-bit) DSN
+
+# Driver: The location where the ODBC driver is installed to.
+Driver=[INSTALLDIR]/simba/oracleodbc/lib/32/libOracleODBC.so
+
+
+# The DriverUnicodeEncoding setting is only used for SimbaDM
+# When set to 1, SimbaDM runs in UTF-16 mode.
+# When set to 2, SimbaDM runs in UTF-8 mode.
+#DriverUnicodeEncoding=2
+
+# Values for HOST, PORT, KrbFQDN, and KrbServiceName should be set here.
+# They can also be specified on the connection string.
+
+DSN=Sample Simba Oracle DSN 32
+HOST=[HOST]
+PORT=[PORT]
+PWD=[PASSWORD]
+SVC=[SERVICE NAME]
+UID=[USERNAME]
+DriverUnicodeEncoding=2
+
+[Sample Simba Oracle DSN 64]
+
+# Description: DSN Description.
+# This key is not necessary and is only to give a description of the data source.
+Description=Simba Oracle ODBC Driver (64-bit) DSN
+
+# Driver: The location where the ODBC driver is installed to.
+Driver=[INSTALLDIR]/simba/oracleodbc/lib/64/libOracleODBC.so
+
+# The DriverUnicodeEncoding setting is only used for SimbaDM
+# When set to 1, SimbaDM runs in UTF-16 mode.
+# When set to 2, SimbaDM runs in UTF-8 mode.
+#DriverUnicodeEncoding=2
+
+# Values for HOST, PORT, KrbFQDN, and KrbServiceName should be set here.
+# They can also be specified on the connection string.
+HOST=[HOST]
+PORT=[PORT]
+PWD=[PASSWORD]
+SVC=[SERVICE NAME]
+UID=[USERNAME]
+DriverUnicodeEncoding=2
