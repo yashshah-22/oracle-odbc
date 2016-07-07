@@ -1,0 +1,14 @@
+C:\Perforce\Drivers\OracleODBC\Maintenance\1.0\Product\Installer\WiX\OracleODBCInstaller\..\..\..\Build\Staging\Payload\lib\32\OracleODBC.dll
+C:\Users\evanz\AppData\Local\Temp\zztlkkr2\MergeId.24396\F_CENTRAL_msvcp100_x86.1DEE2A86_2F57_3629_8107_A71DBB4DBED2
+C:\Users\evanz\AppData\Local\Temp\zztlkkr2\MergeId.24396\F_CENTRAL_msvcr100_x86.1DEE2A86_2F57_3629_8107_A71DBB4DBED2
+C:\Perforce\Drivers\OracleODBC\Maintenance\1.0\Product\Installer\WiX\OracleODBCInstaller\..\..\..\Build\Staging\Payload\lib\32\simbaicudt38_32.dll
+C:\Perforce\Drivers\OracleODBC\Maintenance\1.0\Product\Installer\WiX\OracleODBCInstaller\..\..\..\Build\Staging\Payload\lib\32\simbaicuin38_32.dll
+C:\Perforce\Drivers\OracleODBC\Maintenance\1.0\Product\Installer\WiX\OracleODBCInstaller\..\..\..\Build\Staging\Payload\lib\32\simbaicuuc38_32.dll
+C:\Perforce\Drivers\OracleODBC\Maintenance\1.0\Product\Installer\WiX\OracleODBCInstaller\..\..\..\Build\Staging\Payload\lib\32\oci.dll
+C:\Perforce\Drivers\OracleODBC\Maintenance\1.0\Product\Installer\WiX\OracleODBCInstaller\..\..\..\Build\Staging\Payload\lib\32\ocijdbc11.dll
+C:\Perforce\Drivers\OracleODBC\Maintenance\1.0\Product\Installer\WiX\OracleODBCInstaller\..\..\..\Build\Staging\Payload\lib\32\ociw32.dll
+C:\Perforce\Drivers\OracleODBC\Maintenance\1.0\Product\Installer\WiX\OracleODBCInstaller\..\..\..\Build\Staging\Payload\ErrorMessages\en-US\ODBCMessages.xml
+C:\Perforce\Drivers\OracleODBC\Maintenance\1.0\Product\Installer\WiX\OracleODBCInstaller\..\..\..\Build\Staging\Payload\lib\32\orannzsbb11.dll
+C:\Perforce\Drivers\OracleODBC\Maintenance\1.0\Product\Installer\WiX\OracleODBCInstaller\..\..\..\Build\Staging\Payload\lib\32\oraocci11.dll
+C:\Perforce\Drivers\OracleODBC\Maintenance\1.0\Product\Installer\WiX\OracleODBCInstaller\..\..\..\Build\Staging\Payload\lib\32\oraociei11.dll
+C:\Perforce\Drivers\OracleODBC\Maintenance\1.0\Product\Installer\WiX\OracleODBCInstaller\..\..\..\Build\Staging\Payload\ErrorMessages\en-US\SQLEngineMessages.xml

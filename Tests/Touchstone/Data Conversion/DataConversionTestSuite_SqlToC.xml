@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<TestSuite Name="Data Conversion"> 
+
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Interval_Year.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Interval_Year_Month.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Interval_Month.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Interval_Day.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Interval_Day_Hour.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Interval_Day_Minute.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Interval_Day_Second.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Interval_Hour.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Interval_Hour_Minute.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Interval_Hour_Second.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Interval_Minute.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Interval_Minute_Second.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Interval_Second.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Bit.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_TinyInt.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_UTinyInt.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_SmallInt.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_USmallInt.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Integer.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_UInteger.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_BigInt.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_UBigInt.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Binary.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_VarBinary.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Char.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_VarChar.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_LongVarChar.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_WChar.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_WVarChar.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_WLongVarChar.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Float.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Double.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Real.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Numeric.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Decimal.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Date.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Time.xml" />
+  <TestSet SetFile="TestCases/DataConversionTests/InputFiles/Sql_Timestamp.xml" />
+
+</TestSuite> 

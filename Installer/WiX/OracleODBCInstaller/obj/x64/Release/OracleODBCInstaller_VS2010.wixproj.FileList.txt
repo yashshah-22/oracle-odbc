@@ -1,0 +1,6 @@
+C:\Perforce\Drivers\OracleODBC\Maintenance\1.0\Product\Installer\WiX\OracleODBCInstaller\bin\x64\Release\SimbaOracleODBC.msi
+obj\x64\Release\DialogSequence.wixobj
+obj\x64\Release\ImpalaODBC.wixobj
+obj\x64\Release\OracleODBCInstaller_VS2010.wixproj.BindContentsFileListnull.txt
+obj\x64\Release\OracleODBCInstaller_VS2010.wixproj.BindOutputsFileListnull.txt
+obj\x64\Release\OracleODBCInstaller_VS2010.wixproj.BindBuiltOutputsFileListnull.txt

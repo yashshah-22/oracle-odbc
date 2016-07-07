@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[ID]]></Name>
+      <SQLType Type="SQL_DECIMAL" Precision="38" Scale="-127" />
+      <CType Type="SQL_C_WCHAR" BufferSize="1000" />
+    </Column>
+    <Column>
+      <Name><![CDATA[VALUE]]></Name>
+      <SQLType Type="SQL_DECIMAL" Precision="38" Scale="0" />
+      <CType Type="SQL_C_WCHAR" BufferSize="1000" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="13">
+    <Row RowNumber="1">
+      <Cell><![CDATA[1]]></Cell><Cell><![CDATA[0]]></Cell>
+    </Row>
+    <Row RowNumber="2">
+      <Cell><![CDATA[2]]></Cell><Cell><![CDATA[-1]]></Cell>
+    </Row>
+    <Row RowNumber="3">
+      <Cell><![CDATA[3]]></Cell><Cell><![CDATA[1]]></Cell>
+    </Row>
+    <Row RowNumber="4">
+      <Cell><![CDATA[5]]></Cell><Cell><![CDATA[-12345678901234567890123456789012345678]]></Cell>
+    </Row>
+    <Row RowNumber="5">
+      <Cell><![CDATA[7]]></Cell><Cell><![CDATA[-99999999999999999999999999999999999999]]></Cell>
+    </Row>
+    <Row RowNumber="6">
+      <Cell><![CDATA[9]]></Cell><Cell><![CDATA[-44022597888]]></Cell>
+    </Row>
+    <Row RowNumber="7">
+      <Cell><![CDATA[11]]></Cell><Cell><![CDATA[-1010101010]]></Cell>
+    </Row>
+    <Row RowNumber="8">
+      <Cell><![CDATA[13]]></Cell><Cell><![CDATA[-15236547895784265135]]></Cell>
+    </Row>
+    <Row RowNumber="9">
+      <Cell><![CDATA[15]]></Cell><Cell><![CDATA[-986452378545981653247856423548]]></Cell>
+    </Row>
+    <Row RowNumber="10">
+      <Cell><![CDATA[17]]></Cell><Cell><![CDATA[-54872654892154687254326598751232548]]></Cell>
+    </Row>
+    <Row RowNumber="11">
+      <Cell><![CDATA[18]]></Cell><Cell><![CDATA[-1421519631]]></Cell>
+    </Row>
+    <Row RowNumber="12">
+      <Cell><![CDATA[24]]></Cell><Cell><![CDATA[-184]]></Cell>
+    </Row>
+    <Row RowNumber="13">
+      <Cell><![CDATA[25]]></Cell><Cell><![CDATA[-2453]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>
