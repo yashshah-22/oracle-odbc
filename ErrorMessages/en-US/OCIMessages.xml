@@ -55,5 +55,23 @@
         <!-- Error thrown when an error occurs while trying to load a cursor resource.. -->
         <Error Key="OCICursorResourceError" Params="1" NativeErrorCode="1030">An error occurred while attempting to load a cursor: %1%</Error>
 
+    <!-- Connection properties validation error messages. -->
+        <!-- Error thrown when Conflicting properties found in connection string or DSN configuration. -->
+        <Error Key="OCIConnectionConflictProperty" Params="2" NativeErrorCode="2000">Conflicting connection properties: %1%, %2%.</Error>
+
+        <!-- Error thrown when value of property is invalid. -->
+        <Error Key="OCIConnectionInvalidProperty" Params="1" NativeErrorCode="2010">The value of connection property %1% is invalid.</Error>
+
+        <!-- Error thrown when value of property is invalid, including invalid characters. -->
+        <Error Key="OCIConnectionInvalidPropertyWithInvalidChar" Params="1" NativeErrorCode="2020">The value of connection property %1% is invalid, can not contain any of the following characters: %2</Error>
+
+        <!-- Error thrown when value of property is invalid, list up valid characters. -->
+        <Error Key="OCIConnectionInvalidPropertyWithvalidChar" Params="1" NativeErrorCode="2030">The value of connection property %1% is invalid, only the following characters are allowed: %2</Error>
+
+        <!-- Error thrown when value of property is invalid, including multi-byte characters. -->
+        <Error Key="OCIConnectionInvalidPropertyOnlySingleByte" Params="1" NativeErrorCode="2040">The value of connection property %1% is invalid, only single-byte characters are allowed.</Error>
+
+        <!-- Error thrown when connection property is unknown. -->
+        <Error Key="OCIConnectionUnknownProperty" Params="1" NativeErrorCode="2050">Unknow connection property %1%.</Error>
     </Package>
 </Messages>

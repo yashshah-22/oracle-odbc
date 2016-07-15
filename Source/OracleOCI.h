@@ -112,6 +112,12 @@ namespace OracleOCI
     // The service name (tnsname) of the database.
     static const simba_wstring SERVICE_KEY(L"SVC");
 
+    // The TNS name configured in Oracle Client(tnsnames.ora)
+    static const simba_wstring TNS_KEY(L"TNS");
+
+    // The flag of using TNS name. Only used on Windows
+    static const simba_wstring USE_TNS_KEY(L"USETNS");
+
     // Optional upper limit for the amount of bytes the driver's buffers are to be bound by
     static const simba_wstring MEM_LIMIT_KEY(L"MEMLIM");
 
