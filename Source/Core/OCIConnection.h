@@ -252,6 +252,12 @@ namespace OracleOCI
         // OCI service handle. (OWN)
         OCISvcCtx* m_ociService;
 
+        // OCI session pool handle for using TNS name to create connection. (OWN)
+        OCISPool * m_ociSPool;
+
+        // Flag of using TNS name or not
+        bool m_useTNS;
+
         // List of objects to notify if the auto-commit mode of this connection has changed.
         // (NOT OWN).
         std::vector<IAutoCommitChangedListener*> m_autoCommitListeners;

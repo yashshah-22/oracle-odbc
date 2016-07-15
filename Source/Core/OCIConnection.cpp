@@ -26,6 +26,7 @@
 #include "SqlTypeMetadataFactory.h"
 #include "SqlData.h"
 #include "SqlDataFactory.h"
+#include "OracleODBCUtils.h"
 
 #include <algorithm>
 #include <functional>
@@ -48,6 +49,8 @@ OCIConnection::OCIConnection(OCIEnvironment* in_environment) :
     DSIConnection(in_environment),
     m_log(in_environment->GetLog()), 
     m_ociService(NULL),
+    m_ociSPool(NULL),
+    m_useTNS(false),
     m_ociTxn(NULL),
     m_transactionMode(OCI_TRANS_READWRITE),
     m_charSet(0),
@@ -114,23 +117,115 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
         } 
     }
 
-    // Create the connection string.
-    simba_string connectionString = CreateConnectionString(in_connectionSettings);
-
-    // Create a simple logon session, initialize the service context handle (m_ociService).
     OCIEnv* ociEnv = GetParentOciEnvironment()->GetOciEnvHandle();
     OCIError* ociError = GetParentOciEnvironment()->GetOciErrorHandle();
-    sword errorCode = OCILogon(
-        ociEnv, 
-        ociError, 
-        &m_ociService, 
-        reinterpret_cast<const text*>(userName.c_str()), 
-        static_cast<sb4>(userName.length()), 
-        reinterpret_cast<const text*>(password.c_str()), 
-        static_cast<sb4>(password.length()), 
-        reinterpret_cast<const text*>(connectionString.c_str()), 
-        static_cast<sb4>(connectionString.length()));
-    CHK_OCI_SUCCESS(ociError, errorCode);
+    sword errorCode;
+
+    if (m_useTNS) 
+    {
+        /*To use TNS name to create the connection, use OCISessionPoolCreate() and OCISessionGet()
+          to replace OCILogon()
+        */
+        simba_string tnsname = GetRequiredSetting(TNS_KEY, in_connectionSettings).GetStringValue();
+        OraText *poolname;
+        ub4 poolnamelen;
+
+        //alloc handle of session pool
+        sword errorCode = OCIHandleAlloc(
+            ociEnv, 
+            reinterpret_cast<void**>(&m_ociSPool), 
+            OCI_HTYPE_SPOOL, 
+            0, 
+            NULL);
+        CHK_OCI_SUCCESS(ociError, errorCode);
+
+        //create session pool
+        errorCode = OCISessionPoolCreate(
+            ociEnv,     
+            ociError,   
+            m_ociSPool, 
+            &poolname,  //output pool name, used for OCISessionGet() call
+            &poolnamelen,
+            reinterpret_cast<const text*>(tnsname.c_str()),
+            static_cast<sb4>(tnsname.length()),
+            0,          //ssesMin
+            1,          //ssesMax, set to 1 because only want to have the same effect of OCILogon()
+            1,          //ssessIncr
+            NULL,       //userid
+            0,          
+            NULL,       //password, do not set user and password, they will be set in OCISessionGet() call 
+            0, 
+            OCI_DEFAULT);
+        CHK_OCI_SUCCESS(ociError, errorCode);
+
+        //set user and password before call OCISessionGet()
+        //alloc handle of authinfo
+        OCIAuthInfo *authinfo;
+        errorCode = OCIHandleAlloc(
+            ociEnv, 
+            reinterpret_cast<void**>(&authinfo), 
+            OCI_HTYPE_AUTHINFO, 
+            0, 
+            NULL);
+        CHK_OCI_SUCCESS(ociError, errorCode);
+        //set user name
+        errorCode = OCIAttrSet(
+            authinfo,
+            OCI_HTYPE_AUTHINFO,
+            (dvoid *)userName.c_str(),
+            static_cast<sb4>(userName.length()),
+            OCI_ATTR_USERNAME,
+            ociError);
+        CHK_OCI_SUCCESS(ociError, errorCode);
+        //set password
+        errorCode = OCIAttrSet(
+            authinfo,
+            OCI_HTYPE_AUTHINFO,
+            (dvoid *)password.c_str(),
+            static_cast<sb4>(password.length()),
+            OCI_ATTR_PASSWORD,
+            ociError);
+        CHK_OCI_SUCCESS(ociError, errorCode);
+
+        //create connection
+        OraText *taginfo;
+        ub4 taginfolen;
+        int found = 0;
+        errorCode = OCISessionGet(
+            ociEnv, 
+            ociError,
+            &m_ociService, 
+            authinfo,
+            poolname,
+            poolnamelen,
+            NULL,
+            0,
+            &taginfo,
+            &taginfolen,
+            &found,
+            OCI_SESSGET_SPOOL);
+        CHK_OCI_SUCCESS(ociError, errorCode);
+    }
+
+    else
+    {
+        //Do not use TNS name, use OCILogon() to create the connection
+        // Create the connection string.
+        simba_string connectionString = CreateConnectionString(in_connectionSettings);
+
+        // Create a simple logon session, initialize the service context handle (m_ociService).
+        errorCode = OCILogon(
+            ociEnv, 
+            ociError, 
+            &m_ociService, 
+            reinterpret_cast<const text*>(userName.c_str()), 
+            static_cast<sb4>(userName.length()), 
+            reinterpret_cast<const text*>(password.c_str()), 
+            static_cast<sb4>(password.length()), 
+            reinterpret_cast<const text*>(connectionString.c_str()), 
+            static_cast<sb4>(connectionString.length()));
+        CHK_OCI_SUCCESS(ociError, errorCode);
+    }
 
     // Create and register a transaction handle.
     OCITrans* trans;
@@ -180,10 +275,27 @@ void OCIConnection::Disconnect()
 
     if (NULL != m_ociService)
     {
-        // m_ociService is deallocated by OCILogoff()
         OCIError* ociError = GetParentOciEnvironment()->GetOciErrorHandle();
-        sword errcode = OCILogoff(m_ociService, ociError);
-        CHK_OCI_SUCCESS(ociError, errcode);
+        sword errcode;
+
+        if (m_useTNS)
+        {
+            // m_ociService is deallocated by OCISessionRelease()
+            errcode = OCISessionRelease(m_ociService, ociError, NULL, 0, OCI_DEFAULT);
+            CHK_OCI_SUCCESS(ociError, errcode);
+            m_ociService = NULL;
+            // m_ociSPool is deallocated by OCISessionPoolDestroy()
+            errcode = OCISessionPoolDestroy(m_ociSPool, ociError, OCI_DEFAULT);
+            CHK_OCI_SUCCESS(ociError, errcode);
+            m_ociSPool = NULL;
+        }
+        else
+        {
+            // m_ociService is deallocated by OCILogoff()
+            errcode = OCILogoff(m_ociService, ociError);
+            CHK_OCI_SUCCESS(ociError, errcode);
+            m_ociService = NULL;
+        }
     }
 
     m_settings = OCISettings();
@@ -378,12 +490,61 @@ void OCIConnection::UpdateConnectionSettings(
     DSIConnSettingResponseMap& out_connectionSettings)
 {
     ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "UpdateConnectionSettings");
+    const Variant * var = NULL;
 
+    if (GetOptionalSetting(TNS_KEY, in_connectionSettings, &var))
+    {
+        simba_wstring tnsname = var->GetWStringValue();
+        
+        //check conflicting properties
+        simba_wstring conflictKey("");
+        if (GetOptionalSetting(HOST_KEY, in_connectionSettings, &var))
+        {
+            conflictKey = HOST_KEY;
+        }
+        else if (GetOptionalSetting(PORT_KEY, in_connectionSettings, &var))
+        {
+            conflictKey = PORT_KEY;
+        }
+        else if (GetOptionalSetting(SERVICE_KEY, in_connectionSettings, &var))
+        {
+            conflictKey = SERVICE_KEY;
+        }
+        if (!conflictKey.IsEmpty())
+        {
+            OCITHROWGEN1(L"OCIConnectionConflictProperty", TNS_KEY, conflictKey);
+        }
+
+        OracleODBCUtils::ValidateConnAttr(TNS_KEY, tnsname);
+
+        m_useTNS = true;
+        DEBUG_LOG(m_log,
+            LOG_NAMESPACE,
+            "OCIConnection",
+            "UpdateConnectionSettings",
+            "TNS name set to %s",
+            tnsname.GetAsUTF8().c_str());
+    }
+
+    DEBUG_LOG(m_log,
+        LOG_NAMESPACE,
+        "OCIConnection",
+        "UpdateConnectionSettings",
+        "m_useTNS set to %d",
+        m_useTNS);
+
+    if (m_useTNS)
+    {
+        VerifyRequiredSetting(TNS_KEY, in_connectionSettings, out_connectionSettings);
+    }
+    else
+    {
+        VerifyRequiredSetting(HOST_KEY, in_connectionSettings, out_connectionSettings);
+        VerifyRequiredSetting(PORT_KEY, in_connectionSettings, out_connectionSettings);
+        VerifyRequiredSetting(SERVICE_KEY, in_connectionSettings, out_connectionSettings);
+    }
     VerifyRequiredSetting(UID_KEY, in_connectionSettings, out_connectionSettings);
     VerifyRequiredSetting(PWD_KEY, in_connectionSettings, out_connectionSettings);
-    VerifyRequiredSetting(HOST_KEY, in_connectionSettings, out_connectionSettings);
-    VerifyRequiredSetting(PORT_KEY, in_connectionSettings, out_connectionSettings);
-    VerifyRequiredSetting(SERVICE_KEY, in_connectionSettings, out_connectionSettings);
     VerifyOptionalSetting(MEM_LIMIT_KEY, in_connectionSettings, out_connectionSettings);
 }
 
@@ -431,10 +592,20 @@ void OCIConnection::SetConnectedPropertyValues(
         DSI_CONN_USER_NAME,
         AttributeData::MakeNewWStringAttributeData(
             GetRequiredSetting(UID_KEY, in_connectionSettings).GetWStringValue()));
-    SetProperty(
-        DSI_CONN_SERVER_NAME,
-        AttributeData::MakeNewWStringAttributeData(
+    if (m_useTNS)
+    {
+        SetProperty(
+            DSI_CONN_SERVER_NAME,
+            AttributeData::MakeNewWStringAttributeData(
+            GetRequiredSetting(TNS_KEY, in_connectionSettings).GetWStringValue()));
+    }
+    else
+    {
+        SetProperty(
+            DSI_CONN_SERVER_NAME,
+            AttributeData::MakeNewWStringAttributeData(
             GetRequiredSetting(SERVICE_KEY, in_connectionSettings).GetWStringValue()));
+    }
 
     // Get the DBMS version.
     OraText buffer[256];

@@ -33,6 +33,14 @@ namespace OracleOCI
         /// @return The driver config branding.
         static simba_wstring GetConfigBranding();
 
+        /// @brief Validate Connection properties.
+        ///
+        /// @param in_key   key name of the property.
+        /// @param in_val   value to validate.
+        ///
+        /// @Throw exception when validation failed.
+        static void ValidateConnAttr(simba_wstring in_key, simba_wstring in_val);
+
     // Private =====================================================================================
     private:
         // @brief Default constructor made private to prevent from being used.
@@ -52,6 +60,13 @@ namespace OracleOCI
 
         /// @brief Destructor made private to prevent from being used.
         ~OracleODBCUtils();
+
+        /// @brief Validate TNS name.
+        ///
+        /// @param in_tnsName   TNS name to validate.
+        ///
+        /// @Throw exception when validation failed.
+        static void ValidateTnsName(simba_wstring in_tnsName);
     };
 }
 }

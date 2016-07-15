@@ -48,3 +48,55 @@ simba_wstring OracleODBCUtils::GetConfigBranding()
     return (DSProductHelper::GetVendorName() + L".oracleodbc.ini").ToLower();
 #endif
 }
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OracleODBCUtils::ValidateConnAttr(simba_wstring in_key, simba_wstring in_val)
+{
+    if (TNS_KEY.Compare(in_key, in_key.GetLength(), false) == 0)
+    {
+        ValidateTnsName(in_val);
+    }
+    else if (HOST_KEY.Compare(in_key, in_key.GetLength(), false) == 0)
+    {
+
+    }
+    else if (PORT_KEY.Compare(in_key, in_key.GetLength(), false) == 0)
+    {
+
+    }
+    else if (SERVICE_KEY.Compare(in_key, in_key.GetLength(), false) == 0)
+    {
+
+    }
+    else if (UID_KEY.Compare(in_key, in_key.GetLength(), false) == 0)
+    {
+
+    }
+    else if (PWD_KEY.Compare(in_key, in_key.GetLength(), false) == 0)
+    {
+
+    }
+    else if (MEM_LIMIT_KEY.Compare(in_key, in_key.GetLength(), false) == 0)
+    {
+
+    }
+    else
+    {
+        OCITHROWGEN1(L"OCIConnectionUnknownProperty", in_key);
+    }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OracleODBCUtils::ValidateTnsName(simba_wstring in_tnsName)
+{
+    //There are conflicts between the syntax rules from Oracle's document and the actual test result
+    //Leave syntax validation to Oracle, just check for single-byte character
+    simba_string tns = in_tnsName.GetAsUTF8();
+    for (int i = 0; i < tns.length(); i++)
+    {
+        if (tns[i] < 0) //highest bit is 1, multi-byte character
+        {
+            OCITHROWGEN1(L"OCIConnectionInvalidPropertyOnlySingleByte", TNS_KEY);
+        }
+    }
+}
