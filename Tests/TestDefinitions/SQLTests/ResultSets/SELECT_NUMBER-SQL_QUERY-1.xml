@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[KEYCOLUMN]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="255" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN1]]></Name>
+      <SQLType Type="SQL_FLOAT" Precision="38" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="55">
+    <Row RowNumber="1">
+      <Cell><![CDATA[FractionalNumeric1]]></Cell>
+      <Cell><![CDATA[1.1]]></Cell>
+    </Row>
+    <Row RowNumber="2">
+      <Cell><![CDATA[FractionalNumeric2]]></Cell>
+      <Cell><![CDATA[2.12]]></Cell>
+    </Row>
+    <Row RowNumber="3">
+      <Cell><![CDATA[FractionalNumeric3]]></Cell>
+      <Cell><![CDATA[3.123]]></Cell>
+    </Row>
+    <Row RowNumber="4">
+      <Cell><![CDATA[FractionalNumeric4]]></Cell>
+      <Cell><![CDATA[4.1234]]></Cell>
+    </Row>
+    <Row RowNumber="5">
+      <Cell><![CDATA[FractionalNumeric5]]></Cell>
+      <Cell><![CDATA[5.54321]]></Cell>
+    </Row>
+    <Row RowNumber="6">
+      <Cell><![CDATA[FractionalNumeric6]]></Cell>
+      <Cell><![CDATA[6666.321456]]></Cell>
+    </Row>
+    <Row RowNumber="7">
+      <Cell><![CDATA[FractionalNumeric7]]></Cell>
+      <Cell><![CDATA[-45.654]]></Cell>
+    </Row>
+    <Row RowNumber="8">
+      <Cell><![CDATA[FractionalNumeric8]]></Cell>
+      <Cell><![CDATA[-1.123456]]></Cell>
+    </Row>
+    <Row RowNumber="9">
+      <Cell><![CDATA[FractionalNumeric9]]></Cell>
+      <Cell><![CDATA[9.123456789]]></Cell>
+    </Row>
+    <Row RowNumber="10">
+      <Cell><![CDATA[MaxBInt]]></Cell>
+      <Cell><![CDATA[9223372036854780000]]></Cell>
+    </Row>
+    <Row RowNumber="11">
+      <Cell><![CDATA[MaxBIntP1]]></Cell>
+      <Cell><![CDATA[9223372036854780000]]></Cell>
+    </Row>
+    <Row RowNumber="12">
+      <Cell><![CDATA[MaxFloat]]></Cell>
+      <Cell><![CDATA[340282346600000000000000000000000000000]]></Cell>
+    </Row>
+    <Row RowNumber="13">
+      <Cell><![CDATA[MaxFloatX10]]></Cell>
+      <Cell><![CDATA[3.402823466E+39]]></Cell>
+    </Row>
+    <Row RowNumber="14">
+      <Cell><![CDATA[MaxInt]]></Cell>
+      <Cell><![CDATA[2147483647]]></Cell>
+    </Row>
+    <Row RowNumber="15">
+      <Cell><![CDATA[MaxIntP1]]></Cell>
+      <Cell><![CDATA[2147483648]]></Cell>
+    </Row>
+    <Row RowNumber="16">
+      <Cell><![CDATA[MaxNumericMaxDecimal]]></Cell>
+      <Cell><![CDATA[.170141183460469]]></Cell>
+    </Row>
+    <Row RowNumber="17">
+      <Cell><![CDATA[MaxNumericNegDecimal]]></Cell>
+      <Cell><![CDATA[1.70141183460469E+41]]></Cell>
+    </Row>
+    <Row RowNumber="18">
+      <Cell><![CDATA[MaxNumericZeroDecimal]]></Cell>
+      <Cell><![CDATA[170141183460469000000000000000000000000]]></Cell>
+    </Row>
+    <Row RowNumber="19">
+      <Cell><![CDATA[MaxSInt]]></Cell>
+      <Cell><![CDATA[32767]]></Cell>
+    </Row>
+    <Row RowNumber="20">
+      <Cell><![CDATA[MaxSIntP1]]></Cell>
+      <Cell><![CDATA[32768]]></Cell>
+    </Row>
+    <Row RowNumber="21">
+      <Cell><![CDATA[MaxTInt]]></Cell>
+      <Cell><![CDATA[127]]></Cell>
+    </Row>
+    <Row RowNumber="22">
+      <Cell><![CDATA[MaxTIntP1]]></Cell>
+      <Cell><![CDATA[128]]></Cell>
+    </Row>
+    <Row RowNumber="23">
+      <Cell><![CDATA[MaxUBInt]]></Cell>
+      <Cell><![CDATA[18446744073709600000]]></Cell>
+    </Row>
+    <Row RowNumber="24">
+      <Cell><![CDATA[MaxUBIntP1]]></Cell>
+      <Cell><![CDATA[18446744073709600000]]></Cell>
+    </Row>
+    <Row RowNumber="25">
+      <Cell><![CDATA[MaxUInt]]></Cell>
+      <Cell><![CDATA[4294967295]]></Cell>
+    </Row>
+    <Row RowNumber="26">
+      <Cell><![CDATA[MaxUIntP1]]></Cell>
+      <Cell><![CDATA[4294967296]]></Cell>
+    </Row>
+    <Row RowNumber="27">
+      <Cell><![CDATA[MaxUSInt]]></Cell>
+      <Cell><![CDATA[65535]]></Cell>
+    </Row>
+    <Row RowNumber="28">
+      <Cell><![CDATA[MaxUSIntP1]]></Cell>
+      <Cell><![CDATA[65536]]></Cell>
+    </Row>
+    <Row RowNumber="29">
+      <Cell><![CDATA[MaxUTInt]]></Cell>
+      <Cell><![CDATA[255]]></Cell>
+    </Row>
+    <Row RowNumber="30">
+      <Cell><![CDATA[MaxUTIntP1]]></Cell>
+      <Cell><![CDATA[256]]></Cell>
+    </Row>
+    <Row RowNumber="31">
+      <Cell><![CDATA[MinBInt]]></Cell>
+      <Cell><![CDATA[-9223372036854780000]]></Cell>
+    </Row>
+    <Row RowNumber="32">
+      <Cell><![CDATA[MinBIntM1]]></Cell>
+      <Cell><![CDATA[-9223372036854780000]]></Cell>
+    </Row>
+    <Row RowNumber="33">
+      <Cell><![CDATA[MinInt]]></Cell>
+      <Cell><![CDATA[-2147483648]]></Cell>
+    </Row>
+    <Row RowNumber="34">
+      <Cell><![CDATA[MinIntM1]]></Cell>
+      <Cell><![CDATA[-2147483649]]></Cell>
+    </Row>
+    <Row RowNumber="35">
+      <Cell><![CDATA[MinSInt]]></Cell>
+      <Cell><![CDATA[-32768]]></Cell>
+    </Row>
+    <Row RowNumber="36">
+      <Cell><![CDATA[MinSIntM1]]></Cell>
+      <Cell><![CDATA[-32769]]></Cell>
+    </Row>
+    <Row RowNumber="37">
+      <Cell><![CDATA[MinTInt]]></Cell>
+      <Cell><![CDATA[-128]]></Cell>
+    </Row>
+    <Row RowNumber="38">
+      <Cell><![CDATA[MinTIntM1]]></Cell>
+      <Cell><![CDATA[-129]]></Cell>
+    </Row>
+    <Row RowNumber="39">
+      <Cell><![CDATA[MinusOne]]></Cell>
+      <Cell><![CDATA[-1]]></Cell>
+    </Row>
+    <Row RowNumber="40">
+      <Cell><![CDATA[Null]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="41">
+      <Cell><![CDATA[One]]></Cell>
+      <Cell><![CDATA[1]]></Cell>
+    </Row>
+    <Row RowNumber="42">
+      <Cell><![CDATA[OnePlusFraction]]></Cell>
+      <Cell><![CDATA[1.000001]]></Cell>
+    </Row>
+    <Row RowNumber="43">
+      <Cell><![CDATA[SmallestDouble]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+    </Row>
+    <Row RowNumber="44">
+      <Cell><![CDATA[SmallestDoubleBy10]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+    </Row>
+    <Row RowNumber="45">
+      <Cell><![CDATA[SmallestFloat]]></Cell>
+      <Cell><![CDATA[.00000000000000000000000000000000000001175494351]]></Cell>
+    </Row>
+    <Row RowNumber="46">
+      <Cell><![CDATA[SmallestFloatBy10]]></Cell>
+      <Cell><![CDATA[.000000000000000000000000000000000000001175494351]]></Cell>
+    </Row>
+    <Row RowNumber="47">
+      <Cell><![CDATA[Two]]></Cell>
+      <Cell><![CDATA[2]]></Cell>
+    </Row>
+    <Row RowNumber="48">
+      <Cell><![CDATA[TypicalFloat]]></Cell>
+      <Cell><![CDATA[12345.6789]]></Cell>
+    </Row>
+    <Row RowNumber="49">
+      <Cell><![CDATA[TypicalFloatExp]]></Cell>
+      <Cell><![CDATA[123450]]></Cell>
+    </Row>
+    <Row RowNumber="50">
+      <Cell><![CDATA[TypicalNumericMinusOne]]></Cell>
+      <Cell><![CDATA[-1]]></Cell>
+    </Row>
+    <Row RowNumber="51">
+      <Cell><![CDATA[TypicalNumericMinusThousand]]></Cell>
+      <Cell><![CDATA[-1000]]></Cell>
+    </Row>
+    <Row RowNumber="52">
+      <Cell><![CDATA[TypicalNumericOne]]></Cell>
+      <Cell><![CDATA[1]]></Cell>
+    </Row>
+    <Row RowNumber="53">
+      <Cell><![CDATA[TypicalNumericThousand]]></Cell>
+      <Cell><![CDATA[1000]]></Cell>
+    </Row>
+    <Row RowNumber="54">
+      <Cell><![CDATA[Zero]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+    </Row>
+    <Row RowNumber="55">
+      <Cell><![CDATA[ZeroPlusFraction]]></Cell>
+      <Cell><![CDATA[.00001]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>

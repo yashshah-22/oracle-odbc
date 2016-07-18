@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[KEYCOLUMN]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="255" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN1]]></Name>
+      <SQLType Type="SQL_WCHAR" Precision="5333" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="11">
+    <Row RowNumber="1">
+      <Cell><![CDATA[TypicalURowid1]]></Cell>
+      <Cell><![CDATA[AAADujAAAAAAACFAAA]]></Cell>
+    </Row>
+    <Row RowNumber="2">
+      <Cell><![CDATA[TypicalURowid10]]></Cell>
+      <Cell><![CDATA[AAADujAAAAAAACFAAJ]]></Cell>
+    </Row>
+    <Row RowNumber="3">
+      <Cell><![CDATA[TypicalURowid11]]></Cell>
+      <Cell><![CDATA[AAADujAAAAAAACFAAK]]></Cell>
+    </Row>
+    <Row RowNumber="4">
+      <Cell><![CDATA[TypicalURowid2]]></Cell>
+      <Cell><![CDATA[AAADujAAAAAAACFAAB]]></Cell>
+    </Row>
+    <Row RowNumber="5">
+      <Cell><![CDATA[TypicalURowid3]]></Cell>
+      <Cell><![CDATA[AAADujAAAAAAACFAAC]]></Cell>
+    </Row>
+    <Row RowNumber="6">
+      <Cell><![CDATA[TypicalURowid4]]></Cell>
+      <Cell><![CDATA[AAADujAAAAAAACFAAD]]></Cell>
+    </Row>
+    <Row RowNumber="7">
+      <Cell><![CDATA[TypicalURowid5]]></Cell>
+      <Cell><![CDATA[AAADujAAAAAAACFAAE]]></Cell>
+    </Row>
+    <Row RowNumber="8">
+      <Cell><![CDATA[TypicalURowid6]]></Cell>
+      <Cell><![CDATA[AAADujAAAAAAACFAAF]]></Cell>
+    </Row>
+    <Row RowNumber="9">
+      <Cell><![CDATA[TypicalURowid7]]></Cell>
+      <Cell><![CDATA[AAADujAAAAAAACFAAG]]></Cell>
+    </Row>
+    <Row RowNumber="10">
+      <Cell><![CDATA[TypicalURowid8]]></Cell>
+      <Cell><![CDATA[AAADujAAAAAAACFAAH]]></Cell>
+    </Row>
+    <Row RowNumber="11">
+      <Cell><![CDATA[TypicalURowid9]]></Cell>
+      <Cell><![CDATA[AAADujAAAAAAACFAAI]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>

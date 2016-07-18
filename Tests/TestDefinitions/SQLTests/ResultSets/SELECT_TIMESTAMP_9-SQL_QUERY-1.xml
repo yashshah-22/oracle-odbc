@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[KEYCOLUMN]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="255" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN1]]></Name>
+      <SQLType Type="SQL_TYPE_TIMESTAMP" Precision="19" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="7">
+    <Row RowNumber="1">
+      <Cell><![CDATA[TimestampMicroSeconds]]></Cell>
+      <Cell><![CDATA[1955-10-11 11:10:33.123456999]]></Cell>
+    </Row>
+    <Row RowNumber="2">
+      <Cell><![CDATA[TimestampMilliSeconds]]></Cell>
+      <Cell><![CDATA[1986-09-11 12:13:14.151000151]]></Cell>
+    </Row>
+    <Row RowNumber="3">
+      <Cell><![CDATA[TimestampNanoSeconds]]></Cell>
+      <Cell><![CDATA[1955-10-11 11:10:33.123450000]]></Cell>
+    </Row>
+    <Row RowNumber="4">
+      <Cell><![CDATA[TypicalDate]]></Cell>
+      <Cell><![CDATA[1955-10-11 12:00:00.000000000]]></Cell>
+    </Row>
+    <Row RowNumber="5">
+      <Cell><![CDATA[TypicalTime]]></Cell>
+      <Cell><![CDATA[2012-07-12 09:30:12.999999999]]></Cell>
+    </Row>
+    <Row RowNumber="6">
+      <Cell><![CDATA[TypicalTimeBase24]]></Cell>
+      <Cell><![CDATA[2012-07-12 13:59:23.123456789]]></Cell>
+    </Row>
+    <Row RowNumber="7">
+      <Cell><![CDATA[TypicalTimestamp]]></Cell>
+      <Cell><![CDATA[1955-10-11 11:10:33.000000000]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>

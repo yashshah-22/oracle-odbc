@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?> 
-<TestSuite Name="RegressionTest"> 
-	<TestSet SetFile="/TestSets/RegressionTest.xml" dotNetMethod="TestSqlQuery">
-		<GenerateResults>false</GenerateResults>
-		<ValidateColumns>true</ValidateColumns>
-	</TestSet>
-</TestSuite> 
