@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[KEYCOLUMN]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="255" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN1]]></Name>
+      <SQLType Type="SQL_WCHAR" Precision="255" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="4">
+    <Row RowNumber="1">
+      <Cell><![CDATA[SpecialCharacter1]]></Cell>
+      <Cell><![CDATA[喂                                                                                                                                                                                                                                                              ]]></Cell>
+    </Row>
+    <Row RowNumber="2">
+      <Cell><![CDATA[SpecialCharacter2]]></Cell>
+      <Cell><![CDATA[سلام                                                                                                                                                                                                                                                           ]]></Cell>
+    </Row>
+    <Row RowNumber="3">
+      <Cell><![CDATA[SpecialCharacter3]]></Cell>
+      <Cell><![CDATA[שלום                                                                                                                                                                                                                                                           ]]></Cell>
+    </Row>
+    <Row RowNumber="4">
+      <Cell><![CDATA[SpecialCharacter4]]></Cell>
+      <Cell><![CDATA[ಠ_ಠ                                                                                                                                                                                                                                                            ]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>

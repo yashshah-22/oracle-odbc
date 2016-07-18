@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[KEYCOLUMN]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="255" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN1]]></Name>
+      <SQLType Type="SQL_TYPE_TIMESTAMP" Precision="6" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="11">
+    <Row RowNumber="1">
+      <Cell><![CDATA[MaxTStamp]]></Cell>
+      <Cell><![CDATA[9999-12-31 11:10:33.12345 -08:00]]></Cell>
+    </Row>
+    <Row RowNumber="2">
+      <Cell><![CDATA[MaxTimestampTimezone]]></Cell>
+      <Cell><![CDATA[9999-12-31 11:10:33.12345 -08:00]]></Cell>
+    </Row>
+    <Row RowNumber="3">
+      <Cell><![CDATA[MaxTimestampTimezonePDT]]></Cell>
+      <Cell><![CDATA[9999-12-31 11:10:33.12345 -08:00]]></Cell>
+    </Row>
+    <Row RowNumber="4">
+      <Cell><![CDATA[MinTimestampTimezone]]></Cell>
+      <Cell><![CDATA[9999-12-31 11:10:33.12345 -08:00]]></Cell>
+    </Row>
+    <Row RowNumber="5">
+      <Cell><![CDATA[MinTimestampTimezonePDT]]></Cell>
+      <Cell><![CDATA[9999-12-31 11:10:33.12345 -08:00]]></Cell>
+    </Row>
+    <Row RowNumber="6">
+      <Cell><![CDATA[Null]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="7">
+      <Cell><![CDATA[TimestampMicroSeconds]]></Cell>
+      <Cell><![CDATA[9999-12-31 11:10:33.12345 -08:00]]></Cell>
+    </Row>
+    <Row RowNumber="8">
+      <Cell><![CDATA[TimestampNanoSeconds]]></Cell>
+      <Cell><![CDATA[9999-12-31 11:10:33.12345 -08:00]]></Cell>
+    </Row>
+    <Row RowNumber="9">
+      <Cell><![CDATA[TypicalDate]]></Cell>
+      <Cell><![CDATA[9999-12-31 11:10:33.12345 -08:00]]></Cell>
+    </Row>
+    <Row RowNumber="10">
+      <Cell><![CDATA[TypicalTime]]></Cell>
+      <Cell><![CDATA[9999-12-31 11:10:33.12345 -08:00]]></Cell>
+    </Row>
+    <Row RowNumber="11">
+      <Cell><![CDATA[TypicalTimeBase24]]></Cell>
+      <Cell><![CDATA[9999-12-31 11:10:33.12345 -08:00]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>
