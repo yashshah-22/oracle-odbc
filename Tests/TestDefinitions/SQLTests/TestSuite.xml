@@ -22,9 +22,9 @@
     <TestSet SetFile="TestSets/SELECT_VARBINARY.xml">
         <ValidateColumns>true</ValidateColumns>
     </TestSet>
-    <TestSet SetFile="TestSets/SELECT_LONGVARBINARY.xml">
+    <!--TestSet SetFile="TestSets/SELECT_LONGVARBINARY.xml">
         <ValidateColumns>true</ValidateColumns>
-    </TestSet> 
+    </TestSet--> 
     <TestSet SetFile="TestSets/SELECT_MAX_VARBINARY.xml">
         <ValidateColumns>true</ValidateColumns>
     </TestSet> 

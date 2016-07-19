@@ -21,15 +21,15 @@
     </Row>
     <Row RowNumber="3">
       <Cell><![CDATA[TypicalBlob1]]></Cell>
-      <Cell><![CDATA[NULL]]></Cell>
+      <Cell IsNull="true" />
     </Row>
     <Row RowNumber="4">
       <Cell><![CDATA[TypicalBlob2]]></Cell>
-      <Cell><![CDATA[NULL]]></Cell>
+      <Cell IsNull="true" />
     </Row>
     <Row RowNumber="5">
       <Cell><![CDATA[TypicalBlob2]]></Cell>
-      <Cell><![CDATA[NULL]]></Cell>
+      <Cell IsNull="true" />
     </Row>
   </RowDescriptions>
 </ResultSet>
