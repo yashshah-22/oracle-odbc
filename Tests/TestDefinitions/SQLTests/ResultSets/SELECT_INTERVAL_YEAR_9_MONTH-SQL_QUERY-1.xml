@@ -17,39 +17,39 @@
     </Row>
     <Row RowNumber="2">
       <Cell><![CDATA[OneIntervalMonth]]></Cell>
-      <Cell><![CDATA[0-01]]></Cell>
+      <Cell IsNull="true" />
     </Row>
     <Row RowNumber="3">
       <Cell><![CDATA[OneIntervalYear]]></Cell>
-      <Cell><![CDATA[1-00]]></Cell>
+      <Cell IsNull="true" />
     </Row>
     <Row RowNumber="4">
       <Cell><![CDATA[TypicalIntervalMonth]]></Cell>
-      <Cell><![CDATA[102-02]]></Cell>
+      <Cell IsNull="true" />
     </Row>
     <Row RowNumber="5">
       <Cell><![CDATA[TypicalIntervalYear]]></Cell>
-      <Cell><![CDATA[1226-00]]></Cell>
+      <Cell IsNull="true" />
     </Row>
     <Row RowNumber="6">
       <Cell><![CDATA[TypicalYearToMonth]]></Cell>
-      <Cell><![CDATA[163-11]]></Cell>
+      <Cell IsNull="true" />
     </Row>
     <Row RowNumber="7">
       <Cell><![CDATA[TypicalYearToMonth]]></Cell>
-      <Cell><![CDATA[999-01]]></Cell>
+      <Cell IsNull="true" />
     </Row>
     <Row RowNumber="8">
       <Cell><![CDATA[TypicalYearToMonth2]]></Cell>
-      <Cell><![CDATA[1-11]]></Cell>
+      <Cell IsNull="true" />
     </Row>
     <Row RowNumber="9">
       <Cell><![CDATA[ZeroIntervalMonth]]></Cell>
-      <Cell><![CDATA[0-00]]></Cell>
+      <Cell IsNull="true" />
     </Row>
     <Row RowNumber="10">
       <Cell><![CDATA[ZeroIntervalYear]]></Cell>
-      <Cell><![CDATA[0-00]]></Cell>
+      <Cell IsNull="true" />
     </Row>
   </RowDescriptions>
 </ResultSet>
