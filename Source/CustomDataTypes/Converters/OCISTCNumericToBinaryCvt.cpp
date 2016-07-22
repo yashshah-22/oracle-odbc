@@ -118,7 +118,12 @@ ConversionResult* OCISTCNumericToBinaryCvt<simba_byte*>::Convert(
 
     // What about the sign?
     // Copy over the actual value.
-    memcpy(targetBuffer, numeric->Word, (numeric->Size - 1) * sizeof(simba_uint16));
+    //memcpy(targetBuffer, numeric->Word, (numeric->Size - 1) * sizeof(simba_uint16));
+    simba_uint32 buffer[SQL_MAX_NUMERIC_LEN];
+    simba_uint64 size = ((SQL_MAX_NUMERIC_LEN - 1) * sizeof(simba_uint32));
+    numeric->GetByteArray(buffer, size);
+    memcpy(targetBuffer, buffer, size);
+    
 
     return NULL;
 }

@@ -1,0 +1,801 @@
+﻿﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="debug_RTU|Win32">
+      <Configuration>debug_RTU</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="debug_RTU|x64">
+      <Configuration>debug_RTU</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="debug|Win32">
+      <Configuration>debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="debug|x64">
+      <Configuration>debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Generate CBName Parser|Win32">
+      <Configuration>Generate CBName Parser</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Generate CBName Parser|x64">
+      <Configuration>Generate CBName Parser</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="release_RTU|Win32">
+      <Configuration>release_RTU</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="release_RTU|x64">
+      <Configuration>release_RTU</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="release|Win32">
+      <Configuration>release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="release|x64">
+      <Configuration>release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectName>OracleODBC</ProjectName>
+    <ProjectGuid>{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}</ProjectGuid>
+    <RootNamespace>OracleOCI</RootNamespace>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>8.1</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <PlatformToolset>v120</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='release_RTU|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <PlatformToolset>v120</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v120</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='debug_RTU|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v120</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <PlatformToolset>v120</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='release_RTU|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <PlatformToolset>v120</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v120</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='debug_RTU|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v120</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='release|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='release_RTU|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='debug|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='debug_RTU|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='release|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='release_RTU|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='debug|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='debug_RTU|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <!-- Start of autonaming -->
+  <!-- Calculate bitness once -->
+  <PropertyGroup Condition="'$(Platform)'=='x64'" Label="Configuration">
+    <C_BITNESS>64</C_BITNESS>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Platform)'=='Win32'" Label="Configuration">
+    <C_BITNESS>32</C_BITNESS>
+  </PropertyGroup>
+  <!-- Calculate compiler name -->
+  <PropertyGroup Condition="'$(PlatformToolset)'=='v140'" Label="Configuration">
+    <C_COMPILER>vs2015</C_COMPILER>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PlatformToolset)'=='v120'" Label="Configuration">
+    <C_COMPILER>vs2013</C_COMPILER>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PlatformToolset)'=='v110'" Label="Configuration">
+    <C_COMPILER>vs2012</C_COMPILER>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PlatformToolset)'=='v100'" Label="Configuration">
+    <C_COMPILER>vs2010</C_COMPILER>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(ToolsVersion)'==''" Label="Configuration">
+    <C_COMPILER2>vs2011</C_COMPILER2>
+  </PropertyGroup>
+  <!-- Set config variables to reduce repetition of paths and files -->
+  <PropertyGroup Condition="'$(Configuration)'=='debug'" Label="Configuration">
+    <C_BLD_DIR>w2012r2\$(C_COMPILER)\debug$(C_BITNESS)mt</C_BLD_DIR>
+    <C_BLD_RELDIR>w2012r2\$(C_COMPILER)\release$(C_BITNESS)mt</C_BLD_RELDIR>
+    <C_BLD_OUTDIR>w2012r2\$(C_COMPILER)\debug$(C_BITNESS)mt</C_BLD_OUTDIR>
+    <C_BLD_NAME>w2012r2_$(C_COMPILER)_debug$(C_BITNESS)mt</C_BLD_NAME>
+    <C_RTU_EXT>
+    </C_RTU_EXT>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='debug_RTU'" Label="Configuration">
+    <C_BLD_DIR>w2012r2\$(C_COMPILER)\debug$(C_BITNESS)mt</C_BLD_DIR>
+    <C_BLD_RELDIR>w2012r2\$(C_COMPILER)\release$(C_BITNESS)mt</C_BLD_RELDIR>
+    <C_BLD_OUTDIR>w2012r2\$(C_COMPILER)\debug$(C_BITNESS)mt_RTU</C_BLD_OUTDIR>
+    <C_BLD_NAME>w2012r2_$(C_COMPILER)_debug$(C_BITNESS)mt</C_BLD_NAME>
+    <C_RTU_EXT>_RTU</C_RTU_EXT>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='release'" Label="Configuration">
+    <C_BLD_DIR>w2012r2\$(C_COMPILER)\release$(C_BITNESS)mt</C_BLD_DIR>
+    <C_BLD_RELDIR>w2012r2\$(C_COMPILER)\release$(C_BITNESS)mt</C_BLD_RELDIR>
+    <C_BLD_OUTDIR>w2012r2\$(C_COMPILER)\release$(C_BITNESS)mt</C_BLD_OUTDIR>
+    <C_BLD_NAME>w2012r2_$(C_COMPILER)_release$(C_BITNESS)mt</C_BLD_NAME>
+    <C_RTU_EXT>
+    </C_RTU_EXT>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='release_RTU'" Label="Configuration">
+    <C_BLD_DIR>w2012r2\$(C_COMPILER)\release$(C_BITNESS)mt</C_BLD_DIR>
+    <C_BLD_RELDIR>w2012r2\$(C_COMPILER)\release$(C_BITNESS)mt</C_BLD_RELDIR>
+    <C_BLD_OUTDIR>w2012r2\$(C_COMPILER)\release$(C_BITNESS)mt_RTU</C_BLD_OUTDIR>
+    <C_BLD_NAME>w2012r2_$(C_COMPILER)_release$(C_BITNESS)mt</C_BLD_NAME>
+    <C_RTU_EXT>_RTU</C_RTU_EXT>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Generate CBName Parser|x64'">
+    <PlatformToolset>v120</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Generate CBName Parser|Win32'">
+    <PlatformToolset>v120</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="driver.props" />
+  <!-- End of autonaming -->
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.30319.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='debug|Win32'">..\Bin\$(C_BLD_DIR)\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='debug_RTU|Win32'">..\Bin\$(C_BLD_DIR)\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='debug|Win32'">$(C_BLD_DIR)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='debug_RTU|Win32'">$(C_BLD_DIR)\</IntDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='debug|x64'">..\Bin\$(C_BLD_DIR)\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='debug_RTU|x64'">..\Bin\$(C_BLD_DIR)\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='debug|x64'">$(C_BLD_DIR)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='debug_RTU|x64'">$(C_BLD_DIR)\</IntDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='release|Win32'">..\Bin\$(C_BLD_DIR)\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='release_RTU|Win32'">..\Bin\$(C_BLD_DIR)\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='release|Win32'">$(C_BLD_DIR)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='release_RTU|Win32'">$(C_BLD_DIR)\</IntDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='release|x64'">..\Bin\$(C_BLD_DIR)\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='release_RTU|x64'">..\Bin\$(C_BLD_DIR)\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='release|x64'">$(C_BLD_DIR)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='release_RTU|x64'">$(C_BLD_DIR)\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='debug|Win32'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='debug_RTU|Win32'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='debug|x64'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='debug_RTU|x64'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='release|x64'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='release_RTU|x64'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='release|Win32'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='release_RTU|Win32'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='debug|Win32'">
+    <ClCompile>
+      <AdditionalOptions>/Gs  %(AdditionalOptions)</AdditionalOptions>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>$(DRV_INCLUDE_LIST);$(SEN_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>UNICODE;_UNICODE;WIN32;_DEBUG;_LIB;SIMBA;_CRT_SECURENO_WARNINGS;PCRE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <MinimalRebuild>false</MinimalRebuild>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadeddebug</RuntimeLibrary>
+      <FloatingPointModel>Strict</FloatingPointModel>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level4</WarningLevel>
+      <debugInformationFormat>OldStyle</debugInformationFormat>
+      <DisableSpecificWarnings>4245;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>
+      </PrecompiledHeaderOutputFile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AssemblerOutput>AssemblyAndSourceCode</AssemblerOutput>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_DEBUG;_UNICODE;UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Culture>0x0409</Culture>
+      <AdditionalIncludeDirectories>$(SIMBAENGINE_DIR)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ResourceOutputFileName>$(IntDir)\Master.res</ResourceOutputFileName>
+    </ResourceCompile>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <Link>
+      <AdditionalOptions>$(S_VS_LINK_OPT) /DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>$(DRV_LIBRARY_LIST)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(DRV_LIBRARY_DIRS);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <IgnoreAllDefaultLibraries>false</IgnoreAllDefaultLibraries>
+      <IgnoreSpecificDefaultLibraries>libcmt.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
+      <GeneratedebugInformation>true</GeneratedebugInformation>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <PostBuildEvent>
+      <Message>Copying ICU DLLs and Error Messages...</Message>
+      <Command>
+$(XCOPY)</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='debug_RTU|Win32'">
+    <ClCompile>
+      <AdditionalOptions>/Gs  %(AdditionalOptions)</AdditionalOptions>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>$(DRV_INCLUDE_LIST);$(SEN_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST)</AdditionalIncludeDirectories>
+      <MinimalRebuild>false</MinimalRebuild>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadeddebug</RuntimeLibrary>
+      <FloatingPointModel>Strict</FloatingPointModel>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level4</WarningLevel>
+      <debugInformationFormat>OldStyle</debugInformationFormat>
+      <DisableSpecificWarnings>4245;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>
+      </PrecompiledHeaderOutputFile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AssemblerOutput>AssemblyAndSourceCode</AssemblerOutput>
+      <PreprocessorDefinitions>UNICODE;_UNICODE;WIN32;_DEBUG;_LIB;SIMBA;_CRT_SECURENO_WARNINGS;PCRE_STATIC;DO_LICENSE_CHECK;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_DEBUG;_UNICODE;UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Culture>0x0409</Culture>
+      <AdditionalIncludeDirectories>$(SIMBAENGINE_DIR)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ResourceOutputFileName>$(IntDir)\Master.res</ResourceOutputFileName>
+    </ResourceCompile>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <Link>
+      <AdditionalOptions>$(S_VS_LINK_OPT) /DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>$(DRV_LIBRARY_LIST)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(DRV_LIBRARY_DIRS);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <IgnoreAllDefaultLibraries>false</IgnoreAllDefaultLibraries>
+      <IgnoreSpecificDefaultLibraries>LIBCMT;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
+      <GeneratedebugInformation>true</GeneratedebugInformation>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <PostBuildEvent>
+      <Message>Copying ICU DLLs and Error Messages...</Message>
+      <Command>
+$(XCOPY)</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='debug|x64'">
+    <Midl>
+      <TargetEnvironment>X64</TargetEnvironment>
+    </Midl>
+    <ClCompile>
+      <AdditionalOptions>/Gs  %(AdditionalOptions)</AdditionalOptions>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>$(DRV_INCLUDE_LIST);$(SEN_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>UNICODE;_UNICODE;WIN64;_WIN64;_DEBUG;_LIB;SIMBA;_CRT_SECURENO_WARNINGS;PCRE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <MinimalRebuild>false</MinimalRebuild>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadeddebug</RuntimeLibrary>
+      <FloatingPointModel>Strict</FloatingPointModel>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level4</WarningLevel>
+      <debugInformationFormat>OldStyle</debugInformationFormat>
+      <DisableSpecificWarnings>4245;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_DEBUG;_UNICODE;UNICODE;%(PreprocessorDefinitions);_WIN64</PreprocessorDefinitions>
+      <Culture>0x0409</Culture>
+      <AdditionalIncludeDirectories>$(SIMBAENGINE_DIR)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ResourceOutputFileName>$(IntDir)\Master.res</ResourceOutputFileName>
+    </ResourceCompile>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <Link>
+      <AdditionalOptions>$(S_VS_LINK_OPT) /DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>$(DRV_LIBRARY_LIST)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(DRV_LIBRARY_DIRS)</AdditionalLibraryDirectories>
+      <IgnoreAllDefaultLibraries>false</IgnoreAllDefaultLibraries>
+      <IgnoreSpecificDefaultLibraries>LIBCMT;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
+      <GeneratedebugInformation>true</GeneratedebugInformation>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Link>
+    <PostBuildEvent>
+      <Message>Copying ICU DLLs and Error Messages...</Message>
+      <Command>
+$(XCOPY)</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='debug_RTU|x64'">
+    <Midl>
+      <TargetEnvironment>X64</TargetEnvironment>
+    </Midl>
+    <ClCompile>
+      <AdditionalOptions>/Gs  %(AdditionalOptions)</AdditionalOptions>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>$(DRV_INCLUDE_LIST);$(SEN_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST)</AdditionalIncludeDirectories>
+      <MinimalRebuild>false</MinimalRebuild>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadeddebug</RuntimeLibrary>
+      <FloatingPointModel>Strict</FloatingPointModel>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level4</WarningLevel>
+      <debugInformationFormat>OldStyle</debugInformationFormat>
+      <DisableSpecificWarnings>4245;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>UNICODE;_UNICODE;WIN32;_DEBUG;_LIB;SIMBA;_CRT_SECURENO_WARNINGS;PCRE_STATIC;DO_LICENSE_CHECK;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_DEBUG;_UNICODE;UNICODE;%(PreprocessorDefinitions);_WIN64</PreprocessorDefinitions>
+      <Culture>0x0409</Culture>
+      <AdditionalIncludeDirectories>$(SIMBAENGINE_DIR)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ResourceOutputFileName>$(IntDir)\Master.res</ResourceOutputFileName>
+    </ResourceCompile>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <Link>
+      <AdditionalOptions>$(S_VS_LINK_OPT) /DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>$(DRV_LIBRARY_LIST)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(DRV_LIBRARY_DIRS);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <IgnoreAllDefaultLibraries>false</IgnoreAllDefaultLibraries>
+      <IgnoreSpecificDefaultLibraries>LIBCMT;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
+      <GeneratedebugInformation>true</GeneratedebugInformation>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <TargetMachine>MachineX64</TargetMachine>
+    </Link>
+    <PostBuildEvent>
+      <Message>Copying ICU DLLs and Error Messages...</Message>
+      <Command>
+$(XCOPY)</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='release|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(DRV_INCLUDE_LIST);$(SEN_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>UNICODE;_UNICODE;WIN32;NDEBUG;_LIB;SIMBA;_CRT_SECURENO_WARNINGS;PCRE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>true</StringPooling>
+      <MinimalRebuild>false</MinimalRebuild>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <debugInformationFormat>
+      </debugInformationFormat>
+      <DisableSpecificWarnings>4245;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>
+      </PrecompiledHeaderOutputFile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <OmitFramePointers>true</OmitFramePointers>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <Optimization>MaxSpeed</Optimization>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <CallingConvention>Cdecl</CallingConvention>
+      <AssemblerOutput>AssemblyAndSourceCode</AssemblerOutput>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_UNICODE;UNICODE;_VC80_UPGRADE=0x0710;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Culture>0x0409</Culture>
+      <AdditionalIncludeDirectories>$(SIMBAENGINE_DIR)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ResourceOutputFileName>$(IntDir)\Master.res</ResourceOutputFileName>
+    </ResourceCompile>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <Link>
+      <AdditionalOptions>$(S_VS_LINK_OPT) /DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>$(DRV_LIBRARY_LIST)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(DRV_LIBRARY_DIRS);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapExports>true</MapExports>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <TargetMachine>MachineX86</TargetMachine>
+      <LinkTimeCodeGeneration>Default</LinkTimeCodeGeneration>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+    </Link>
+    <PostBuildEvent>
+      <Message>Copying ICU DLLs and Error Messages...</Message>
+      <Command>
+$(XCOPY)</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='release_RTU|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(DRV_INCLUDE_LIST);$(SEN_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>UNICODE;_UNICODE;DO_LICENSE_CHECK;WIN32;NDEBUG;_LIB;SIMBA;_CRT_SECURENO_WARNINGS;PCRE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>true</StringPooling>
+      <MinimalRebuild>false</MinimalRebuild>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <debugInformationFormat>
+      </debugInformationFormat>
+      <DisableSpecificWarnings>4245;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>
+      </PrecompiledHeaderOutputFile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <OmitFramePointers>true</OmitFramePointers>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <Optimization>MaxSpeed</Optimization>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <CallingConvention>Cdecl</CallingConvention>
+      <AssemblerOutput>AssemblyAndSourceCode</AssemblerOutput>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_UNICODE;UNICODE;_VC80_UPGRADE=0x0710;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Culture>0x0409</Culture>
+      <AdditionalIncludeDirectories>$(SIMBAENGINE_DIR)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ResourceOutputFileName>$(IntDir)\Master.res</ResourceOutputFileName>
+    </ResourceCompile>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <Link>
+      <AdditionalOptions>$(S_VS_LINK_OPT) /DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>$(DRV_LIBRARY_LIST)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(DRV_LIBRARY_DIRS);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapExports>true</MapExports>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <TargetMachine>MachineX86</TargetMachine>
+      <LinkTimeCodeGeneration>Default</LinkTimeCodeGeneration>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+    </Link>
+    <PostBuildEvent>
+      <Message>Copying ICU DLLs and Error Messages...</Message>
+      <Command>
+$(XCOPY)</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='release|x64'">
+    <Midl>
+      <TargetEnvironment>X64</TargetEnvironment>
+    </Midl>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(DRV_INCLUDE_LIST);$(SEN_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>UNICODE;_UNICODE;WIN64;_WIN64;NDEBUG;_LIB;SIMBA;_CRT_SECURENO_WARNINGS;PCRE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>true</StringPooling>
+      <MinimalRebuild>false</MinimalRebuild>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <debugInformationFormat>
+      </debugInformationFormat>
+      <DisableSpecificWarnings>4245;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>
+      </PrecompiledHeaderOutputFile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <Optimization>MaxSpeed</Optimization>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_UNICODE;UNICODE;_VC80_UPGRADE=0x0710;%(PreprocessorDefinitions);_WIN64</PreprocessorDefinitions>
+      <Culture>0x0409</Culture>
+      <AdditionalIncludeDirectories>$(SIMBAENGINE_DIR)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ResourceOutputFileName>$(IntDir)\Master.res</ResourceOutputFileName>
+    </ResourceCompile>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <Link>
+      <AdditionalOptions>$(S_VS_LINK_OPT) /DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>$(DRV_LIBRARY_LIST)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(DRV_LIBRARY_DIRS);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapExports>true</MapExports>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <TargetMachine>MachineX64</TargetMachine>
+      <IgnoreSpecificDefaultLibraries>
+      </IgnoreSpecificDefaultLibraries>
+      <IgnoreAllDefaultLibraries>
+      </IgnoreAllDefaultLibraries>
+      <ShowProgress>NotSet</ShowProgress>
+      <GeneratedebugInformation>
+      </GeneratedebugInformation>
+    </Link>
+    <PostBuildEvent>
+      <Message>Copying ICU DLLs and Error Messages...</Message>
+      <Command>
+$(XCOPY)</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='release_RTU|x64'">
+    <Midl>
+      <TargetEnvironment>X64</TargetEnvironment>
+    </Midl>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(DRV_INCLUDE_LIST);$(SEN_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>UNICODE;_UNICODE;DO_LICENSE_CHECK;WIN64;_WIN64;NDEBUG;_LIB;SIMBA;_CRT_SECURENO_WARNINGS;PCRE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>true</StringPooling>
+      <MinimalRebuild>false</MinimalRebuild>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <debugInformationFormat>
+      </debugInformationFormat>
+      <DisableSpecificWarnings>4245;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>
+      </PrecompiledHeaderOutputFile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_UNICODE;UNICODE;_VC80_UPGRADE=0x0710;%(PreprocessorDefinitions);_WIN64</PreprocessorDefinitions>
+      <Culture>0x0409</Culture>
+      <AdditionalIncludeDirectories>$(SIMBAENGINE_DIR)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ResourceOutputFileName>$(IntDir)\Master.res</ResourceOutputFileName>
+    </ResourceCompile>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <Link>
+      <AdditionalOptions>$(S_VS_LINK_OPT) /DEF:"exports.def" %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>$(DRV_LIBRARY_LIST)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(DRV_LIBRARY_DIRS);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ModuleDefinitionFile>Exports.def</ModuleDefinitionFile>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapExports>true</MapExports>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <TargetMachine>MachineX64</TargetMachine>
+      <IgnoreSpecificDefaultLibraries>
+      </IgnoreSpecificDefaultLibraries>
+      <IgnoreAllDefaultLibraries>
+      </IgnoreAllDefaultLibraries>
+      <ShowProgress>NotSet</ShowProgress>
+    </Link>
+    <PostBuildEvent>
+      <Message>Copying ICU DLLs and Error Messages...</Message>
+      <Command>
+$(XCOPY)
+</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Core\OCIConnection.cpp" />
+    <ClCompile Include="Core\OCIConnectionDialog.cpp" />
+    <ClCompile Include="Core\OCIDataTypes.cpp" />
+    <ClCompile Include="Core\OCIDriver.cpp" />
+    <ClCompile Include="Core\OCIEnvironment.cpp" />
+    <ClCompile Include="Core\OCIStatement.cpp" />
+    <ClCompile Include="CustomDataTypes\Converters\OCISTCCharToBinaryCvt.cpp" />
+    <ClCompile Include="CustomDataTypes\Converters\OCISTCDaySecondIntervalToBinaryCvt.cpp" />
+    <ClCompile Include="CustomDataTypes\Converters\OCISTCNumericToBinaryCvt.cpp" />
+    <ClCompile Include="CustomDataTypes\Converters\OCISTCNumericToCharCvt.cpp" />
+    <ClCompile Include="CustomDataTypes\Converters\OCISTCRealToBinaryCvt.cpp" />
+    <ClCompile Include="CustomDataTypes\Converters\OCISTCTimestampToBinaryCvt.cpp" />
+    <ClCompile Include="CustomDataTypes\Converters\OCISTCTimestampTZToCharCvt.cpp" />
+    <ClCompile Include="CustomDataTypes\Converters\OCISTCYearMonthIntervalToBinaryCvt.cpp" />
+    <ClCompile Include="CustomDataTypes\DataTypes\OCICustomNumeric.cpp" />
+    <ClCompile Include="CustomDataTypes\DataTypes\OCICustomTimestamp.cpp" />
+    <ClCompile Include="CustomDataTypes\OCISqlTypeMetadata.cpp" />
+    <ClCompile Include="DataEngine\Buffers\OCIBLOBBuffer.cpp" />
+    <ClCompile Include="DataEngine\Buffers\OCICLOBBuffer.cpp" />
+    <ClCompile Include="DataEngine\Buffers\OCINumericBuffer.cpp" />
+    <ClCompile Include="DataEngine\Buffers\OCITimestampBuffer.cpp" />
+    <ClCompile Include="DataEngine\Buffers\OCIVarLengthBuffer.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCIMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCIAbstractColumnMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCIStringColumn.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCIWVarCharColumn.cpp" />
+    <ClCompile Include="DataEngine\OCIDataEngine.cpp" />
+    <ClCompile Include="DataEngine\OCIFetchThread.cpp" />
+    <ClCompile Include="DataEngine\OCINonArraySimpleResultSet.cpp" />
+    <ClCompile Include="DataEngine\OCIQueryExecutor.cpp" />
+    <ClCompile Include="DataEngine\OCISimpleResultSet.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCIColumnPrivilegesMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCIColumnsMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCIForeignKeysMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCIPrimaryKeysMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCIProcedureColumnsMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCIProceduresMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCISchemaOnlyMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCISpecialColumnsMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCIStatisticsMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCITablePrivilegesMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCITablesMetadataSource.cpp" />
+    <ClCompile Include="DataEngine\Metadata\OCITypeInfoMetadataSource.cpp" />
+    <ClCompile Include="CustomDataTypes\OCISqlConverterFactory.cpp" />
+    <ClCompile Include="CustomDataTypes\OCISqlDataFactory.cpp" />
+    <ClCompile Include="CustomDataTypes\OCISqlTypeMetadataFactory.cpp" />
+    <ClCompile Include="CustomDataTypes\OCIUtilityFactory.cpp" />
+    <ClCompile Include="Main_Windows.cpp" />
+    <ClCompile Include="OracleODBCUtils.cpp" />
+    <ClCompile Include="Setup\ConfigDSN.cpp" />
+    <ClCompile Include="Setup\OCIBaseDialog.cpp" />
+    <ClCompile Include="Setup\OCIDSNConfiguration.cpp" />
+    <ClCompile Include="Setup\OCILoggingDialog.cpp" />
+    <ClCompile Include="Setup\OCIMainDialog.cpp" />
+    <ClCompile Include="Setup\OCIResourceHelper.cpp" />
+    <ClCompile Include="Setup\OCISetupException.cpp" />
+    <ClCompile Include="Setup\OCITestResultDialog.cpp" />
+    <ClCompile Include="Setup\ODBCConnection.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Core\IAutoCommitChangedListener.h" />
+    <ClInclude Include="Core\OCIConnection.h" />
+    <ClInclude Include="Core\OCIConnectionDialog.h" />
+    <ClInclude Include="Core\OCIContext.h" />
+    <ClInclude Include="Core\OCIDataTypes.h" />
+    <ClInclude Include="Core\OCIDriver.h" />
+    <ClInclude Include="Core\OCIEnvironment.h" />
+    <ClInclude Include="Core\OCIStatement.h" />
+    <ClInclude Include="CustomDataTypes\Converters\OCISTCCharToBinaryCvt.h" />
+    <ClInclude Include="CustomDataTypes\Converters\OCISTCDaySecondIntervalToBinaryCvt.h" />
+    <ClInclude Include="CustomDataTypes\Converters\OCISTCNumericToBinaryCvt.h" />
+    <ClInclude Include="CustomDataTypes\Converters\OCISTCNumericToCharCvt.h" />
+    <ClInclude Include="CustomDataTypes\Converters\OCISTCRealToBinaryCvt.h" />
+    <ClInclude Include="CustomDataTypes\Converters\OCISTCTimestampToBinaryCvt.h" />
+    <ClInclude Include="CustomDataTypes\Converters\OCISTCTimestampTZToCharCvt.h" />
+    <ClInclude Include="CustomDataTypes\Converters\OCISTCYearMonthIntervalToBinaryCvt.h" />
+    <ClInclude Include="CustomDataTypes\DataTypes\OCICustomNumeric.h" />
+    <ClInclude Include="CustomDataTypes\DataTypes\OCICustomTimestamp.h" />
+    <ClInclude Include="CustomDataTypes\OCISqlTypeMetadata.h" />
+    <ClInclude Include="DataEngine\Buffers\OCIBLOBBuffer.h" />
+    <ClInclude Include="DataEngine\Buffers\OCIBufferHelpers.h" />
+    <ClInclude Include="DataEngine\Buffers\OCICLOBBuffer.h" />
+    <ClInclude Include="DataEngine\Buffers\OCIInternalBuffer.h" />
+    <ClInclude Include="DataEngine\Buffers\OCINumericBuffer.h" />
+    <ClInclude Include="DataEngine\Buffers\OCIRowSetBuffer.h" />
+    <ClInclude Include="DataEngine\Buffers\OCITimestampBuffer.h" />
+    <ClInclude Include="DataEngine\Buffers\OCIVarLengthBuffer.h" />
+    <ClInclude Include="DataEngine\Metadata\OCIMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCIAbstractColumnMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCIStringColumn.h" />
+    <ClInclude Include="DataEngine\Metadata\OCIWVarCharColumn.h" />
+    <ClInclude Include="DataEngine\OCIDataEngine.h" />
+    <ClInclude Include="DataEngine\OCIDataEngineUtilities.h" />
+    <ClInclude Include="DataEngine\OCIFetchThread.h" />
+    <ClInclude Include="DataEngine\OCINonArraySimpleResultSet.h" />
+    <ClInclude Include="DataEngine\OCIParameterSets.h" />
+    <ClInclude Include="DataEngine\OCIQueryExecutor.h" />
+    <ClInclude Include="DataEngine\OCISimpleResultSet.h" />
+    <ClInclude Include="DataEngine\Metadata\OCIColumnPrivilegesMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCIColumnsMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCIForeignKeysMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCIPrimaryKeysMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCIProcedureColumnsMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCIProceduresMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCISchemaOnlyMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCISpecialColumnsMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCIStatisticsMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCITablePrivilegesMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCITablesMetadataSource.h" />
+    <ClInclude Include="DataEngine\Metadata\OCITypeInfoMetadataSource.h" />
+    <ClInclude Include="CustomDataTypes\OCISqlConverterFactory.h" />
+    <ClInclude Include="CustomDataTypes\OCISqlDataFactory.h" />
+    <ClInclude Include="CustomDataTypes\OCISqlTypeMetadataFactory.h" />
+    <ClInclude Include="CustomDataTypes\OCIUtilityFactory.h" />
+    <ClInclude Include="OracleOCI.h" />
+    <ClInclude Include="OracleODBCUtils.h" />
+    <ClInclude Include="Resources\OracleODBCProductVersion.h" />
+    <ClInclude Include="Resources\resource.h" />
+    <ClInclude Include="Setup\OCIBaseDialog.h" />
+    <ClInclude Include="Setup\OCIDialogConsts.h" />
+    <ClInclude Include="Setup\OCIDSNConfiguration.h" />
+    <ClInclude Include="Setup\OCILoggingDialog.h" />
+    <ClInclude Include="Setup\OCIMainDialog.h" />
+    <ClInclude Include="Setup\OCIResourceHelper.h" />
+    <ClInclude Include="Setup\OCISetupException.h" />
+    <ClInclude Include="Setup\OCITestResultDialog.h" />
+    <ClInclude Include="Setup\ODBCConnection.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="exports.def" />
+  </ItemGroup>
+  <ItemGroup>
+    <Xml Include="..\ErrorMessages\en-US\OCIMessages.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Resources\OracleOCI.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Resources\simba.ico" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

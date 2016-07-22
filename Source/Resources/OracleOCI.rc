@@ -1,6 +1,5 @@
 // Microsoft Visual C++ generated resource script.
 //
-#include "OracleODBCProductVersion.h"
 #include "resource.h"
 
 #define APSTUDIO_READONLY_SYMBOLS
@@ -92,17 +91,17 @@ STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSM
 CAPTION "Logging Configuration"
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
 BEGIN
-    LTEXT           "Log Level:",IDC_STATIC_LOGLEVEL,8,15,34,8
-    COMBOBOX        IDC_COMBO_LOGLEVEL,75,13,124,90,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
-    LTEXT           "Log Path:",IDC_STATIC_LOGPATH,8,30,45,8
-    EDITTEXT        IDC_EDIT_LOGPATH,75,28,124,12,ES_AUTOHSCROLL
-    LTEXT           "Log Namespace:",IDC_STATIC_LOGNAMESPACE,8,45,55,8
+    LTEXT           "Log Level:",IDC_STATIC_LOGLEVEL_1,8,15,34,8
+    COMBOBOX        IDC_COMBO_LOGLEVEL_1,75,13,124,90,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Log Path:",IDC_STATIC_LOGPATH_1,8,30,45,8
+    EDITTEXT        IDC_EDIT_LOGPATH_1,75,28,124,12,ES_AUTOHSCROLL
+    LTEXT           "Log Namespace:",IDC_STATIC_LOGNAMESPACE_1,8,45,55,8
     EDITTEXT        IDC_EDIT_LOGNAMESPACE,75,43,124,12,ES_AUTOHSCROLL
-    GROUPBOX        "Log Rotation",IDC_STATIC_ROTATION,6,61,193,52
-    EDITTEXT        IDC_EDIT_LOGNUM,75,75,118,14,ES_AUTOHSCROLL
-    EDITTEXT        IDC_EDIT_LOGSIZE,75,92,118,14,ES_AUTOHSCROLL
-    LTEXT           "Max Number Files:",IDC_STATIC_LOGNUM,11,78,60,8
-    LTEXT           "Max File Size (MB):",IDC_STATIC_LOGSIZE,11,95,61,8
+    GROUPBOX        "Log Rotation",IDC_STATIC_ROTATION_1,6,61,193,52
+    EDITTEXT        IDC_EDIT_LOGNUM_1,75,75,118,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_LOGSIZE_1,75,92,118,14,ES_AUTOHSCROLL
+    LTEXT           "Max Number Files:",IDC_STATIC_LOGNUM_1,11,78,60,8
+    LTEXT           "Max File Size (MB):",IDC_STATIC_LOGSIZE_1,11,95,61,8
     DEFPUSHBUTTON   "OK",IDOK,93,119,50,14
     PUSHBUTTON      "Cancel",IDCANCEL,149,119,50,14
 END
@@ -113,7 +112,7 @@ CAPTION "Test Results"
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
 BEGIN
     DEFPUSHBUTTON   "OK",IDOK,233,66,50,14
-    EDITTEXT        IDC_EDIT_TESTRESULT,7,7,275,53,ES_MULTILINE | ES_READONLY | WS_VSCROLL
+    EDITTEXT        IDC_EDIT_TESTRESULT_1,7,7,275,53,ES_MULTILINE | ES_READONLY | WS_VSCROLL
 END
 
 
@@ -125,14 +124,15 @@ END
 #ifdef APSTUDIO_INVOKED
 GUIDELINES DESIGNINFO
 BEGIN
-    IDD_DIALOG_LOGGING, DIALOG
+    "IDD_DIALOG_LOGGING", DIALOG
     BEGIN
+        , 50
     END
 
-    IDD_DIALOG_TESTRESULT, DIALOG
+    "IDD_DIALOG_TESTRESULT", DIALOG
     BEGIN
-        RIGHTMARGIN, 283
-        BOTTOMMARGIN, 81
+        , 50
+        , 3276800, 1398734904
     END
 END
 #endif    // APSTUDIO_INVOKED
@@ -166,49 +166,32 @@ END
 
 /////////////////////////////////////////////////////////////////////////////
 //
-// Icon
-//
-
-// Icon with lowest ID value placed first to ensure application icon
-// remains consistent on all systems.
-IDI_ICON1               ICON                    "simba.ico"
-
-/////////////////////////////////////////////////////////////////////////////
-//
 // Version
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION VER_FILEVERSION
- PRODUCTVERSION VER_PRODUCTVERSION
- FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
-
+ FILEVERSION 1,0,9,1011
+ PRODUCTVERSION 1,0,9,1011
+ FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
- FILEFLAGS VS_FF_DEBUG
+ FILEFLAGS 0x1L
 #else
  FILEFLAGS 0x0L
-#endif //_DEBUG
-
-#ifdef _WIN32
- FILEOS VOS__WINDOWS32
-#else
- FILEOS VOS_UNKNOWN // There are no definitions for Windows 64-bit
-#endif //_WIN32
-
-FILETYPE VFT_APP
-FILESUBTYPE VFT2_UNKNOWN //Not VFT_WINDOWS_DRV
-
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
 BEGIN
     BLOCK "StringFileInfo"
     BEGIN
-        BLOCK USENGLISH_UNICODE
+        BLOCK "100904b0"
         BEGIN
-            VALUE "CompanyName", VER_COMPANYNAME_STR
-            VALUE "FileDescription", VER_FILEDESC_STR
-            VALUE "FileVersion", VER_FILEVERSION_STR
-            VALUE "LegalCopyright", VER_LEGALCOPYRIGHT_STR
-            VALUE "ProductName", VER_PRODUCTNAME_STR
-            VALUE "ProductVersion", VER_PRODUCTVERSION_STR
+            VALUE "CompanyName", "ACL Services Ltd"
+            VALUE "FileDescription", "ACL Connector for Oracle"
+            VALUE "FileVersion", "1.0.9.1011"
+            VALUE "LegalCopyright", "Copyright (c) 2012-2016 ACL Services Ltd"
+            VALUE "ProductName", "ACL Connector for Oracle"
+            VALUE "ProductVersion", "1.0.9.1011"
         END
     END
     BLOCK "VarFileInfo"
@@ -225,25 +208,7 @@ END
 
 STRINGTABLE
 BEGIN
-    IDS_ERROR_INVALID_HWND  "Invalid window handle."
-    IDS_ERROR_INVALID_KEYWORD_VALUE "Invalid keyword-value pairs."
-    IDS_ERROR_INVALID_NAME  "Invalid driver or translator name."
-    IDS_ERROR_INVALID_REQUEST_TYPE "Invalid type of request."
-    IDS_ERROR_REQUEST_FAILED "Request failed."
-    IDS_ERROR_DRIVER_SPECIFIC "Driver- or translator-specific error."
-    IDS_ERROR_SETUP_DSN_EMPTY_DSN "Data Source Name value cannot be empty."
-    IDS_CONFIG_ERROR_TITLE  "DSN Configuration Error"
-END
-
-STRINGTABLE
-BEGIN
-    IDS_ERROR_SETUP_DSN_INVALID_DSN 
-                            "Data Source Name value cannot contain any of the following characters: []{}(),;?*=!@\\"
     IDS_ERROR_SETUP_DSN_INVALID_DSN_TITLE "Invalid Data Source Name"
-    IDS_ERROR_REGISTRY_WRITE 
-                            "Error writing changes to registry, ensure proper permissions have been granted."
-    IDS_BUTTON_OK           "OK"
-    IDS_BUTTON_CANCEL       "Cancel"
     IDS_BUTTON_TEST         "Test..."
     IDS_BUTTON_LOGGING      "Logging Options..."
     IDS_BROWSE_TITLE        "Select Data Directory"
@@ -252,18 +217,12 @@ BEGIN
     IDS_MAIN_TITLE          "DSN Setup"
     IDS_STATIC_DSN          "Data Source Name:"
     IDS_STATIC_DESC         "Description:"
-    IDS_LOGGING_TITLE       "Logging Options"
-    IDS_STATIC_LOGLEVEL     "Log Level:"
-    IDS_STATIC_LOGPATH      "Log Path:"
 END
 
 STRINGTABLE
 BEGIN
-    IDS_STATIC_LOGNAMESPACE "Log Namespace:"
+    IDS_STATIC_LOGNAMESPACE_1 "Log Namespace:"
     IDS_ERROR_INVALID_PORT  "Invalid port specified."
-    IDS_TEST_RESULT_TITLE   "Test Results"
-    IDS_TEST_FAILURE        "FAILED!\r\n\r\n"
-    IDS_TEST_SUCCESS        "SUCCESS! \r\n\r\nSuccessfully connected to data source!"
     IDS_STATIC_HOST         "Host:"
     IDS_STATIC_PORT         "Port:"
     IDS_STATIC_UID          "User:"
@@ -271,13 +230,6 @@ BEGIN
     IDS_STATIC_PWD          "Password:"
     IDS_STATIC_CREDENTIALS  "Credentials"
     IDS_STATIC_SVCNAME      "Service Name:"
-    IDS_STATIC_LOGNUM       "Max Number Files:"
-    IDS_STATIC_LOGSIZE      "Max File Size (MB):"
-    IDS_STATIC_ROTATION     "Log Rotation"
-    IDS_ERROR_INVALID_MAX_LOG_NUM 
-                            "Invalid value for the maximum number of log files to use in rotation, valid values are [0, 4294967295]."
-    IDS_ERROR_INVALID_MAX_LOG_SIZE 
-                            "Invalid value for the maximum size of each log file in MB, valid values are [0, 4096]."
 END
 
 #endif    // English (Canada) resources

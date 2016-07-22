@@ -8,6 +8,7 @@
 
 #include "OCILoggingDialog.h"
 
+#include "DSBaseResource.h"
 #include "DSILog.h"
 #include "NumberConverter.h"
 #include "OCIDialogConsts.h"
@@ -327,8 +328,8 @@ void OCILoggingDialog::InitializeText(HWND in_dialogHandle)
     OCIResourceHelper::LoadStringResource(IDS_STATIC_LOGPATH, string);
     SetDlgItemText(in_dialogHandle, IDC_STATIC_LOGPATH, string);
 
-    OCIResourceHelper::LoadStringResource(IDS_STATIC_LOGNAMESPACE, string);
-    SetDlgItemText(in_dialogHandle, IDC_STATIC_LOGNAMESPACE, string);
+    OCIResourceHelper::LoadStringResource(IDS_STATIC_LOGNAMESPACE_1, string);
+    SetDlgItemText(in_dialogHandle, IDC_STATIC_LOGNAMESPACE_1, string);
 
     OCIResourceHelper::LoadStringResource(IDS_STATIC_ROTATION, string);
     SetDlgItemText(in_dialogHandle, IDC_STATIC_ROTATION, string);

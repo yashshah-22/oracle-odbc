@@ -23,6 +23,8 @@ using namespace Simba::OracleOCI;
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 inline void AssignUInt64(simba_uint64 in_value, TDWExactNumericType& io_numeric) 
 {
+    io_numeric = in_value;
+    /*
     memcpy(io_numeric.Word, &in_value, sizeof(in_value));
 
     if (io_numeric.Word[3] != ARITHMETIC_PLUS)
@@ -36,6 +38,7 @@ inline void AssignUInt64(simba_uint64 in_value, TDWExactNumericType& io_numeric)
             (io_numeric.Word[2] != ARITHMETIC_PLUS) ? 4u : 
             (io_numeric.Word[1] != ARITHMETIC_PLUS) ? 3u : 2u;
     }
+    */
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -104,7 +107,7 @@ inline void ConvertToTDWNumeric(
             // Update the scale of the original numeric so that the next addition will slot in beneath
             // the existing value. Note the *2 because the Oracle exponent is base 100 while the TDW
             // numeric Scale is base 10.
-            io_numeric.Scale += curMantissaLen * 2u;
+            io_numeric.SetScale((curMantissaLen * 2u) + io_numeric.GetScale());
 
             // Accumulate the value that will fit in the uint64.
             while (curMantissaLen--)
@@ -157,7 +160,7 @@ void ConvertToNumeric(simba_byte* in_buffer, TDWExactNumericType& out_numeric)
         // Set the scale. Since the value is 0.mantissa * 100^exponent, adjust the exponent to
         // treat it as mantissa * 100^exponent (subtraction of length) and since the numeric scale
         // is base 10, multiply by two to convert from base 100.
-        out_numeric.Scale = (exponent - length + 2) * 2;
+        out_numeric.SetScale((exponent - length + 2) * 2);
     }
     else
     {
@@ -172,7 +175,7 @@ void ConvertToNumeric(simba_byte* in_buffer, TDWExactNumericType& out_numeric)
         // Set the scale. Since the value is 0.mantissa * 100^exponent, adjust the exponent to
         // treat it as mantissa * 100^exponent (subtraction of length) and since the numeric scale
         // is base 10, multiply by two to convert from base 100.
-        out_numeric.Scale = (exponent - length + 3) * 2;
+        out_numeric.SetScale((exponent - length + 3) * 2);
 
         // Finally, negate the value as it was calculated as unsigned.
         out_numeric.Negate();

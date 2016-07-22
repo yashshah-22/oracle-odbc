@@ -221,6 +221,12 @@ namespace OracleOCI
         // @param   The listener to unregister.
         void UnregisterAutoCommitListener(IAutoCommitChangedListener* in_listener);
 
+        /// @brief Reset this connection to a clean state (w.r.t. connection properties).
+        ///
+        /// Reset this connection's connection properties to their default state. If the connection was currently connected,
+        /// it stays that way.
+        virtual void DoReset();
+
     // Private =====================================================================================
     private:
         /// @brief Helper function to build the Oracle connection string.

@@ -8,6 +8,7 @@
 
 #include "OCITestResultDialog.h"
 
+#include "DSBaseResource.h"
 #include "ILogger.h"
 #include "OCIDialogConsts.h"
 #include "OCIResourceHelper.h"

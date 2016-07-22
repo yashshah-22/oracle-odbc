@@ -512,7 +512,7 @@ void OCIConnection::UpdateConnectionSettings(
         }
         if (!conflictKey.IsEmpty())
         {
-            OCITHROWGEN1(L"OCIConnectionConflictProperty", TNS_KEY, conflictKey);
+            OCITHROWGEN1(L"OCIConnectionConflictProperty", TNS_KEY);
         }
 
         OracleODBCUtils::ValidateConnAttr(TNS_KEY, tnsname);
@@ -560,6 +560,14 @@ void OCIConnection::UnregisterAutoCommitListener(IAutoCommitChangedListener* in_
     m_autoCommitListeners.erase(
         std::remove(m_autoCommitListeners.begin(), m_autoCommitListeners.end(), in_listener),
         m_autoCommitListeners.end());
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIConnection::DoReset()
+{
+    ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "DoReset");
+
+    SetConnectionPropertyValues();
 }
 
 // Private =========================================================================================

@@ -8,6 +8,7 @@
 
 #include "OCIMainDialog.h"
 
+#include "DSBaseResource.h"
 #include "ILogger.h"
 #include "NumberConverter.h"
 #include "OCIDialogConsts.h"
