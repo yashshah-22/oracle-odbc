@@ -8,6 +8,7 @@
 
 #include "OCIBaseDialog.h"
 
+#include "DSBaseResource.h"
 #include "AutoArrayPtr.h"
 #include "DSIMessageSource.h"
 #include "DSProductHelper.h"

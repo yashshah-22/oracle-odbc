@@ -8,6 +8,7 @@
 
 #include "OCISetupException.h"
 
+#include "DSBaseResource.h"
 #include "OCIResourceHelper.h"
 #include "resource.h"
 

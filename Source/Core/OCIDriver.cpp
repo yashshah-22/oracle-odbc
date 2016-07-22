@@ -25,8 +25,8 @@ OCIDriver::OCIDriver() : DSIDriver(), m_driverLog("oracle_driver.log")
     ENTRANCE_LOG(&m_driverLog, LOG_NAMESPACE, "OCIDriver", "OCIDriver");
 
     // Register the OCIMessages.xml error messages file for handling by DSIMessageSource.
-    m_msgSrc.RegisterMessages(ERROR_MESSAGES_FILE, ORACLEOCI_ERROR);
-    m_msgSrc.SetVendorName(DSProductHelper::GetVendorName());
+    m_msgSrc->RegisterMessages(ERROR_MESSAGES_FILE, ORACLEOCI_ERROR);
+    m_msgSrc->SetVendorName(DSProductHelper::GetVendorName());
 
     SetProperty(DSI_DRIVER_ACTIVE_ENVIRONMENTS, AttributeData::MakeNewUInt16AttributeData(1));
     SetProperty(
