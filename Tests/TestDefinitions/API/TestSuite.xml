@@ -1,0 +1,1518 @@
+<?xml version="1.0" encoding="utf-8"?> <!--debug-->
+<TestSuite Name="API Tests">
+    <ResultSetBaseDir>API/ResultSets</ResultSetBaseDir>
+    <BaselineDirectory>API/ResultSets</BaselineDirectory>
+    <LengthForCharCol>255</LengthForCharCol>
+    <DisplaySizeForCharCol>255</DisplaySizeForCharCol>
+    <LengthForBinaryCol>255</LengthForBinaryCol>
+    <DisplaySizeForBinaryCol>510</DisplaySizeForBinaryCol>
+    <LengthForVarBinaryCol>255</LengthForVarBinaryCol>
+    <DisplaySizeForVarBinaryCol>510</DisplaySizeForVarBinaryCol>
+    <LengthForLongVarBinaryCol>255</LengthForLongVarBinaryCol>
+    <DisplaySizeForLongVarBinaryCol>510</DisplaySizeForLongVarBinaryCol>
+    <ColumnPrecisionForTimestampCol>26</ColumnPrecisionForTimestampCol>
+    <DisplaySizeForTimestampCol>26</DisplaySizeForTimestampCol>
+    <LengthForTimestampCol>26</LengthForTimestampCol>
+    <PrecisionForTimestampCol>6</PrecisionForTimestampCol>
+    <ScaleForTimestampCol>6</ScaleForTimestampCol>
+    <PrecisionForTimeCol>0</PrecisionForTimeCol>
+
+    <SimpleSelectQuery>SELECT KeyColumn, Column1 FROM internal_test.bigint_table</SimpleSelectQuery>
+    <QueryReturningEmptyResultSet>SELECT KeyColumn, Column1 FROM internal_test.varchar_table WHERE KeyColumn != KeyColumn </QueryReturningEmptyResultSet>
+
+    <SelectQueryWithWCharCol>SELECT Column1 FROM internal_test.NChar_Table</SelectQueryWithWCharCol>
+    <DisplaySizeForWCharCol>510</DisplaySizeForWCharCol>
+    <Octetlengthforwcharcol>510</Octetlengthforwcharcol>
+
+    <SelectQueryWithCharCol>SELECT Column1 FROM internal_test.char_table</SelectQueryWithCharCol>
+    <SelectQueryWithVarCharCol>SELECT Column1 FROM internal_test.varchar_table</SelectQueryWithVarCharCol>
+    <LengthForVarcharCol>510</LengthForVarcharCol>
+    <DisplaySizeForVarcharCol>510</DisplaySizeForVarcharCol>
+
+    <SelectQueryWithLongVarCharCol>SELECT Column1 FROM internal_test.Clob_Table</SelectQueryWithLongVarCharCol>
+    <LengthForLongVarcharCol>2147483647</LengthForLongVarcharCol>
+    <DisplaySizeForLongVarcharCol>2147483647</DisplaySizeForLongVarcharCol>
+
+
+    <SelectQueryWithWLongVarCharCol>SELECT Column1 FROM internal_test.NClob_Table</SelectQueryWithWLongVarCharCol>
+    <LengthForWLongVarcharCol>2147483647</LengthForWLongVarcharCol>
+    <DisplaySizeForWLongVarcharCol>2147483647</DisplaySizeForWLongVarcharCol>
+    <Octetlengthforwlongvarcharcol>2147483647</Octetlengthforwlongvarcharcol>
+
+    <SelectQueryWithSSmallIntCol>SELECT Column1 FROM internal_test.smallint_table</SelectQueryWithSSmallIntCol>
+
+    <SelectQueryWithUSmallIntCol>SELECT Column1 FROM internal_test.smallint_table</SelectQueryWithUSmallIntCol>
+
+    <SelectQueryWithRealCol>SELECT Column1 FROM internal_test.real_Table</SelectQueryWithRealCol>
+
+    <SelectQueryWithDoubleCol>SELECT Column1 FROM internal_test.Binary_Double_Table</SelectQueryWithDoubleCol>
+
+    <SelectQueryWithDecimalCol>SELECT Column1 FROM internal_test.decimal_table</SelectQueryWithDecimalCol>
+    <LengthForDecimalCol>40</LengthForDecimalCol>
+    <PrecisionForDecimalCol>38</PrecisionForDecimalCol>
+    <ScaleForDecimalCol>0</ScaleForDecimalCol>
+    <DisplaySizeForDecimalCol>40</DisplaySizeForDecimalCol>
+    <Octetlengthfordecimalcol>40</Octetlengthfordecimalcol>
+
+
+    <SelectQueryWithNumericCol>SELECT Column1 FROM internal_test.decimal_table</SelectQueryWithNumericCol>
+    <LengthForNumericCol>40</LengthForNumericCol>
+    <PrecisionForNumericCol>38</PrecisionForNumericCol>
+    <ScaleForNumericCol>0</ScaleForNumericCol>
+    <DisplaySizeForNumericCol>40</DisplaySizeForNumericCol>
+    <Octetlengthfornumericcol>40</Octetlengthfornumericcol>
+
+    <SelectQueryWithFloatCol>SELECT Column1 FROM internal_test.float_table</SelectQueryWithFloatCol>
+    <PrecisionForFloatCol>53</PrecisionForFloatCol>
+
+    <SelectQueryWithSTinyintCol>SELECT Column1 FROM internal_test.Tinyint_Table</SelectQueryWithSTinyintCol>
+
+    <SelectQueryWithUTinyintCol>SELECT Column1 FROM internal_test.Tinyint_Table</SelectQueryWithUTinyintCol>
+
+    <SelectQueryWithIntCol>SELECT Column1 FROM internal_test.integer_table</SelectQueryWithIntCol>
+
+    <SelectQueryWithBitCol>SELECT Column1 FROM internal_test.boolean_table</SelectQueryWithBitCol>
+
+    <SelectQueryWithSBigintCol>SELECT Column1 FROM internal_test.bigint_table</SelectQueryWithSBigintCol>
+
+    <SelectQueryWithUBigintCol>SELECT Column1 FROM internal_test.bigint_table</SelectQueryWithUBigintCol>
+
+    <SelectQueryWithSIntegerCol>SELECT Column1 FROM internal_test.integer_table</SelectQueryWithSIntegerCol>
+
+    <SelectQueryWithUIntegerCol>SELECT Column1 FROM internal_test.integer_table</SelectQueryWithUIntegerCol>
+
+    <SelectQueryWithTimestampCol>SELECT Column1 FROM internal_test.timestamp_table</SelectQueryWithTimestampCol>
+
+    <SelectQueryWithBinaryCol>SELECT Column1 FROM internal_test.binary_table</SelectQueryWithBinaryCol>
+
+    <SelectQueryWithVarBinaryCol>SELECT Column1 FROM internal_test.Varbinary_Table</SelectQueryWithVarBinaryCol>
+
+    <SelectQueryWithLongVarBinaryCol>SELECT Column1 FROM internal_test.LongVarbinary_Table</SelectQueryWithLongVarBinaryCol>
+
+    <SelectQueryWithDateCol>SELECT Column1 FROM internal_test.date_table</SelectQueryWithDateCol>
+
+    <SelectQueryWithTimeCol>SELECT Column1 FROM internal_test.time_table</SelectQueryWithTimeCol>
+
+    <SelectQueryWithIntervalmonthCol>SELECT Column1 FROM internal_test.Interval_Year_Month_Table</SelectQueryWithIntervalmonthCol>
+    <LengthForIntervalmonthCol>32</LengthForIntervalmonthCol>
+
+    <SelectQueryWithIntervalyearCol>SELECT Column1 FROM internal_test.Interval_Year_Month_Table</SelectQueryWithIntervalyearCol>
+    <LengthForIntervalyearCol>32</LengthForIntervalyearCol>
+
+    <SelectQueryWithIntervalyeartomonthCol>SELECT Column1 FROM internal_test.Interval_Year_Month_Table</SelectQueryWithIntervalyeartomonthCol>
+    <DisplaySizeForIntervalYearToMonthCol>6</DisplaySizeForIntervalYearToMonthCol>
+	<LengthForIntervalyeartomonthCol>5</LengthForIntervalyeartomonthCol>
+
+    <SelectQueryWithIntervaldayCol>SELECT Column1 FROM internal_test.Interval_Day_Second_Table</SelectQueryWithIntervaldayCol>
+    <LengthForIntervaldayCol>32</LengthForIntervaldayCol>
+
+    <SelectQueryWithIntervalhourCol>SELECT Column1 FROM internal_test.Interval_Day_Second_Table</SelectQueryWithIntervalhourCol>
+    <LengthForIntervalhourCol>32</LengthForIntervalhourCol>
+
+    <SelectQueryWithIntervalminuteCol>SELECT Column1 FROM internal_test.Interval_Day_Second_Table</SelectQueryWithIntervalminuteCol>
+    <LengthForIntervalminuteCol>32</LengthForIntervalminuteCol>
+
+    <SelectQueryWithIntervalsecondCol>SELECT Column1 FROM internal_test.Interval_Day_Second_Table</SelectQueryWithIntervalsecondCol>
+    <LengthForIntervalsecondCol>32</LengthForIntervalsecondCol>
+    <PrecisionForIntervalsecondCol>32</PrecisionForIntervalsecondCol>
+
+    <SelectQueryWithIntervaldaytohourCol>SELECT Column1 FROM internal_test.Interval_Day_Second_Table</SelectQueryWithIntervaldaytohourCol>
+    <LengthForIntervaldaytohourCol>32</LengthForIntervaldaytohourCol>
+
+    <SelectQueryWithIntervaldaytominuteCol>SELECT Column1 FROM internal_test.Interval_Day_Second_Table</SelectQueryWithIntervaldaytominuteCol>
+    <LengthForIntervaldaytominuteCol>32</LengthForIntervaldaytominuteCol>
+
+    <SelectQueryWithIntervaldaytosecondCol>SELECT Column1 FROM internal_test.Interval_Day_Second_Table</SelectQueryWithIntervaldaytosecondCol>
+    <DisplaySizeForIntervalDayToSecondCol>19</DisplaySizeForIntervalDayToSecondCol>
+	<LengthForIntervaldaytosecondCol>18</LengthForIntervaldaytosecondCol>
+    <PrecisionForIntervaldaytosecondCol>6</PrecisionForIntervaldaytosecondCol>
+
+    <SelectQueryWithIntervalhourtominuteCol>SELECT Column1 FROM internal_test.Interval_Day_Second_Table</SelectQueryWithIntervalhourtominuteCol>
+    <LengthForIntervalhourtominuteCol>32</LengthForIntervalhourtominuteCol>
+
+    <SelectQueryWithIntervalhourtosecondCol>SELECT Column1 FROM internal_test.Interval_Day_Second_Table</SelectQueryWithIntervalhourtosecondCol>
+    <LengthForIntervalhourtosecondCol>32</LengthForIntervalhourtosecondCol>
+    <PrecisionForIntervalhourtosecondCol>32</PrecisionForIntervalhourtosecondCol>
+
+    <SelectQueryWithIntervalminutetosecondCol>SELECT Column1 FROM internal_test.Interval_Day_Second_Table</SelectQueryWithIntervalminutetosecondCol>
+    <LengthForIntervalminutetosecondCol>32</LengthForIntervalminutetosecondCol>
+    <PrecisionForIntervalminutetosecondCol>32</PrecisionForIntervalminutetosecondCol>
+
+    <SelectQueryWithCol>SELECT Column1 FROM internal_test.varchar_table</SelectQueryWithCol>
+
+    <SelectQueryWithC1>SELECT Column1 FROM internal_test.varchar_table</SelectQueryWithC1>
+    <SchemaNameForC1></SchemaNameForC1>
+    <SelectQueryWithWVarCharCol>SELECT Column1 FROM internal_test.NVarchar2_Table</SelectQueryWithWVarCharCol>
+    <DisplaySizeForWVarcharCol>510</DisplaySizeForWVarcharCol>
+    <Octetlengthforwvarcharcol>510</Octetlengthforwvarcharcol>
+
+    <LabelForC1>COLUMN1</LabelForC1>
+    <C1>COLUMN1</C1>
+    <C1Nullable>1</C1Nullable>
+    <C1Searchable>3</C1Searchable>
+
+    <!--<SchemaNameForC1></SchemaNameForC1>-->
+    <CatalogNameForC1>internal_test</CatalogNameForC1>
+    <TableNameForC1>varchar_table</TableNameForC1>
+
+    <SelectQueryWithExpr>SELECT 1+1 FROM internal_test.varchar_table</SelectQueryWithExpr>
+    <SelectQueryWithBinaryLiteral>SELECT 0xAB0D FROM internal_test.varchar_table</SelectQueryWithBinaryLiteral>
+    <SelectQueryWithNumLiteral>SELECT 1+1 FROM internal_test.varchar_table</SelectQueryWithNumLiteral>
+    <SelectQueryWithCharLiteral>SELECT 'ABC' FROM internal_test.varchar_table</SelectQueryWithCharLiteral>
+
+    <SelectQueryWithAliasedC1>SELECT KeyColumn AS Alias FROM internal_test.varchar_table</SelectQueryWithAliasedC1>
+    <AliasForC1>ALIAS</AliasForC1>
+
+    <SelectQueryWithAliasedExpr>SELECT 1+1 AS One FROM internal_test.varchar_table</SelectQueryWithAliasedExpr>
+    <ExprAlias>ONE</ExprAlias>
+
+    <SelectQueryWithAliasedNumLiteral>SELECT 1 AS One FROM internal_test.varchar_table</SelectQueryWithAliasedNumLiteral>
+    <NumLiteralAlias>ONE</NumLiteralAlias>
+
+    <SelectQueryWithAliasedCharLiteral>SELECT 'Hello World' As Greeting FROM internal_test.varchar_table</SelectQueryWithAliasedCharLiteral>
+    <CharLiteralAlias>GREETING</CharLiteralAlias>
+
+    <CharLocalTypeName>CHAR</CharLocalTypeName>
+    <CharTypeName>CHAR</CharTypeName>
+
+    <SelectQueryWithIntLiteral>SELECT 1 FROM internal_test.varchar_table</SelectQueryWithIntLiteral>
+
+    <!-- SEN gives a name to all unnamed expressions via an AERename node. This means that SQL_DESC_UNNAMED for any IRD record will be false -->
+    <SqlUnnamedValue>0</SqlUnnamedValue>
+    <DefaultLabelForExpr>1+1</DefaultLabelForExpr>
+
+    <CatalogName></CatalogName>
+    <CatalogNamePattern></CatalogNamePattern>
+    <IncorrectCaseCatalogName></IncorrectCaseCatalogName>
+    <PKCatalogName></PKCatalogName>
+    <FKCatalogName></FKCatalogName>
+
+    <TableName>internal_test.varchar_table</TableName>
+    <TableNamePattern>%internal_test.varchar_table%</TableNamePattern>
+    <IncorrectCaseTableName>Internal_Test.varCHAR_table</IncorrectCaseTableName>
+    <PKTableName>internal_test.varchar_table</PKTableName>
+    <IncorrectCasePKTableName>Internal_Test.varchar_table</IncorrectCasePKTableName>
+    <FKTableName>internal_test.double_table</FKTableName>
+    <IncorrectCaseFKTableName>Internal_Test.DOUBLE_TABLE</IncorrectCaseFKTableName>
+    <ColumnName>KeyColumn</ColumnName>
+    <ColumnNamePattern>%KeyColumn%</ColumnNamePattern>
+    <IncorrectCaseColumnName>KEYCOLUMN</IncorrectCaseColumnName>
+    <PKColumnName>KeyColumn</PKColumnName>
+    <FKColumnName>KeyColumn</FKColumnName>
+    <CursorName>TestCursor</CursorName>
+    <SQLCURCursorName>SQLCURTestCursor</SQLCURCursorName>
+    <SQL_CURCursorName>SQL_CURTestCursor</SQL_CURCursorName>
+
+
+    <SchemaName>internal_test</SchemaName>
+    <IncorrectCaseSchemaName>Internal_test</IncorrectCaseSchemaName>
+    <SchemaNamePattern>%internal_test%</SchemaNamePattern>
+    <PKSchemaName>internal_test</PKSchemaName>
+    <IncorrectCasePKSchemaName>inteRnal_test</IncorrectCasePKSchemaName>
+    <FKSchemaName IsNull="true"/>
+    <IncorrectCaseFKSchemaName>Public</IncorrectCaseFKSchemaName>
+    <SqlTypeDateDataType>91</SqlTypeDateDataType>
+    <SqlDateDataType>91</SqlDateDataType>
+    <ProcName>table_to_xml</ProcName>
+    <IncorrectCaseProcName>taBle_To_XML</IncorrectCaseProcName>
+    <ProcNamePattern>%table_to_xml%</ProcNamePattern>
+
+    <GenerateResults>false</GenerateResults>
+    <GenerateMode>false</GenerateMode>
+
+    <TestSet Name="ConnectionReuse" SetFile="API/TestSets/ConnectionReuse.xml">
+        <Exclusion StartId="1" EndId="1">Uses a SQL Server DSN.</Exclusion> -->
+        <Exclusion StartId="5" EndId="6">Uses a SQL Server DSN/Driver.</Exclusion>
+        <Ignorable StartId="2" EndId="4">DSN setup problem.</Ignorable>
+        <!-- Possible outcomes of connecting to a data source, with respect to supported driver managers. -->
+        <ConnectionOutcome>
+            <OutcomeType>Throw</OutcomeType>
+            <Alternative ID="1">
+                <ReturnCode>SQL_SUCCESS</ReturnCode>
+            </Alternative>
+            <Alternative ID="2">
+                <ReturnCode>SQL_SUCCESS_WITH_INFO</ReturnCode>
+                <SQLState ID="1">01000</SQLState>
+            </Alternative>
+            <Alternative ID="3">
+                <ReturnCode>SQL_SUCCESS_WITH_INFO</ReturnCode>
+                <SQLState ID="1">01000</SQLState>
+                <SQLState ID="2">01000</SQLState>
+            </Alternative>
+            <Alternative ID="4">
+                <ReturnCode>SQL_SUCCESS_WITH_INFO</ReturnCode>
+                <SQLState ID="1">01000</SQLState>
+                <SQLState ID="2">HYC00</SQLState>
+            </Alternative>
+        </ConnectionOutcome>
+
+        <!-- A data source name that requires more data to establish a connection. -->
+        <IncompleteDSN>Sample Simba Oracle DSN 64</IncompleteDSN>
+
+        <DSN>Sample Simba Oracle DSN 64;UID=ssltest;PWD=Sunshine4u</DSN>
+
+        <!-- A working connection string. -->
+        <DriverConnectionString>DSN=Sample Simba Oracle DSN 64;UID=ssltest;PWD=Sunshine4u</DriverConnectionString>
+
+        <!-- Two sets of DSNs and their usernames and passwords to be used sequentially. -->
+        <DSN1>Sample Simba Oracle DSN 64</DSN1>
+        <Username1>ssltest</Username1>
+        <Password1>Sunshine4u</Password1>
+        <DSN2>Sample Simba Oracle DSN 64</DSN2>
+        <Username2>ssltest</Username2>
+        <Password2>Sunshine4u</Password2>
+
+        <!-- Two connection strings to be used sequentially. The first data source should have the following catalog name. -->
+        <DriverConnectionString1>
+              DSN=Sample Simba Oracle DSN 64;
+              UID=ssltest;
+              PWD=Sunshine4u;
+            </DriverConnectionString1>
+        <DriverConnectionString2>
+              DSN=Sample Simba Oracle DSN 64;
+              UID=ssltest;
+              PWD=Sunshine4u;
+            </DriverConnectionString2>
+        <CatalogName>postgres</CatalogName>
+    </TestSet>
+
+    <TestSet SetFile="API/TestSets/CatalogFunctions.xml" >
+    	<Exclusion StartId="6"  EndId="6">Same behavior as Oracle's driver</Exclusion>
+    	<Exclusion StartId="55"  EndId="55">CatalogName not supported</Exclusion>
+    	<Exclusion StartId="60"  EndId="60">CatalogName not supported</Exclusion>
+    	<Exclusion StartId="65"  EndId="65">CatalogName not supported</Exclusion>
+    	<Exclusion StartId="68"  EndId="68">CatalogName not supported</Exclusion>
+    	<Exclusion StartId="72"  EndId="72">CatalogName not supported</Exclusion>
+    	<Exclusion StartId="76"  EndId="76">CatalogName not supported</Exclusion>
+    	<Exclusion StartId="81"  EndId="81">CatalogName not supported</Exclusion>
+    	<Exclusion StartId="85"  EndId="85">CatalogName not supported</Exclusion>
+    	<Exclusion StartId="89"  EndId="89">CatalogName not supported</Exclusion>
+    	<Exclusion StartId="93"  EndId="93">CatalogName not supported</Exclusion>
+    	<Exclusion StartId="135" EndId="135">CatalogName not supported</Exclusion>
+    	<Exclusion StartId="146" EndId="146">CatalogName not supported</Exclusion>
+    	<Exclusion StartId="165" EndId="200">CatalogName not supported</Exclusion>
+    	<Exclusion StartId="28"  EndId="32">SQLProcedureColumns known bug</Exclusion>
+    	<Exclusion StartId="75"  EndId="79">SQLProcedureColumns known bug</Exclusion>
+    	<Exclusion StartId="130" EndId="130">SQLProcedureColumns known bug</Exclusion>
+    	<Exclusion StartId="141" EndId="141">SQLProcedureColumns known bug</Exclusion>
+    	<Exclusion StartId="154" EndId="154">SQLProcedureColumns known bug</Exclusion>
+    	<Exclusion StartId="137" EndId="140">ODBC 2.0 Only</Exclusion>
+    	<Exclusion StartId="142" EndId="145">ODBC 2.0 Only</Exclusion>
+    	<Exclusion StartId="147" EndId="147">ODBC 2.0 Only</Exclusion>
+    	<Exclusion StartId="148" EndId="149">SQL_DATE, SQL_TIME, SQL_TIMESTAMP not supported</Exclusion>
+    	<Exclusion StartId="12"  EndId="12">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
+    	<Exclusion StartId="14"  EndId="16">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
+    	<Exclusion StartId="59"  EndId="63">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
+    	<Exclusion StartId="151" EndId="151">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
+    	<Exclusion StartId="160" EndId="160">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
+     	<Exclusion StartId="162" EndId="164">No keys set in data set</Exclusion>
+
+        <QueryReturningEmptyResultSet>SELECT * FROM internal_test.varchar_table WHERE KeyColumn != KeyColumn </QueryReturningEmptyResultSet>
+        <!-- The value of DATA_TYPE column in SqlGetTypeInfo result set when called with SQL_TYPE_DATE -->
+        <SqlTypeDateDataType>91</SqlTypeDateDataType>
+        <!-- The value of DATA_TYPE column in SqlGetTypeInfo result set when called with SQL_TYPE_TIME -->
+        <SqlTypeTimeDataType>92</SqlTypeTimeDataType>
+        <!-- The value of DATA_TYPE column in SqlGetTypeInfo result set when called with SQL_TYPE_TIMESTAMP -->
+        <SqlTypeTimeStampDataType>93</SqlTypeTimeStampDataType>
+        <!-- The value of DATA_TYPE column in SqlGetTypeInfo result set when called with SQL_DATE -->
+        <SqlDateDataType>91</SqlDateDataType>
+        <!-- The value of DATA_TYPE column in SqlGetTypeInfo result set when called with SQL_TIME -->
+        <SqlTimeDataType>92</SqlTimeDataType>
+        <!-- The value of DATA_TYPE column in SqlGetTypeInfo result set when called with SQL_TIMESTAMP -->
+        <SqlTimeStampDataType>93</SqlTimeStampDataType>
+        <!-- The value of DATA_TYPE column in SqlGetTypeInfo result set when called with SQL_DATE when Application's ODBC version is 2.x -->
+        <SqlDateDataTypeV2>9</SqlDateDataTypeV2>
+        <!-- The value of DATA_TYPE column in SqlGetTypeInfo result set when called with SQL_TIME when Application's ODBC version is 2.x -->
+        <SqlTimeDataTypeV2>10</SqlTimeDataTypeV2>
+        <!-- The value of DATA_TYPE column in SqlGetTypeInfo result set when called with SQL_TIMESTAMP when Application's ODBC version is 2.x -->
+        <SqlTimeStampDataTypeV2>11</SqlTimeStampDataTypeV2>
+
+
+        <!-- <TableName> With incorrect case -->
+        <InCorrectCaseTableName>INTEGER_TABLE</InCorrectCaseTableName>
+        <!-- <CatalogName> with incorrect case -->
+        <IncorrectCasePKCatalogName></IncorrectCasePKCatalogName>
+        <!-- schema name for the primary key test -->
+        <PKSchemaName>internal_test</PKSchemaName>
+        <!-- Primary key schema name in incorrect case -->
+        <IncorrectCasePKSchemaName>INTERNAL_TEST</IncorrectCasePKSchemaName>
+        <!-- Primary key table name -->
+        <PKTableName>integer_table</PKTableName>
+        <!-- Primary key table name with wrong case for SqlForeignKeys function tests -->
+        <IncorrectCasePKTableName>INTEGER_TABLE</IncorrectCasePKTableName>
+        <!-- The Primary key's catalog name for SqlForeignKeys tests -->
+        <PKCatalogName></PKCatalogName>
+        <!-- Foreign key catalog name -->
+        <FKCatalogName></FKCatalogName>
+        <!-- Foreign key catalog name with incorrect case for SqlForeignKeys function tests -->
+        <IncorrectCaseFKCatalogName></IncorrectCaseFKCatalogName>
+        <!-- Foreign key schema name -->
+        <FKSchemaName>internal_test</FKSchemaName>
+        <!-- Foreign key table name -->
+        <FKTableName>float_table</FKTableName>
+        <!-- Primary key column name -->
+        <PKColumnName>KeyColumn</PKColumnName>
+        <!-- Foreign key column name -->
+        <FKColumnName>KeyColumn</FKColumnName>
+        <!-- Foreign key schema name with incorrect case-->
+        <IncorrectCaseFKSchemaName>INTERNAL_TEST</IncorrectCaseFKSchemaName>
+        <!-- Foreign key table name with incorrect case -->
+        <IncorrectCaseFKTableName>FLOAT_TABLE</IncorrectCaseFKTableName>
+        <!-- Procedure name for SqlPRocedureColumns test -->
+        <ProcName>table_to_xml</ProcName>
+        <!-- Procedure name in incorrect case -->
+        <IncorrectCaseProcName>TaBle_to_Xml</IncorrectCaseProcName>
+        <!-- Procedure name pattern for SqlPRocedureColumns test -->
+        <ProcNamePattern>%table_to_xml%</ProcNamePattern>
+        <!-- Procedure Column name for SqlProcedureColumns test -->
+        <ProcColName>tableforest</ProcColName>
+        <!-- Procedure column name in incorrect case -->
+        <IncorrectCaseProcColName>TabLeForest</IncorrectCaseProcColName>
+        <!-- Procedure Column name pattern for SqlProcedureColumns test -->
+        <ProcColNamePattern>%tableforest%</ProcColNamePattern>
+    </TestSet>
+
+    <TestSet SetFile="API/TestSets/DataRetrieval.xml">
+        <Exclusion StartId="30"  EndId="30">REAL is represented as FLOAT(63)???</Exclusion>
+        <Exclusion StartId="31"  EndId="31">INTEGER is represented as NUMBER(38)???</Exclusion>		
+        <Exclusion StartId="32"  EndId="32">SMALLINT is represented as NUMBER(38)???</Exclusion>		
+        <Exclusion StartId="33"  EndId="33">TINYINT is represented as NUMBER(3)???</Exclusion>		
+        <Exclusion StartId="34"  EndId="34">Bit type not supported.</Exclusion>
+        <Exclusion StartId="36"  EndId="36">GUID type not supported.</Exclusion>
+        <Exclusion StartId="37"  EndId="37">Image type not supported.</Exclusion>
+        <Exclusion StartId="38"  EndId="39">Text, Ntext type not supported.</Exclusion>
+
+        <SimpleSelectQuery>SELECT Column1 FROM internal_test.varchar_table WHERE KeyColumn LIKE 'Fake%'</SimpleSelectQuery>
+
+        <LongCellSelectQuery>SELECT Column1 FROM internal_test.varchar_table WHERE KeyColumn = 'AlphaNumeric2'</LongCellSelectQuery>
+
+        <LongCellValueLength>10</LongCellValueLength>
+
+        <VarCharColumnSelect>SELECT Column1 FROM internal_test.varchar_table WHERE KeyColumn = 'AlphaNumeric1'</VarCharColumnSelect>
+        <VarCharTypeValue>Hello</VarCharTypeValue>
+
+        <RealColumnSelect>SELECT Column1 FROM internal_test.Real_Table WHERE keyColumn = 'OnePlusFraction'</RealColumnSelect>
+        <RealTypeValue>1.000001</RealTypeValue>
+
+        <IntColumnSelect>SELECT Column1 FROM internal_test.integer_table WHERE KeyColumn = 'MaxInt'</IntColumnSelect>
+        <IntTypeValue>2147483647</IntTypeValue>
+
+        <SmallIntColumnSelect>SELECT Column1 FROM internal_test.smallint_table WHERE KeyColumn = 'MaxSInt'</SmallIntColumnSelect>
+        <SmallIntTypeValue>32767</SmallIntTypeValue>
+
+        <TinyIntColumnSelect>SELECT Column1 FROM internal_test.Tinyint_Table WHERE KeyColumn = 'MaxTInt'</TinyIntColumnSelect>
+        <TinyIntTypeValue>127</TinyIntTypeValue>
+
+        <BitColumnSelect>SELECT Column1 FROM internal_test.bit_table WHERE KeyColumn = 'One'</BitColumnSelect>
+        <BitTypeValue>1</BitTypeValue>
+        <DateTimeColumnSelect>SELECT Column1 FROM internal_test.timestamp_table WHERE KeyColumn = 'TypicalDate'</DateTimeColumnSelect>
+        <DateTimeTypeValue>1955-10-11 00:00:00</DateTimeTypeValue>
+        <TimeStampColumnSelect>SELECT Column1 FROM internal_test.timestamp_table WHERE KeyColumn = 'TypicalTimestamp'</TimeStampColumnSelect>
+        <TimeStampTypeValue>1955-10-11 11:10:33</TimeStampTypeValue>
+
+        <!-- A query which returns a SQL_BINARY column containing non-NULL data -->
+        <BinaryColumnSelect>SELECT Column1 FROM internal_test.Binary_table WHERE KeyColumn = 'TypicalBinaryABCD'</BinaryColumnSelect>
+
+        <!-- Value in the column returned by BinaryColumnSelect -->
+        <BinaryColumnSelectValue>ABCD0000000000000000</BinaryColumnSelectValue>
+
+        <!-- Length of column returned by BinaryColumnSelect -->
+        <BinaryColumnLength>10</BinaryColumnLength>
+
+        <!-- A query which returns a SQL_VARBINARY column containing non-NULL data -->
+        <VarBinaryColumnSelect>SELECT Column1 FROM internal_test.Binary_table WHERE KeyColumn = 'TypicalBinaryABCD'</VarBinaryColumnSelect>
+
+        <!-- Value in the column  returned by VarBinaryColumnSelect -->
+        <VarBinaryColumnSelectValue>ABCD</VarBinaryColumnSelectValue>
+
+        <!-- Length of column returned by VarBinaryColumnSelect -->
+        <VarBinaryColumnLength>2</VarBinaryColumnLength>
+
+        <!-- Query, column value and column length for a SQL_LONGVARBINARY column -->
+        <LongVarBinaryColumnSelect>SELECT Column1 FROM internal_test.Longvarbinary_Table WHERE KeyColumn = 'TypicalBinaryA0B0C0D0'</LongVarBinaryColumnSelect>
+
+        <!-- Value in the column  returned by LongVarBinaryColumnSelect -->
+        <LongVarBinaryColumnSelectValue>A0B0C0D0</LongVarBinaryColumnSelectValue>
+
+        <!-- Length of column returned by LongVarBinaryColumnSelect -->
+        <LongVarBinaryValuelength>4</LongVarBinaryValuelength>
+
+        <!-- Query, column value and column length for a SQL_CHAR column -->
+        <CharSelectQuery>SELECT Column1 FROM internal_test.Char_table WHERE KeyColumn = 'AlphaNumeric1'</CharSelectQuery>
+        <CharColumnLength>255</CharColumnLength>
+        <CharColumnValue>Hello                                                                                                                                                                                                                                                          </CharColumnValue>
+
+        <!-- A query which returns a SQL_WCHAR column containing non-NULL data -->
+        <NCharColumnSelect>SELECT Column1 FROM internal_test.NChar_Table WHERE KeyColumn = 'AlphaNumeric1'</NCharColumnSelect>
+        <NCharColumnLength>510</NCharColumnLength>
+        <NCharTypeValue>Hello                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         </NCharTypeValue>
+
+        <!-- A query which returns a SQL_CHAR column containing non-NULL data -->
+        <CharColumnSelect>SELECT Column1 FROM internal_test.Char_table WHERE KeyColumn = 'AlphaNumeric1'</CharColumnSelect>
+        <CharTypeValue>Hello                                                                                                                                                                                                                                                          </CharTypeValue>
+
+        <!-- A query which returns a SQL_WVARCHAR column containing non-NULL data -->
+        <NVarCharColumnSelect>SELECT Column1 FROM internal_test.NVarchar2_Table WHERE KeyColumn = 'AlphaNumeric1'</NVarCharColumnSelect>
+        <NVarCharTypeValue>Hello</NVarCharTypeValue>
+
+        <!-- A query which returns a SQL_DECIMAL column containing non-NULL data -->
+        <DecimalColumnSelect>SELECT Column1 FROM internal_test.Decimal_table WHERE KeyColumn = 'TypicalNumericThousand'</DecimalColumnSelect>
+        <DecimalTypeValue>1000</DecimalTypeValue>
+
+        <!-- A query which returns a SQL_NUMERIC column containing non-NULL data -->
+        <NumericColumnSelect>SELECT Column1 FROM internal_test.Decimal_table WHERE KeyColumn = 'TypicalNumericThousand'</NumericColumnSelect>
+        <NumericTypeValue>1000</NumericTypeValue>
+
+        <!-- A query which returns a SQL_FLOAT column containing non-NULL data -->
+        <FloatColumnSelect>SELECT Column1 FROM internal_test.Float_table WHERE KeyColumn = 'TypicalFloat'</FloatColumnSelect>
+        <FloatTypeValue>12345.6789</FloatTypeValue>
+
+        <!-- A query which returns a SQL_LONGVARCHAR column containing non-NULL data -->
+        <TextColumnSelect>SELECT Column1 FROM internal_test.text_table WHERE KeyColumn = 'AlphaNumeric1'</TextColumnSelect>
+        <TextTypeValue>Hello</TextTypeValue>
+
+        <!-- Query, column value and column length for a SQL_LONGVARCHAR column -->
+        <LongvarCharSelectQuery>SELECT Column1 FROM internal_test.varChar_table WHERE KeyColumn = 'AlphaNumeric1'</LongvarCharSelectQuery>
+        <LongvarCharColumnValue>Hello</LongvarCharColumnValue>
+
+        <Row1Column1>Na</Row1Column1>
+
+        <Row2Column1>IN</Row2Column1>
+
+        <NullSelectQuery>SELECT Column1 FROM internal_test.varchar_table WHERE KeyColumn = 'Null'</NullSelectQuery>
+
+        <TinyintSelectQuery>SELECT Column1 FROM internal_test.Tinyint_Table WHERE KeyColumn = 'One'</TinyintSelectQuery>
+
+        <UTinyintSelectQuery>SELECT Column1 FROM internal_test.Tinyint_Table WHERE KeyColumn = 'One'</UTinyintSelectQuery>
+
+        <SmallIntSelectQuery>SELECT Column1 FROM internal_test.smallint_table WHERE KeyColumn = 'One'</SmallIntSelectQuery>
+
+        <USmallIntSelectQuery>SELECT Column1 FROM internal_test.smallint_table WHERE KeyColumn = 'One'</USmallIntSelectQuery>
+
+        <IntegerSelectQuery>SELECT Column1 FROM internal_test.varchar_table WHERE KeyColumn = 'One'</IntegerSelectQuery>
+
+        <UIntegerSelectQuery>SELECT Column1 FROM internal_test.varchar_table WHERE KeyColumn = 'One'</UIntegerSelectQuery>
+
+        <BigintSelectQuery>SELECT Column1 FROM internal_test.bigint_table WHERE KeyColumn = 'One'</BigintSelectQuery>
+
+        <UBigintSelectQuery>SELECT Column1 FROM internal_test.bigint_table WHERE KeyColumn = 'One'</UBigintSelectQuery>
+
+        <RealSelectQuery>SELECT Column1 FROM internal_test.real_table WHERE KeyColumn = 'One'</RealSelectQuery>
+
+        <!-- Query that selects a float column -->
+        <FloatSelectQuery>SELECT Column1 FROM internal_test.Float_table WHERE KeyColumn = 'One'</FloatSelectQuery>
+
+        <DecimalSelectQuery>SELECT Column1 FROM internal_test.Decimal_table WHERE KeyColumn = 'One'</DecimalSelectQuery>
+
+        <!-- Query that selects a numeric column -->
+        <NumericSelectQuery>SELECT Column1 FROM internal_test.decimal_table WHERE KeyColumn = 'One'</NumericSelectQuery>
+
+        <VarCharSelectQuery>SELECT Column1 FROM internal_test.varchar_table WHERE KeyColumn = 'AlphaNumeric1'</VarCharSelectQuery>
+        <VarCharColumnValue>Hello</VarCharColumnValue>
+
+       <!-- Query, column value and column length for a SQL_WCHAR column -->
+        <WCharSelectQuery>SELECT Column1 FROM internal_test.Char_table WHERE KeyColumn = 'AlphaNumeric1'</WCharSelectQuery>
+        <WCharColumnValue>Hello                                                                                                                                                                                                                                                          </WCharColumnValue>
+
+        <!-- Query, column value and column length for a SQL_WVARCHAR column -->
+        <WVarCharSelectQuery>SELECT Column1 FROM internal_test.VarChar_table WHERE KeyColumn = 'AlphaNumeric1'</WVarCharSelectQuery>
+        <WVarCharColumnValue>Hello</WVarCharColumnValue>
+
+        <!-- Query, column value and column length for a SQL_WLONGVARCHAR column -->
+        <WLongVarCharSelectQuery>SELECT Column1 FROM internal_test.VarChar_table WHERE KeyColumn = 'AlphaNumeric1'</WLongVarCharSelectQuery>
+        <WLongVarCharColumnValue>Hello</WLongVarCharColumnValue>
+
+        <!-- Query, column value and column length for a SQL_VARBINARY column -->
+        <VarBinarySelectQuery>SELECT Column1 FROM internal_test.Binary_table WHERE KeyColumn = 'TypicalBinaryA0B0C0D0'</VarBinarySelectQuery>
+        <VarBinaryColumnValue>A0B0C0D0</VarBinaryColumnValue>
+
+        <!-- Query, column value and column length for a SQL_LONGVARBINARY column -->
+        <LongVarBinarySelectQuery>SELECT Column1 FROM internal_test.Longvarbinary_Table WHERE KeyColumn = 'TypicalBinaryA0B0C0D0'</LongVarBinarySelectQuery>
+        <LongVarBinaryColumnValue>A0B0C0D0</LongVarBinaryColumnValue>
+
+        <!-- Query, column value and column length for a SQL_BINARY column -->
+        <BinarySelectQuery>SELECT Column1 FROM internal_test.Binary_table WHERE KeyColumn = 'TypicalBinaryA0B0C0D0'</BinarySelectQuery>
+        <BinaryColumnValue>A0B0C0D0</BinaryColumnValue>
+    </TestSet>
+
+    <TestSet SetFile="API/TestSets/ColAttributeTests.xml" >
+        <Exclusion StartId="14"  EndId="14">SQL_TIME not supported</Exclusion>
+        <Exclusion StartId="37"  EndId="37">SQL_TIME not supported</Exclusion>
+        <Exclusion StartId="60"  EndId="60">SQL_TIME not supported</Exclusion>
+        <Exclusion StartId="83"  EndId="83">SQL_TIME not supported</Exclusion>
+        <Exclusion StartId="104" EndId="104">SQL_TIME not supported</Exclusion>
+        <Exclusion StartId="144" EndId="144">SQL_TIME not supported</Exclusion>
+        <Exclusion StartId="184" EndId="184">SQL_TIME not supported</Exclusion>
+        <Exclusion StartId="224" EndId="224">SQL_TIME not supported</Exclusion>
+        <Exclusion StartId="264" EndId="264">SQL_TIME not supported</Exclusion>
+        <Exclusion StartId="307" EndId="307">SQL_TIME not supported</Exclusion>
+        <Exclusion StartId="347" EndId="347">SQL_TIME not supported</Exclusion>
+        <Exclusion StartId="383" EndId="383">SQL_TIME not supported</Exclusion>
+        <Exclusion StartId="430" EndId="430">SQL_TIME not supported</Exclusion>
+        <Exclusion StartId="24"  EndId="24">SQL_BIT not supported</Exclusion>
+        <Exclusion StartId="47"  EndId="47">SQL_BIT not supported</Exclusion>
+        <Exclusion StartId="70"  EndId="70">SQL_BIT not supported</Exclusion>
+        <Exclusion StartId="102" EndId="102">SQL_BIT not supported</Exclusion>
+        <Exclusion StartId="131" EndId="131">SQL_BIT not supported</Exclusion>
+        <Exclusion StartId="171" EndId="171">SQL_BIT not supported</Exclusion>
+        <Exclusion StartId="211" EndId="211">SQL_BIT not supported</Exclusion>
+        <Exclusion StartId="251" EndId="251">SQL_BIT not supported</Exclusion>
+        <Exclusion StartId="294" EndId="294">SQL_BIT not supported</Exclusion>
+        <Exclusion StartId="334" EndId="334">SQL_BIT not supported</Exclusion>
+        <Exclusion StartId="381" EndId="381">SQL_BIT not supported</Exclusion>
+        <Exclusion StartId="417" EndId="417">SQL_BIT not supported</Exclusion>
+        <Exclusion StartId="109" EndId="109">SQL_INTERVAL_MONTH not supported</Exclusion>
+        <Exclusion StartId="114" EndId="114">SQL_INTERVAL_MONTH not supported</Exclusion>
+        <Exclusion StartId="149" EndId="149">SQL_INTERVAL_MONTH not supported</Exclusion>
+        <Exclusion StartId="154" EndId="154">SQL_INTERVAL_MONTH not supported</Exclusion>
+        <Exclusion StartId="189" EndId="189">SQL_INTERVAL_MONTH not supported</Exclusion>
+        <Exclusion StartId="194" EndId="194">SQL_INTERVAL_MONTH not supported</Exclusion>
+        <Exclusion StartId="229" EndId="229">SQL_INTERVAL_MONTH not supported</Exclusion>
+        <Exclusion StartId="234" EndId="234">SQL_INTERVAL_MONTH not supported</Exclusion>
+        <Exclusion StartId="269" EndId="269">SQL_INTERVAL_MONTH not supported</Exclusion>
+        <Exclusion StartId="274" EndId="274">SQL_INTERVAL_MONTH not supported</Exclusion>
+        <Exclusion StartId="312" EndId="312">SQL_INTERVAL_MONTH not supported</Exclusion>
+        <Exclusion StartId="317" EndId="317">SQL_INTERVAL_MONTH not supported</Exclusion>
+        <Exclusion StartId="352" EndId="352">SQL_INTERVAL_MONTH not supported</Exclusion>
+        <Exclusion StartId="357" EndId="357">SQL_INTERVAL_MONTH not supported</Exclusion>
+        <Exclusion StartId="388" EndId="388">SQL_INTERVAL_MONTH not supported</Exclusion>
+        <Exclusion StartId="393" EndId="393">SQL_INTERVAL_MONTH not supported</Exclusion>
+        <Exclusion StartId="435" EndId="435">SQL_INTERVAL_MONTH not supported</Exclusion>
+        <Exclusion StartId="440" EndId="440">SQL_INTERVAL_MONTH not supported</Exclusion>
+        <Exclusion StartId="110" EndId="110">SQL_INTERVAL_YEAR not supported</Exclusion>
+        <Exclusion StartId="150" EndId="150">SQL_INTERVAL_YEAR not supported</Exclusion>
+        <Exclusion StartId="190" EndId="190">SQL_INTERVAL_YEAR not supported</Exclusion>
+        <Exclusion StartId="230" EndId="230">SQL_INTERVAL_YEAR not supported</Exclusion>
+        <Exclusion StartId="270" EndId="270">SQL_INTERVAL_YEAR not supported</Exclusion>
+        <Exclusion StartId="313" EndId="313">SQL_INTERVAL_YEAR not supported</Exclusion>
+        <Exclusion StartId="353" EndId="353">SQL_INTERVAL_YEAR not supported</Exclusion>
+        <Exclusion StartId="389" EndId="389">SQL_INTERVAL_YEAR not supported</Exclusion>
+        <Exclusion StartId="436" EndId="436">SQL_INTERVAL_YEAR not supported</Exclusion>
+        <Exclusion StartId="112" EndId="112">SQL_INTERVAL_DAY not supported</Exclusion>
+        <Exclusion StartId="152" EndId="152">SQL_INTERVAL_DAY not supported</Exclusion>
+        <Exclusion StartId="192" EndId="192">SQL_INTERVAL_DAY not supported</Exclusion>
+        <Exclusion StartId="232" EndId="232">SQL_INTERVAL_DAY not supported</Exclusion>
+        <Exclusion StartId="272" EndId="272">SQL_INTERVAL_DAY not supported</Exclusion>
+        <Exclusion StartId="315" EndId="315">SQL_INTERVAL_DAY not supported</Exclusion>
+        <Exclusion StartId="355" EndId="355">SQL_INTERVAL_DAY not supported</Exclusion>
+        <Exclusion StartId="391" EndId="391">SQL_INTERVAL_DAY not supported</Exclusion>
+        <Exclusion StartId="438" EndId="438">SQL_INTERVAL_DAY not supported</Exclusion>
+        <Exclusion StartId="113" EndId="113">SQL_INTERVAL_HOUR not supported</Exclusion>
+        <Exclusion StartId="153" EndId="153">SQL_INTERVAL_HOUR not supported</Exclusion>
+        <Exclusion StartId="193" EndId="193">SQL_INTERVAL_HOUR not supported</Exclusion>
+        <Exclusion StartId="233" EndId="233">SQL_INTERVAL_HOUR not supported</Exclusion>
+        <Exclusion StartId="273" EndId="273">SQL_INTERVAL_HOUR not supported</Exclusion>
+        <Exclusion StartId="316" EndId="316">SQL_INTERVAL_HOUR not supported</Exclusion>
+        <Exclusion StartId="356" EndId="356">SQL_INTERVAL_HOUR not supported</Exclusion>
+        <Exclusion StartId="392" EndId="392">SQL_INTERVAL_HOUR not supported</Exclusion>
+        <Exclusion StartId="439" EndId="439">SQL_INTERVAL_HOUR not supported</Exclusion>
+        <Exclusion StartId="115" EndId="115">SQL_INTERVAL_MINUTE not supported</Exclusion>
+        <Exclusion StartId="155" EndId="155">SQL_INTERVAL_MINUTE not supported</Exclusion>
+        <Exclusion StartId="195" EndId="195">SQL_INTERVAL_MINUTE not supported</Exclusion>
+        <Exclusion StartId="235" EndId="235">SQL_INTERVAL_MINUTE not supported</Exclusion>
+        <Exclusion StartId="275" EndId="275">SQL_INTERVAL_MINUTE not supported</Exclusion>
+        <Exclusion StartId="318" EndId="318">SQL_INTERVAL_MINUTE not supported</Exclusion>
+        <Exclusion StartId="358" EndId="358">SQL_INTERVAL_MINUTE not supported</Exclusion>
+        <Exclusion StartId="394" EndId="394">SQL_INTERVAL_MINUTE not supported</Exclusion>
+        <Exclusion StartId="116" EndId="116">SQL_INTERVAL_SECOND not supported</Exclusion>
+        <Exclusion StartId="156" EndId="156">SQL_INTERVAL_SECOND not supported</Exclusion>
+        <Exclusion StartId="196" EndId="196">SQL_INTERVAL_SECOND not supported</Exclusion>
+        <Exclusion StartId="236" EndId="236">SQL_INTERVAL_SECOND not supported</Exclusion>
+        <Exclusion StartId="276" EndId="276">SQL_INTERVAL_SECOND not supported</Exclusion>
+        <Exclusion StartId="319" EndId="319">SQL_INTERVAL_SECOND not supported</Exclusion>
+        <Exclusion StartId="359" EndId="359">SQL_INTERVAL_SECOND not supported</Exclusion>
+        <Exclusion StartId="395" EndId="395">SQL_INTERVAL_SECOND not supported</Exclusion>
+        <Exclusion StartId="442" EndId="442">SQL_INTERVAL_SECOND not supported</Exclusion>
+        <Exclusion StartId="117" EndId="117">SQL_INTERVAL_DAY_TO_HOUR not supported</Exclusion>
+        <Exclusion StartId="157" EndId="157">SQL_INTERVAL_DAY_TO_HOUR not supported</Exclusion>
+        <Exclusion StartId="197" EndId="197">SQL_INTERVAL_DAY_TO_HOUR not supported</Exclusion>
+        <Exclusion StartId="237" EndId="237">SQL_INTERVAL_DAY_TO_HOUR not supported</Exclusion>
+        <Exclusion StartId="277" EndId="277">SQL_INTERVAL_DAY_TO_HOUR not supported</Exclusion>
+        <Exclusion StartId="320" EndId="320">SQL_INTERVAL_DAY_TO_HOUR not supported</Exclusion>
+        <Exclusion StartId="360" EndId="360">SQL_INTERVAL_DAY_TO_HOUR not supported</Exclusion>
+        <Exclusion StartId="396" EndId="396">SQL_INTERVAL_DAY_TO_HOUR not supported</Exclusion>
+        <Exclusion StartId="443" EndId="443">SQL_INTERVAL_DAY_TO_HOUR not supported</Exclusion>
+        <Exclusion StartId="118" EndId="118">SQL_INTERVAL_DAY_TO_MINUTE not supported</Exclusion>
+        <Exclusion StartId="158" EndId="158">SQL_INTERVAL_DAY_TO_MINUTE not supported</Exclusion>
+        <Exclusion StartId="198" EndId="198">SQL_INTERVAL_DAY_TO_MINUTE not supported</Exclusion>
+        <Exclusion StartId="238" EndId="238">SQL_INTERVAL_DAY_TO_MINUTE not supported</Exclusion>
+        <Exclusion StartId="278" EndId="278">SQL_INTERVAL_DAY_TO_MINUTE not supported</Exclusion>
+        <Exclusion StartId="321" EndId="321">SQL_INTERVAL_DAY_TO_MINUTE not supported</Exclusion>
+        <Exclusion StartId="361" EndId="361">SQL_INTERVAL_DAY_TO_MINUTE not supported</Exclusion>
+        <Exclusion StartId="397" EndId="397">SQL_INTERVAL_DAY_TO_MINUTE not supported</Exclusion>
+        <Exclusion StartId="444" EndId="444">SQL_INTERVAL_DAY_TO_MINUTE not supported</Exclusion>
+        <Exclusion StartId="120" EndId="120">SQL_INTERVAL_HOUR_TO_MINUTE not supported</Exclusion>
+        <Exclusion StartId="160" EndId="160">SQL_INTERVAL_HOUR_TO_MINUTE not supported</Exclusion>
+        <Exclusion StartId="200" EndId="200">SQL_INTERVAL_HOUR_TO_MINUTE not supported</Exclusion>
+        <Exclusion StartId="240" EndId="240">SQL_INTERVAL_HOUR_TO_MINUTE not supported</Exclusion>
+        <Exclusion StartId="280" EndId="280">SQL_INTERVAL_HOUR_TO_MINUTE not supported</Exclusion>
+        <Exclusion StartId="323" EndId="323">SQL_INTERVAL_HOUR_TO_MINUTE not supported</Exclusion>
+        <Exclusion StartId="363" EndId="363">SQL_INTERVAL_HOUR_TO_MINUTE not supported</Exclusion>
+        <Exclusion StartId="399" EndId="399">SQL_INTERVAL_HOUR_TO_MINUTE not supported</Exclusion>
+        <Exclusion StartId="446" EndId="446">SQL_INTERVAL_HOUR_TO_MINUTE not supported</Exclusion>
+        <Exclusion StartId="121" EndId="121">SQL_INTERVAL_HOUR_TO_SECOND not supported</Exclusion>
+        <Exclusion StartId="161" EndId="161">SQL_INTERVAL_HOUR_TO_SECOND not supported</Exclusion>
+        <Exclusion StartId="201" EndId="201">SQL_INTERVAL_HOUR_TO_SECOND not supported</Exclusion>
+        <Exclusion StartId="241" EndId="241">SQL_INTERVAL_HOUR_TO_SECOND not supported</Exclusion>
+        <Exclusion StartId="281" EndId="281">SQL_INTERVAL_HOUR_TO_SECOND not supported</Exclusion>
+        <Exclusion StartId="324" EndId="324">SQL_INTERVAL_HOUR_TO_SECOND not supported</Exclusion>
+        <Exclusion StartId="364" EndId="364">SQL_INTERVAL_HOUR_TO_SECOND not supported</Exclusion>
+        <Exclusion StartId="400" EndId="400">SQL_INTERVAL_HOUR_TO_SECOND not supported</Exclusion>
+        <Exclusion StartId="447" EndId="447">SQL_INTERVAL_HOUR_TO_SECOND not supported</Exclusion>
+        <Exclusion StartId="122" EndId="122">SQL_INTERVAL_MINUTE_TO_SECOND not supported</Exclusion>
+        <Exclusion StartId="162" EndId="162">SQL_INTERVAL_MINUTE_TO_SECOND not supported</Exclusion>
+        <Exclusion StartId="202" EndId="202">SQL_INTERVAL_MINUTE_TO_SECOND not supported</Exclusion>
+        <Exclusion StartId="242" EndId="242">SQL_INTERVAL_MINUTE_TO_SECOND not supported</Exclusion>
+        <Exclusion StartId="282" EndId="282">SQL_INTERVAL_MINUTE_TO_SECOND not supported</Exclusion>
+        <Exclusion StartId="325" EndId="325">SQL_INTERVAL_MINUTE_TO_SECOND not supported</Exclusion>
+        <Exclusion StartId="365" EndId="365">SQL_INTERVAL_MINUTE_TO_SECOND not supported</Exclusion>
+        <Exclusion StartId="401" EndId="401">SQL_INTERVAL_MINUTE_TO_SECOND not supported</Exclusion>
+        <Exclusion StartId="448" EndId="448">SQL_INTERVAL_MINUTE_TO_SECOND not supported</Exclusion>
+        <Exclusion StartId="468" EndId="468">SQL_DESC_TABLE_NAME not supported, same behavior as Oracle's driver</Exclusion>
+        <Ignorable type="Bug" StartId="180" EndId="182">[ODBC1372] Fails on most all tested platforms. Likely a test case issue.</Ignorable>
+        <Ignorable type="Bug" StartId="481" EndId="481">[ODBC1373] Fails on most all tested platforms. Likely a test case issue.</Ignorable>
+        <Ignorable type="Bug" StartId="502" EndId="502">[ODBC1372] Fails on most all tested platforms. Likely a test case issue.</Ignorable>
+        <Ignorable type="Bug" StartId="504" EndId="504" >[ODBC1608]</Ignorable>
+        <Ignorable type="Bug" StartId="349" EndId="351" driverManager="iodbc">[ODBC1375]. Maybe a DM issue</Ignorable>
+        <Ignorable type="Bug" StartId="1" EndId="4" driverManager="unixodbc_2_2">[ODBC1376]. Maybe a DM issue</Ignorable>
+        <Ignorable type="Bug" StartId="1" EndId="4" driverManager="unixodbc_2_3">[ODBC1376]. Maybe a DM issue</Ignorable>
+        <Ignorable type="Bug" StartId="1" EndId="4" driverManager="SimbaDM">[ODBC1376]. Maybe a DM issue</Ignorable>
+        <Ignorable type="Bug" StartId="467" EndId="467">Touchstone issue</Ignorable>
+
+        <SimpleDMLStatement>UPDATE internal_test.bigint_table SET KeyColumn = KeyColumn</SimpleDMLStatement>
+
+    </TestSet>
+
+    <TestSet SetFile="API/TestSets/SQLDescribeCol.xml" >
+        <Exclusion StartId="8" EndId="8">SQL_BIT not supported.</Exclusion>
+        <Exclusion StartId="21" EndId="21">SQL_TIME not supported.</Exclusion>
+    </TestSet>
+
+    <TestSet SetFile="API/TestSets/SQLGetInfo.xml">
+        <Ignorable StartId="1" EndId="1" driverManager="iodbc">[ODBC1394]. Maybe a DM issue</Ignorable>
+        <Exclusion StartId="1" EndId="2" driverManager="none"> The functionality is implemented by driver manager only </Exclusion>
+        <Exclusion StartId="128" EndId="128" driverManager="none"> The functionality is implemented by driver manager only </Exclusion>
+        <!-- The DSN from the connection string used for this test set -->
+        <Ignorable StartId="124" EndId="124">Not a problem, naming depends on the DSN Config</Ignorable>
+        <ExpectedDSN>Sample Simba Oracle DSN 64</ExpectedDSN>
+    </TestSet>
+
+    <TestSet SetFile="API/TestSets/GetFunctions.xml" />
+
+    <TestSet SetFile="API/TestSets/SimpleInputParams.xml">
+
+        <!-- Select queries against tables containing all supported SQL types. The expected results in the test set should be present in the table.  -->
+        <CharParamQuery>SELECT Column1 FROM internal_test.Char_table WHERE ? = Column1</CharParamQuery>
+        <TwoCharParamQuery>SELECT Column1, KeyColumn FROM internal_test.Char_table WHERE ? = Column1 AND ? = KeyColumn</TwoCharParamQuery>
+        <VarCharParamQuery>SELECT Column1 FROM internal_test.VarChar_table WHERE ? = Column1</VarCharParamQuery>
+        <LongVarCharParamQuery>SELECT Column1 FROM internal_test.VarChar_table WHERE ? = Column1</LongVarCharParamQuery>
+        <WCharParamQuery>SELECT Column1 FROM internal_test.Char_table WHERE ? = Column1</WCharParamQuery>
+        <WVarCharParamQuery>SELECT Column1 FROM internal_test.VarChar_table WHERE ? = Column1</WVarCharParamQuery>
+        <WLongVarCharParamQuery>SELECT Column1 FROM internal_test.VarChar_table WHERE ? = Column1</WLongVarCharParamQuery>
+        <DecimalParamQuery>SELECT Column1 FROM internal_test.Decimal_table WHERE ? = Column1</DecimalParamQuery>
+        <NumericParamQuery>SELECT Column1 FROM internal_test.Number_Decimal_Table WHERE ? = Column1</NumericParamQuery>
+        <SignedSmallIntParamQuery>SELECT Column1 FROM internal_test.SmallInt_table WHERE ? = Column1</SignedSmallIntParamQuery>
+        <UnsignedSmallIntParamQuery>SELECT Column1 FROM internal_test.SmallInt_table WHERE ? = Column1</UnsignedSmallIntParamQuery>
+        <SignedIntegerParamQuery>SELECT Column1 FROM internal_test.Integer_table WHERE ? = Column1</SignedIntegerParamQuery>
+        <UnsignedIntegerParamQuery>SELECT Column1 FROM internal_test.Integer_table WHERE ? = Column1</UnsignedIntegerParamQuery>
+        <RealParamQuery>SELECT Column1 FROM internal_test.Real_table WHERE ? = Column1</RealParamQuery>
+        <FloatParamQuery>SELECT Column1 FROM internal_test.Float_table WHERE ? = Column1</FloatParamQuery>
+        <DoubleParamQuery>SELECT Column1 FROM internal_test.Binary_Double_table WHERE ? = Column1</DoubleParamQuery>
+        <BitParamQuery>SELECT Column1 FROM internal_test.Boolean_table WHERE ? = Column1</BitParamQuery>
+        <SignedTinyIntParamQuery>SELECT Column1 FROM internal_test.TinyInt_table WHERE ? = Column1</SignedTinyIntParamQuery>
+        <UnsignedTinyIntParamQuery>SELECT Column1 FROM internal_test.TinyInt_table WHERE ? = Column1</UnsignedTinyIntParamQuery>
+        <SignedBigIntParamQuery>SELECT Column1 FROM internal_test.BigInt_table WHERE ? = Column1</SignedBigIntParamQuery>
+        <UnsignedBigIntParamQuery>SELECT Column1 FROM internal_test.BigInt_table WHERE ? = Column1</UnsignedBigIntParamQuery>
+        <BinaryParamQuery>SELECT Column1 FROM internal_test.Binary_table WHERE ? = Column1</BinaryParamQuery>
+        <VarBinaryParamQuery>SELECT Column1 FROM internal_test.Binary_table WHERE ? = Column1</VarBinaryParamQuery>
+        <LongVarBinaryParamQuery>SELECT Column1 FROM internal_test.LongVarBinary_table WHERE ? = Column1</LongVarBinaryParamQuery>
+        <DateParamQuery>SELECT Column1 FROM internal_test.Date_table WHERE ? = Column1</DateParamQuery>
+        <TimeParamQuery>SELECT Column1 FROM internal_test.Time_table WHERE ? = Column1</TimeParamQuery>
+        <TimestampParamQuery>SELECT Column1 FROM internal_test.Timestamp_table WHERE ? = Column1</TimestampParamQuery>
+        <GUIDParamQuery>SELECT Column1 FROM internal_test.Guid_Table WHERE ? = Column1</GUIDParamQuery>
+
+        <!-- Insert queries against three sample tables. The table should not already contain the test data.  -->
+        <CharInsertParamQuery>INSERT INTO internal_test.Char_table(Column1) VALUES(?)</CharInsertParamQuery>
+        <SignedIntegerInsertParamQuery>INSERT INTO internal_test.Integer_table(Column1) VALUES(?)</SignedIntegerInsertParamQuery>
+        <UnsignedTinyIntInsertParamQuery>INSERT INTO internal_test.TinyInt_table(Column1) VALUES(?)</UnsignedTinyIntInsertParamQuery>
+
+        <!-- Binary tables -->
+        <BinaryTable>internal_test.Binary_table</BinaryTable>
+        <VarBinaryTable>internal_test.Binary_table</VarBinaryTable>
+        <Exclusion StartId="1" EndId="1">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="4" EndId="4">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="40" EndId="40">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="43" EndId="43">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="79" EndId="79">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="82" EndId="82">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="86" EndId="86">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="98" EndId="98">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="101" EndId="101">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="137" EndId="137">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="140" EndId="140">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="176" EndId="176">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="179" EndId="179">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="183" EndId="183">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="7" EndId="8">bug ORCL-92.</Exclusion>
+        <Exclusion StartId="46" EndId="46">bug ORCL-92.</Exclusion>
+        <Exclusion StartId="47" EndId="47">SQL TDW type not supported???</Exclusion>
+        <Exclusion StartId="144" EndId="144">SQL TDW type not supported???</Exclusion>
+        <Exclusion StartId="16" EndId="16">Bit type not supported.</Exclusion>
+        <Exclusion StartId="55" EndId="55">Bit type not supported.</Exclusion>
+        <Exclusion StartId="113" EndId="113">Bit type not supported.</Exclusion>
+        <Exclusion StartId="152" EndId="152">Bit type not supported.</Exclusion>
+        <Exclusion StartId="17" EndId="18">Comparing tinyint types not supported.</Exclusion>
+        <Exclusion StartId="56" EndId="57">Comparing tinyint types not supported.</Exclusion>
+        <Exclusion StartId="114" EndId="115">Comparing tinyint types not supported.</Exclusion>
+        <Exclusion StartId="153" EndId="154">Comparing tinyint types not supported.</Exclusion>
+        <Exclusion StartId="21" EndId="23">Comparing binary types not supported.</Exclusion>
+        <Exclusion StartID="27" EndID="39">Interval not supported.</Exclusion>
+        <Exclusion StartId="60" EndId="62">Comparing binary types not supported.</Exclusion>
+        <Exclusion StartID="66" EndID="78">Interval not supported.</Exclusion>
+        <Exclusion StartId="118" EndId="120">SimbaEngine does not support Binary comparisons currently.</Exclusion>
+        <Exclusion StartID="124" EndID="136">Interval not supported.</Exclusion>
+        <Exclusion StartId="157" EndId="159">SimbaEngine does not support Binary comparisons currently.</Exclusion>
+        <Exclusion StartID="163" EndID="175">Interval not supported.</Exclusion>
+
+        <Exclusion StartID="24" EndID="25">SQLDate, SQLTime not supported.</Exclusion>
+        <Exclusion StartID="63" EndID="64">SQLDate, SQLTime not supported.</Exclusion>
+        <Exclusion StartID="121" EndID="122">SQLDate, SQLTime not supported.</Exclusion>
+        <Exclusion StartID="160" EndID="161">SQLDate, SQLTime not supported.</Exclusion>
+
+        <Exclusion StartID="81" EndID="81">Unsigned number not supported.</Exclusion>
+        <Exclusion StartID="84" EndID="84">Unsigned number not supported.</Exclusion>
+        <Exclusion StartID="96" EndID="97">Unsigned number not supported.</Exclusion>
+        <Exclusion StartID="178" EndID="178">Unsigned number not supported.</Exclusion>
+        <Exclusion StartID="181" EndID="181">Unsigned number not supported.</Exclusion>
+        <Exclusion StartID="193" EndID="194">Unsigned number not supported.</Exclusion>
+        <Exclusion StartID="199" EndID="200">Binary/Varbinary table NULL-length fetch issue.</Exclusion>
+
+        <Exclusion StartID="87" EndID="92">Blocking these tests because insertion won't work if we have _id as integer type.</Exclusion>
+        <Exclusion StartID="184" EndID="189">Blocking these tests because insertion won't work if we have _id as integer type.</Exclusion>
+
+        <Ignorable StartID="26" EndID="26">Row missing from Timestamp table because its precision is too high for DateTime type.</Ignorable>
+        <Ignorable StartID="65" EndID="65">Row missing from Timestamp table because its precision is too high for DateTime type.</Ignorable>
+        <Ignorable StartID="123" EndID="123">Row missing from Timestamp table because its precision is too high for DateTime type.</Ignorable>
+        <Ignorable StartID="162" EndID="162">Row missing from Timestamp table because its precision is too high for DateTime type.</Ignorable>
+
+    </TestSet>
+
+  <TestSet SetFile="API/TestSets/InputParamArrays.xml">
+    <Exclusion StartID="29" EndID="32">internal.param_test table and TouchstoneDir not defined and clarified.</Exclusion>
+    <!-- The working table containing the following columns. The content of the table will be deleted before running the test. -->
+    <WorkingTable>internal_test.InputParamArrays_Test_Table</WorkingTable>
+
+    <!-- The SQL_WVARCHAR column containing the key column data. -->
+    <KeyParamColumn>KeyColumn</KeyParamColumn>
+
+    <!-- Different Columns in the working table. The table should allow duplicate rows to be inserted. -->
+    <CharParamColumn>CharColumn</CharParamColumn>
+    <IntegerParamColumn>IntegerColumn</IntegerParamColumn>
+    <VarCharParamColumn>VarCharColumn</VarCharParamColumn>
+    <LongVarCharParamColumn>LongVarCharColumn</LongVarCharParamColumn>
+    <WCharParamColumn>WCharColumn</WCharParamColumn>
+    <WVarCharParamColumn>WVarCharColumn</WVarCharParamColumn>
+
+    <ParamTestTable>internal_test.param_test</ParamTestTable>
+
+    <GenerateResults>False</GenerateResults>
+
+    <SimpleDeleteTestParameters>
+      <CleanupQuery>delete from internal_test.Temp_table</CleanupQuery>
+      <SetupQuery>insert into internal_test.Temp_table (KeyColumn, VarCharColumn) values ('Key1', 'Hello'), ('Key2', 'World'), ('Key3', '!')</SetupQuery>
+      <DMLQuery>delete from internal_test.Temp_table where KeyColumn = ?</DMLQuery>
+      <VerificationQuery>select KeyColumn, VarCharColumn from internal_test.Temp_table</VerificationQuery>
+
+      <NumParameters>1</NumParameters>
+      <NumParameterSets>3</NumParameterSets>
+
+      <ParameterBindings>
+        <Binding ID="1">
+          <SQLType>SQL_WVARCHAR</SQLType>
+          <ColumnSize>255</ColumnSize>
+        </Binding>
+      </ParameterBindings>
+
+      <ParameterValues>
+        <Parameter ID="1">
+          <Value ID="1">Key1</Value>
+          <!-- Intentionally skipping ID="2" to indicate that it's NULL -->
+          <Value ID="3">Key3</Value>
+        </Parameter>
+      </ParameterValues>
+
+      <ExpectedRowCounts>
+        <RowCount ID="1">1</RowCount>
+        <RowCount ID="2">0</RowCount>
+        <RowCount ID="3">1</RowCount>
+      </ExpectedRowCounts>
+    </SimpleDeleteTestParameters>
+
+    <DeleteWithSubqueryTestParameters>
+      <CleanupQuery>delete from internal_test.Temp_table</CleanupQuery>
+      <SetupQuery>insert into internal_test.Temp_table (KeyColumn, IntegerColumn) values ('Key1', 1), ('Key2', 2), ('Key3', 3)</SetupQuery>
+      <DMLQuery>delete from internal_test.Temp_table where IntegerColumn in (select C1 from (select 1 union select 2 union select 3 union select 4) as SQ(C1) where C1 = ?)</DMLQuery>
+      <VerificationQuery>select KeyColumn, IntegerColumn from internal_test.Temp_table</VerificationQuery>
+
+      <NumParameters>1</NumParameters>
+      <NumParameterSets>4</NumParameterSets>
+
+      <ParameterBindings>
+        <Binding ID="1">
+          <SQLType>SQL_INTEGER</SQLType>
+        </Binding>
+      </ParameterBindings>
+
+      <ParameterValues>
+        <Parameter ID="1">
+          <Value ID="1">1</Value>
+          <Value ID="2">4</Value>
+          <Value ID="3">5</Value>
+          <Value ID="4">2</Value>
+        </Parameter>
+      </ParameterValues>
+
+      <ExpectedRowCounts>
+        <RowCount ID="1">1</RowCount>
+        <RowCount ID="2">0</RowCount>
+        <RowCount ID="3">0</RowCount>
+        <RowCount ID="4">1</RowCount>
+      </ExpectedRowCounts>
+    </DeleteWithSubqueryTestParameters>
+
+    <SimpleUpdateTestParameters>
+      <CleanupQuery>delete from internal_test.Temp_table</CleanupQuery>
+      <SetupQuery>insert into internal_test.Temp_table (KeyColumn, VarCharColumn) values ('Key1', 'Hello'), ('Key2', 'World'), ('Key3', '!')</SetupQuery>
+      <DMLQuery>update internal_test.Temp_table set VarCharColumn = ? where KeyColumn = ?</DMLQuery>
+      <VerificationQuery>select KeyColumn, VarCharColumn from internal_test.Temp_table</VerificationQuery>
+
+      <NumParameters>2</NumParameters>
+      <NumParameterSets>3</NumParameterSets>
+
+      <ParameterBindings>
+        <Binding ID="1">
+          <SQLType>SQL_WVARCHAR</SQLType>
+          <ColumnSize>255</ColumnSize>
+        </Binding>
+
+        <Binding ID="2">
+          <SQLType>SQL_WVARCHAR</SQLType>
+          <ColumnSize>255</ColumnSize>
+        </Binding>
+      </ParameterBindings>
+
+      <ParameterValues>
+        <Parameter ID="1">
+          <Value ID="1">Hi</Value>
+          <Value ID="2">Everyone</Value>
+          <!-- Intentionally skipping ID="3" to indicate that it's NULL -->
+        </Parameter>
+
+        <Parameter ID="2">
+          <Value ID="1">Key1</Value>
+          <!-- Intentionally skipping ID="2" to indicate that it's NULL -->
+          <Value ID="3">Key3</Value>
+        </Parameter>
+      </ParameterValues>
+
+      <ExpectedRowCounts>
+        <RowCount ID="1">1</RowCount>
+        <RowCount ID="2">0</RowCount>
+        <RowCount ID="3">1</RowCount>
+      </ExpectedRowCounts>
+    </SimpleUpdateTestParameters>
+
+    <UpdateWithSubqueryTestParameters>
+      <CleanupQuery>delete from internal_test.Temp_table</CleanupQuery>
+      <SetupQuery>insert into internal_test.Temp_table (KeyColumn, IntegerColumn) values ('Key1', 1), ('Key2', 2), ('Key3', 3)</SetupQuery>
+      <DMLQuery>update internal_test.Temp_table set IntegerColumn = ? where IntegerColumn in (select C1 from (select 1 union select 2 union select 3 union select 4) as SQ(C1) where C1 = ?)</DMLQuery>
+      <VerificationQuery>select KeyColumn, IntegerColumn from internal_test.Temp_table</VerificationQuery>
+
+      <NumParameters>2</NumParameters>
+      <NumParameterSets>4</NumParameterSets>
+
+      <ParameterBindings>
+        <Binding ID="1">
+          <SQLType>SQL_INTEGER</SQLType>
+        </Binding>
+        <Binding ID="2">
+          <SQLType>SQL_INTEGER</SQLType>
+        </Binding>
+      </ParameterBindings>
+
+      <ParameterValues>
+        <Parameter ID="1">
+          <Value ID="1">10</Value>
+          <Value ID="2">40</Value>
+          <Value ID="3">50</Value>
+          <Value ID="4">20</Value>
+        </Parameter>
+        <Parameter ID="2">
+          <Value ID="1">1</Value>
+          <Value ID="2">4</Value>
+          <Value ID="3">5</Value>
+          <Value ID="4">2</Value>
+        </Parameter>
+      </ParameterValues>
+
+      <ExpectedRowCounts>
+        <RowCount ID="1">1</RowCount>
+        <RowCount ID="2">0</RowCount>
+        <RowCount ID="3">0</RowCount>
+        <RowCount ID="4">1</RowCount>
+      </ExpectedRowCounts>
+    </UpdateWithSubqueryTestParameters>
+
+    <InsertAndReExecuteTestParameters>
+      <CleanupQuery>delete from internal_test.Temp_table</CleanupQuery>
+      <DMLQuery>insert into internal_test.Temp_table (KeyColumn, IntegerColumn) values (?, ?)</DMLQuery>
+      <VerificationQuery>select KeyColumn, IntegerColumn from internal_test.Temp_table</VerificationQuery>
+
+      <NumParameters>2</NumParameters>
+      <NumParameterSets>2</NumParameterSets>
+
+      <ParameterBindings>
+        <Binding ID="1">
+          <SQLType>SQL_INTEGER</SQLType>
+        </Binding>
+        <Binding ID="2">
+          <SQLType>SQL_INTEGER</SQLType>
+        </Binding>
+      </ParameterBindings>
+
+      <ParameterValues>
+        <Parameter ID="1">
+          <Value ID="1">Key1</Value>
+          <Value ID="2">Key2</Value>
+        </Parameter>
+        <Parameter ID="2">
+          <Value ID="1">1</Value>
+          <Value ID="2">2</Value>
+        </Parameter>
+      </ParameterValues>
+
+      <ExpectedRowCounts>
+        <RowCount ID="1">1</RowCount>
+        <RowCount ID="2">1</RowCount>
+      </ExpectedRowCounts>
+
+      <SecondExecutionValues>
+        <ParameterValues>
+          <Parameter ID="1">
+            <Value ID="1">Key3</Value>
+            <Value ID="2">Key4</Value>
+          </Parameter>
+          <Parameter ID="2">
+            <Value ID="1">3</Value>
+            <Value ID="2">4</Value>
+          </Parameter>
+        </ParameterValues>
+
+        <ExpectedRowCounts>
+          <RowCount ID="1">1</RowCount>
+          <RowCount ID="2">1</RowCount>
+        </ExpectedRowCounts>
+      </SecondExecutionValues>
+    </InsertAndReExecuteTestParameters>
+
+  </TestSet>
+
+    <TestSet Name="BasicDescriptor" SetFile="API/TestSets/BasicDescriptor.xml">
+      <Exclusion StartId="144" EndId="144">SQL_DESC_ROWVER is not supported.</Exclusion>
+      <Exclusion StartId="178" EndId="178">SQL_DESC_ROWVER is not supported.</Exclusion>
+
+      <Ignorable StartId="231" EndId="231">Microsoft does not support SQL_DESC_NUM_PREC_RADIX at all, so we support it as read-only.</Ignorable>
+      <Ignorable StartId="248" EndId="248">Microsoft does not support SQL_DESC_NUM_PREC_RADIX at all, so we support it as read-only.</Ignorable>
+
+      <SimpleSelectQuery>SELECT KeyColumn FROM internal_test.Char_table WHERE 'Hello' = Column1</SimpleSelectQuery>
+      <ParameterSelectQuery>SELECT KeyColumn FROM internal_test.Char_table WHERE ? = Column1</ParameterSelectQuery>
+      <ParameterValue>Hello</ParameterValue>
+    </TestSet>
+
+    <TestSet SetFile="API/TestSets/CursorName.xml">
+        <Exclusion StartId="9" EndId="12">SimbaEngine does not support positioned queries.</Exclusion>
+
+        <!-- A simple query to initialize a cursor. -->
+        <SimpleSelectQuery>SELECT Column1 FROM internal_test.char_table</SimpleSelectQuery>
+
+        <!-- Test cursor names with different prefixes. -->
+        <CursorName>TestCursor</CursorName>
+        <SQLCURCursorName>SQLCURTestCursor</SQLCURCursorName>
+        <SQL_CURCursorName>SQL_CURTestCursor</SQL_CURCursorName>
+
+        <!-- Positioned queries -->
+        <PositionedUpdateQuery>UPDATE internal_test.Char_table SET Column1 = Column1 WHERE CURRENT OF </PositionedUpdateQuery>
+        <PositionedDeleteQuery>DELETE FROM internal_test.Char_table WHERE CURRENT OF </PositionedDeleteQuery>
+
+        <!-- Simple DML statement -->
+        <SimpleDMLStatement>UPDATE internal_test.Char_table SET Column1 = Column1</SimpleDMLStatement>
+
+    </TestSet>
+
+    <TestSet SetFile="API/TestSets/NativeSql.xml">
+        <!-- A query to be passed to SqlNativeSql function. -->
+        <SimpleSelectQuery>NativeSql</SimpleSelectQuery>
+
+        <!-- A verification query to be compared against the output of the SQLNativeSql call. -->
+        <NativeSimpleSelectQuery>NativeSql</NativeSimpleSelectQuery>
+    </TestSet>
+
+    <TestSet SetFile="API/TestSets/DataAtExec.xml">
+      <Exclusion StartId="11" EndId="11">Access violation executing location</Exclusion>
+
+      <CharRestoreTableQuery>DELETE FROM internal_test.VarChar_Table WHERE KeyColumn LIKE 'DataAtExecTemp%'</CharRestoreTableQuery>
+
+      <IntParamSelectQuery>SELECT * FROM internal_test.Integer_Table WHERE Column1 = ?</IntParamSelectQuery>
+      <IntParamValue>10</IntParamValue>
+
+      <InsertNullQuery>INSERT INTO internal_test.VarChar_Table VALUES ('DataAtExecTemp1', ?)</InsertNullQuery>
+
+      <ParameterizedSelectQuery>SELECT * FROM internal_test.VarChar_Table WHERE Column1 = ?</ParameterizedSelectQuery>
+      <ParamValue>326</ParamValue>
+
+      <CharSelectAllQuery>SELECT * FROM internal_test.VarChar_Table WHERE KeyColumn = 'DataAtExecTemp2'</CharSelectAllQuery>
+
+      <TwoParamSelectQuery>SELECT * FROM internal_test.VarChar_Table WHERE KeyColumn = ? AND Column1 = ?</TwoParamSelectQuery>
+      <ParamValue1>PositiveINF</ParamValue1>
+      <ParamValue2>INFINITY</ParamValue2>
+
+    </TestSet>
+
+    <TestSet SetFile="API/TestSets/SQLSetPos.xml">
+        <Ignorable StartId="1" EndId="1">SQLSetPos is not supported in the SEN SDK currently. Do not exclude this test case, as we sitll want the coverage for this case.</Ignorable>
+
+        <!-- A simple query to execute -->
+        <SimpleSelectQuery>SELECT * FROM internal_test.Integer_table</SimpleSelectQuery>
+
+        <!-- Expected outcome of SQLSetPos for this test suite -->
+        <Outcome>
+            <OutcomeType>Throw</OutcomeType>
+            <ReturnCode>SQL_SUCCESS</ReturnCode>
+        </Outcome>
+
+    </TestSet>
+
+    <TestSet SetFile="API/TestSets/SqlBrowseConnect.xml">
+      <Ignorable type="Bug" StartId="1" EndId="2">[ODBC1378] Maybe a DM issue</Ignorable>
+<!--
+      <Ignorable type="Bug" StartId="3" EndId="4">[ODBC1377] Maybe a bug</Ignorable>
+      <Ignorable type="Bug" StartId="6" EndId="10">[ODBC1379] How to make SimbaDM load odbcinst.ini?  </Ignorable>
+      <Ignorable type="Bug" StartId="5" EndId="5">UID/PWD is not required for this driver.</Ignorable>
+      <Ignorable type="Bug" StartId="5" EndId="6" platform="AIX">[ODBC1679]</Ignorable>
+-->
+        <!-- Incomplete Connection string which has a DSN attribute. The driver requires UID and PWD and these are not specified in ODBC.INI -->
+        <InCompleteConnectionStringWithDSN>Sample Simba Oracle DSN 64</InCompleteConnectionStringWithDSN>
+
+        <!-- Incomplete Connection string which has a Driver attribute. The driver requires "PWD" which is not specified in ODBC.INI -->
+        <InCompleteConnectionStringWithDriver>Driver=Simba Oracle ODBC Driver 64-bit</InCompleteConnectionStringWithDriver>
+
+        <!-- Connection string with invalid attribute and DSN attribute. -->
+        <InvalidConnectionStringWithDSN>DSN=Sample Simba Oracle DSN 64;InvalidAtt=XYZ</InvalidConnectionStringWithDSN>
+
+        <!-- Connection string with invalid attribute and Driver attribute. -->
+        <InvalidConnectionStringWithDriver>Driver=Simba Oracle ODBC Driver 64-bit;InvalidAtt=XYZ</InvalidConnectionStringWithDriver>
+
+        <!-- Partial string containing username and password. -->
+        <UserNamePasswordConnectionString>UID=ssltest;PWD=Sunshine4u</UserNamePasswordConnectionString>
+
+        <!-- Complete connection string with DSN attribute. -->
+        <CompleteConnectionStringWithDSN>DSN=Sample Simba Oracle DSN 64;UID=ssltest;PWD=Sunshine4u</CompleteConnectionStringWithDSN>
+
+        <!-- Complete connection string with DRIVER attribute. -->
+        <CompleteConnectionStringWithDriver>DRIVER=Simba Oracle ODBC Driver 64-bit;UID=ssltest;PWD=Sunshine4u</CompleteConnectionStringWithDriver>
+
+    </TestSet>
+
+    <TestSet SetFile="API/TestSets/SimpleExecution.xml">
+    <Exclusion StartId="7" EndId="7">Ignoring test which uses DDL. DDL is unsupported in InternalTest</Exclusion>
+    <Exclusion StartId="16" EndId="16">Ignoring test which uses DDL. DDL is unsupported in InternalTest</Exclusion>
+    <Exclusion StartID="8" EndID="9">C++XM does not have the required stored procedures.</Exclusion>
+    <Exclusion StartID="17" EndID="18">C++XM does not have the required stored procedures.</Exclusion>
+    <Exclusion StartID="44" EndID="45">C++XM does not have the required stored procedure.</Exclusion>
+    <Exclusion StartID="6" EndID="6">TestDML_table not supported.</Exclusion>
+    <Exclusion StartID="15" EndID="15">TestDML_table not supported.</Exclusion>
+    <Exclusion StartID="19" EndID="20">TestDML_table not supported.</Exclusion>
+    <Exclusion StartID="25" EndID="25">TestDML_table not supported.</Exclusion>
+    <Exclusion StartID="27" EndID="30">TestDML_table not supported.</Exclusion>
+    <Exclusion StartID="38" EndID="41">Assertion failed, potential bugs.</Exclusion>
+
+    <Ignorable StartId="31" EndId="34" driverManager="iodbc">[ODBC1396]. Maybe a DM issue</Ignorable>
+
+        <!-- a generic table to execute queries on -->
+        <TestTableName>internal_test.VarChar_table</TestTableName>
+
+        <!-- a simple select query on <TestTableName> -->
+        <SimpleSelectQuery>SELECT * from internal_test.VarChar_table</SimpleSelectQuery>
+
+        <!-- a simple DML statement on <TestTableName> -->
+        <SimpleDMLQuery>UPDATE internal_test.TestDML_table SET Column1='10'</SimpleDMLQuery>
+
+        <!-- a simple DDL query on <TestTableName> -->
+        <SimpleDDLQuery>ALTER TABLE internal_test.VarChar_table ALTER COLUMN Column1 VARCHAR(20) NULL</SimpleDDLQuery>
+
+        <!-- a simple DDL query on <TestTableName> -->
+        <SimpleDropDDLQuery>ALTER TABLE internal_test.VarChar_table DROP COLUMN Column1</SimpleDropDDLQuery>
+
+        <!-- a query which executes a valid stored procedure which returns a result set -->
+        <CallResultStoredProcedureQuery>{call Result}</CallResultStoredProcedureQuery>
+
+        <!-- A query which executes an DML/DDL stored procedure and return SQL_NO_DATA -->
+        <CallRowCountStoredProcedureQuery>{call ZeroRowCount}</CallRowCountStoredProcedureQuery>
+
+        <!-- a DML query which doesn't modify rows (it should return SQL_NO_DATA) -->
+        <NoDataDMLQuery>UPDATE internal_test.VarChar_table SET Column1='10' where 1 = 2</NoDataDMLQuery>
+
+        <!-- a simple query to prepare -->
+        <SimpleQueryToPrepare>SELECT * FROM internal_test.VarChar_table</SimpleQueryToPrepare>
+
+        <!-- A query which returns a warning on execution. -->
+        <WarningQuery>{call Warning()}</WarningQuery>
+    </TestSet>
+
+    <TestSet SetFile="API/TestSets/ReuseStatements.xml">
+
+      <Ignorable StartId="3" EndId="6" driverManager="iodbc">[ODBC1399]. Maybe a DM issue</Ignorable>
+
+        <!--simple select query for test cases-->
+        <SimpleSelectQuery>SELECT Column1 FROM internal_test.VarChar_table WHERE KeyColumn = 'AlphaNumeric1'</SimpleSelectQuery>
+        <SimpleSelectQuery1>SELECT Column1 FROM internal_test.VarChar_table WHERE KeyColumn = 'AlphaNumeric2'</SimpleSelectQuery1>
+        <SimpleSelectQuery2>SELECT Column1 FROM internal_test.VarChar_table WHERE KeyColumn = 'AlphaNumeric3'</SimpleSelectQuery2>
+
+        <!--simple select query results-->
+        <S2Row1Column1>123ABCabc</S2Row1Column1>
+
+        <!--simple parameterized select query-->
+        <SingleParamSelectQuery>SELECT * FROM internal_test.VarChar_table where KeyColumn=?</SingleParamSelectQuery>
+
+        <!--Parameters for test cases-->
+        <Param1>PositiveINF</Param1>
+
+        <!--insert DML statements for testcases-->
+        <SimpleInsertQuery>INSERT INTO internal_test.VarChar_table (KeyColumn, Column1) VALUES ('REUSESTATEMENT','Test')</SimpleInsertQuery>
+        <CleanUpQuery>DELETE FROM internal_test.VarChar_table WHERE Column1 = 'Test'</CleanUpQuery>
+        <SimpleUpdateQuery>UPDATE internal_test.VarChar_table SET Column1='Updated' WHERE Column1='Hello'</SimpleUpdateQuery>
+        <UndoUpdateQuery>UPDATE internal_test.VarChar_table SET Column1='Hello' WHERE Column1='Updated'</UndoUpdateQuery>
+        <SimpleDeleteQuery>DELETE FROM internal_test.VarChar_table WHERE Column1 = 'Hello'</SimpleDeleteQuery>
+        <UndoDeleteQuery>INSERT INTO internal_test.VarChar_table (KeyColumn, Column1) VALUES ('AlphaNumeric1', 'Hello')</UndoDeleteQuery>
+
+    </TestSet>
+
+    <TestSet SetFile="API/TestSets/StatementAttributes.xml">
+        <Ignorable StartId="13" EndId="13">Auto IPD population is turned on for now.</Ignorable>
+        <Ignorable StartId="37" EndId="37">Auto IPD population is turned on for now.</Ignorable>
+        <Ignorable type="Bug" StartId="31" EndId="31">[ODBC1380]. Maybe a bug</Ignorable>
+        <Exclusion StartId="38" EndId="38">Attribute identifier invalid or not supported.</Exclusion>
+        <Exclusion StartId="41" EndId="41">Attribute identifier invalid or not supported.</Exclusion>
+        <Exclusion StartId="55" EndId="55">Attribute identifier invalid or not supported.</Exclusion>
+        <Exclusion StartId="57" EndId="59">Schema and table name not supported by SQLTables, same behavior with Oracle's driver</Exclusion>
+
+        <!-- The return code and Sql state for when SQL_ATTR_SIMULATE_CURSOR is set to SQL_SC_NON_UNIQUE -->
+        <SQL_SC_NON_UNIQUE_ReturnCode>-1</SQL_SC_NON_UNIQUE_ReturnCode>
+        <SQL_SC_NON_UNIQUE_SqlState>HY092</SQL_SC_NON_UNIQUE_SqlState>
+
+        <!-- General query to use for statement attributes testing -->
+        <SimpleSelectQuery>SELECT * FROM internal_test.VarChar_table</SimpleSelectQuery>
+
+        <!-- Expected result when setting the SQL_ATTRIBUTE_CURSOR_TYPE to Static -->
+        <StaticCursorTypeReturnCode>1</StaticCursorTypeReturnCode>
+        <StaticCursorTypeSqlState>01S02</StaticCursorTypeSqlState>
+
+        <!-- Expected result when setting the SQL_ATTRIBUTE_CURSOR_TYPE to Keyset-driven -->
+        <KeySetDrivenCursorTypeReturnCode>1</KeySetDrivenCursorTypeReturnCode>
+        <KeySetDrivenCursorTypeSqlState>01S02</KeySetDrivenCursorTypeSqlState>
+
+        <!-- Expected result when setting the SQL_ATTRIBUTE_CURSOR_TYPE to Dynamic -->
+        <DynamicCursorTypeReturnCode>1</DynamicCursorTypeReturnCode>
+        <DynamicCursorTypeSqlState>01S02</DynamicCursorTypeSqlState>
+
+        <!-- Expected result when setting the SQL_ATTR_MAX_LENGTH to 1 -->
+        <AttrMaxLength1ReturnCode>1</AttrMaxLength1ReturnCode>
+        <AttrMaxLength1SqlState>01S02</AttrMaxLength1SqlState>
+
+        <!-- Expected value for SQL_ATTR_MAX_LENGTH after setting it to 1.
+             The driver may substitute 1 with a different value -->
+        <DriverAttrMaxLength>2</DriverAttrMaxLength>
+
+        <!-- Expected result when setting the SQL_ATTR_MAX_ROWS attribute to 1. -->
+        <MaxRowsAttrReturnCode>0</MaxRowsAttrReturnCode>
+        <!--<MaxRowsAttrSqlState>01S02</MaxRowsAttrSqlState> Not needed for SQL_SUCCESS -->
+
+        <!-- Expected value of SQL_ATTR_MAX_ROWS after setting it to 1.
+             The driver may substitute 1 with a different value -->
+        <DriverMaxRowsAttr>1</DriverMaxRowsAttr>
+
+        <!-- Valid catalog, table values to use to run SQLTables with SQL_ATTR_METADATA_ID set to true -->
+        <ValidCatalog></ValidCatalog>
+        <ValidSchema>internal_test</ValidSchema>
+        <ValidTable>VarChar_table</ValidTable>
+
+        <!-- The statement query timeout set by the driver when test case attempts to set it to 1 -->
+        <StmtQueryTimeOut>1</StmtQueryTimeOut>
+
+    </TestSet>
+
+    <TestSet SetFile="API/TestSets/ConnectionAttributes.xml">
+        <Exclusion StartId="5" EndId="6">Driver doesn't pick up invalid catalogs, Oracle do not support catalog anyway.</Exclusion>
+        <Exclusion StartId="23" EndId="24">Translate attributes are not supported.</Exclusion>
+        <Exclusion StartId="31" EndId="31">SQL_ATTR_ENLIST_IN_DTC attribute not supported.</Exclusion>
+        <Ignorable type="Bug" StartId="20" EndId="20">Maybe a DM issue. Not supported?</Ignorable>
+
+        <!-- Note: For attributes with two IDs, the first is used when testing the attribute
+             before connection and the second is used for testing the attribute after the connection -->
+
+        <!-- Valid attribute values for each of the connection attributes -->
+        <LoginTimeout ID="1">5</LoginTimeout>
+        <LoginTimeout ID="2">8</LoginTimeout>
+        <ConnectionTimeout ID="1">5</ConnectionTimeout>
+        <ConnectionTimeout ID="2">8</ConnectionTimeout>
+        <ValidCatalogName ID="1">SEN</ValidCatalogName>
+        <ValidCatalogName ID="2">dbf</ValidCatalogName>
+        <TraceFile ID="1">trace.log</TraceFile>
+        <TraceFile ID="2">another.log</TraceFile>
+        <LibraryName>Library</LibraryName>
+        <TranslateOption>1</TranslateOption>
+
+        <!-- An invalid value for SQL_ATTR_CURRENT_CATALOG -->
+        <InvalidCatalogName>InvalidCatalog</InvalidCatalogName>
+
+        <!-- Simple select query to execute -->
+        <SimpleSelectQuery>SELECT * FROM internal_test.Integer_table</SimpleSelectQuery>
+
+        <!-- Expected result when setting the SQL_ATTRIBUTE_CURSOR_TYPE to Static -->
+        <StaticCursorTypeReturnCode>1</StaticCursorTypeReturnCode>
+        <StaticCursorTypeSqlState>01S02</StaticCursorTypeSqlState>
+
+        <!-- Expected result when setting the SQL_ATTRIBUTE_CURSOR_TYPE to Keyset-driven -->
+        <KeySetDrivenCursorTypeReturnCode>1</KeySetDrivenCursorTypeReturnCode>
+        <KeySetDrivenCursorTypeSqlState>01S02</KeySetDrivenCursorTypeSqlState>
+
+        <!-- Expected result when setting the SQL_ATTRIBUTE_CURSOR_TYPE to Dynamic -->
+        <DynamicCursorTypeReturnCode>1</DynamicCursorTypeReturnCode>
+        <DynamicCursorTypeSqlState>01S02</DynamicCursorTypeSqlState>
+
+        <!-- The expected result from SQLDriverConnect with a valid connection string -->
+        <ConnectionOutcome>
+          <OutcomeType>Throw</OutcomeType>
+
+          <Alternative ID="1">
+            <ReturnCode>SQL_SUCCESS</ReturnCode>
+          </Alternative>
+
+          <!--  2.x driver -->
+          <Alternative ID="2">
+            <ReturnCode>SQL_SUCCESS_WITH_INFO</ReturnCode>
+            <SQLState ID="1">01000</SQLState>
+          </Alternative>
+
+          <!--  SQL Server 2008 -->
+          <Alternative ID="3">
+            <ReturnCode>SQL_SUCCESS_WITH_INFO</ReturnCode>
+            <SQLState ID="1">01000</SQLState>
+            <SQLState ID="2">01000</SQLState>
+          </Alternative>
+
+          <!--  Simba DM -->
+          <Alternative ID="4">
+            <ReturnCode>SQL_SUCCESS_WITH_INFO</ReturnCode>
+            <SQLState ID="1">01000</SQLState>
+            <SQLState ID="2">HYC00</SQLState>
+          </Alternative>
+        </ConnectionOutcome>
+
+    </TestSet>
+
+    <TestSet SetFile="API/TestSets/EnvironmentAttributes.xml" />
+
+    <TestSet SetFile="API/TestSets/SQLCancel.xml">
+        <Exclusion StartId="2" EndId="2">Scrollable cursors are not supported.</Exclusion>
+    	<Exclusion StartId="14"  EndId="14">SQLProcedureColumns known bug</Exclusion>
+
+        <!--connection information for testcases-->
+        <DSN>Sample Simba Oracle DSN</DSN>
+        <UID>ssltest</UID>
+        <PWD>Sunshine4u</PWD>
+
+        <Schema>internal_test</Schema>
+        <PKTable>internal_test.varchar_table</PKTable>
+        <FKTable>internal_test.double_table</FKTable>
+        <SimpleSelectQuery>SELECT Column1 FROM internal_test.VarChar_table WHERE KeyColumn = 'AlphaNumeric1' OR KeyColumn = 'AlphaNumeric2' ORDER BY KeyColumn</SimpleSelectQuery>
+        <SingleParamSelectQuery>SELECT * FROM internal_test.VarChar_table WHERE KeyColumn=?</SingleParamSelectQuery>
+
+        <!--tables, columns to be used for the test cases-->
+        <column>Column1</column>
+        <table>VarChar_table</table>
+
+        <!-- search pattern for procedures in test case 13 -->
+        <proc>in_</proc>
+        <proc2>Result</proc2>
+
+        <!-- NOTE: The table names and result values are limited to a buffer size of 50 -->
+        <ExpectedCellValue>Hello</ExpectedCellValue>
+        <table2>VarChar_table</table2>
+
+        <!--Parameters for test cases-->
+        <Param1>Zero</Param1>
+
+    </TestSet>
+
+    <TestSet SetFile="API/TestSets/MultipleConnections.xml">
+        <!-- A query to execute -->
+        <SimpleQueryToPrepare>SELECT Column1, KeyColumn FROM internal_test.VarChar_table WHERE KeyColumn = 'AlphaNumeric1' OR KeyColumn = 'AlphaNumeric2' ORDER BY KeyColumn</SimpleQueryToPrepare>
+
+        <!-- Number of rows in the multipleconnections_odbctest_tbl used for this test set -->
+        <Rows>2</Rows>
+
+        <!-- Connection string with a different DSN (but the same driver) -->
+        <DSN2ConnectionString>DSN=SimbaOracle2</DSN2ConnectionString>
+
+        <!-- Expected value of SQL_DATASOURCE_NAME and SQL_USER_NAME when a connection with above connection string is made -->
+        <DSN2>SimbaOracle2</DSN2>
+        <UserName2>ssltest</UserName2>
+    </TestSet>
+
+    <TestSet SetFile="API/TestSets/DiagnosticsTests.xml">
+<!--
+        <Ignorable type="Bug" StartId="2" EndId="2" driverManager="iodbc">[ODBC1384].Maybe a DM issue</Ignorable>
+        <Ignorable type="Bug" StartId="12" EndId="12" driverManager="iodbc">[ODBC1384].Maybe a DM issue</Ignorable>
+        <Ignorable type="Bug" StartId="5" EndId="5" drivermanager="unixodbc_2_2">[ODBC1385].Maybe a DM issue</Ignorable>
+        <Ignorable type="Bug" StartId="15" EndId="15" driverManager="unixodbc_2_2">[ODBC1385].Maybe a DM issue</Ignorable>
+        <Ignorable type="Bug" StartId="7" EndId="7" drivermanager="SimbaDM">[ODBC1386].Maybe a DM issue</Ignorable>
+        <Ignorable type="Bug" StartId="17" EndId="17" driverManager="SimbaDM">[ODBC1386].Maybe a DM issue</Ignorable>
+
+        <Ignorable type="Bug" StartId="5" EndId="5" driverManager="unixodbc_2_2">[ODBC1385].Maybe a DM issue</Ignorable>
+        <Ignorable type="Bug" StartId="15" EndId="15" driverManager="unixodbc_2_2">[ODBC1385].Maybe a DM issue</Ignorable>
+
+        <Ignorable type="Bug" StartId="7" EndId="7" driverManager="SimbaDM">[ODBC1386].Maybe a DM issue</Ignorable>
+        <Ignorable type="Bug" StartId="17" EndId="17" driverManager="SimbaDM">[ODBC1386].Maybe a DM issue</Ignorable>
+-->
+        <SimpleQuery>SELECT * FROM internal_test.BigInt_Table</SimpleQuery>
+
+        <!-- This query should return a driver-specific error. -->
+        <ErrorQuery>{call error}</ErrorQuery>
+
+        <!-- Error message text when a truncation happens during a SQLGetInfo call -->
+        <GetInfoTruncationMessage>[Simba][ODBC] (10160) String data right truncation: String data is too big for the output data buffer and has been truncated.</GetInfoTruncationMessage>
+
+        <!-- Error message text when a truncation happens during a SQLGetCursorName call -->
+        <GetCursorNameTruncationMessage>[Simba][ODBC] (10160) String data right truncation: String data is too big for the output data buffer and has been truncated.</GetCursorNameTruncationMessage>
+
+    </TestSet>
+
+    <TestSet SetFile="API/TestSets/AttributeDataTypeTests.xml">
+      <Exclusion StartId="29" EndId="29">We don't support SQL_ATTR_ENLIST_IN_DTC</Exclusion>
+      <Exclusion StartId="56" EndId="56">We don't support SQL_ATTR_FETCH_BOOKMARK_PTR</Exclusion>
+      <Exclusion StartId="60" EndId="60">We don't support SQL_ATTR_KEYSET_SIZE</Exclusion>
+      <Exclusion StartId="78" EndId="78">We don't support SQL_ATTR_SIMULATE_CURSOR</Exclusion>
+
+      <!-- A simple query to execute -->
+      <SimpleSelectQuery>SELECT * FROM internal_test.smallint_table</SimpleSelectQuery>
+
+    </TestSet>
+
+    <TestSet SetFile="API/TestSets/ConnectionFunctions.xml">
+        <DSN>Sample Simba Oracle DSN 64</DSN>
+        <UID>ssltest</UID>
+        <PWD>Sunshine4u</PWD>
+        <UnauthorizedUID>UnauthorizedUID</UnauthorizedUID>
+        <DriverConnectionString>DRIVER=Simba Oracle ODBC Driver 64-bit;UID=ssltest;PWD=Sunshine4u</DriverConnectionString>
+        <InvalidAttributeConnectionString>DSN=Sample Simba Oracle DSN 64;InvalidAtt=XYZ</InvalidAttributeConnectionString>
+        <UnauthorizedConnectionString>DSN=Sample Simba Oracle DSN 64;UID=ssltest;PWD=abc</UnauthorizedConnectionString>
+        <needsUIDOrPWD>true</needsUIDOrPWD>
+    </TestSet>
+
+	<TestSet SetFile="API/TestSets/SQLFetchScroll.xml">
+		<Exclusion StartId="1" EndId="7">We don't support bookmarks</Exclusion>
+		<Exclusion StartId="8" EndId="11">We don't support scrollable cursors</Exclusion>
+		<Exclusion StartId="19" EndId="30">We only support forward-only cursors</Exclusion>
+		<Exclusion StartId="33" EndId="33">We don't support scrollable cursors</Exclusion>
+		<Exclusion StartId="39" EndId="41">We don't support bookmarks</Exclusion>
+		<Exclusion StartId="42" EndId="42">We don't support keyset-driven cursors</Exclusion>
+		<Exclusion StartId="43" EndId="45">We don't support bookmarks</Exclusion>
+		<Exclusion StartId="46" EndId="76">We don't support scrollable cursors</Exclusion>
+
+		<!--simple select query used for test cases-->
+		<SimpleSelectQuery>SELECT * FROM internal_test.Tinyint_Table WHERE Column1 != NULL</SimpleSelectQuery>
+	
+		<!-- Value in the first cell. Must be convertible to a SQL_C_SLONG (signed 32-bit integer)-->
+		<ExpectedCellValue>10</ExpectedCellValue>
+		<ExpectedCellValue2>11</ExpectedCellValue2>
+		<ExpectedLastCellValue>12</ExpectedLastCellValue>
+    </TestSet>  
+  
+    <TestSet SetFile="API/TestSets/SQLExtendedFetch.xml">
+		<Exclusion StartId="1" EndId="7">SQL Server detects divide-by-zero error on execute</Exclusion>
+		<Exclusion StartId="8" EndId="8">We don't support bookmarks</Exclusion>
+		<Exclusion StartId="15" EndId="116">We don't support scrollable cursors</Exclusion>
+    
+		<!-- Force this test set to run as a 2.x ODBC application -->
+        <ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
+    
+        <!-- simple select query from a table with a column of type INTEGER -->
+        <SimpleSelectQuery>SELECT * FROM internal_test.decimal_table</SimpleSelectQuery>
+    
+        <!-- the number of rows in the table in SimpleSelectQuery -->
+        <NumRowsInResultSet>5</NumRowsInResultSet>
+    
+        <!-- Expected values for the NumRowsInResultSet cells of the first column of the table in SimpleSelectQuery, of type INTEGER -->
+        <ExpectedCellValue ID="1">10</ExpectedCellValue>
+        <ExpectedCellValue ID="2">11</ExpectedCellValue>
+        <ExpectedCellValue ID="3">12</ExpectedCellValue>
+        <ExpectedCellValue ID="4">13</ExpectedCellValue>
+        <ExpectedCellValue ID="5">14</ExpectedCellValue>
+    
+        <!-- simple select query from a table with a column of type CHAR -->
+        <SimpleSelectCharQuery>SELECT * FROM decimal_table WHERE Column1 IS NOT NULL</SimpleSelectCharQuery>
+
+        <!-- simple select query from a table with a column of type CHAR with null rows -->
+        <SimpleSelectNullQuery>SELECT * FROM decimal_table WHERE Column1 IS NULL</SimpleSelectNullQuery>
+    
+        <DivideByZeroQuery>SELECT (int_col / 0) FROM decimal_table</DivideByZeroQuery>
+    
+    </TestSet>
+  
+	<TestSet SetFile="API/TestSets/MultipleStatements.xml">
+        <Exclusion StartId="8" EndId="9">Procedure MultipleStatements_SP not set in test data</Exclusion>
+        <Exclusion StartId="12" EndId="12">Procedure MultipleStatements_SP not set in test data</Exclusion>
+
+        <DriverConnectionDriver>DRIVER={Simba Oracle ODBC Driver};TNS=rds-ssl-test;uid=ssltest;pwd=Sunshine4u</DriverConnectionDriver>
+        <DSN>Sample Simba Oracle DSN</DSN>
+		<UID>ssltest</UID>
+		<PWD>Sunshine4u</PWD>
+        
+        <!--simple select queries used in the test cases-->
+        <SimpleSelectQuery>select Column1 from internal_test.NVarchar2_Table where 'Hello'=Column1</SimpleSelectQuery>
+        <SimpleSelectQuery1>SELECT Column1 FROM internal_test.Decimal_Table where 'One'=KeyColumn or 'Two'=KeyColumn</SimpleSelectQuery1>
+        <SimpleSelectQuery2>SELECT Column1 FROM internal_test.Varchar_Table where 'One'=KeyColumn or 'Two'=KeyColumn</SimpleSelectQuery2>
+        <StoredProcedure>{call MultipleStatements_SP}</StoredProcedure>
+        
+        <!--set of expected values from the select query calls-->
+        <ExpectedCellValue>Hello</ExpectedCellValue>
+			
+		<!-- cell value in row 1 column 1 of <SimpleSelectQuery1> -->
+        <S1Row1Column1>1</S1Row1Column1>
+
+		<!-- cell value in row 2 column 1 of <SimpleSelectQuery1> -->
+        <S1Row2Column1>2</S1Row2Column1>
+
+		<!-- cell value in row 1 column 1 of <SimpleSelectQuery2> -->
+        <S2Row1Column1>1</S2Row1Column1>
+
+		<!-- cell value in row 2 column 1 of <SimpleSelectQuery2> -->
+        <S2Row2Column1>2</S2Row2Column1>
+        <ExpectedCPValue>Hello</ExpectedCPValue>
+        <ExpectedSPValue>simbaresult1</ExpectedSPValue>
+	</TestSet>
+
+	<TestSet SetFile="API/TestSets/SQLEndTran.xml">
+      <DeleteQuery>delete from internal_test.Temp_table where KeyColumn = 'Key1' or KeyColumn = 'Key2'</DeleteQuery>
+      <SelectQuery>select KeyColumn, VarCharColumn from internal_test.Temp_table where KeyColumn = 'Key1'</SelectQuery>
+      <selectallquery>select KeyColumn, VarCharColumn from internal_test.Temp_table</selectallquery>
+      <DMLQuery>insert into internal_test.Temp_table (KeyColumn, VarCharColumn) values ('Key1', 'Hello')</DMLQuery>
+      <verifytxnquery>select KeyColumn, VarCharColumn from internal_test.Temp_table where KeyColumn = 'Key1'</verifytxnquery>
+      <SelectQuery2>select KeyColumn, VarCharColumn from internal_test.Temp_table where KeyColumn = 'Key2'</SelectQuery2>
+      <selectallquery2>select KeyColumn, VarCharColumn from internal_test.Temp_table</selectallquery2>
+      <DMLQuery2>insert into internal_test.Temp_table (KeyColumn, VarCharColumn) values ('Key2', 'Hello2')</DMLQuery2>
+      <verifytxnquery2>select KeyColumn, VarCharColumn from internal_test.Temp_table where KeyColumn = 'Key2'</verifytxnquery2>
+  </TestSet>
+
+</TestSuite>

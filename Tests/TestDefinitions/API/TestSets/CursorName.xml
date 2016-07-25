@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestSet Name="CursorName">
+
+	<!-- Test parameters to be defined in the test suite file: -->
+	<!--SimpleSelectQuery>SELECT Column1 FROM SEN.Char_table</SimpleSelectQuery>
+	<CursorName>TestCursor</CursorName>
+	<SQLCURCursorName>SQLCURTestCursor</SQLCURCursorName>
+	<SQL_CURCursorName>SQL_CURTestCursor</SQL_CURCursorName>
+	<PositionedUpdateQuery>UPDATE SEN.Char_table SET Column1 = Column1 WHERE CURRENT OF </PositionedUpdateQuery>
+	<PositionedDeleteQuery>DELETE FROM SEN.Char_table WHERE CURRENT OF </PositionedDeleteQuery>
+	<SimpleDMLStatement>UPDATE SEN.Char_table SET Column1 = Column1</SimpleDMLStatement-->
+
+    <Test Name="T-FULL-API-18.1" ID="1" />
+
+    <Test Name="T-FULL-API-18.2" ID="2" />
+
+    <Test Name="T-FULL-API-18.3" ID="3" />
+
+    <Test Name="T-FULL-API-18.4" ID="4" />
+
+    <Test Name="T-FULL-API-18.5" ID="5" />
+
+    <Test Name="T-FULL-API-18.6" ID="6" />
+
+    <Test Name="T-FULL-API-18.7" ID="7" />
+
+    <Test Name="T-FULL-API-18.8" ID="8" />
+
+    <Test Name="T-FULL-API-18.9" ID="9" />
+
+    <Test Name="T-FULL-API-18.10" ID="10" />
+
+    <Test Name="T-FULL-API-18.11" ID="11" />
+
+    <Test Name="T-FULL-API-18.12" ID="12" />
+
+    <Test Name="T-FULL-API-18.13" ID="13" />
+
+    <Test Name="T-FULL-API-18.14" ID="14" />
+
+    <Test Name="T-FULL-API-18.15" ID="15" />
+
+    <Test Name="T-FULL-API-18.16" ID="16" />
+
+    <Test Name="T-FULL-API-18.17" ID="17" />
+
+    <Test Name="T-FULL-API-18.18" ID="18" />
+
+    <Test Name="T-FULL-API-18.19" ID="19" />
+
+    <Test Name="T-FULL-API-18.20" ID="20" />
+
+    <Test Name="T-FULL-API-18.21" ID="21" />
+
+    <Test Name="T-FULL-API-18.22" ID="22" />
+
+    <Test Name="T-FULL-API-18.23" ID="23" />
+
+    <Test Name="T-FULL-API-18.27" ID="27" />
+
+    <Test Name="T-FULL-API-18.28" ID="28" />
+
+    <Test Name="T-FULL-API-18.29" ID="29" />
+
+    <Test Name="T-FULL-API-18.30" ID="30" />
+
+    <Test Name="T-FULL-API-18.31" ID="31" />
+
+    <Test Name="T-FULL-API-18.32" ID="32" />
+
+    <Test Name="T-FULL-API-18.33" ID="33" />
+
+    <Test Name="T-FULL-API-18.34" ID="34" />
+
+    <Test Name="T-FULL-API-18.35" ID="35" />
+
+    <Test Name="T-FULL-API-18.36" ID="36" />
+
+</TestSet>

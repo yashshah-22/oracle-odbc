@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestSet Name="SQLGetInfo">
+
+	<!-- Most of these test cases call generic methods that call SQLGetInfo and expect results of different types.
+	A few of them set the ODBC version to 2 to make sure those info types are supported for a 2.x application.
+	The <InfoType> parameter is just the constant name to pass in to SQLGetInfo.
+	The <ODBCVersion> parameter is only specified for the 2.x test cases, otherwise tests will run as a 3.x
+	The <ExpectedValueParameter> parameter is to specify another parameter to load as an expected value, this
+	is to avoid having expected values in this file, they should be in the test suite file because they are probably
+	data-source specific.
+	If <ExpectedValueParameter> is absent, the test cases do not attempt to validate the result of the call.
+	The test will fail if <ExpectedValueParameter> is present but its value does not exist as a parameter.
+	The test will also fail if <ExpectedValueParameter> is present and its value is loaded as a parameter but it
+	does not match the result of the SQLGetInfo call. -->
+
+	<!-- info types that require special handling: SQL_DRIVER_HDESC and SQL_DRIVER_HSTMT -->
+	<Test Name="T-FULL-API-1-13.1" ID="1" />
+	<Test Name="T-FULL-API-1-13.2" ID="2" />
+	
+	<!-- info types that return a SQLUSMALLINT -->
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="3">
+		<InfoType>SQL_ACTIVE_ENVIRONMENTS</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="4">
+		<InfoType>SQL_FILE_USAGE</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="5">
+		<InfoType>SQL_MAX_CONCURRENT_ACTIVITIES</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="6">
+		<InfoType>SQL_MAX_DRIVER_CONNECTIONS</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="7">
+		<InfoType>SQL_CONCAT_NULL_BEHAVIOR</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="8">
+		<InfoType>SQL_CURSOR_COMMIT_BEHAVIOR</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="9">
+		<InfoType>SQL_CURSOR_ROLLBACK_BEHAVIOR</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="10">
+		<InfoType>SQL_NULL_COLLATION</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="11">
+		<InfoType>SQL_TXN_CAPABLE</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="12">
+		<InfoType>SQL_CATALOG_LOCATION</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="13">
+		<InfoType>SQL_GROUP_BY</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="14">
+		<InfoType>SQL_IDENTIFIER_CASE</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="15">
+		<InfoType>SQL_NON_NULLABLE_COLUMNS</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="16">
+		<InfoType>SQL_QUOTED_IDENTIFIER_CASE</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="17">
+		<InfoType>SQL_MAX_CATALOG_NAME_LEN</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="18">
+		<InfoType>SQL_MAX_COLUMN_NAME_LEN</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="19">
+		<InfoType>SQL_MAX_COLUMNS_IN_GROUP_BY</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="20">
+		<InfoType>SQL_MAX_COLUMNS_IN_INDEX</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="21">
+		<InfoType>SQL_MAX_COLUMNS_IN_ORDER_BY</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="22">
+		<InfoType>SQL_MAX_COLUMNS_IN_SELECT</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="23">
+		<InfoType>SQL_MAX_COLUMNS_IN_TABLE</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="24">
+		<InfoType>SQL_MAX_CURSOR_NAME_LEN</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="25">
+		<InfoType>SQL_MAX_IDENTIFIER_LEN</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="26">
+		<InfoType>SQL_MAX_PROCEDURE_NAME_LEN</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="27">
+		<InfoType>SQL_MAX_SCHEMA_NAME_LEN</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="28">
+		<InfoType>SQL_MAX_TABLE_NAME_LEN</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="29">
+		<InfoType>SQL_MAX_TABLES_IN_SELECT</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUSMALLINT" ID="30">
+		<InfoType>SQL_MAX_USER_NAME_LEN</InfoType>
+	</Test>
+	
+	<!-- info types that should be supported to be compatible with 2.x applications -->
+	<!-- info types return a SQLSMALLINT -->
+	<Test Name="SQLGETINFO_SQLSMALLINT" ID="31">
+		<InfoType>SQL_ODBC_API_CONFORMANCE</InfoType>
+		<ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
+	</Test>
+	<Test Name="SQLGETINFO_SQLSMALLINT" ID="32">
+		<InfoType>SQL_ODBC_SQL_CONFORMANCE</InfoType>
+		<ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
+	</Test>
+	
+	<!-- info types that return a SQLULEN -->
+	
+	<!-- The next 3 test cases test information types implemented by the driver manager alone and
+	     crash with some 64-bit driver managers, therefore they are exluded.
+	
+	<Test Name="SQLGETINFO_SQLULEN" ID="33">
+		<InfoType>SQL_DRIVER_HDBC</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLULEN" ID="34">
+		<InfoType>SQL_DRIVER_HENV</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLULEN" ID="35">
+		<InfoType>SQL_DRIVER_HLIB</InfoType>
+	</Test>
+	
+	-->
+	
+	<!-- info types that return a SQLUINTEGER -->
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="36">
+		<InfoType>SQL_ASYNC_MODE</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="37">
+		<InfoType>SQL_BATCH_ROW_COUNT</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="38">
+		<InfoType>SQL_BATCH_SUPPORT</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="39">
+		<InfoType>SQL_DYNAMIC_CURSOR_ATTRIBUTES1</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="40">
+		<InfoType>SQL_DYNAMIC_CURSOR_ATTRIBUTES2</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="41">
+		<InfoType>SQL_FORWARD_ONLY_CURSOR_ATTRIBUTES1</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="42">
+		<InfoType>SQL_FORWARD_ONLY_CURSOR_ATTRIBUTES2</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="43">
+		<InfoType>SQL_GETDATA_EXTENSIONS</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="44">
+		<InfoType>SQL_INFO_SCHEMA_VIEWS</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="45">
+		<InfoType>SQL_KEYSET_CURSOR_ATTRIBUTES1</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="46">
+		<InfoType>SQL_KEYSET_CURSOR_ATTRIBUTES2</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="47">
+		<InfoType>SQL_MAX_ASYNC_CONCURRENT_STATEMENTS</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="48">
+		<InfoType>SQL_ODBC_INTERFACE_CONFORMANCE</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="49">
+		<InfoType>SQL_STANDARD_CLI_CONFORMANCE</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="50">
+		<InfoType>SQL_PARAM_ARRAY_ROW_COUNTS</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="51">
+		<InfoType>SQL_PARAM_ARRAY_SELECTS</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="52">
+		<InfoType>SQL_STATIC_CURSOR_ATTRIBUTES1</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="53">
+		<InfoType>SQL_STATIC_CURSOR_ATTRIBUTES2</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="54">
+		<InfoType>SQL_BOOKMARK_PERSISTENCE</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="55">
+		<InfoType>SQL_CURSOR_SENSITIVITY</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="56">
+		<InfoType>SQL_DEFAULT_TXN_ISOLATION</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="57">
+		<InfoType>SQL_SCROLL_OPTIONS</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="58">
+		<InfoType>SQL_TXN_ISOLATION_OPTION</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="59">
+		<InfoType>SQL_AGGREGATE_FUNCTIONS</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="60">
+		<InfoType>SQL_ALTER_DOMAIN</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="61">
+		<InfoType>SQL_ALTER_TABLE</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="62">
+		<InfoType>SQL_CATALOG_USAGE</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="63">
+		<InfoType>SQL_CREATE_ASSERTION</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="64">
+		<InfoType>SQL_CREATE_CHARACTER_SET</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="65">
+		<InfoType>SQL_CREATE_COLLATION</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="66">
+		<InfoType>SQL_CREATE_DOMAIN</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="67">
+		<InfoType>SQL_CREATE_SCHEMA</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="68">
+		<InfoType>SQL_CREATE_TABLE</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="69">
+		<InfoType>SQL_CREATE_TRANSLATION</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="70">
+		<InfoType>SQL_DDL_INDEX</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="71">
+		<InfoType>SQL_DROP_ASSERTION</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="72">
+		<InfoType>SQL_DROP_CHARACTER_SET</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="73">
+		<InfoType>SQL_DROP_COLLATION</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="74">
+		<InfoType>SQL_DROP_DOMAIN</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="75">
+		<InfoType>SQL_DROP_SCHEMA</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="76">
+		<InfoType>SQL_DROP_TABLE</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="77">
+		<InfoType>SQL_DROP_TRANSLATION</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="78">
+		<InfoType>SQL_DROP_VIEW</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="79">
+		<InfoType>SQL_INDEX_KEYWORDS</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="80">
+		<InfoType>SQL_INSERT_STATEMENT</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="81">
+		<InfoType>SQL_SQL_CONFORMANCE</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="82">
+		<InfoType>SQL_OJ_CAPABILITIES</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="83">
+		<InfoType>SQL_SCHEMA_USAGE</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="84">
+		<InfoType>SQL_MAX_BINARY_LITERAL_LEN</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="85">
+		<InfoType>SQL_MAX_CHAR_LITERAL_LEN</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="86">
+		<InfoType>SQL_MAX_INDEX_SIZE</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="87">
+		<InfoType>SQL_MAX_ROW_SIZE</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="88">
+		<InfoType>SQL_MAX_STATEMENT_LEN</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="89">
+		<InfoType>SQL_CONVERT_FUNCTIONS</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="90">
+		<InfoType>SQL_NUMERIC_FUNCTIONS</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="91">
+		<InfoType>SQL_STRING_FUNCTIONS</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="92">
+		<InfoType>SQL_SYSTEM_FUNCTIONS</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="93">
+		<InfoType>SQL_TIMEDATE_ADD_INTERVALS</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="94">
+		<InfoType>SQL_TIMEDATE_DIFF_INTERVALS</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="95">
+		<InfoType>SQL_TIMEDATE_FUNCTIONS</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="96">
+		<InfoType>SQL_CONVERT_BIGINT</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="97">
+		<InfoType>SQL_CONVERT_BINARY</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="98">
+		<InfoType>SQL_CONVERT_BIT</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="99">
+		<InfoType>SQL_CONVERT_CHAR</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="100">
+		<InfoType>SQL_CONVERT_DATE</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="101">
+		<InfoType>SQL_CONVERT_DECIMAL</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="102">
+		<InfoType>SQL_CONVERT_DOUBLE</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="103">
+		<InfoType>SQL_CONVERT_FLOAT</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="104">
+		<InfoType>SQL_CONVERT_INTEGER</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="105">
+		<InfoType>SQL_CONVERT_INTERVAL_YEAR_MONTH</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="106">
+		<InfoType>SQL_CONVERT_INTERVAL_DAY_TIME</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="107">
+		<InfoType>SQL_CONVERT_LONGVARBINARY</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="108">
+		<InfoType>SQL_CONVERT_LONGVARCHAR</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="109">
+		<InfoType>SQL_CONVERT_NUMERIC</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="110">
+		<InfoType>SQL_CONVERT_REAL</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="111">
+		<InfoType>SQL_CONVERT_SMALLINT</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="112">
+		<InfoType>SQL_CONVERT_TIME</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="113">
+		<InfoType>SQL_CONVERT_TIMESTAMP</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="114">
+		<InfoType>SQL_CONVERT_TINYINT</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="115">
+		<InfoType>SQL_CONVERT_VARBINARY</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_SQLUINTEGER" ID="116">
+		<InfoType>SQL_CONVERT_VARCHAR</InfoType>
+	</Test>
+	
+	<!-- info types that should be supported to be compatible with 2.x applications -->
+	<!-- info types return a SQLINTEGER -->
+	<Test Name="SQLGETINFO_SQLINTEGER" ID="117">
+		<InfoType>SQL_ALTER_TABLE</InfoType>
+		<ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
+	</Test>
+	<Test Name="SQLGETINFO_SQLINTEGER" ID="118">
+		<InfoType>SQL_FETCH_DIRECTION</InfoType>
+		<ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
+	</Test>
+	<Test Name="SQLGETINFO_SQLINTEGER" ID="119">
+		<InfoType>SQL_LOCK_TYPES</InfoType>
+		<ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
+	</Test>
+	<Test Name="SQLGETINFO_SQLINTEGER" ID="120">
+		<InfoType>SQL_POS_OPERATIONS</InfoType>
+		<ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
+	</Test>
+	<Test Name="SQLGETINFO_SQLINTEGER" ID="121">
+		<InfoType>SQL_POSITIONED_STATEMENTS</InfoType>
+		<ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
+	</Test>
+	<Test Name="SQLGETINFO_SQLINTEGER" ID="122">
+		<InfoType>SQL_SCROLL_CONCURRENCY</InfoType>
+		<ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
+	</Test>
+	<Test Name="SQLGETINFO_SQLINTEGER" ID="123">
+		<InfoType>SQL_STATIC_SENSITIVITY</InfoType>
+		<ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
+	</Test>
+	
+	<!-- info types that return a SQLCHAR* -->
+	<Test Name="SQLGETINFO_STRING" ID="124">
+		<InfoType>SQL_DATA_SOURCE_NAME</InfoType>
+		<ExpectedValueParameter>ExpectedDSN</ExpectedValueParameter>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="125">
+		<InfoType>SQL_DRIVER_NAME</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="126">
+		<InfoType>SQL_DRIVER_ODBC_VER</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="127">
+		<InfoType>SQL_DRIVER_VER</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="128">
+		<InfoType>SQL_ODBC_VER</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="129">
+		<InfoType>SQL_ROW_UPDATES</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="130">
+		<InfoType>SQL_SEARCH_PATTERN_ESCAPE</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="131">
+		<InfoType>SQL_SERVER_NAME</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="132">
+		<InfoType>SQL_DATABASE_NAME</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="133">
+		<InfoType>SQL_DBMS_NAME</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="134">
+		<InfoType>SQL_DBMS_VER</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="135">
+		<InfoType>SQL_ACCESSIBLE_PROCEDURES</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="136">
+		<InfoType>SQL_ACCESSIBLE_TABLES</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="137">
+		<InfoType>SQL_CATALOG_TERM</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="138">
+		<InfoType>SQL_COLLATION_SEQ</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="139">
+		<InfoType>SQL_DATA_SOURCE_READ_ONLY</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="140">
+		<InfoType>SQL_DESCRIBE_PARAMETER</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="141">
+		<InfoType>SQL_MULT_RESULT_SETS</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="142">
+		<InfoType>SQL_MULTIPLE_ACTIVE_TXN</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="143">
+		<InfoType>SQL_NEED_LONG_DATA_LEN</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="144">
+		<InfoType>SQL_PROCEDURE_TERM</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="145">
+		<InfoType>SQL_SCHEMA_TERM</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="146">
+		<InfoType>SQL_TABLE_TERM</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="147">
+		<InfoType>SQL_USER_NAME</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="148">
+		<InfoType>SQL_CATALOG_NAME</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="149">
+		<InfoType>SQL_CATALOG_NAME_SEPARATOR</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="150">
+		<InfoType>SQL_COLUMN_ALIAS</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="151">
+		<InfoType>SQL_CORRELATION_NAME</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="152">
+		<InfoType>SQL_EXPRESSIONS_IN_ORDERBY</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="153">
+		<InfoType>SQL_IDENTIFIER_QUOTE_CHAR</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="154">
+		<InfoType>SQL_INTEGRITY</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="155">
+		<InfoType>SQL_KEYWORDS</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="156">
+		<InfoType>SQL_LIKE_ESCAPE_CLAUSE</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="157">
+		<InfoType>SQL_ORDER_BY_COLUMNS_IN_SELECT</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="158">
+		<InfoType>SQL_OUTER_JOINS</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="159">
+		<InfoType>SQL_PROCEDURES</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="160">
+		<InfoType>SQL_SPECIAL_CHARACTERS</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="161">
+		<InfoType>SQL_SUBQUERIES</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="162">
+		<InfoType>SQL_UNION</InfoType>
+	</Test>
+	<Test Name="SQLGETINFO_STRING" ID="163">
+		<InfoType>SQL_MAX_ROW_SIZE_INCLUDES_LONG</InfoType>
+	</Test>
+	
+</TestSet>
