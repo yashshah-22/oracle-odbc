@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[TABLE_CAT]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="31" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TABLE_SCHEM]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TABLE_NAME]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TABLE_TYPE]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="13" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[REMARKS]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="254" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="0">
+  </RowDescriptions>
+</ResultSet>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestEnvironment>
+	<ConnectionString>DSN=Sample Simba Oracle DSN;UID=ssltest;PWD=Sunshine4u</ConnectionString>
+	<TestSuite SuiteFile="TestSuite.xml" />
+	<SqlWcharEncoding>UTF-32</SqlWcharEncoding>	
+</TestEnvironment>

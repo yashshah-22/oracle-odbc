@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestSet Name="SQLSetPos">
+
+  <Test Name="T-FULL-API-1-29.1" ID="1" />
+  
+</TestSet>
