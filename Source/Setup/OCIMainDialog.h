@@ -88,6 +88,11 @@ namespace OracleOCI
         /// @param in_dialogHandle      The handle to the dialog that created in_dialog.
         static void CheckEnableButtons(HWND in_dialogHandle);
 
+        /// @brief Enable or disable the edit fields based on the use TNS or not.
+        ///
+        /// @param in_dialogHandle      The handle to the dialog that created in_dialog.
+        static void CheckEnableFields(HWND in_dialogHandle);
+
         /// @brief Action taken when users click on the cancel button.
         ///
         /// @param in_dialogHandle      The handle to the dialog that created in_dialog.

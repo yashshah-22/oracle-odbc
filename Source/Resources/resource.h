@@ -78,6 +78,9 @@
 #define IDC_EDIT_LOGSIZE_1                1036
 #define IDC_STATIC_LOGNUM_1               1037
 #define IDC_STATIC_LOGSIZE_1              1038
+#define IDC_STATIC_TNSNAME              1039
+#define IDC_EDIT_TNSNAME                1040
+#define IDC_CHECK_TNSNAME               1041
 
 // Next default values for new objects
 // 
@@ -85,7 +88,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        145
 #define _APS_NEXT_COMMAND_VALUE         40001
-#define _APS_NEXT_CONTROL_VALUE         1039
+#define _APS_NEXT_CONTROL_VALUE         1042
 #define _APS_NEXT_SYMED_VALUE           101
 #endif
 #endif

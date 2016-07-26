@@ -245,6 +245,16 @@ namespace OracleOCI
     throw Simba::Support::ErrorException(Simba::Support::DIAG_GENERAL_ERROR, ORACLEOCI_ERROR, id, msgParams);\
 }
 
+// Throw an ErrorException with state key DIAG_GENERAL_ERROR, component id ORACLEOCI_ERROR, and the 
+// given message id and two message parameters.
+#define OCITHROWGEN2(id, param1, param2)                                                \
+{                                                                                       \
+    std::vector<simba_wstring> msgParams;                                               \
+    msgParams.push_back(param1);                                                        \
+    msgParams.push_back(param2);                                                        \
+    throw Simba::Support::ErrorException(Simba::Support::DIAG_GENERAL_ERROR, ORACLEOCI_ERROR, id, msgParams);\
+}
+
 /// @brief Defines a macro for validating that the previous OCI function call is ok, and
 /// throwing an exception if not ok.
 /// 

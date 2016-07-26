@@ -403,6 +403,7 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
     <ClInclude Include="OracleODBCUtils.h" />
     <ClInclude Include="Resources\OracleODBCProductVersion.h" />
     <ClInclude Include="Resources\resource.h" />
+    <ClInclude Include="Resources\VersionResource.h" />
     <ClInclude Include="Setup\OCIBaseDialog.h" />
     <ClInclude Include="Setup\OCIDialogConsts.h" />
     <ClInclude Include="Setup\OCIDSNConfiguration.h" />
@@ -421,6 +422,7 @@ xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" "..\ErrorM
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Resources\OracleOCI.rc" />
+    <ResourceCompile Include="Resources\OracleODBCProductVersion.rc" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Resources\simba.ico" />

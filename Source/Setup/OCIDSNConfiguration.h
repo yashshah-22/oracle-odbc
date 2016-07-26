@@ -124,6 +124,16 @@ namespace OracleOCI
         /// @return The User value.
         const simba_wstring& GetUser() const;
 
+        /// @brief Gets the TNS name of the DSN entry.
+        ///
+        /// @return The TNS name.
+        const simba_wstring& GetTNS() const;
+
+        /// @brief Gets the use TNS flag of the DSN entry.
+        ///
+        /// @return The use TNS flag.
+        bool GetUseTNS() const;
+
         /// @brief Loads the DSN entry specified by the arguments from the registry
         ///
         /// @param in_attributeString       List of attributes in the form of keyword-value pairs.
@@ -209,7 +219,17 @@ namespace OracleOCI
         /// @param in_user                  New User value.
         void SetUser(const simba_wstring& in_user);
 
-    // Private =====================================================================================
+        /// @brief Sets the TNS name of the DSN entry.
+        ///
+        /// @param in_tns                  New TNS name value.
+        void SetTNS(const simba_wstring& in_tns);
+
+        /// @brief Sets the use TNS flag of the DSN entry.
+        ///
+        /// @param in_usetns                  the flag of use TNS
+        void SetUseTNS(bool in_usetns);
+
+        // Private =====================================================================================
     private:
         /// @brief Load the logging properties for the driver.
         void LoadLoggingProperties();
