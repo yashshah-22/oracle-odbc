@@ -46,6 +46,26 @@ static const simba_wstring DSN_CONFIG_KEY_DRIVER(L"Driver");
     return itr->second;                                                                            \
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////////////
+/// @brief Retrieve the specified value from the configurations as a bool
+///
+/// @param key      The key to look up in the configurations.
+////////////////////////////////////////////////////////////////////////////////////////////////////
+#define GET_VALUE_BOOL(key)                                                                        \
+{                                                                                                  \
+    ConfigurationMap::const_iterator itr = m_configuration.find(key);                              \
+    if ((itr == m_configuration.end()) || itr->second.IsEmpty())                                   \
+{                                                                                              \
+    return false;                                                                              \
+}                                                                                              \
+    wchar_t firstChar = itr->second.CharAt(0);                                                     \
+    return (L'f' != firstChar) &&                                                                  \
+    (L'F' != firstChar) &&                                                                 \
+    (L'0' != firstChar) &&                                                                 \
+    (L'n' != firstChar) &&                                                                 \
+    (L'N' != firstChar);                                                                   \
+}
+
 // Helpers =========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 /// @brief Get a driver registry value.
@@ -220,6 +240,18 @@ const simba_wstring& OCIDSNConfiguration::GetServiceName() const
 const simba_wstring& OCIDSNConfiguration::GetUser() const
 {
     GET_VALUE(UID_KEY);
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+const simba_wstring& OCIDSNConfiguration::GetTNS() const
+{
+    GET_VALUE(TNS_KEY);
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+bool OCIDSNConfiguration::GetUseTNS() const
+{
+    GET_VALUE_BOOL(USE_TNS_KEY);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -539,6 +571,26 @@ void OCIDSNConfiguration::SetServiceName(const simba_wstring& in_serviceName)
 void OCIDSNConfiguration::SetUser(const simba_wstring& in_user)
 {
     m_configuration[UID_KEY] = in_user;
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIDSNConfiguration::SetTNS(const simba_wstring& in_tns)
+{
+    OracleODBCUtils::ValidateConnAttr(TNS_KEY, in_tns);
+    m_configuration[TNS_KEY] = in_tns;
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIDSNConfiguration::SetUseTNS(bool in_usetns)
+{
+    if (in_usetns)
+    {
+        m_configuration[USE_TNS_KEY] = L"true";
+    }
+    else
+    {
+        m_configuration[USE_TNS_KEY] = L"false";
+    }
 }
 
 // Private =========================================================================================

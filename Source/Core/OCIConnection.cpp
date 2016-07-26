@@ -491,8 +491,19 @@ void OCIConnection::UpdateConnectionSettings(
 {
     ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "UpdateConnectionSettings");
     const Variant * var = NULL;
+    bool checkConfilct = true;
 
-    if (GetOptionalSetting(TNS_KEY, in_connectionSettings, &var))
+#ifdef _MSC_VER
+    // On windows, both TNS and Host setting exist in registry.
+    // User can switch between them by setting "Use TNS Service Name" flag on DSN Dialog
+    // If Use TSN flag is set, possibly load from registry, do not check conflicts.
+    if (GetOptionalSetting(USE_TNS_KEY, in_connectionSettings, &var))
+    {
+        m_useTNS = var->GetBoolValue();
+        checkConfilct = false;
+    }
+#endif
+    if (checkConfilct && (GetOptionalSetting(TNS_KEY, in_connectionSettings, &var)))
     {
         simba_wstring tnsname = var->GetWStringValue();
         
@@ -512,7 +523,7 @@ void OCIConnection::UpdateConnectionSettings(
         }
         if (!conflictKey.IsEmpty())
         {
-            OCITHROWGEN1(L"OCIConnectionConflictProperty", TNS_KEY);
+            OCITHROWGEN2(L"OCIConnectionConflictProperty", TNS_KEY, conflictKey);
         }
 
         OracleODBCUtils::ValidateConnAttr(TNS_KEY, tnsname);

@@ -417,12 +417,18 @@
     <ClInclude Include="DataEngine\Buffers\OCIBLOBBuffer.h">
       <Filter>DataEngine\Buffers\Include</Filter>
     </ClInclude>
+    <ClInclude Include="Resources\VersionResource.h">
+      <Filter>Resources</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="exports.def" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Resources\OracleOCI.rc">
+      <Filter>Resources</Filter>
+    </ResourceCompile>
+    <ResourceCompile Include="Resources\OracleODBCProductVersion.rc">
       <Filter>Resources</Filter>
     </ResourceCompile>
   </ItemGroup>

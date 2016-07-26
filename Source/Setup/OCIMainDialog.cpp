@@ -74,6 +74,14 @@ INT_PTR OCIMainDialog::ActionProc(
 
             case WM_COMMAND:
             {
+                if ((HIWORD(wParam) == BN_CLICKED) && (IDC_CHECK_TNSNAME == LOWORD(wParam)))
+                {
+                    // Enable/Disable edit fields when switch between using TNS or not
+                    CheckEnableFields(hwndDlg);
+                    // Enable/Disable the OK button if required fields are filled/empty.
+                    CheckEnableButtons(hwndDlg);
+                    break;
+                }
                 // The user has done some action on the dialog box.
                 switch (LOWORD(wParam))
                 {
@@ -109,6 +117,7 @@ INT_PTR OCIMainDialog::ActionProc(
                     case IDC_EDIT_PWD:
                     case IDC_EDIT_UID:
                     case IDC_EDIT_SVCNAME:
+                    case IDC_EDIT_TNSNAME:
                     {
                         // Only changes to required fields will be checked for disabling/enabling of 
                         // OK button.
@@ -185,16 +194,33 @@ void OCIMainDialog::CheckEnableButtons(HWND in_dialogHandle)
     assert(config);
 
     bool enableOK = !IsEditEmpty(in_dialogHandle, IDC_EDIT_DSN);
-    enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_HOST);
     enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_UID);
-    enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_SVCNAME);
     enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_PWD);
+    if (IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_TNSNAME))
+    {
+        enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_TNSNAME);
+    }
+    else
+    {
+        enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_HOST);
+        enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_SVCNAME);
+    }
 
     // If any required fields are empty, then disable the OK and test button.
     EnableWindow(GetDlgItem(in_dialogHandle, IDOK), enableOK);
     EnableWindow(GetDlgItem(in_dialogHandle, IDC_BUTTON_TEST), enableOK);
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIMainDialog::CheckEnableFields(HWND in_dialogHandle)
+{
+    bool usetns = IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_TNSNAME);
+
+    EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_HOST), !usetns);
+    EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_PORT), !usetns);
+    EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_SVCNAME), !usetns);
+    EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_TNSNAME), usetns);
+}
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIMainDialog::DoCancelAction(HWND in_dialogHandle)
@@ -231,11 +257,19 @@ void OCIMainDialog::DoOkAction(HWND in_dialogHandle)
     {
         config->SetDSN(GetEditText(in_dialogHandle, IDC_EDIT_DSN));
         config->SetDescription(GetEditText(in_dialogHandle, IDC_EDIT_DESC));
-        config->SetHost(GetEditText(in_dialogHandle, IDC_EDIT_HOST));
-        config->SetPort(GetEditText(in_dialogHandle, IDC_EDIT_PORT));
-        config->SetServiceName(GetEditText(in_dialogHandle, IDC_EDIT_SVCNAME));
         config->SetUser(GetEditText(in_dialogHandle, IDC_EDIT_UID));
         config->SetPassword(GetEditText(in_dialogHandle, IDC_EDIT_PWD));
+        config->SetUseTNS(IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_TNSNAME));
+        if (config->GetUseTNS())
+        {
+            config->SetTNS(GetEditText(in_dialogHandle, IDC_EDIT_TNSNAME));
+        }
+        else
+        {
+            config->SetPort(GetEditText(in_dialogHandle, IDC_EDIT_PORT));
+            config->SetHost(GetEditText(in_dialogHandle, IDC_EDIT_HOST));
+            config->SetServiceName(GetEditText(in_dialogHandle, IDC_EDIT_SVCNAME));
+        }
 
         EndDialog(in_dialogHandle, true);
     }
@@ -315,6 +349,8 @@ TestSettings OCIMainDialog::GetSettings(HWND in_dialogHandle)
     settings.m_user = GetEditText(in_dialogHandle, IDC_EDIT_UID);
     settings.m_password = GetEditText(in_dialogHandle, IDC_EDIT_PWD);
     settings.m_serviceName = GetEditText(in_dialogHandle, IDC_EDIT_SVCNAME);
+    settings.m_tnsName = GetEditText(in_dialogHandle, IDC_EDIT_TNSNAME);
+    settings.m_useTNS = IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_TNSNAME);
 
     return settings;
 }
@@ -363,6 +399,8 @@ void OCIMainDialog::Initialize(HWND in_dialogHandle, LPARAM in_lParam)
     SetEditText(in_dialogHandle, IDC_EDIT_SVCNAME, settings->GetServiceName());
     SetEditText(in_dialogHandle, IDC_EDIT_UID, settings->GetUser());
     SetEditText(in_dialogHandle, IDC_EDIT_PWD, settings->GetPassword());
+    SetEditText(in_dialogHandle, IDC_EDIT_TNSNAME, settings->GetTNS());
+    CheckDlgButton(in_dialogHandle, IDC_CHECK_TNSNAME, settings->GetUseTNS() ? BST_CHECKED : BST_UNCHECKED);
 
     if (CT_EXISTING_DSN == settings->GetConfigType())
     {
@@ -405,6 +443,8 @@ void OCIMainDialog::Initialize(HWND in_dialogHandle, LPARAM in_lParam)
         }
     }
 
+    // Enable/Disable edit fields according to using TNS or not
+    CheckEnableFields(in_dialogHandle);
     // Check to make sure that the required fields are filled.
     CheckEnableButtons(in_dialogHandle);
 }

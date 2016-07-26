@@ -44,6 +44,12 @@ namespace OracleOCI
         // The service name to test.
         simba_wstring m_serviceName;
 
+        // The TNS name to test.
+        simba_wstring m_tnsName;
+
+        // The using TNS flag to test.
+        bool m_useTNS;
+
         /// @brief Generate a connection string from the settings.
         ///
         /// @return The generated connection string.
@@ -54,11 +60,18 @@ namespace OracleOCI
 
             simba_wstring connStr = "DRIVER=";
             connStr += OCIBaseDialog::EscapeRBraceAndWrapInBraces(Simba::DriverSupport::DSProductHelper::GetDriverName()) + SEMICOLON;
-            connStr += HOST_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_host) + SEMICOLON;
-            connStr += PORT_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_port) + SEMICOLON;
             connStr += UID_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_user) + SEMICOLON;
             connStr += PWD_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_password) + SEMICOLON;
-            connStr += SERVICE_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_serviceName) + SEMICOLON;
+            if (m_useTNS)
+            {
+                connStr += TNS_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_tnsName) + SEMICOLON;
+            }
+            else
+            {
+                connStr += HOST_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_host) + SEMICOLON;
+                connStr += PORT_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_port) + SEMICOLON;
+                connStr += SERVICE_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_serviceName) + SEMICOLON;
+            }
 
             return connStr;
         }
