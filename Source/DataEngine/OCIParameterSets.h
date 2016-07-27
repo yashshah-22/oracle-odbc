@@ -110,6 +110,10 @@ namespace OracleOCI
         /// @return Pointer to the beginning of the parameter value buffer. (NOT OWN)
         simba_byte* GetValueBuff(simba_unsigned_native in_zeroBasedParamSetNum)
         {
+            if (OCI_IND_NULL == m_nullIndicators[in_zeroBasedParamSetNum])
+            {
+                return NULL;
+            }
             return GetBufferOf<std::vector<simba_byte>, simba_byte>(m_dataBuff) + 
                 m_valueBuffOffsets[in_zeroBasedParamSetNum];
         }

@@ -296,7 +296,7 @@ void OCIQueryExecutor::FinalizePushedParamData()
                     const simba_byte* data = NULL;
                     simba_uint32 dataLen = 0;
 
-                    if (NULL != (*pushedParamValIter)->m_isNull)
+                    if (!(*pushedParamValIter)->m_isNull)
                     {
                         data = (*pushedParamValIter)->m_paramValuePieces[0]->m_data;
                         dataLen = (*pushedParamValIter)->m_paramValuePieces[0]->m_length;
