@@ -10,6 +10,10 @@
       <SQLType Type="SQL_DECIMAL" Precision="38" Scale="0" />
     </Column>
   </ColumnDescriptions>
-  <RowDescriptions RowCount="0">
+  <RowDescriptions RowCount="1">
+    <Row RowNumber="1">
+      <Cell><![CDATA[One]]></Cell>
+      <Cell><![CDATA[1]]></Cell>
+    </Row>
   </RowDescriptions>
 </ResultSet>
