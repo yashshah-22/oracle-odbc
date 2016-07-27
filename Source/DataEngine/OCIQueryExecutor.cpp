@@ -245,6 +245,7 @@ void OCIQueryExecutor::PushParamData(
         AutoPtr<OCIPushedParamValuePiece> paramValuePiece(new OCIPushedParamValuePiece());
         paramValuePiece->m_data = new simba_byte[paramDataLen];
         memcpy(paramValuePiece->m_data, data, paramDataLen);
+        paramValuePiece->m_length = paramDataLen;
         paramValue->m_totalLen += paramDataLen;
         pushedParamArray->m_maxLen = simba_max(paramValue->m_totalLen, pushedParamArray->m_maxLen);
         paramValue->m_paramValuePieces.push_back(paramValuePiece.Detach());
