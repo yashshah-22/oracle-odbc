@@ -1060,7 +1060,7 @@ void OCIConnection::SetConnectionPropertyValues()
         AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
         DSI_CONN_AUTO_IPD, 
-        AttributeData::MakeNewUInt32AttributeData(SQL_TRUE));
+        AttributeData::MakeNewUInt32AttributeData(SQL_FALSE));
     SetProperty(
         DSI_CONN_SYSTEM_FUNCTIONS,
         AttributeData::MakeNewUInt32AttributeData(
