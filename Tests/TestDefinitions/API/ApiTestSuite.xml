@@ -1058,19 +1058,19 @@
     </TestSet>
 
     <TestSet SetFile="API/TestSets/DataAtExec.xml">
-      <Exclusion StartId="11" EndId="11">Access violation executing location</Exclusion>
 
+        <Exclusion StartId="1" EndId="10">temp</Exclusion>
       <CharRestoreTableQuery>DELETE FROM internal_test.VarChar_Table WHERE KeyColumn LIKE 'DataAtExecTemp%'</CharRestoreTableQuery>
 
       <IntParamSelectQuery>SELECT * FROM internal_test.Integer_Table WHERE Column1 = ?</IntParamSelectQuery>
-      <IntParamValue>10</IntParamValue>
+      <IntParamValue>1</IntParamValue>
 
       <InsertNullQuery>INSERT INTO internal_test.VarChar_Table VALUES ('DataAtExecTemp1', ?)</InsertNullQuery>
 
       <ParameterizedSelectQuery>SELECT * FROM internal_test.VarChar_Table WHERE Column1 = ?</ParameterizedSelectQuery>
-      <ParamValue>326</ParamValue>
+      <ParamValue>INFINITY</ParamValue>
 
-      <CharSelectAllQuery>SELECT * FROM internal_test.VarChar_Table WHERE KeyColumn = 'DataAtExecTemp2'</CharSelectAllQuery>
+      <CharSelectAllQuery>SELECT * FROM internal_test.VarChar_Table WHERE KeyColumn LIKE 'DataAtExecTemp%'</CharSelectAllQuery>
 
       <TwoParamSelectQuery>SELECT * FROM internal_test.VarChar_Table WHERE KeyColumn = ? AND Column1 = ?</TwoParamSelectQuery>
       <ParamValue1>PositiveINF</ParamValue1>
