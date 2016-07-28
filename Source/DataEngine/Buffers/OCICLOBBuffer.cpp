@@ -62,13 +62,14 @@ simba_uint32 strnlen(const simba_char* in_str, simba_uint32 in_maxLen)
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 template <ub2 CharSetT, ub1 CharSetFormT> 
 inline bool ConvertFromCLOB(
-    SqlData* io_data, 
+    SqlData* io_data,
     simba_signed_native in_offset,
     simba_signed_native in_maxSize,
     oraub8& in_totalNumCharsAvailable,
     oraub8& in_totalNumCharsFetched,
     OCIContext* in_context,
-    simba_byte* in_dataBuffer)
+    simba_byte* in_dataBuffer,
+    bool in_isWide)
 {
     sword err = 0;
 
@@ -87,7 +88,7 @@ inline bool ConvertFromCLOB(
         if (0 >= in_totalNumCharsAvailable)
         {
             // Match the Oracle ODBC driver and if there is 0 bytes of data, report it as NULL.
-            io_data->SetNull(true);
+            io_data->SetLength(0);
             return false;
         }
     }
@@ -132,11 +133,18 @@ inline bool ConvertFromCLOB(
     CHK_OCI_SUCCESS(in_context->m_errorHandle, err);
     
     // Adjust the SQLData length with the actual number of bytes of data fetched.
-    io_data->SetLength(
-        strnlen(
-            reinterpret_cast<const simba_char*>(io_data->GetBuffer()), 
-            static_cast<simba_uint32>(bufferSize)));
-
+    if (in_isWide)
+    {
+        io_data->SetLength(
+            simba_wstring::WideCharStringLength(reinterpret_cast<const wchar_t*>(io_data->GetBuffer()), static_cast<simba_uint32>(maxBytesLeft))*2);
+    }
+    else
+    {
+        io_data->SetLength(
+            strnlen(
+                reinterpret_cast<const simba_char*>(io_data->GetBuffer()),
+                static_cast<simba_uint32>(bufferSize)));
+    }
     in_totalNumCharsFetched += fetchSizeInNumChar;
 
     // Check if there are more data.
@@ -190,7 +198,8 @@ bool OCICLOBBuffer::ConvertToLongVarchar(
         m_totalNumCharsAvailable,
         m_numCharsFetched,
         m_context, 
-        m_bufferAtRow);
+        m_bufferAtRow,
+        false);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -206,5 +215,6 @@ bool OCICLOBBuffer::ConvertToWLongVarchar(
         m_totalNumCharsAvailable,
         m_numCharsFetched,
         m_context, 
-        m_bufferAtRow);
+        m_bufferAtRow,
+        true);
 }
