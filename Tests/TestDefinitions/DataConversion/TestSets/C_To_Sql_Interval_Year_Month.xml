@@ -1,0 +1,1603 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestSet Name="C_TO_SQL_Interval_Year_Month">
+<SQLType>SQL_Interval_Year_Month</SQLType>
+
+<Test Name="C_Bit_TO_SQL" ID="1">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Bit_TO_SQL" ID="2">
+	<InputValue>0</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Bit_TO_SQL" ID="3">
+	<InputValue>1</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_STinyInt_TO_SQL" ID="4">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_STinyInt_TO_SQL" ID="5">
+	<InputValue>0</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_STinyInt_TO_SQL" ID="6">
+	<InputValue>1</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_STinyInt_TO_SQL" ID="7">
+	<InputValue>-1</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_STinyInt_TO_SQL" ID="8">
+	<InputValue>2</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_STinyInt_TO_SQL" ID="9">
+	<InputValue>127</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_STinyInt_TO_SQL" ID="10">
+	<InputValue>-128</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_TinyInt_TO_SQL" ID="11">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_TinyInt_TO_SQL" ID="12">
+	<InputValue>0</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_TinyInt_TO_SQL" ID="13">
+	<InputValue>1</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_TinyInt_TO_SQL" ID="14">
+	<InputValue>2</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_TinyInt_TO_SQL" ID="15">
+	<InputValue>127</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_TinyInt_TO_SQL" ID="16">
+	<InputValue>255</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_TinyInt_TO_SQL" ID="17">
+	<InputValue>128</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_UTinyInt_TO_SQL" ID="18">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_UTinyInt_TO_SQL" ID="19">
+	<InputValue>0</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_UTinyInt_TO_SQL" ID="20">
+	<InputValue>1</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_UTinyInt_TO_SQL" ID="21">
+	<InputValue>2</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_UTinyInt_TO_SQL" ID="22">
+	<InputValue>127</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_UTinyInt_TO_SQL" ID="23">
+	<InputValue>255</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_UTinyInt_TO_SQL" ID="24">
+	<InputValue>128</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_SShort_TO_SQL" ID="25">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_SShort_TO_SQL" ID="26">
+	<InputValue>0</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_SShort_TO_SQL" ID="27">
+	<InputValue>1</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_SShort_TO_SQL" ID="28">
+	<InputValue>-1</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_SShort_TO_SQL" ID="29">
+	<InputValue>2</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_SShort_TO_SQL" ID="30">
+	<InputValue>127</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_SShort_TO_SQL" ID="31">
+	<InputValue>-128</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_SShort_TO_SQL" ID="32">
+	<InputValue>255</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_SShort_TO_SQL" ID="33">
+	<InputValue>128</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_SShort_TO_SQL" ID="34">
+	<InputValue>-129</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_SShort_TO_SQL" ID="35">
+	<InputValue>256</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_SShort_TO_SQL" ID="36">
+	<InputValue>32767</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_SShort_TO_SQL" ID="37">
+	<InputValue>-32768</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Short_TO_SQL" ID="38">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Short_TO_SQL" ID="39">
+	<InputValue>0</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Short_TO_SQL" ID="40">
+	<InputValue>1</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Short_TO_SQL" ID="41">
+	<InputValue>-1</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Short_TO_SQL" ID="42">
+	<InputValue>2</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Short_TO_SQL" ID="43">
+	<InputValue>127</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Short_TO_SQL" ID="44">
+	<InputValue>-128</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Short_TO_SQL" ID="45">
+	<InputValue>255</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Short_TO_SQL" ID="46">
+	<InputValue>128</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Short_TO_SQL" ID="47">
+	<InputValue>-129</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Short_TO_SQL" ID="48">
+	<InputValue>256</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Short_TO_SQL" ID="49">
+	<InputValue>32767</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Short_TO_SQL" ID="50">
+	<InputValue>-32768</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ushort_TO_SQL" ID="51">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ushort_TO_SQL" ID="52">
+	<InputValue>0</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ushort_TO_SQL" ID="53">
+	<InputValue>1</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ushort_TO_SQL" ID="54">
+	<InputValue>2</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ushort_TO_SQL" ID="55">
+	<InputValue>127</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ushort_TO_SQL" ID="56">
+	<InputValue>255</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ushort_TO_SQL" ID="57">
+	<InputValue>128</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ushort_TO_SQL" ID="58">
+	<InputValue>256</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ushort_TO_SQL" ID="59">
+	<InputValue>32767</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ushort_TO_SQL" ID="60">
+	<InputValue>65535</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Slong_TO_SQL" ID="61">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Slong_TO_SQL" ID="62">
+	<InputValue>0</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Slong_TO_SQL" ID="63">
+	<InputValue>1</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Slong_TO_SQL" ID="64">
+	<InputValue>-1</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Slong_TO_SQL" ID="65">
+	<InputValue>2</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Slong_TO_SQL" ID="66">
+	<InputValue>127</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Slong_TO_SQL" ID="67">
+	<InputValue>-128</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Slong_TO_SQL" ID="68">
+	<InputValue>255</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Slong_TO_SQL" ID="69">
+	<InputValue>128</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Slong_TO_SQL" ID="70">
+	<InputValue>-129</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Slong_TO_SQL" ID="71">
+	<InputValue>256</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Slong_TO_SQL" ID="72">
+	<InputValue>32767</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Slong_TO_SQL" ID="73">
+	<InputValue>-32768</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Slong_TO_SQL" ID="74">
+	<InputValue>65535</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Slong_TO_SQL" ID="75">
+	<InputValue>-32769</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Slong_TO_SQL" ID="76">
+	<InputValue>32768</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Slong_TO_SQL" ID="77">
+	<InputValue>65536</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Slong_TO_SQL" ID="78">
+	<InputValue>2147483647</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Slong_TO_SQL" ID="79">
+	<InputValue>-2147483648</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Long_TO_SQL" ID="80">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Long_TO_SQL" ID="81">
+	<InputValue>0</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Long_TO_SQL" ID="82">
+	<InputValue>1</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Long_TO_SQL" ID="83">
+	<InputValue>-1</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Long_TO_SQL" ID="84">
+	<InputValue>2</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Long_TO_SQL" ID="85">
+	<InputValue>127</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Long_TO_SQL" ID="86">
+	<InputValue>-128</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Long_TO_SQL" ID="87">
+	<InputValue>255</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Long_TO_SQL" ID="88">
+	<InputValue>128</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Long_TO_SQL" ID="89">
+	<InputValue>-129</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Long_TO_SQL" ID="90">
+	<InputValue>256</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Long_TO_SQL" ID="91">
+	<InputValue>32767</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Long_TO_SQL" ID="92">
+	<InputValue>-32768</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Long_TO_SQL" ID="93">
+	<InputValue>65535</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Long_TO_SQL" ID="94">
+	<InputValue>-32769</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Long_TO_SQL" ID="95">
+	<InputValue>32768</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Long_TO_SQL" ID="96">
+	<InputValue>65536</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Long_TO_SQL" ID="97">
+	<InputValue>2147483647</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Long_TO_SQL" ID="98">
+	<InputValue>-2147483648</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ulong_TO_SQL" ID="99">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ulong_TO_SQL" ID="100">
+	<InputValue>0</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ulong_TO_SQL" ID="101">
+	<InputValue>1</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ulong_TO_SQL" ID="102">
+	<InputValue>2</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ulong_TO_SQL" ID="103">
+	<InputValue>127</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ulong_TO_SQL" ID="104">
+	<InputValue>255</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ulong_TO_SQL" ID="105">
+	<InputValue>128</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ulong_TO_SQL" ID="106">
+	<InputValue>256</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ulong_TO_SQL" ID="107">
+	<InputValue>32767</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ulong_TO_SQL" ID="108">
+	<InputValue>65535</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ulong_TO_SQL" ID="109">
+	<InputValue>32768</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ulong_TO_SQL" ID="110">
+	<InputValue>65536</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ulong_TO_SQL" ID="111">
+	<InputValue>2147483647</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ulong_TO_SQL" ID="112">
+	<InputValue>4294967295</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ulong_TO_SQL" ID="113">
+	<InputValue>2147483648</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="114">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="115">
+	<InputValue>0</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="116">
+	<InputValue>1</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="117">
+	<InputValue>-1</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="118">
+	<InputValue>2</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="119">
+	<InputValue>127</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="120">
+	<InputValue>-128</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="121">
+	<InputValue>255</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="122">
+	<InputValue>128</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="123">
+	<InputValue>-129</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="124">
+	<InputValue>256</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="125">
+	<InputValue>32767</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="126">
+	<InputValue>-32768</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="127">
+	<InputValue>65535</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="128">
+	<InputValue>-32769</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="129">
+	<InputValue>32768</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="130">
+	<InputValue>65536</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="131">
+	<InputValue>2147483647</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="132">
+	<InputValue>-2147483648</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="133">
+	<InputValue>4294967295</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="134">
+	<InputValue>2147483648</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="135">
+	<InputValue>-2147483649</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="136">
+	<InputValue>4294967296</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="137">
+	<InputValue>9223372036854775807</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Sbigint_TO_SQL" ID="138">
+	<InputValue>-9223372036854775808</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ubigint_TO_SQL" ID="139">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ubigint_TO_SQL" ID="140">
+	<InputValue>0</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ubigint_TO_SQL" ID="141">
+	<InputValue>1</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ubigint_TO_SQL" ID="142">
+	<InputValue>2</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ubigint_TO_SQL" ID="143">
+	<InputValue>127</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ubigint_TO_SQL" ID="144">
+	<InputValue>255</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ubigint_TO_SQL" ID="145">
+	<InputValue>128</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ubigint_TO_SQL" ID="146">
+	<InputValue>256</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ubigint_TO_SQL" ID="147">
+	<InputValue>32767</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ubigint_TO_SQL" ID="148">
+	<InputValue>65535</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ubigint_TO_SQL" ID="149">
+	<InputValue>32768</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ubigint_TO_SQL" ID="150">
+	<InputValue>65536</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ubigint_TO_SQL" ID="151">
+	<InputValue>2147483647</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ubigint_TO_SQL" ID="152">
+	<InputValue>4294967295</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ubigint_TO_SQL" ID="153">
+	<InputValue>2147483648</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ubigint_TO_SQL" ID="154">
+	<InputValue>4294967296</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ubigint_TO_SQL" ID="155">
+	<InputValue>9223372036854775807</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ubigint_TO_SQL" ID="156">
+	<InputValue>18446744073709551615</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Ubigint_TO_SQL" ID="157">
+	<InputValue>9223372036854775808</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Float_TO_SQL" ID="158">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Double_TO_SQL" ID="159">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="160">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="161">
+	<InputValue>0</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="162">
+	<InputValue>1</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="163">
+	<InputValue>-1</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="164">
+	<InputValue>2</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="165">
+	<InputValue>127</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="166">
+	<InputValue>-128</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="167">
+	<InputValue>255</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="168">
+	<InputValue>128</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="169">
+	<InputValue>-129</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="170">
+	<InputValue>256</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="171">
+	<InputValue>32767</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="172">
+	<InputValue>-32768</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="173">
+	<InputValue>65535</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="174">
+	<InputValue>-32769</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="175">
+	<InputValue>32768</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="176">
+	<InputValue>65536</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="177">
+	<InputValue>2147483647</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="178">
+	<InputValue>-2147483648</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="179">
+	<InputValue>4294967295</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="180">
+	<InputValue>2147483648</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="181">
+	<InputValue>-2147483649</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="182">
+	<InputValue>4294967296</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Numeric_TO_SQL" ID="183">
+	<InputValue>9223372036854775808</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Type_Time_TO_SQL" ID="184">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Type_Date_TO_SQL" ID="185">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Type_Timestamp_TO_SQL" ID="186">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_Binary_TO_SQL" ID="187">
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="188">
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="189">
+	<InputValue>INFINITY</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="190">
+	<InputValue>-INFINITY</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="191">
+	<InputValue>NaN</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="192">
+	<InputValue>1.2.3</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="193">
+	<InputValue>.123.</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="194">
+	<InputValue>1234-</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="195">
+	<InputValue>+-1234</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="196">
+	<InputValue>12-3</InputValue>
+	<ExpectedValue>12-03</ExpectedValue>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="197">
+	<InputValue>1+23</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="198">
+	<InputValue>Hello</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="199">
+	<InputValue>HelloWorld</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="200">
+	<InputValue>123ABCabc</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="201">
+	<InputValue>AaBbCc123</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="202">
+	<InputValue>123abcdefg</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="203">
+	<InputValue>ThisIsNotAZero0</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="204">
+	<InputValue>TheCakeIsALie1</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="205">
+	<InputValue>2YourAdHere</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="206">
+	<InputValue>163-13</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="207">
+	<InputValue>223</InputValue>
+	<ExpectedValue>223-00</ExpectedValue>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="208">
+	<InputValue>163-11</InputValue>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="209">
+	<InputValue>326</InputValue>
+	<ExpectedValue>326-00</ExpectedValue>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="210">
+	<InputValue>-163-11</InputValue>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="211">
+	<InputValue>-326</InputValue>
+	<ExpectedValue>-326-00</ExpectedValue>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="212">
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="213">
+	<InputValue>INFINITY</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="214">
+	<InputValue>-INFINITY</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="215">
+	<InputValue>NaN</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="216">
+	<InputValue>1.2.3</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="217">
+	<InputValue>.123.</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="218">
+	<InputValue>1234-</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="219">
+	<InputValue>+-1234</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="220">
+	<InputValue>12-3</InputValue>
+	<ExpectedValue>12-03</ExpectedValue>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="221">
+	<InputValue>1+23</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="222">
+	<InputValue>Hello</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="223">
+	<InputValue>HelloWorld</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="224">
+	<InputValue>123ABCabc</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="225">
+	<InputValue>AaBbCc123</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="226">
+	<InputValue>123abcdefg</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="227">
+	<InputValue>ThisIsNotAZero0</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="228">
+	<InputValue>TheCakeIsALie1</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="229">
+	<InputValue>2YourAdHere</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="230">
+	<InputValue>163-13</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="231">
+	<InputValue>223</InputValue>
+	<ExpectedValue>223-00</ExpectedValue>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="232">
+	<InputValue>163-11</InputValue>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="233">
+	<InputValue>326</InputValue>
+	<ExpectedValue>326-00</ExpectedValue>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="234">
+	<InputValue>-163-11</InputValue>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="235">
+	<InputValue>-326</InputValue>
+	<ExpectedValue>-326-00</ExpectedValue>
+</Test>
+
+<Test Name="C_INTERVAL_YEAR_TO_SQL" ID="236">
+</Test>
+
+<Test Name="C_INTERVAL_YEAR_TO_SQL" ID="237">
+	<InputValue>326</InputValue>
+	<ExpectedValue>326-00</ExpectedValue>
+</Test>
+
+<Test Name="C_INTERVAL_YEAR_TO_SQL" ID="238">
+	<InputValue>-326</InputValue>
+	<ExpectedValue>-326-00</ExpectedValue>
+</Test>
+
+<Test Name="C_INTERVAL_MONTH_TO_SQL" ID="239">
+</Test>
+
+<Test Name="C_INTERVAL_MONTH_TO_SQL" ID="240">
+	<InputValue>326</InputValue>
+	<ExpectedValue>27-02</ExpectedValue>
+</Test>
+
+<Test Name="C_INTERVAL_MONTH_TO_SQL" ID="241">
+	<InputValue>-326</InputValue>
+	<ExpectedValue>-27-02</ExpectedValue>
+</Test>
+
+<Test Name="C_INTERVAL_YEAR_TO_MONTH_TO_SQL" ID="242">
+</Test>
+
+<Test Name="C_INTERVAL_YEAR_TO_MONTH_TO_SQL" ID="243">
+	<InputValue>163-11</InputValue>
+</Test>
+
+<Test Name="C_INTERVAL_YEAR_TO_MONTH_TO_SQL" ID="244">
+	<InputValue>-163-11</InputValue>
+</Test>
+
+<Test Name="C_INTERVAL_DAY_TO_SQL" ID="245">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_DAY_TO_SQL" ID="246">
+	<InputValue>326</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_DAY_TO_SQL" ID="247">
+	<InputValue>-326</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_DAY_TO_HOUR_TO_SQL" ID="248">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_DAY_TO_HOUR_TO_SQL" ID="249">
+	<InputValue>200 05</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_DAY_TO_HOUR_TO_SQL" ID="250">
+	<InputValue>-200 05</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_DAY_TO_MINUTE_TO_SQL" ID="251">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_DAY_TO_MINUTE_TO_SQL" ID="252">
+	<InputValue>326 03:30</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_DAY_TO_MINUTE_TO_SQL" ID="253">
+	<InputValue>-326 03:30</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_DAY_TO_SECOND_TO_SQL" ID="254">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_DAY_TO_SECOND_TO_SQL" ID="255">
+	<InputValue>163 12:39:59.163000</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_DAY_TO_SECOND_TO_SQL" ID="256">
+	<InputValue>-163 12:39:59.163000</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_HOUR_TO_SQL" ID="257">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_HOUR_TO_SQL" ID="258">
+	<InputValue>1024</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_HOUR_TO_SQL" ID="259">
+	<InputValue>-1024</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_HOUR_TO_MINUTE_TO_SQL" ID="260">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_HOUR_TO_MINUTE_TO_SQL" ID="261">
+	<InputValue>1024:15</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_HOUR_TO_MINUTE_TO_SQL" ID="262">
+	<InputValue>-1024:15</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_HOUR_TO_SECOND_TO_SQL" ID="263">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_HOUR_TO_SECOND_TO_SQL" ID="264">
+	<InputValue>1024:04:11.101000</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_HOUR_TO_SECOND_TO_SQL" ID="265">
+	<InputValue>-1024:04:11.101000</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_MINUTE_TO_SQL" ID="266">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_MINUTE_TO_SQL" ID="267">
+	<InputValue>1024</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_MINUTE_TO_SQL" ID="268">
+	<InputValue>-1024</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_MINUTE_TO_SECOND_TO_SQL" ID="269">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_MINUTE_TO_SECOND_TO_SQL" ID="270">
+	<InputValue>100:10.311000</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_MINUTE_TO_SECOND_TO_SQL" ID="271">
+	<InputValue>-100:10.311000</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_SECOND_TO_SQL" ID="272">
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_SECOND_TO_SQL" ID="273">
+	<InputValue>90.5001</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="C_INTERVAL_SECOND_TO_SQL" ID="274">
+	<InputValue>-90.5001</InputValue>
+	<SQLState>07006</SQLState>
+</Test>
+
+<!-- Test cases with NULL pointer for StrLen_or_IndPtr for SQLBindParameter -->
+<Test Name="C_Char_TO_SQL" ID="275">
+	<StrLenOrIndPtr/>
+	<InputValue>INFINITY</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="276">
+	<StrLenOrIndPtr/>
+	<InputValue>-INFINITY</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="277">
+	<StrLenOrIndPtr/>
+	<InputValue>NaN</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="278">
+	<StrLenOrIndPtr/>
+	<InputValue>1.2.3</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="279">
+	<StrLenOrIndPtr/>
+	<InputValue>.123.</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="280">
+	<StrLenOrIndPtr/>
+	<InputValue>1234-</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="281">
+	<StrLenOrIndPtr/>
+	<InputValue>+-1234</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="282">
+	<StrLenOrIndPtr/>
+	<InputValue>12-3</InputValue>
+	<ExpectedValue>12-03</ExpectedValue>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="283">
+	<StrLenOrIndPtr/>
+	<InputValue>1+23</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="284">
+	<StrLenOrIndPtr/>
+	<InputValue>Hello</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="285">
+	<StrLenOrIndPtr/>
+	<InputValue>HelloWorld</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="286">
+	<StrLenOrIndPtr/>
+	<InputValue>123ABCabc</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="287">
+	<StrLenOrIndPtr/>
+	<InputValue>AaBbCc123</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="288">
+	<StrLenOrIndPtr/>
+	<InputValue>123abcdefg</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="289">
+	<StrLenOrIndPtr/>
+	<InputValue>ThisIsNotAZero0</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="290">
+	<StrLenOrIndPtr/>
+	<InputValue>TheCakeIsALie1</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="291">
+	<StrLenOrIndPtr/>
+	<InputValue>2YourAdHere</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="292">
+	<StrLenOrIndPtr/>
+	<InputValue>163-13</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="293">
+	<StrLenOrIndPtr/>
+	<InputValue>223</InputValue>
+	<ExpectedValue>223-00</ExpectedValue>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="294">
+	<StrLenOrIndPtr/>
+	<InputValue>163-11</InputValue>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="295">
+	<StrLenOrIndPtr/>
+	<InputValue>326</InputValue>
+	<ExpectedValue>326-00</ExpectedValue>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="296">
+	<StrLenOrIndPtr/>
+	<InputValue>-163-11</InputValue>
+</Test>
+
+<Test Name="C_Char_TO_SQL" ID="297">
+	<StrLenOrIndPtr/>
+	<InputValue>-326</InputValue>
+	<ExpectedValue>-326-00</ExpectedValue>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="298">
+	<StrLenOrIndPtr/>
+	<InputValue>INFINITY</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="299">
+	<StrLenOrIndPtr/>
+	<InputValue>-INFINITY</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="300">
+	<StrLenOrIndPtr/>
+	<InputValue>NaN</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="301">
+	<StrLenOrIndPtr/>
+	<InputValue>1.2.3</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="302">
+	<StrLenOrIndPtr/>
+	<InputValue>.123.</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="303">
+	<StrLenOrIndPtr/>
+	<InputValue>1234-</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="304">
+	<StrLenOrIndPtr/>
+	<InputValue>+-1234</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="305">
+	<StrLenOrIndPtr/>
+	<InputValue>12-3</InputValue>
+	<ExpectedValue>12-03</ExpectedValue>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="306">
+	<StrLenOrIndPtr/>
+	<InputValue>1+23</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="307">
+	<StrLenOrIndPtr/>
+	<InputValue>Hello</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="308">
+	<StrLenOrIndPtr/>
+	<InputValue>HelloWorld</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="309">
+	<StrLenOrIndPtr/>
+	<InputValue>123ABCabc</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="310">
+	<StrLenOrIndPtr/>
+	<InputValue>AaBbCc123</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="311">
+	<StrLenOrIndPtr/>
+	<InputValue>123abcdefg</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="312">
+	<StrLenOrIndPtr/>
+	<InputValue>ThisIsNotAZero0</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="313">
+	<StrLenOrIndPtr/>
+	<InputValue>TheCakeIsALie1</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="314">
+	<StrLenOrIndPtr/>
+	<InputValue>2YourAdHere</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="315">
+	<StrLenOrIndPtr/>
+	<InputValue>163-13</InputValue>
+	<SQLState>22018</SQLState>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="316">
+	<StrLenOrIndPtr/>
+	<InputValue>223</InputValue>
+	<ExpectedValue>223-00</ExpectedValue>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="317">
+	<StrLenOrIndPtr/>
+	<InputValue>163-11</InputValue>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="318">
+	<StrLenOrIndPtr/>
+	<InputValue>326</InputValue>
+	<ExpectedValue>326-00</ExpectedValue>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="319">
+	<StrLenOrIndPtr/>
+	<InputValue>-163-11</InputValue>
+</Test>
+
+<Test Name="C_Wchar_TO_SQL" ID="320">
+	<StrLenOrIndPtr/>
+	<InputValue>-326</InputValue>
+	<ExpectedValue>-326-00</ExpectedValue>
+</Test>
+
+
+</TestSet>

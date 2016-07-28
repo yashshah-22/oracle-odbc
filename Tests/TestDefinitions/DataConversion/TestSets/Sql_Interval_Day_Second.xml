@@ -1,0 +1,4084 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestSet Name="Sql_Interval_Day_Second">
+<SQLType>SQL_Interval_Day_Second</SQLType>
+
+<Test Name="SQL_TO_C_Bit" ID="1">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="2">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="3">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="4">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="5">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="6">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="7">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="8">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="9">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="10">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="11">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="12">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="13">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="14">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="15">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="16">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="17">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="18">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="19">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="20">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="21">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="22">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="23">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="24">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="25">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="26">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="27">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="28">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="29">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="30">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="31">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="32">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="33">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="34">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="35">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="36">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="37">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="38">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="39">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="40">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="41">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="42">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="43">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="44">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="45">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="46">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="47">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="48">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="49">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="50">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="51">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="52">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="53">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="54">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="55">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="56">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="57">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="58">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="59">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="60">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="61">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="62">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="63">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="64">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="65">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="66">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="67">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="68">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="69">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="70">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="71">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="72">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="73">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="74">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="75">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="76">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="77">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="78">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="79">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="80">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="81">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="82">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="83">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="84">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="85">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="86">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="87">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="88">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="89">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="90">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="91">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="92">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="93">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="94">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="95">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="96">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="97">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="98">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="99">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="100">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="101">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="102">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="103">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="104">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="105">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="106">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="107">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="108">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="109">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="110">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="111">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="112">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="113">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="114">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="115">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="116">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="117">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="118">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="119">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="120">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="121">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="122">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="123">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="124">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="125">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="126">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="127">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="128">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="129">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="130">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="131">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="132">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="133">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="134">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="135">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="136">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="137">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="138">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="139">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="140">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="141">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="142">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="143">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="144">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="145">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="146">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="147">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="148">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="149">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="150">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="151">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="152">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="153">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="154">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="155">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="156">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="157">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="158">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="159">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="160">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="161">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="162">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="163">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="164">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="165">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="166">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="167">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="168">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="169">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="170">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="171">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="172">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="173">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="174">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="175">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="176">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="177">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="178">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="179">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="180">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="181">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="182">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="183">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Time" ID="184">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Date" ID="185">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Timestamp" ID="186">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Binary" ID="187">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="188">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="189">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<!-- Char conversion takes all digits of precision, so expected result has 9 digits -->
+	<ExpectedResult>163 12:39:59.163000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="190">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<ExpectedResult>-163 12:39:59.163000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="191">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<ExpectedResult>326 03:30:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="192">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<ExpectedResult>42 16:15:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="193">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<ExpectedResult>42 16:04:11.101000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="194">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<ExpectedResult>200 05:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="195">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>0 01:40:10.311000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="196">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<ExpectedResult>-326 03:30:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="197">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<ExpectedResult>-42 16:15:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="198">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<ExpectedResult>-42 16:04:11.101000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="199">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<ExpectedResult>-200 05:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="200">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>-0 01:40:10.311000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="201">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="202">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<ExpectedResult>163 12:39:59.163000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="203">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<ExpectedResult>-163 12:39:59.163000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="204">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<ExpectedResult>326 03:30:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="205">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<ExpectedResult>42 16:15:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="206">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<ExpectedResult>42 16:04:11.101000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="207">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<ExpectedResult>200 05:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="208">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>0 01:40:10.311000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="209">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<ExpectedResult>-326 03:30:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="210">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<ExpectedResult>-42 16:15:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="211">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<ExpectedResult>-42 16:04:11.101000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="212">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<ExpectedResult>-200 05:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="213">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>-0 01:40:10.311000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="214">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL '163' DAY(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="215">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'163' DAY(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="216">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '326' DAY(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="217">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '42' DAY(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="218">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '42' DAY(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="219">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL '200' DAY(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="220">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '0' DAY(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="221">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'326' DAY(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="222">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'42' DAY(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="223">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'42' DAY(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="224">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'200' DAY(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="225">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'0' DAY(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="226">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL '163 12' DAY(6) TO HOUR</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="227">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'163 12' DAY(6) TO HOUR</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="228">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '326 3' DAY(6) TO HOUR</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="229">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '42 16' DAY(6) TO HOUR</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="230">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '42 16' DAY(6) TO HOUR</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="231">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL '200 5' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="232">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '0 1' DAY(6) TO HOUR</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="233">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'326 3' DAY(6) TO HOUR</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="234">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'42 16' DAY(6) TO HOUR</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="235">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'42 16' DAY(6) TO HOUR</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="236">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'200 5' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="237">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'0 1' DAY(6) TO HOUR</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="238">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL '163 12:39' DAY(6) TO MINUTE</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="239">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'163 12:39' DAY(6) TO MINUTE</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="240">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '326 3:30' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="241">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '42 16:15' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="242">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '42 16:4' DAY(6) TO MINUTE</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="243">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL '200 5:0' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="244">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '0 1:40' DAY(6) TO MINUTE</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="245">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'326 3:30' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="246">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'42 16:15' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="247">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'42 16:4' DAY(6) TO MINUTE</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="248">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'200 5:0' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="249">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'0 1:40' DAY(6) TO MINUTE</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="250">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL '163 12:39:59.163000' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="251">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'163 12:39:59.163000' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="252">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '326 3:30:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="253">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '42 16:15:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="254">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '42 16:4:11.101000' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="255">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL '200 5:0:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="256">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '0 1:40:10.311000' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="257">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'326 3:30:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="258">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'42 16:15:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="259">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'42 16:4:11.101000' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="260">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'200 5:0:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="261">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'0 1:40:10.311000' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="262">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL '3924' HOUR(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="263">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'3924' HOUR(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="264">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '7827' HOUR(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="265">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '1024' HOUR(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="266">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '1024' HOUR(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="267">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL '4805' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="268">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '1' HOUR(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="269">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'7827' HOUR(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="270">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'1024' HOUR(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="271">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'1024' HOUR(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="272">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'4805' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="273">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'1' HOUR(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="274">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL '3924:39' HOUR(6) TO MINUTE</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="275">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'3924:39' HOUR(6) TO MINUTE</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="276">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '7827:30' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="277">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '1024:15' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="278">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '1024:4' HOUR(6) TO MINUTE</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="279">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL '4805:0' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="280">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '1:40' HOUR(6) TO MINUTE</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="281">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'7827:30' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="282">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'1024:15' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="283">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'1024:4' HOUR(6) TO MINUTE</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="284">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'4805:0' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="285">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'1:40' HOUR(6) TO MINUTE</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="286">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL '3924:39:59.163000' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="287">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'3924:39:59.163000' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="288">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '7827:30:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="289">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '1024:15:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="290">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '1024:4:11.101000' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="291">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL '4805:0:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="292">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '1:40:10.311000' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="293">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'7827:30:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="294">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'1024:15:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="295">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'1024:4:11.101000' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="296">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'4805:0:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="297">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'1:40:10.311000' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="298">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL '235479' MINUTE(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="299">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'235479' MINUTE(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="300">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '469650' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="301">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '61455' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="302">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '61444' MINUTE(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="303">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL '288300' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="304">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '100' MINUTE(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="305">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'469650' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="306">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'61455' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="307">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'61444' MINUTE(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="308">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'288300' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="309">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'100' MINUTE(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="310">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL '235479:59.163000' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="311">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'235479:59.163000' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="312">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '469650:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="313">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '61455:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="314">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '61444:11.101000' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="315">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL '288300:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="316">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '100:10.311000' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="317">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'469650:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="318">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'61455:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="319">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'61444:11.101000' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="320">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'288300:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="321">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'100:10.311000' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="322">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<SQLState>22015</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="323">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<SQLState>22015</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="324">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<SQLState>22015</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="325">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<SQLState>22015</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="326">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<SQLState>22015</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="327">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<SQLState>22015</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="328">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '6010.311000' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="329">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<SQLState>22015</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="330">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<SQLState>22015</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="331">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<SQLState>22015</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="332">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<SQLState>22015</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="333">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'6010.311000' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="334">
+	<ConversionKey>NegativeIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL -'326' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="335">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'200' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="336">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'326' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="337">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'163' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="338">
+	<ConversionKey>NegativeIntervalHour</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'42' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="339">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'42' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="340">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'42' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="341">
+	<ConversionKey>NegativeIntervalMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="342">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="343">
+	<ConversionKey>NegativeIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="344">
+	<ConversionKey>NegativeOneIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL -'1' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="345">
+	<ConversionKey>NegativeOneIntervalHour</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="346">
+	<ConversionKey>NegativeOneIntervalMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="347">
+	<ConversionKey>NegativeOneIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="348">
+	<ConversionKey>NegativeOneIntervalFraction</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="349">
+	<ConversionKey>OneIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '1' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="350">
+	<ConversionKey>OneIntervalHour</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="351">
+	<ConversionKey>OneIntervalMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="352">
+	<ConversionKey>OneIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="353">
+	<ConversionKey>OneIntervalFraction</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="354">
+	<ConversionKey>ZeroIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '0' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="355">
+	<ConversionKey>ZeroIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '0' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="356">
+	<ConversionKey>ZeroIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '0' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="357">
+	<ConversionKey>ZeroIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '0' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="358">
+	<ConversionKey>ZeroIntervalFraction</ConversionKey>
+	<ExpectedResult>INTERVAL '0' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="359">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="360">
+	<ConversionKey>TypicalIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '326' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="361">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '200' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="362">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '326' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="363">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '163' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="364">
+	<ConversionKey>TypicalIntervalHour</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '42' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="365">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '42' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="366">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '42' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="367">
+	<ConversionKey>TypicalIntervalMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="368">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="369">
+	<ConversionKey>TypicalIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="370">
+	<ConversionKey>NegativeIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL -'326 0' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="371">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'200 5' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="372">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'326 3' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="373">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'163 12' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="374">
+	<ConversionKey>NegativeIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'42 16' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="375">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'42 16' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="376">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'42 16' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="377">
+	<ConversionKey>NegativeIntervalMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0 17' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="378">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0 1' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="379">
+	<ConversionKey>NegativeIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0 0' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="380">
+	<ConversionKey>NegativeOneIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL -'1 0' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="381">
+	<ConversionKey>NegativeOneIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'0 1' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="382">
+	<ConversionKey>NegativeOneIntervalMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0 0' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="383">
+	<ConversionKey>NegativeOneIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0 0' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="384">
+	<ConversionKey>NegativeOneIntervalFraction</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0 0' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="385">
+	<ConversionKey>OneIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '1 0' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="386">
+	<ConversionKey>OneIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '0 1' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="387">
+	<ConversionKey>OneIntervalMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0 0' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="388">
+	<ConversionKey>OneIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0 0' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="389">
+	<ConversionKey>OneIntervalFraction</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0 0' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="390">
+	<ConversionKey>ZeroIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '0 0' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="391">
+	<ConversionKey>ZeroIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '0 0' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="392">
+	<ConversionKey>ZeroIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '0 0' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="393">
+	<ConversionKey>ZeroIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '0 0' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="394">
+	<ConversionKey>ZeroIntervalFraction</ConversionKey>
+	<ExpectedResult>INTERVAL '0 0' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="395">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="396">
+	<ConversionKey>TypicalIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '326 0' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="397">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL '200 5' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="398">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '326 3' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="399">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '163 12' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="400">
+	<ConversionKey>TypicalIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '42 16' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="401">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '42 16' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="402">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '42 16' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="403">
+	<ConversionKey>TypicalIntervalMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0 17' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="404">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0 1' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="405">
+	<ConversionKey>TypicalIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0 0' DAY(6) TO HOUR</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="406">
+	<ConversionKey>NegativeIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL -'326 0:0' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="407">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'200 5:0' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="408">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'326 3:30' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="409">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'163 12:39' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="410">
+	<ConversionKey>NegativeIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'42 16:0' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="411">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'42 16:15' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="412">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'42 16:4' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="413">
+	<ConversionKey>NegativeIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'0 17:4' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="414">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0 1:40' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="415">
+	<ConversionKey>NegativeIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0 0:1' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="416">
+	<ConversionKey>NegativeOneIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL -'1 0:0' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="417">
+	<ConversionKey>NegativeOneIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'0 1:0' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="418">
+	<ConversionKey>NegativeOneIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'0 0:1' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="419">
+	<ConversionKey>NegativeOneIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0 0:0' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="420">
+	<ConversionKey>NegativeOneIntervalFraction</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0 0:0' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="421">
+	<ConversionKey>OneIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '1 0:0' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="422">
+	<ConversionKey>OneIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '0 1:0' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="423">
+	<ConversionKey>OneIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '0 0:1' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="424">
+	<ConversionKey>OneIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0 0:0' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="425">
+	<ConversionKey>OneIntervalFraction</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0 0:0' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="426">
+	<ConversionKey>ZeroIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '0 0:0' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="427">
+	<ConversionKey>ZeroIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '0 0:0' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="428">
+	<ConversionKey>ZeroIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '0 0:0' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="429">
+	<ConversionKey>ZeroIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '0 0:0' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="430">
+	<ConversionKey>ZeroIntervalFraction</ConversionKey>
+	<ExpectedResult>INTERVAL '0 0:0' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="431">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="432">
+	<ConversionKey>TypicalIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '326 0:0' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="433">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL '200 5:0' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="434">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '326 3:30' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="435">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '163 12:39' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="436">
+	<ConversionKey>TypicalIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '42 16:0' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="437">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '42 16:15' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="438">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '42 16:4' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="439">
+	<ConversionKey>TypicalIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '0 17:4' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="440">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0 1:40' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="441">
+	<ConversionKey>TypicalIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0 0:1' DAY(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="442">
+	<ConversionKey>NegativeIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL -'326 0:0:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="443">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'200 5:0:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="444">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'326 3:30:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="445">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'163 12:39:59.163000' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="446">
+	<ConversionKey>NegativeIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'42 16:0:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="447">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'42 16:15:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="448">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'42 16:4:11.101000' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="449">
+	<ConversionKey>NegativeIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'0 17:4:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="450">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'0 1:40:10.311000' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="451">
+	<ConversionKey>NegativeIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'0 0:1:30.500100' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="452">
+	<ConversionKey>NegativeOneIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL -'1 0:0:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="453">
+	<ConversionKey>NegativeOneIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'0 1:0:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="454">
+	<ConversionKey>NegativeOneIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'0 0:1:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="455">
+	<ConversionKey>NegativeOneIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'0 0:0:1.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="456">
+	<ConversionKey>NegativeOneIntervalFraction</ConversionKey>
+	<ExpectedResult>INTERVAL -'0 0:0:0.100000' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="457">
+	<ConversionKey>OneIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '1 0:0:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="458">
+	<ConversionKey>OneIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '0 1:0:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="459">
+	<ConversionKey>OneIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '0 0:1:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="460">
+	<ConversionKey>OneIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '0 0:0:1.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="461">
+	<ConversionKey>OneIntervalFraction</ConversionKey>
+	<ExpectedResult>INTERVAL '0 0:0:0.100000' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="462">
+	<ConversionKey>ZeroIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '0 0:0:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="463">
+	<ConversionKey>ZeroIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '0 0:0:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="464">
+	<ConversionKey>ZeroIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '0 0:0:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="465">
+	<ConversionKey>ZeroIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '0 0:0:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="466">
+	<ConversionKey>ZeroIntervalFraction</ConversionKey>
+	<ExpectedResult>INTERVAL '0 0:0:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="467">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="468">
+	<ConversionKey>TypicalIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '326 0:0:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="469">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL '200 5:0:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="470">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '326 3:30:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="471">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL '163 12:39:59.163000' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="472">
+	<ConversionKey>TypicalIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '42 16:0:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="473">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '42 16:15:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="474">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '42 16:4:11.101000' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="475">
+	<ConversionKey>TypicalIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '0 17:4:0.0' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="476">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '0 1:40:10.311000' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="477">
+	<ConversionKey>TypicalIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '0 0:1:30.500100' DAY(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="478">
+	<ConversionKey>NegativeIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL -'7824' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="479">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'4805' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="480">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'7827' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="481">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'3924' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="482">
+	<ConversionKey>NegativeIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'1024' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="483">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'1024' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="484">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'1024' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="485">
+	<ConversionKey>NegativeIntervalMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'17' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="486">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'1' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="487">
+	<ConversionKey>NegativeIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="488">
+	<ConversionKey>NegativeOneIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL -'24' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="489">
+	<ConversionKey>NegativeOneIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'1' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="490">
+	<ConversionKey>NegativeOneIntervalMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="491">
+	<ConversionKey>NegativeOneIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="492">
+	<ConversionKey>NegativeOneIntervalFraction</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="493">
+	<ConversionKey>OneIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '24' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="494">
+	<ConversionKey>OneIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '1' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="495">
+	<ConversionKey>OneIntervalMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="496">
+	<ConversionKey>OneIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="497">
+	<ConversionKey>OneIntervalFraction</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="498">
+	<ConversionKey>ZeroIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '0' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="499">
+	<ConversionKey>ZeroIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '0' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="500">
+	<ConversionKey>ZeroIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '0' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="501">
+	<ConversionKey>ZeroIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '0' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="502">
+	<ConversionKey>ZeroIntervalFraction</ConversionKey>
+	<ExpectedResult>INTERVAL '0' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="503">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="504">
+	<ConversionKey>TypicalIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '7824' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="505">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL '4805' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="506">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '7827' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="507">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '3924' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="508">
+	<ConversionKey>TypicalIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '1024' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="509">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '1024' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="510">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '1024' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="511">
+	<ConversionKey>TypicalIntervalMinute</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '17' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="512">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '1' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="513">
+	<ConversionKey>TypicalIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="514">
+	<ConversionKey>NegativeIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL -'7824:0' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="515">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'4805:0' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="516">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'7827:30' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="517">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'3924:39' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="518">
+	<ConversionKey>NegativeIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'1024:0' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="519">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'1024:15' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="520">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'1024:4' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="521">
+	<ConversionKey>NegativeIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'17:4' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="522">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'1:40' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="523">
+	<ConversionKey>NegativeIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0:1' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="524">
+	<ConversionKey>NegativeOneIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL -'24:0' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="525">
+	<ConversionKey>NegativeOneIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'1:0' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="526">
+	<ConversionKey>NegativeOneIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'0:1' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="527">
+	<ConversionKey>NegativeOneIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0:0' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="528">
+	<ConversionKey>NegativeOneIntervalFraction</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0:0' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="529">
+	<ConversionKey>OneIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '24:0' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="530">
+	<ConversionKey>OneIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '1:0' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="531">
+	<ConversionKey>OneIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '0:1' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="532">
+	<ConversionKey>OneIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0:0' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="533">
+	<ConversionKey>OneIntervalFraction</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0:0' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="534">
+	<ConversionKey>ZeroIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '0:0' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="535">
+	<ConversionKey>ZeroIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '0:0' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="536">
+	<ConversionKey>ZeroIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '0:0' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="537">
+	<ConversionKey>ZeroIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '0:0' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="538">
+	<ConversionKey>ZeroIntervalFraction</ConversionKey>
+	<ExpectedResult>INTERVAL '0:0' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="539">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="540">
+	<ConversionKey>TypicalIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '7824:0' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="541">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL '4805:0' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="542">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '7827:30' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="543">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '3924:39' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="544">
+	<ConversionKey>TypicalIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '1024:0' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="545">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '1024:15' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="546">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '1024:4' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="547">
+	<ConversionKey>TypicalIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '17:4' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="548">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '1:40' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="549">
+	<ConversionKey>TypicalIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0:1' HOUR(6) TO MINUTE</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="550">
+	<ConversionKey>NegativeIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL -'7824:0:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="551">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'4805:0:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="552">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'7827:30:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="553">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'3924:39:59.163000' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="554">
+	<ConversionKey>NegativeIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'1024:0:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="555">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'1024:15:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="556">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'1024:4:11.101000' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="557">
+	<ConversionKey>NegativeIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'17:4:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="558">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'1:40:10.311000' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="559">
+	<ConversionKey>NegativeIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'0:1:30.500100' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="560">
+	<ConversionKey>NegativeOneIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL -'24:0:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="561">
+	<ConversionKey>NegativeOneIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'1:0:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="562">
+	<ConversionKey>NegativeOneIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'0:1:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="563">
+	<ConversionKey>NegativeOneIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'0:0:1.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="564">
+	<ConversionKey>NegativeOneIntervalFraction</ConversionKey>
+	<ExpectedResult>INTERVAL -'0:0:0.100000' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="565">
+	<ConversionKey>OneIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '24:0:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="566">
+	<ConversionKey>OneIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '1:0:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="567">
+	<ConversionKey>OneIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '0:1:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="568">
+	<ConversionKey>OneIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '0:0:1.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="569">
+	<ConversionKey>OneIntervalFraction</ConversionKey>
+	<ExpectedResult>INTERVAL '0:0:0.100000' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="570">
+	<ConversionKey>ZeroIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '0:0:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="571">
+	<ConversionKey>ZeroIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '0:0:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="572">
+	<ConversionKey>ZeroIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '0:0:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="573">
+	<ConversionKey>ZeroIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '0:0:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="574">
+	<ConversionKey>ZeroIntervalFraction</ConversionKey>
+	<ExpectedResult>INTERVAL '0:0:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="575">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="576">
+	<ConversionKey>TypicalIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '7824:0:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="577">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL '4805:0:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="578">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '7827:30:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="579">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL '3924:39:59.163000' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="580">
+	<ConversionKey>TypicalIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '1024:0:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="581">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '1024:15:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="582">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '1024:4:11.101000' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="583">
+	<ConversionKey>TypicalIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '17:4:0.0' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="584">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '1:40:10.311000' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="585">
+	<ConversionKey>TypicalIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '0:1:30.500100' HOUR(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="586">
+	<ConversionKey>NegativeIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL -'469440' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="587">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'288300' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="588">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'469650' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="589">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'235479' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="590">
+	<ConversionKey>NegativeIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'61440' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="591">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'61455' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="592">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'61444' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="593">
+	<ConversionKey>NegativeIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'1024' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="594">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'100' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="595">
+	<ConversionKey>NegativeIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'1' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="596">
+	<ConversionKey>NegativeOneIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL -'1440' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="597">
+	<ConversionKey>NegativeOneIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'60' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="598">
+	<ConversionKey>NegativeOneIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'1' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="599">
+	<ConversionKey>NegativeOneIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="600">
+	<ConversionKey>NegativeOneIntervalFraction</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="601">
+	<ConversionKey>OneIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '1440' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="602">
+	<ConversionKey>OneIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '60' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="603">
+	<ConversionKey>OneIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '1' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="604">
+	<ConversionKey>OneIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="605">
+	<ConversionKey>OneIntervalFraction</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="606">
+	<ConversionKey>ZeroIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '0' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="607">
+	<ConversionKey>ZeroIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '0' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="608">
+	<ConversionKey>ZeroIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '0' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="609">
+	<ConversionKey>ZeroIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '0' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="610">
+	<ConversionKey>ZeroIntervalFraction</ConversionKey>
+	<ExpectedResult>INTERVAL '0' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="611">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="612">
+	<ConversionKey>TypicalIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '469440' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="613">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL '288300' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="614">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '469650' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="615">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '235479' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="616">
+	<ConversionKey>TypicalIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '61440' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="617">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '61455' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="618">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '61444' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="619">
+	<ConversionKey>TypicalIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '1024' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="620">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '100' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="621">
+	<ConversionKey>TypicalIntervalSecond</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '1' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="622">
+	<ConversionKey>NegativeIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL -'469440:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="623">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'288300:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="624">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'469650:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="625">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'235479:59.163000' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="626">
+	<ConversionKey>NegativeIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'61440:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="627">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'61455:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="628">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'61444:11.101000' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="629">
+	<ConversionKey>NegativeIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'1024:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="630">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'100:10.311000' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="631">
+	<ConversionKey>NegativeIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'1:30.500100' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="632">
+	<ConversionKey>NegativeOneIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL -'1440:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="633">
+	<ConversionKey>NegativeOneIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'60:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="634">
+	<ConversionKey>NegativeOneIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'1:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="635">
+	<ConversionKey>NegativeOneIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'0:1.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="636">
+	<ConversionKey>NegativeOneIntervalFraction</ConversionKey>
+	<ExpectedResult>INTERVAL -'0:0.100000' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="637">
+	<ConversionKey>OneIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '1440:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="638">
+	<ConversionKey>OneIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '60:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="639">
+	<ConversionKey>OneIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '1:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="640">
+	<ConversionKey>OneIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '0:1.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="641">
+	<ConversionKey>OneIntervalFraction</ConversionKey>
+	<ExpectedResult>INTERVAL '0:0.100000' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="642">
+	<ConversionKey>ZeroIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '0:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="643">
+	<ConversionKey>ZeroIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '0:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="644">
+	<ConversionKey>ZeroIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '0:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="645">
+	<ConversionKey>ZeroIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '0:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="646">
+	<ConversionKey>ZeroIntervalFraction</ConversionKey>
+	<ExpectedResult>INTERVAL '0:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="647">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="648">
+	<ConversionKey>TypicalIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '469440:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="649">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<ExpectedResult>INTERVAL '288300:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="650">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '469650:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="651">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<ExpectedResult>INTERVAL '235479:59.163000' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="652">
+	<ConversionKey>TypicalIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '61440:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="653">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '61455:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="654">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '61444:11.101000' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="655">
+	<ConversionKey>TypicalIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '1024:0.0' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="656">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '100:10.311000' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="657">
+	<ConversionKey>TypicalIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '1:30.500100' MINUTE(6) TO SECOND</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="658">
+	<ConversionKey>NegativeIntervalDay</ConversionKey>
+	<Precision>8</Precision>
+	<ExpectedResult>INTERVAL -'28166400.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="659">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<Precision>8</Precision>
+	<ExpectedResult>INTERVAL -'17298000.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="660">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<Precision>8</Precision>
+	<ExpectedResult>INTERVAL -'28179000.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="661">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<Precision>8</Precision>
+	<ExpectedResult>INTERVAL -'14128799.163000' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="662">
+	<ConversionKey>NegativeIntervalHour</ConversionKey>
+	<Precision>7</Precision>
+	<ExpectedResult>INTERVAL -'3686400.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="663">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<Precision>7</Precision>
+	<ExpectedResult>INTERVAL -'3687300.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="664">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<Precision>7</Precision>
+	<ExpectedResult>INTERVAL -'3686651.101000' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="665">
+	<ConversionKey>NegativeIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'61440.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="666">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'6010.311000' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="667">
+	<ConversionKey>NegativeIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'90.500100' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="668">
+	<ConversionKey>NegativeOneIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL -'86400.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="669">
+	<ConversionKey>NegativeOneIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL -'3600.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="670">
+	<ConversionKey>NegativeOneIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL -'60.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="671">
+	<ConversionKey>NegativeOneIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL -'1.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="672">
+	<ConversionKey>NegativeOneIntervalFraction</ConversionKey>
+	<ExpectedResult>INTERVAL -'0.100000' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="673">
+	<ConversionKey>OneIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '86400.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="674">
+	<ConversionKey>OneIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '3600.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="675">
+	<ConversionKey>OneIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '60.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="676">
+	<ConversionKey>OneIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '1.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="677">
+	<ConversionKey>OneIntervalFraction</ConversionKey>
+	<ExpectedResult>INTERVAL '0.100000' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="678">
+	<ConversionKey>ZeroIntervalDay</ConversionKey>
+	<ExpectedResult>INTERVAL '0.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="679">
+	<ConversionKey>ZeroIntervalHour</ConversionKey>
+	<ExpectedResult>INTERVAL '0.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="680">
+	<ConversionKey>ZeroIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '0.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="681">
+	<ConversionKey>ZeroIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '0.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="682">
+	<ConversionKey>ZeroIntervalFraction</ConversionKey>
+	<ExpectedResult>INTERVAL '0.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="683">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="684">
+	<ConversionKey>TypicalIntervalDay</ConversionKey>
+	<Precision>8</Precision>
+	<ExpectedResult>INTERVAL '28166400.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="685">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<Precision>8</Precision>
+	<ExpectedResult>INTERVAL '17298000.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="686">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<Precision>8</Precision>
+	<ExpectedResult>INTERVAL '28179000.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="687">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<Precision>8</Precision>
+	<ExpectedResult>INTERVAL '14128799.163000' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="688">
+	<ConversionKey>TypicalIntervalHour</ConversionKey>
+	<Precision>7</Precision>
+	<ExpectedResult>INTERVAL '3686400.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="689">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<Precision>7</Precision>
+	<ExpectedResult>INTERVAL '3687300.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="690">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<Precision>7</Precision>
+	<ExpectedResult>INTERVAL '3686651.101000' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="691">
+	<ConversionKey>TypicalIntervalMinute</ConversionKey>
+	<ExpectedResult>INTERVAL '61440.0' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="692">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '6010.311000' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="693">
+	<ConversionKey>TypicalIntervalSecond</ConversionKey>
+	<ExpectedResult>INTERVAL '90.500100' SECOND(9)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_BIT" ID="694">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_FLOAT" ID="695">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_DOUBLE" ID="696">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TYPE_DATE" ID="697">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TYPE_TIME" ID="698">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TYPE_TIMESTAMP" ID="699">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_DATE" ID="700">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TIME" ID="701">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TIMESTAMP" ID="702">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="703">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="704">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR_TO_MONTH" ID="705">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TINYINT" ID="706">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STINYINT" ID="707">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTINYINT" ID="708">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SHORT" ID="709">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SSHORT" ID="710">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_USHORT" ID="711">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_LONG" ID="712">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SLONG" ID="713">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_ULONG" ID="714">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SBIGINT" ID="715">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UBIGINT" ID="716">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_NUMERIC" ID="717">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="718">
+	<ConversionKey>NegativeIntervalDay</ConversionKey>
+	<ExpectedResult>-326 00:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="719">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<ExpectedResult>-200 05:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="720">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<ExpectedResult>-326 03:30:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="721">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<ExpectedResult>-163 12:39:59.163000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="722">
+	<ConversionKey>NegativeIntervalHour</ConversionKey>
+	<ExpectedResult>-42 16:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="723">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<ExpectedResult>-42 16:15:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="724">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<ExpectedResult>-42 16:04:11.101000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="725">
+	<ConversionKey>NegativeIntervalMinute</ConversionKey>
+	<ExpectedResult>-0 17:04:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="726">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>-0 01:40:10.311000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="727">
+	<ConversionKey>NegativeIntervalSecond</ConversionKey>
+	<ExpectedResult>-0 00:01:30.500100</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="728">
+	<ConversionKey>NegativeOneIntervalDay</ConversionKey>
+	<ExpectedResult>-1 00:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="729">
+	<ConversionKey>NegativeOneIntervalHour</ConversionKey>
+	<ExpectedResult>-0 01:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="730">
+	<ConversionKey>NegativeOneIntervalMinute</ConversionKey>
+	<ExpectedResult>-0 00:01:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="731">
+	<ConversionKey>NegativeOneIntervalSecond</ConversionKey>
+	<ExpectedResult>-0 00:00:01.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="732">
+	<ConversionKey>NegativeOneIntervalFraction</ConversionKey>
+	<ExpectedResult>-0 00:00:00.100000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="733">
+	<ConversionKey>OneIntervalDay</ConversionKey>
+	<ExpectedResult>1 00:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="734">
+	<ConversionKey>OneIntervalHour</ConversionKey>
+	<ExpectedResult>0 01:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="735">
+	<ConversionKey>OneIntervalMinute</ConversionKey>
+	<ExpectedResult>0 00:01:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="736">
+	<ConversionKey>OneIntervalSecond</ConversionKey>
+	<ExpectedResult>0 00:00:01.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="737">
+	<ConversionKey>OneIntervalFraction</ConversionKey>
+	<ExpectedResult>0 00:00:00.100000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="738">
+	<ConversionKey>ZeroIntervalDay</ConversionKey>
+	<ExpectedResult>0 00:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="739">
+	<ConversionKey>ZeroIntervalHour</ConversionKey>
+	<ExpectedResult>0 00:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="740">
+	<ConversionKey>ZeroIntervalMinute</ConversionKey>
+	<ExpectedResult>0 00:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="741">
+	<ConversionKey>ZeroIntervalSecond</ConversionKey>
+	<ExpectedResult>0 00:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="742">
+	<ConversionKey>ZeroIntervalFraction</ConversionKey>
+	<ExpectedResult>0 00:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="743">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="744">
+	<ConversionKey>TypicalIntervalDay</ConversionKey>
+	<ExpectedResult>326 00:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="745">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<ExpectedResult>200 05:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="746">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<ExpectedResult>326 03:30:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="747">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<ExpectedResult>163 12:39:59.163000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="748">
+	<ConversionKey>TypicalIntervalHour</ConversionKey>
+	<ExpectedResult>42 16:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="749">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<ExpectedResult>42 16:15:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="750">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<ExpectedResult>42 16:04:11.101000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="751">
+	<ConversionKey>TypicalIntervalMinute</ConversionKey>
+	<ExpectedResult>0 17:04:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="752">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>0 01:40:10.311000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="753">
+	<ConversionKey>TypicalIntervalSecond</ConversionKey>
+	<ExpectedResult>0 00:01:30.500100</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="754">
+	<ConversionKey>NegativeIntervalDay</ConversionKey>
+	<ExpectedResult>-326 00:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="755">
+	<ConversionKey>NegativeIntervalDayHour</ConversionKey>
+	<ExpectedResult>-200 05:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="756">
+	<ConversionKey>NegativeIntervalDayMinute</ConversionKey>
+	<ExpectedResult>-326 03:30:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="757">
+	<ConversionKey>NegativeIntervalDaySecond</ConversionKey>
+	<ExpectedResult>-163 12:39:59.163000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="758">
+	<ConversionKey>NegativeIntervalHour</ConversionKey>
+	<ExpectedResult>-42 16:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="759">
+	<ConversionKey>NegativeIntervalHourMinute</ConversionKey>
+	<ExpectedResult>-42 16:15:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="760">
+	<ConversionKey>NegativeIntervalHourSecond</ConversionKey>
+	<ExpectedResult>-42 16:04:11.101000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="761">
+	<ConversionKey>NegativeIntervalMinute</ConversionKey>
+	<ExpectedResult>-0 17:04:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="762">
+	<ConversionKey>NegativeIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>-0 01:40:10.311000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="763">
+	<ConversionKey>NegativeIntervalSecond</ConversionKey>
+	<ExpectedResult>-0 00:01:30.500100</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="764">
+	<ConversionKey>NegativeOneIntervalDay</ConversionKey>
+	<ExpectedResult>-1 00:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="765">
+	<ConversionKey>NegativeOneIntervalHour</ConversionKey>
+	<ExpectedResult>-0 01:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="766">
+	<ConversionKey>NegativeOneIntervalMinute</ConversionKey>
+	<ExpectedResult>-0 00:01:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="767">
+	<ConversionKey>NegativeOneIntervalSecond</ConversionKey>
+	<ExpectedResult>-0 00:00:01.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="768">
+	<ConversionKey>NegativeOneIntervalFraction</ConversionKey>
+	<ExpectedResult>-0 00:00:00.100000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="769">
+	<ConversionKey>OneIntervalDay</ConversionKey>
+	<ExpectedResult>1 00:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="770">
+	<ConversionKey>OneIntervalHour</ConversionKey>
+	<ExpectedResult>0 01:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="771">
+	<ConversionKey>OneIntervalMinute</ConversionKey>
+	<ExpectedResult>0 00:01:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="772">
+	<ConversionKey>OneIntervalSecond</ConversionKey>
+	<ExpectedResult>0 00:00:01.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="773">
+	<ConversionKey>OneIntervalFraction</ConversionKey>
+	<ExpectedResult>0 00:00:00.100000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="774">
+	<ConversionKey>ZeroIntervalDay</ConversionKey>
+	<ExpectedResult>0 00:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="775">
+	<ConversionKey>ZeroIntervalHour</ConversionKey>
+	<ExpectedResult>0 00:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="776">
+	<ConversionKey>ZeroIntervalMinute</ConversionKey>
+	<ExpectedResult>0 00:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="777">
+	<ConversionKey>ZeroIntervalSecond</ConversionKey>
+	<ExpectedResult>0 00:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="778">
+	<ConversionKey>ZeroIntervalFraction</ConversionKey>
+	<ExpectedResult>0 00:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="779">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="780">
+	<ConversionKey>TypicalIntervalDay</ConversionKey>
+	<ExpectedResult>326 00:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="781">
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+	<ExpectedResult>200 05:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="782">
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+	<ExpectedResult>326 03:30:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="783">
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<ExpectedResult>163 12:39:59.163000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="784">
+	<ConversionKey>TypicalIntervalHour</ConversionKey>
+	<ExpectedResult>42 16:00:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="785">
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+	<ExpectedResult>42 16:15:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="786">
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+	<ExpectedResult>42 16:04:11.101000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="787">
+	<ConversionKey>TypicalIntervalMinute</ConversionKey>
+	<ExpectedResult>0 17:04:00.000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="788">
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+	<ExpectedResult>0 01:40:10.311000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="789">
+	<ConversionKey>TypicalIntervalSecond</ConversionKey>
+	<ExpectedResult>0 00:01:30.500100</ExpectedResult>
+</Test>
+
+</TestSet>

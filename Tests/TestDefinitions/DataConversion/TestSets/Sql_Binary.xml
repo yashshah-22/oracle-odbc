@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestSet Name="Sql_Binary">
+<SQLType>SQL_Binary</SQLType>
+
+<Test Name="SQL_TO_C_Bit" ID="1">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="2">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="3">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="4">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="5">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="6">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="7">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="8">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="9">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="10">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="11">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="12">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="13">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="14">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="15">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Time" ID="16">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Date" ID="17">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Timestamp" ID="18">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Binary" ID="19">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="20">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="21">
+	<ConversionKey>TypicalBinaryABCD</ConversionKey>
+	<ExpectedResult>ABCD0000000000000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="22">
+	<ConversionKey>TypicalBinary1234</ConversionKey>
+	<ExpectedResult>12340000000000000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="23">
+	<ConversionKey>TypicalBinary_A</ConversionKey>
+	<ExpectedResult>00410000000000000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="24">
+	<ConversionKey>TypicalBinary_B</ConversionKey>
+	<ExpectedResult>00420000000000000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="25">
+	<ConversionKey>TypicalBinary0A0B0C0D</ConversionKey>
+	<ExpectedResult>0A0B0C0D000000000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="26">
+	<ConversionKey>TypicalBinaryA0B0C0D0</ConversionKey>
+	<ExpectedResult>A0B0C0D0000000000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="27">
+	<ConversionKey>TypicalBinary01020304</ConversionKey>
+	<ExpectedResult>01020304000000000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="28">
+	<ConversionKey>TypicalBinary0000ABCD</ConversionKey>
+	<ExpectedResult>0000ABCD000000000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="29">
+	<ConversionKey>TypicalBinaryMixed</ConversionKey>
+	<ExpectedResult>0A01FEFF991000000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="30">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="31">
+	<ConversionKey>TypicalBinaryABCD</ConversionKey>
+	<ExpectedResult>ABCD0000000000000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="32">
+	<ConversionKey>TypicalBinary1234</ConversionKey>
+	<ExpectedResult>12340000000000000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="33">
+	<ConversionKey>TypicalBinary_A</ConversionKey>
+	<ExpectedResult>00410000000000000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="34">
+	<ConversionKey>TypicalBinary_B</ConversionKey>
+	<ExpectedResult>00420000000000000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="35">
+	<ConversionKey>TypicalBinary0A0B0C0D</ConversionKey>
+	<ExpectedResult>0A0B0C0D000000000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="36">
+	<ConversionKey>TypicalBinaryA0B0C0D0</ConversionKey>
+	<ExpectedResult>A0B0C0D0000000000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="37">
+	<ConversionKey>TypicalBinary01020304</ConversionKey>
+	<ExpectedResult>01020304000000000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="38">
+	<ConversionKey>TypicalBinary0000ABCD</ConversionKey>
+	<ExpectedResult>0000ABCD000000000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="39">
+	<ConversionKey>TypicalBinaryMixed</ConversionKey>
+	<ExpectedResult>0A01FEFF991000000000</ExpectedResult>
+</Test>
+
+</TestSet>

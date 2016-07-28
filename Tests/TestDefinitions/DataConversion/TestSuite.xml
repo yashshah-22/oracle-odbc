@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<TestSuite Name="Data Conversion"> 
+
+  <TestSet SetFile="TestSets/Sql_Interval_Year_Month.xml" />
+  <TestSet SetFile="TestSets/Sql_Interval_Day_Second.xml" />
+  <TestSet SetFile="TestSets/Sql_Binary.xml" />
+  <TestSet SetFile="TestSets/Sql_VarBinary.xml" />
+  <TestSet SetFile="TestSets/Sql_Char.xml">
+    <Ignorable StartId="74" EndId="74"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="201" EndId="201"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="328" EndId="328"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="455" EndId="455"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="582" EndId="582"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="709" EndId="709"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="836" EndId="836"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="963" EndId="963"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1090" EndId="1090"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1217" EndId="1217"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1344" EndId="1344"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1471" EndId="1471"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1598" EndId="1598"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1756" EndId="1756"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1808" EndId="1808"> Oracle treats empty string as a NULL string </Ignorable>
+  </TestSet>
+  <TestSet SetFile="TestSets/Sql_VarChar.xml">
+    <Ignorable StartId="161" EndId="161"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="242" EndId="242"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="323" EndId="323"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="404" EndId="404"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="485" EndId="485"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="566" EndId="566"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="647" EndId="647"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="728" EndId="728"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="809" EndId="809"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="888" EndId="888"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="967" EndId="967"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1025" EndId="1025"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1088" EndId="1088"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1118" EndId="1118"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1170" EndId="1170"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1348" EndId="1348"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1475" EndId="1475"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1602" EndId="1602"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1729" EndId="1729"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1856" EndId="1856"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1983" EndId="1983"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="2110" EndId="2110"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="2237" EndId="2237"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="2364" EndId="2364"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="2491" EndId="2491"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="2618" EndId="2618"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="2745" EndId="2745"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="2872" EndId="2872"> Oracle treats empty string as a NULL string </Ignorable>
+  </TestSet>
+  <TestSet SetFile="TestSets/Sql_WChar.xml">
+    <Ignorable StartId="74" EndId="74"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="201" EndId="201"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="328" EndId="328"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="455" EndId="455"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="582" EndId="582"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="709" EndId="709"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="836" EndId="836"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="963" EndId="963"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1090" EndId="1090"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1217" EndId="1217"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1344" EndId="1344"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1471" EndId="1471"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1598" EndId="1598"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1756" EndId="1756"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1808" EndId="1808"> Oracle treats empty string as a NULL string </Ignorable>
+  </TestSet>
+  <TestSet SetFile="TestSets/Sql_WVarChar.xml">
+    <Ignorable StartId="147" EndId="147"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="221" EndId="221"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="295" EndId="295"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="369" EndId="369"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="443" EndId="443"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="517" EndId="517"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="591" EndId="591"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="665" EndId="665"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="739" EndId="739"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="811" EndId="811"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="883" EndId="883"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="934" EndId="934"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="990" EndId="990"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1020" EndId="1020"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1065" EndId="1065"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1241" EndId="1241"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1368" EndId="1368"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1495" EndId="1495"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1622" EndId="1622"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1749" EndId="1749"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="1876" EndId="1876"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="2003" EndId="2003"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="2130" EndId="2130"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="2257" EndId="2257"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="2384" EndId="2384"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="2511" EndId="2511"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="2638" EndId="2638"> Oracle treats empty string as a NULL string </Ignorable>
+    <Ignorable StartId="2765" EndId="2765"> Oracle treats empty string as a NULL string </Ignorable>
+  </TestSet>
+  <TestSet SetFile="TestSets/Sql_Float.xml" />
+  <TestSet SetFile="TestSets/Sql_Double.xml"/>
+  <TestSet SetFile="TestSets/Sql_Decimal.xml">
+    <Ignorable StartId="28" EndId="28"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="32" EndId="34"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="41" EndId="43"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="71" EndId="71"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="75" EndId="77"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="84" EndId="86"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="114" EndId="114"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="118" EndId="119"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="120" EndId="120"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="127" EndId="129"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="157" EndId="157"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="161" EndId="163"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="170" EndId="172"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="200" EndId="200"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="204" EndId="206"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="213" EndId="215"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="243" EndId="243"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="247" EndId="249"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="256" EndId="258"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="286" EndId="286"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="290" EndId="290"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="291" EndId="292"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="299" EndId="299"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="300" EndId="301"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="329" EndId="329"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="333" EndId="335"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="342" EndId="344"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="372" EndId="372"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="376" EndId="378"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="385" EndId="387"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="415" EndId="415"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="419" EndId="421"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="428" EndId="429"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="430" EndId="430"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="458" EndId="458"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="461" EndId="464"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="472" EndId="473"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="471" EndId="471"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="501" EndId="501"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="505" EndId="507"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="512" EndId="516"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="535" EndId="535"> Not a valid NUMBER type value in Oracle </Ignorable>
+    <Ignorable StartId="562" EndId="562"> Not a valid NUMBER type value in Oracle </Ignorable>
+    <Ignorable StartId="565" EndId="565"> Not a valid NUMBER type value in Oracle </Ignorable>
+    <Ignorable StartId="599" EndId="599"> Not a valid NUMBER type value in Oracle </Ignorable>
+    <Ignorable StartId="603" EndId="605"> Not a valid NUMBER type value in Oracle</Ignorable>
+    <Ignorable StartId="612" EndId="612"> Not a valid NUMBER type value in Oracle </Ignorable>
+    <Ignorable StartId="613" EndId="614"> Not a valid NUMBER type value in Oracle </Ignorable>
+    <Ignorable StartId="599" EndId="599"> Not a valid NUMBER type value in Oracle </Ignorable>
+    <Ignorable StartId="650" EndId="650"> Not a valid NUMBER type value in Oracle </Ignorable>
+    <Ignorable StartId="659" EndId="659"> Not a valid NUMBER type value in Oracle </Ignorable>
+    <Ignorable StartId="661" EndId="661"> Not a valid NUMBER type value in Oracle </Ignorable>
+    <Ignorable StartId="689" EndId="689"> Not a valid NUMBER type value in Oracle </Ignorable>
+    <Ignorable StartId="693" EndId="693"> Not a valid NUMBER type value in Oracle </Ignorable>
+    <Ignorable StartId="702" EndId="702"> Not a valid NUMBER type value in Oracle </Ignorable>
+    <Ignorable StartId="704" EndId="704"> Not a valid NUMBER type value in Oracle </Ignorable>
+    <Ignorable StartId="646" EndId="646"> Not a valid NUMBER type value in Oracle</Ignorable>
+    
+    <Exclusion StartId="39" EndId="40"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="82" EndId="83"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="125" EndId="126"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="168" EndId="169"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="201" EndId="201"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="211" EndId="212"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="244" EndId="244"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="254" EndId="255"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="287" EndId="287"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="297" EndId="298"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="330" EndId="330"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="340" EndId="341"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="373" EndId="373"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="383" EndId="384"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="416" EndId="416"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="426" EndId="427"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="469" EndId="470"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="459" EndId="459"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="502" EndId="502"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="536" EndId="536"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="542" EndId="542"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="543" EndId="543"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="563" EndId="563"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="570" EndId="570"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="571" EndId="571"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="600" EndId="600"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="610" EndId="611"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="647" EndId="647"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="657" EndId="657"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="658" EndId="658"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="690" EndId="690"> Value tested in sql_decimal_3 </Exclusion>
+    <Exclusion StartId="700" EndId="701"> Value tested in sql_decimal_3 </Exclusion>
+    
+    <Exclusion StartId="27" EndId="27"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="31" EndId="31"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="70" EndId="70"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="74" EndId="74"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="113" EndId="113"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="117" EndId="117"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="156" EndId="156"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="160" EndId="160"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="199" EndId="199"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="203" EndId="203"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="242" EndId="242"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="246" EndId="246"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="285" EndId="285"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="289" EndId="289"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="328" EndId="328"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="332" EndId="332"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="371" EndId="371"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="375" EndId="375"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="414" EndId="414"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="418" EndId="418"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="457" EndId="457"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="500" EndId="500"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="504" EndId="504"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="534" EndId="534"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="561" EndId="561"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="598" EndId="598"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="602" EndId="602"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="645" EndId="645"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="649" EndId="649"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="651" EndId="652"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="688" EndId="688"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="692" EndId="692"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="694" EndId="695"> Value tested in sql_decimal_2 </Exclusion>
+    <Exclusion StartId="703" EndId="703"> Value tested in sql_decimal_2 </Exclusion>
+    
+    <Exclusion StartId="789" EndId="797"> Value tested in sql_decimal_4 </Exclusion>
+    
+    <Exclusion StartId="660" EndId="660"> Manually tested. </Exclusion>
+  </TestSet>
+  <TestSet SetFile="TestSets/Sql_Decimal_2.xml">
+    <SourceTableOverride>decimal_table_2</SourceTableOverride>
+    <Exclusion StartId="1" EndId="28">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="29" EndId="30">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="32" EndId="69">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="71" EndId="73">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="75" EndId="112">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="114" EndId="116">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="118" EndId="155">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="157" EndId="159">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="161" EndId="198">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="200" EndId="202">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="204" EndId="241">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="243" EndId="245">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="247" EndId="284">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="286" EndId="288">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="290" EndId="327">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="329" EndId="331">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="333" EndId="370">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="372" EndId="374">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="376" EndId="413">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="415" EndId="417">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="419" EndId="456">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="458" EndId="499">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="501" EndId="503">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="505" EndId="533">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="535" EndId="560">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="562" EndId="597">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="599" EndId="601">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="603" EndId="644">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="646" EndId="648">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="650" EndId="650">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="653" EndId="687">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="689" EndId="691">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="693" EndId="693">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="696" EndId="797">Covered in previous test set. </Exclusion>
+    <Ignorable StartId="651" EndId="652"> Invalid number. </Ignorable>
+    <Ignorable StartId="694" EndId="695"> Invalid number. </Ignorable>
+    <Ignorable StartId="598" EndId="598"> Success with info. LINUX </Ignorable>
+    <Ignorable StartId="602" EndId="602"> Success with info. LINUX </Ignorable>
+  </TestSet>
+  <TestSet SetFile="TestSets/Sql_Decimal_3.xml">
+    <SourceTableOverride>decimal_table_3</SourceTableOverride>
+    <Exclusion StartId="1" EndId="38">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="41" EndId="81">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="84" EndId="124">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="127" EndId="167">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="170" EndId="200">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="202" EndId="210">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="213" EndId="243">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="245" EndId="253">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="256" EndId="286">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="288" EndId="296">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="299" EndId="329">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="331" EndId="339">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="342" EndId="372">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="374" EndId="382">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="385" EndId="415">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="417" EndId="425">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="428" EndId="468">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="471" EndId="458">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="460" EndId="501">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="503" EndId="535">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="537" EndId="541">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="544" EndId="562">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="564" EndId="569">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="572" EndId="609">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="612" EndId="646">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="648" EndId="657">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="659" EndId="689">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="691" EndId="700">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="702" EndId="797">Covered in previous test set. </Exclusion>
+    <Ignorable StartId="611" EndId="611"> Success with info. LINUX </Ignorable>
+    <Ignorable StartId="610" EndId="610"> Success with info </Ignorable>
+  </TestSet>
+  <TestSet SetFile="TestSets/Sql_Decimal_4.xml">
+    <SourceTableOverride>decimal_table_4</SourceTableOverride>
+    <Exclusion StartId="1" EndId="788">Covered in previous test set. </Exclusion>
+    <Ignorable StartId="789" EndId="797"> SQL SUCCESS WITH INFO </Ignorable>
+  </TestSet>
+  <TestSet SetFile="TestSets/Sql_Date.xml">
+    <Ignorable StartId="46" EndId="48"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP.  </Ignorable>
+    <Ignorable StartId="57" EndId="58"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP.  </Ignorable>
+    <Ignorable StartId="60" EndId="61"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP.  </Ignorable>
+  </TestSet>
+  <TestSet SetFile="TestSets/Sql_Real.xml">
+    <SourceTableOverride>binary_float_table</SourceTableOverride>
+  </TestSet>
+  <TestSet SetFile="TestSets/Sql_Timestamp.xml">
+    <Ignorable StartId="158" EndId="158"> Valid conversion, truncation handled by Oracle. </Ignorable>
+    <Ignorable StartId="168" EndId="168"> Valid conversion, truncation handled by Oracle. </Ignorable>
+    <Ignorable StartId="177" EndId="177"> Valid conversion, truncation handled by Oracle. </Ignorable>
+  </TestSet>
+
+  <TestSet SetFile="TestSets/C_To_Sql_Float.xml">
+    <Ignorable StartId="170" EndId="170"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="171" EndId="171"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="296" EndId="297"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="385" EndId="386"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="508" EndId="509"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="596" EndId="597"> Invalid value in Oracle </Ignorable>
+    
+    <Ignorable StartId="237" EndId="239"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="322" EndId="324"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="449" EndId="451"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="533" EndId="535"> Invalid value in Oracle </Ignorable>
+  </TestSet>
+  <TestSet SetFile="TestSets/C_To_Sql_Double.xml" />
+  <TestSet SetFile="TestSets/C_To_Sql_Decimal.xml">
+    <Ignorable StartId="159" EndId="159"> Valid truncation in Oracle. </Ignorable>
+    <Ignorable StartId="160" EndId="160"> Returned SQL_Error without error state  </Ignorable>
+    <Ignorable StartId="161" EndId="161"> Returned SQL_SUCCESS </Ignorable>
+    <Ignorable StartId="164" EndId="164"> Returned SQL_SUCCESS </Ignorable>
+    <Ignorable StartId="168" EndId="168"> Valid truncation in Oracle. </Ignorable>
+    <Ignorable StartId="199" EndId="199"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="203" EndId="203"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="210" EndId="210"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="211" EndId="211"> Valid truncation in Oracle. </Ignorable>
+    <Ignorable StartId="212" EndId="212"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="225" EndId="226"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="291" EndId="291"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="295" EndId="299"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="306" EndId="308"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="310" EndId="311"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="380" EndId="380"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="384" EndId="388"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="395" EndId="395"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="396" EndId="396"> Valid truncation in Oracle </Ignorable>
+    <Ignorable StartId="397" EndId="397"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="437" EndId="438"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="503" EndId="503"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="507" EndId="511"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="518" EndId="522"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="591" EndId="591"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="595" EndId="599"> Invalid value in Oracle </Ignorable>
+    <Ignorable StartId="606" EndId="608"> Invalid value in Oracle </Ignorable>
+    
+    <Exclusion StartId="198" EndId="198"> Covered in C_TO_SQL_DECIMAL_2. </Exclusion>
+    <Exclusion StartId="202" EndId="202"> Covered in C_TO_SQL_DECIMAL_2. </Exclusion>
+    <Exclusion StartId="290" EndId="290"> Covered in C_TO_SQL_DECIMAL_2. </Exclusion>
+    <Exclusion StartId="294" EndId="294"> Covered in C_TO_SQL_DECIMAL_2. </Exclusion>
+    <Exclusion StartId="379" EndId="379"> Covered in C_TO_SQL_DECIMAL_2. </Exclusion>
+    <Exclusion StartId="383" EndId="383"> Covered in C_TO_SQL_DECIMAL_2. </Exclusion>
+    <Exclusion StartId="502" EndId="502"> Covered in C_TO_SQL_DECIMAL_2. </Exclusion>
+    <Exclusion StartId="506" EndId="506"> Covered in C_TO_SQL_DECIMAL_2. </Exclusion>
+    <Exclusion StartId="590" EndId="590"> Covered in C_TO_SQL_DECIMAL_2. </Exclusion>
+    <Exclusion StartId="594" EndId="594"> Covered in C_TO_SQL_DECIMAL_2. </Exclusion>
+   
+    <Exclusion StartId="200" EndId="200"> Covered in C_TO_SQL_DECIMAL_3. </Exclusion>
+    <Exclusion StartId="208" EndId="208"> Covered in C_TO_SQL_DECIMAL_3. </Exclusion>
+    <Exclusion StartId="209" EndId="209"> Covered in C_TO_SQL_DECIMAL_3. </Exclusion>
+    <Exclusion StartId="305" EndId="305"> Covered in C_TO_SQL_DECIMAL_3. </Exclusion>
+    <Exclusion StartId="394" EndId="394"> Covered in C_TO_SQL_DECIMAL_3. </Exclusion>
+    <Exclusion StartId="435" EndId="436"> Covered in C_TO_SQL_DECIMAL_3. </Exclusion>
+    <Exclusion StartId="517" EndId="517"> Covered in C_TO_SQL_DECIMAL_3. </Exclusion>
+    <Exclusion StartId="605" EndId="605"> Covered in C_TO_SQL_DECIMAL_3. </Exclusion>
+  </TestSet>
+  <TestSet SetFile="TestSets/C_To_Sql_Decimal_2.xml">
+    <Exclusion StartId="1" EndId="197"> Covered in previous test set. </Exclusion>
+    <Exclusion StartId="199" EndId="201">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="202" EndId="289">Covered in previous test set. </Exclusion> 
+    <Exclusion StartId="291" EndId="293">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="295" EndId="378">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="380" EndId="382">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="384" EndId="501">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="503" EndId="505">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="507" EndId="589">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="591" EndId="593">Covered in previous test set. </Exclusion>
+    <Exclusion StartId="595" EndId="608">Covered in previous test set. </Exclusion>
+  </TestSet>
+  <TestSet SetFile="TestSets/C_To_Sql_Decimal_3.xml">
+    <Exclusion StartId="1" EndId="199"> Covered in previous test set. </Exclusion>
+    <Exclusion StartId="201" EndId="207"> Covered in previous test set. </Exclusion>
+    <Exclusion StartId="210" EndId="304"> Covered in previous test set. </Exclusion>
+    <Exclusion StartId="306" EndId="393"> Covered in previous test set. </Exclusion>
+    <Exclusion StartId="395" EndId="434"> Covered in previous test set. </Exclusion>
+    <Exclusion StartId="437" EndId="516"> Covered in previous test set. </Exclusion>
+    <Exclusion StartId="518" EndId="604"> Covered in previous test set. </Exclusion>
+    <Exclusion StartId="606" EndId="608"> Covered in previous test set. </Exclusion>
+    <Ignorable StartId="200" EndId="200"> Valid conversion. </Ignorable>
+    <Ignorable StartId="208" EndId="209"> Valid conversion. </Ignorable>
+  </TestSet>
+  <TestSet SetFile="TestSets/C_To_Sql_Binary.xml" />
+  <TestSet SetFile="TestSets/C_To_Sql_VarBinary.xml" />
+  <TestSet SetFile="TestSets/C_To_Sql_Char.xml">
+    <!--Ignorable StartId="233" EndId="233"> Oracle default fraction second precision is 6 </Ignorable>
+    <Ignorable StartId="235" EndId="235"> Oracle default fraction second precision is 6 </Ignorable>
+    <Ignorable StartId="272" EndId="272"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="310" EndId="310"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="386" EndId="386"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="423" EndId="423"> Valid in Oracle </Ignorable-->
+  </TestSet>
+  <TestSet SetFile="TestSets/C_To_Sql_VarChar.xml">
+    <!--Ignorable StartId="233" EndId="233"> Oracle default fraction second precision is 6 </Ignorable>
+    <Ignorable StartId="235" EndId="235"> Oracle default fraction second precision is 6 </Ignorable>
+    <Ignorable StartId="272" EndId="272"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="310" EndId="310"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="386" EndId="386"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="423" EndId="423"> Valid in Oracle </Ignorable-->
+  </TestSet>
+  <TestSet SetFile="TestSets/C_To_Sql_WChar.xml">
+    <!--Ignorable StartId="233" EndId="233"> Oracle default fraction second precision is 6 </Ignorable>
+    <Ignorable StartId="235" EndId="235"> Oracle default fraction second precision is 6 </Ignorable>
+    <Ignorable StartId="272" EndId="272"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="314" EndId="314"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="390" EndId="390"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="431" EndId="431"> Valid in Oracle </Ignorable-->
+  </TestSet>
+  <TestSet SetFile="TestSets/C_To_Sql_WVarChar.xml">
+    <!--Ignorable StartId="233" EndId="233"> Oracle default fraction second precision is 6 </Ignorable>
+    <Ignorable StartId="235" EndId="235"> Oracle default fraction second precision is 6 </Ignorable>
+    <Ignorable StartId="272" EndId="272"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="314" EndId="314"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="390" EndId="390"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="431" EndId="431"> Valid in Oracle </Ignorable-->
+  </TestSet>
+  <TestSet SetFile="TestSets/C_To_Sql_Interval_Year_Month.xml"/>
+  <TestSet SetFile="TestSets/C_To_Sql_Interval_Day_Second.xml" />
+  <TestSet SetFile="TestSets/C_To_Sql_Date.xml">
+    <Ignorable StartId="217" EndId="218"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP. </Ignorable>
+    <Ignorable StartId="224" EndId="225"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP. </Ignorable>
+    <Ignorable StartId="261" EndId="262"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP. </Ignorable>
+    <Ignorable StartId="269" EndId="270"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP. </Ignorable>
+    <Ignorable StartId="309" EndId="310"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP. </Ignorable>
+    <Ignorable StartId="317" EndId="318"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP. </Ignorable>
+    <Ignorable StartId="391" EndId="392"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP. </Ignorable>
+    <Ignorable StartId="399" EndId="400"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP. </Ignorable>
+    <Ignorable StartId="438" EndId="439"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP. </Ignorable>
+    <Ignorable StartId="446" EndId="447"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP. </Ignorable>
+    <Ignorable StartId="481" EndId="482"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP. </Ignorable>
+    <Ignorable StartId="489" EndId="490"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP. </Ignorable>
+    <Ignorable StartId="529" EndId="530"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP. </Ignorable>
+    <Ignorable StartId="537" EndId="538"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP. </Ignorable>
+    <Ignorable StartId="572" EndId="573"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP. </Ignorable>
+    <Ignorable StartId="580" EndId="581"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP. </Ignorable>
+    <Ignorable StartId="619" EndId="620"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP. </Ignorable>
+    <Ignorable StartId="627" EndId="628"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP. </Ignorable>
+  </TestSet>
+  <TestSet SetFile="TestSets/C_To_Sql_Timestamp.xml">
+    <Ignorable StartId="220" EndId="220"> Valid conversion. Same behaviour as Oracle`s driver. </Ignorable>
+    <Ignorable StartId="263" EndId="263"> Valid conversion. Same behaviour as Oracle`s driver. </Ignorable>
+    <Ignorable StartId="309" EndId="309"> Valid conversion. Same behaviour as Oracle`s driver. </Ignorable>
+    <Ignorable StartId="389" EndId="389"> Valid conversion. Same behaviour as Oracle`s driver. </Ignorable>
+    <Ignorable StartId="434" EndId="434"> Valid conversion. Same behaviour as Oracle`s driver. </Ignorable>
+    <Ignorable StartId="475" EndId="475"> Valid conversion. Same behaviour as Oracle`s driver. </Ignorable>
+    <Ignorable StartId="521" EndId="521"> Valid conversion. Same behaviour as Oracle`s driver. </Ignorable>
+    <Ignorable StartId="562" EndId="562"> Valid conversion. Same behaviour as Oracle`s driver. </Ignorable>
+    <Ignorable StartId="607" EndId="607"> Valid conversion. Same behaviour as Oracle`s driver. </Ignorable>
+  </TestSet>
+  <!--TestSet SetFile="TestSets/BinaryConversion.xml" /-->
+</TestSuite> 
