@@ -1175,7 +1175,7 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
                         typeMeta.Attach(NULL);
                         typeMeta.Attach(
                             SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                                SQL_DOUBLE));
+                                SQL_FLOAT));
                         typeMeta->SetTypeName(OCI_TN_FLOAT);
                         typeMeta->SetColumnSize(DOUBLE_FLOAT_PRECISION);
                         break;
