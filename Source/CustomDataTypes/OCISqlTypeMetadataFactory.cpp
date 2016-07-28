@@ -237,7 +237,7 @@ void OCISqlTypeMetadataFactory::SetupCustomMetadata(
 
         case OCI_T_RDD:
         {
-            SetupStandardMetadata(io_typeMetadata, SQL_CHAR, false, in_bufferOwnership);
+            SetupStandardMetadata(io_typeMetadata, SQL_WCHAR, false, in_bufferOwnership);
             io_typeMetadata.SetLengthOrIntervalPrecision(18);
             io_typeMetadata.SetTypeName(OCI_TN_ROWID);
             io_typeMetadata.SetLocalTypeName(OCI_TN_ROWID);
