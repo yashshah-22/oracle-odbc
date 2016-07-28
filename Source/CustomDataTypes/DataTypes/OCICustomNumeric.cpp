@@ -21,7 +21,7 @@ using namespace Simba::OracleOCI;
 /// @param in_value         The value to assign.
 /// @param io_numeric       The numeric to assign to.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-inline void AssignUInt64(simba_uint64 in_value, TDWExactNumericType& io_numeric) 
+inline void AssignUInt64(simba_uint64 in_value, TDWExactNumericType& io_numeric)
 {
     io_numeric = in_value;
     /*
@@ -34,8 +34,8 @@ inline void AssignUInt64(simba_uint64 in_value, TDWExactNumericType& io_numeric)
     }
     else
     {
-        io_numeric.Size = 
-            (io_numeric.Word[2] != ARITHMETIC_PLUS) ? 4u : 
+        io_numeric.Size =
+            (io_numeric.Word[2] != ARITHMETIC_PLUS) ? 4u :
             (io_numeric.Word[1] != ARITHMETIC_PLUS) ? 3u : 2u;
     }
     */
@@ -74,10 +74,25 @@ inline simba_int32 CalculateBase10Value<false>(simba_byte in_value)
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 template <bool SignT>
 inline void ConvertToTDWNumeric(
-    simba_uint8 in_mantissaLen,  
+    simba_uint8 in_length,
     simba_byte* in_buffer,
     TDWExactNumericType& io_numeric)
 {
+    // Get the base-100 digit for the exponent.
+    simba_int8 exponent = *reinterpret_cast<simba_int8*>(in_buffer);
+
+    simba_uint8 in_mantissaLen;
+    if (SignT)
+    {
+        // Length - 1 since first byte is exponent.
+        in_mantissaLen = in_length - 1;
+    }
+    else
+    {
+        // Length - 2 since first byte is exponent, and the last byte is a tag value.
+        in_mantissaLen = in_length - 2;
+    }
+
     // Calculate the length of mantissa that will fit in a uint64.
     simba_uint8 curMantissaLen = simba_min(in_mantissaLen, 9u);
     in_mantissaLen -= curMantissaLen;
@@ -107,7 +122,11 @@ inline void ConvertToTDWNumeric(
             // Update the scale of the original numeric so that the next addition will slot in beneath
             // the existing value. Note the *2 because the Oracle exponent is base 100 while the TDW
             // numeric Scale is base 10.
-            io_numeric.SetScale((curMantissaLen * 2u) + io_numeric.GetScale());
+            for (simba_uint16 i = 0; i < curMantissaLen; i++)
+            {
+                io_numeric *= 100u;
+            }
+            //io_numeric.MultiplyByTenToThePowerOf(curMantissaLen * 2u);
 
             // Accumulate the value that will fit in the uint64.
             while (curMantissaLen--)
@@ -121,8 +140,54 @@ inline void ConvertToTDWNumeric(
 
             // Add the temporary numeric to the original numeric.
             io_numeric += tempNumeric;
+
         } while (0u != in_mantissaLen);
     }
+
+    simba_int16 signValue = 1;
+    simba_int32 scale = 0;
+    if (SignT)
+    {
+        // Calculate the exponent and set the scale. The exponent is a base-100 digit with an 
+        // offset of 65. (MSB is sign bit, so subtract 128).
+        exponent -= 193; // 128 + 65
+
+                         // Set the scale. Since the value is 0.mantissa * 100^exponent, adjust the exponent to
+                         // treat it as mantissa * 100^exponent (subtraction of length) and since the numeric scale
+                         // is base 10, multiply by two to convert from base 100.
+        scale = (exponent - in_length + 2) * 2;
+    }
+    else
+    {
+        // Calculate the exponent and set the scale. The exponent for negative values is an inverted
+        // base-100 digit with an offset of 65. (MSB is sign bit, so subtract 128). Because it's
+        // inverted, use 255 - exponent.
+        exponent = 62 - exponent; // 255 - exponent - 65 - 128 = 62 - exponent
+
+                                  // Set the scale. Since the value is 0.mantissa * 100^exponent, adjust the exponent to
+                                  // treat it as mantissa * 100^exponent (subtraction of length) and since the numeric scale
+                                  // is base 10, multiply by two to convert from base 100.
+        scale = (exponent - in_length + 3) * 2;
+
+        io_numeric.Negate();
+    }
+
+    if (scale > 0)
+    {
+        for (simba_uint16 i = 0; i < scale; i++)
+        {
+            io_numeric *= 10;
+        }
+    }
+    else if (scale < 0)
+    {
+        for (simba_uint16 i = 0; i < -(scale); i++)
+        {
+            io_numeric /= 10;
+        }
+    }
+
+
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -145,46 +210,21 @@ void ConvertToNumeric(simba_byte* in_buffer, TDWExactNumericType& out_numeric)
     // negative numbers.
     const simba_uint8 sign = *(++in_buffer) & 128;
 
-    // Get the base-100 digit for the exponent.
-    simba_int8 exponent = *reinterpret_cast<simba_int8*>(in_buffer);
-
     if (sign)
     {
         // Length - 1 since first byte is exponent.
-        ConvertToTDWNumeric<true>(length - 1, in_buffer, out_numeric);
-
-        // Calculate the exponent and set the scale. The exponent is a base-100 digit with an 
-        // offset of 65. (MSB is sign bit, so subtract 128).
-        exponent -= 193; // 128 + 65
-
-        // Set the scale. Since the value is 0.mantissa * 100^exponent, adjust the exponent to
-        // treat it as mantissa * 100^exponent (subtraction of length) and since the numeric scale
-        // is base 10, multiply by two to convert from base 100.
-        out_numeric.SetScale((exponent - length + 2) * 2);
+        ConvertToTDWNumeric<true>(length, in_buffer, out_numeric);
     }
     else
     {
         // Length - 2 since first byte is exponent, and the last byte is a tag value.
-        ConvertToTDWNumeric<false>(length - 2, in_buffer, out_numeric);
-
-        // Calculate the exponent and set the scale. The exponent for negative values is an inverted
-        // base-100 digit with an offset of 65. (MSB is sign bit, so subtract 128). Because it's
-        // inverted, use 255 - exponent.
-        exponent = 62 - exponent; // 255 - exponent - 65 - 128 = 62 - exponent
-
-        // Set the scale. Since the value is 0.mantissa * 100^exponent, adjust the exponent to
-        // treat it as mantissa * 100^exponent (subtraction of length) and since the numeric scale
-        // is base 10, multiply by two to convert from base 100.
-        out_numeric.SetScale((exponent - length + 3) * 2);
-
-        // Finally, negate the value as it was calculated as unsigned.
-        out_numeric.Negate();
+        ConvertToTDWNumeric<false>(length, in_buffer, out_numeric);
     }
 }
 
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-OCICustomNumeric::OCICustomNumeric(SqlTypeMetadata* in_metadata) : 
+OCICustomNumeric::OCICustomNumeric(SqlTypeMetadata* in_metadata) :
     SqlData(in_metadata),
     m_buffer(NULL),
     m_isInitialized(false)
