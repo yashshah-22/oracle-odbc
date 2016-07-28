@@ -198,7 +198,7 @@ namespace OracleOCI
                 GetBufferOf<std::vector<simba_byte>, simba_byte>(m_dataBuff) + 
                     m_valueBuffOffsets[in_zeroBasedParamSetNum], 
                 in_data, 
-                in_size);
+                (m_maxValueSize >= in_size) ? in_size : m_maxValueSize);    //do not copy over m_maxValueSize just in case
 
             m_valueLens[in_zeroBasedParamSetNum] = in_size;
         }

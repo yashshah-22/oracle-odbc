@@ -987,7 +987,7 @@ void OCIQueryExecutor::SetupParamArray(
         case SQL_INTERVAL_MINUTE_TO_SECOND:
         {
             // These fixed-length types are bound as strings. Allocate an arbitrarily large buffer.
-            maxValueSize = 256;
+            maxValueSize = 1000;
             break;
         }
 
