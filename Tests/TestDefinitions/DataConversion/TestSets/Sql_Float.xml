@@ -1,0 +1,2741 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestSet Name="Sql_Float">
+<SQLType>SQL_Float</SQLType>
+
+<Test Name="SQL_TO_C_Bit" ID="1">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="2">
+	<ConversionKey>Zero</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="3">
+	<ConversionKey>One</ConversionKey>
+	<ExpectedResult>1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="4">
+	<ConversionKey>MinusOne</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="5">
+	<ConversionKey>Two</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="6">
+	<ConversionKey>MaxTInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="7">
+	<ConversionKey>MinTInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="8">
+	<ConversionKey>MaxUTInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="9">
+	<ConversionKey>MaxTIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="10">
+	<ConversionKey>MinTIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="11">
+	<ConversionKey>MaxUTIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="12">
+	<ConversionKey>MaxSInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="13">
+	<ConversionKey>MinSInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="14">
+	<ConversionKey>MaxUSInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="15">
+	<ConversionKey>MinSIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="16">
+	<ConversionKey>MaxSIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="17">
+	<ConversionKey>MaxUSIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="18">
+	<ConversionKey>MaxInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="19">
+	<ConversionKey>MinInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="20">
+	<ConversionKey>MaxUInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="21">
+	<ConversionKey>MaxIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="22">
+	<ConversionKey>MinIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="23">
+	<ConversionKey>MaxUIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="24">
+	<ConversionKey>SmallestFloat</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="25">
+	<ConversionKey>MaxFloat</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="26">
+	<ConversionKey>TypicalFloat</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="27">
+	<ConversionKey>TypicalFloatExp</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="28">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="29">
+	<ConversionKey>Zero</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="30">
+	<ConversionKey>One</ConversionKey>
+	<ExpectedResult>1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="31">
+	<ConversionKey>MinusOne</ConversionKey>
+	<ExpectedResult>-1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="32">
+	<ConversionKey>Two</ConversionKey>
+	<ExpectedResult>2</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="33">
+	<ConversionKey>MaxTInt</ConversionKey>
+	<ExpectedResult>127</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="34">
+	<ConversionKey>MinTInt</ConversionKey>
+	<ExpectedResult>-128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="35">
+	<ConversionKey>MaxUTInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="36">
+	<ConversionKey>MaxTIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="37">
+	<ConversionKey>MinTIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="38">
+	<ConversionKey>MaxUTIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="39">
+	<ConversionKey>MaxSInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="40">
+	<ConversionKey>MinSInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="41">
+	<ConversionKey>MaxUSInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="42">
+	<ConversionKey>MinSIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="43">
+	<ConversionKey>MaxSIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="44">
+	<ConversionKey>MaxUSIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="45">
+	<ConversionKey>MaxInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="46">
+	<ConversionKey>MinInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="47">
+	<ConversionKey>MaxUInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="48">
+	<ConversionKey>MaxIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="49">
+	<ConversionKey>MinIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="50">
+	<ConversionKey>MaxUIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="51">
+	<ConversionKey>SmallestFloat</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="52">
+	<ConversionKey>MaxFloat</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="53">
+	<ConversionKey>TypicalFloat</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="54">
+	<ConversionKey>TypicalFloatExp</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="55">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="56">
+	<ConversionKey>Zero</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="57">
+	<ConversionKey>One</ConversionKey>
+	<ExpectedResult>1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="58">
+	<ConversionKey>MinusOne</ConversionKey>
+	<ExpectedResult>-1.000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="59">
+	<ConversionKey>Two</ConversionKey>
+	<ExpectedResult>2</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="60">
+	<ConversionKey>MaxTInt</ConversionKey>
+	<ExpectedResult>127</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="61">
+	<ConversionKey>MinTInt</ConversionKey>
+	<ExpectedResult>-128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="62">
+	<ConversionKey>MaxUTInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="63">
+	<ConversionKey>MaxTIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="64">
+	<ConversionKey>MinTIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="65">
+	<ConversionKey>MaxUTIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="66">
+	<ConversionKey>MaxSInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="67">
+	<ConversionKey>MinSInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="68">
+	<ConversionKey>MaxUSInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="69">
+	<ConversionKey>MinSIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="70">
+	<ConversionKey>MaxSIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="71">
+	<ConversionKey>MaxUSIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="72">
+	<ConversionKey>MaxInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="73">
+	<ConversionKey>MinInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="74">
+	<ConversionKey>MaxUInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="75">
+	<ConversionKey>MaxIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="76">
+	<ConversionKey>MinIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="77">
+	<ConversionKey>MaxUIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="78">
+	<ConversionKey>SmallestFloat</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="79">
+	<ConversionKey>MaxFloat</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="80">
+	<ConversionKey>TypicalFloat</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="81">
+	<ConversionKey>TypicalFloatExp</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="82">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="83">
+	<ConversionKey>Zero</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="84">
+	<ConversionKey>One</ConversionKey>
+	<ExpectedResult>1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="85">
+	<ConversionKey>MinusOne</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="86">
+	<ConversionKey>Two</ConversionKey>
+	<ExpectedResult>2</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="87">
+	<ConversionKey>MaxTInt</ConversionKey>
+	<ExpectedResult>127</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="88">
+	<ConversionKey>MinTInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="89">
+	<ConversionKey>MaxUTInt</ConversionKey>
+	<ExpectedResult>255</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="90">
+	<ConversionKey>MaxTIntP1</ConversionKey>
+	<ExpectedResult>128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="91">
+	<ConversionKey>MinTIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="92">
+	<ConversionKey>MaxUTIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="93">
+	<ConversionKey>MaxSInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="94">
+	<ConversionKey>MinSInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="95">
+	<ConversionKey>MaxUSInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="96">
+	<ConversionKey>MinSIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="97">
+	<ConversionKey>MaxSIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="98">
+	<ConversionKey>MaxUSIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="99">
+	<ConversionKey>MaxInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="100">
+	<ConversionKey>MinInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="101">
+	<ConversionKey>MaxUInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="102">
+	<ConversionKey>MaxIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="103">
+	<ConversionKey>MinIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="104">
+	<ConversionKey>MaxUIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="105">
+	<ConversionKey>SmallestFloat</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="106">
+	<ConversionKey>MaxFloat</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="107">
+	<ConversionKey>TypicalFloat</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="108">
+	<ConversionKey>TypicalFloatExp</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="109">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="110">
+	<ConversionKey>Zero</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="111">
+	<ConversionKey>One</ConversionKey>
+	<ExpectedResult>1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="112">
+	<ConversionKey>MinusOne</ConversionKey>
+	<ExpectedResult>-1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="113">
+	<ConversionKey>Two</ConversionKey>
+	<ExpectedResult>2</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="114">
+	<ConversionKey>MaxTInt</ConversionKey>
+	<ExpectedResult>127</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="115">
+	<ConversionKey>MinTInt</ConversionKey>
+	<ExpectedResult>-128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="116">
+	<ConversionKey>MaxUTInt</ConversionKey>
+	<ExpectedResult>255</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="117">
+	<ConversionKey>MaxTIntP1</ConversionKey>
+	<ExpectedResult>128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="118">
+	<ConversionKey>MinTIntM1</ConversionKey>
+	<ExpectedResult>-129</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="119">
+	<ConversionKey>MaxUTIntP1</ConversionKey>
+	<ExpectedResult>256</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="120">
+	<ConversionKey>MaxSInt</ConversionKey>
+	<ExpectedResult>32767</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="121">
+	<ConversionKey>MinSInt</ConversionKey>
+	<ExpectedResult>-32768</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="122">
+	<ConversionKey>MaxUSInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="123">
+	<ConversionKey>MinSIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="124">
+	<ConversionKey>MaxSIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="125">
+	<ConversionKey>MaxUSIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="126">
+	<ConversionKey>MaxInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="127">
+	<ConversionKey>MinInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="128">
+	<ConversionKey>MaxUInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="129">
+	<ConversionKey>MaxIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="130">
+	<ConversionKey>MinIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="131">
+	<ConversionKey>MaxUIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="132">
+	<ConversionKey>SmallestFloat</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="133">
+	<ConversionKey>MaxFloat</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="134">
+	<ConversionKey>TypicalFloat</ConversionKey>
+	<ExpectedResult>12345</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="135">
+	<ConversionKey>TypicalFloatExp</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="136">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="137">
+	<ConversionKey>Zero</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="138">
+	<ConversionKey>One</ConversionKey>
+	<ExpectedResult>1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="139">
+	<ConversionKey>MinusOne</ConversionKey>
+	<ExpectedResult>-1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="140">
+	<ConversionKey>Two</ConversionKey>
+	<ExpectedResult>2</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="141">
+	<ConversionKey>MaxTInt</ConversionKey>
+	<ExpectedResult>127</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="142">
+	<ConversionKey>MinTInt</ConversionKey>
+	<ExpectedResult>-128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="143">
+	<ConversionKey>MaxUTInt</ConversionKey>
+	<ExpectedResult>255</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="144">
+	<ConversionKey>MaxTIntP1</ConversionKey>
+	<ExpectedResult>128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="145">
+	<ConversionKey>MinTIntM1</ConversionKey>
+	<ExpectedResult>-129</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="146">
+	<ConversionKey>MaxUTIntP1</ConversionKey>
+	<ExpectedResult>256</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="147">
+	<ConversionKey>MaxSInt</ConversionKey>
+	<ExpectedResult>32767</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="148">
+	<ConversionKey>MinSInt</ConversionKey>
+	<ExpectedResult>-32768</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="149">
+	<ConversionKey>MaxUSInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="150">
+	<ConversionKey>MinSIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="151">
+	<ConversionKey>MaxSIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="152">
+	<ConversionKey>MaxUSIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="153">
+	<ConversionKey>MaxInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="154">
+	<ConversionKey>MinInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="155">
+	<ConversionKey>MaxUInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="156">
+	<ConversionKey>MaxIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="157">
+	<ConversionKey>MinIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="158">
+	<ConversionKey>MaxUIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="159">
+	<ConversionKey>SmallestFloat</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="160">
+	<ConversionKey>MaxFloat</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="161">
+	<ConversionKey>TypicalFloat</ConversionKey>
+	<ExpectedResult>12345</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="162">
+	<ConversionKey>TypicalFloatExp</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="163">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="164">
+	<ConversionKey>Zero</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="165">
+	<ConversionKey>One</ConversionKey>
+	<ExpectedResult>1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="166">
+	<ConversionKey>MinusOne</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="167">
+	<ConversionKey>Two</ConversionKey>
+	<ExpectedResult>2</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="168">
+	<ConversionKey>MaxTInt</ConversionKey>
+	<ExpectedResult>127</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="169">
+	<ConversionKey>MinTInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="170">
+	<ConversionKey>MaxUTInt</ConversionKey>
+	<ExpectedResult>255</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="171">
+	<ConversionKey>MaxTIntP1</ConversionKey>
+	<ExpectedResult>128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="172">
+	<ConversionKey>MinTIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="173">
+	<ConversionKey>MaxUTIntP1</ConversionKey>
+	<ExpectedResult>256</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="174">
+	<ConversionKey>MaxSInt</ConversionKey>
+	<ExpectedResult>32767</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="175">
+	<ConversionKey>MinSInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="176">
+	<ConversionKey>MaxUSInt</ConversionKey>
+	<ExpectedResult>65535</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="177">
+	<ConversionKey>MinSIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="178">
+	<ConversionKey>MaxSIntP1</ConversionKey>
+	<ExpectedResult>32768</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="179">
+	<ConversionKey>MaxUSIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="180">
+	<ConversionKey>MaxInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="181">
+	<ConversionKey>MinInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="182">
+	<ConversionKey>MaxUInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="183">
+	<ConversionKey>MaxIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="184">
+	<ConversionKey>MinIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="185">
+	<ConversionKey>MaxUIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="186">
+	<ConversionKey>SmallestFloat</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="187">
+	<ConversionKey>MaxFloat</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="188">
+	<ConversionKey>TypicalFloat</ConversionKey>
+	<ExpectedResult>12345</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="189">
+	<ConversionKey>TypicalFloatExp</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="190">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="191">
+	<ConversionKey>Zero</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="192">
+	<ConversionKey>One</ConversionKey>
+	<ExpectedResult>1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="193">
+	<ConversionKey>MinusOne</ConversionKey>
+	<ExpectedResult>-1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="194">
+	<ConversionKey>Two</ConversionKey>
+	<ExpectedResult>2</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="195">
+	<ConversionKey>MaxTInt</ConversionKey>
+	<ExpectedResult>127</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="196">
+	<ConversionKey>MinTInt</ConversionKey>
+	<ExpectedResult>-128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="197">
+	<ConversionKey>MaxUTInt</ConversionKey>
+	<ExpectedResult>255</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="198">
+	<ConversionKey>MaxTIntP1</ConversionKey>
+	<ExpectedResult>128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="199">
+	<ConversionKey>MinTIntM1</ConversionKey>
+	<ExpectedResult>-129</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="200">
+	<ConversionKey>MaxUTIntP1</ConversionKey>
+	<ExpectedResult>256</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="201">
+	<ConversionKey>MaxSInt</ConversionKey>
+	<ExpectedResult>32767</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="202">
+	<ConversionKey>MinSInt</ConversionKey>
+	<ExpectedResult>-32768</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="203">
+	<ConversionKey>MaxUSInt</ConversionKey>
+	<ExpectedResult>65535</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="204">
+	<ConversionKey>MinSIntM1</ConversionKey>
+	<ExpectedResult>-32769</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="205">
+	<ConversionKey>MaxSIntP1</ConversionKey>
+	<ExpectedResult>32768</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="206">
+	<ConversionKey>MaxUSIntP1</ConversionKey>
+	<ExpectedResult>65536</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="207">
+	<ConversionKey>MaxInt</ConversionKey>
+	<ExpectedResult>2147483647</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="208">
+	<ConversionKey>MinInt</ConversionKey>
+	<ExpectedResult>-2147483648</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="209">
+	<ConversionKey>MaxUInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="210">
+	<ConversionKey>MaxIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="211">
+	<ConversionKey>MinIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="212">
+	<ConversionKey>MaxUIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="213">
+	<ConversionKey>SmallestFloat</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="214">
+	<ConversionKey>MaxFloat</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="215">
+	<ConversionKey>TypicalFloat</ConversionKey>
+	<ExpectedResult>12345</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="216">
+	<ConversionKey>TypicalFloatExp</ConversionKey>
+	<ExpectedResult>123450</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="217">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="218">
+	<ConversionKey>Zero</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="219">
+	<ConversionKey>One</ConversionKey>
+	<ExpectedResult>1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="220">
+	<ConversionKey>MinusOne</ConversionKey>
+	<ExpectedResult>-1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="221">
+	<ConversionKey>Two</ConversionKey>
+	<ExpectedResult>2</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="222">
+	<ConversionKey>MaxTInt</ConversionKey>
+	<ExpectedResult>127</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="223">
+	<ConversionKey>MinTInt</ConversionKey>
+	<ExpectedResult>-128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="224">
+	<ConversionKey>MaxUTInt</ConversionKey>
+	<ExpectedResult>255</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="225">
+	<ConversionKey>MaxTIntP1</ConversionKey>
+	<ExpectedResult>128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="226">
+	<ConversionKey>MinTIntM1</ConversionKey>
+	<ExpectedResult>-129</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="227">
+	<ConversionKey>MaxUTIntP1</ConversionKey>
+	<ExpectedResult>256</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="228">
+	<ConversionKey>MaxSInt</ConversionKey>
+	<ExpectedResult>32767</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="229">
+	<ConversionKey>MinSInt</ConversionKey>
+	<ExpectedResult>-32768</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="230">
+	<ConversionKey>MaxUSInt</ConversionKey>
+	<ExpectedResult>65535</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="231">
+	<ConversionKey>MinSIntM1</ConversionKey>
+	<ExpectedResult>-32769</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="232">
+	<ConversionKey>MaxSIntP1</ConversionKey>
+	<ExpectedResult>32768</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="233">
+	<ConversionKey>MaxUSIntP1</ConversionKey>
+	<ExpectedResult>65536</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="234">
+	<ConversionKey>MaxInt</ConversionKey>
+	<ExpectedResult>2147483647</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="235">
+	<ConversionKey>MinInt</ConversionKey>
+	<ExpectedResult>-2147483648</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="236">
+	<ConversionKey>MaxUInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="237">
+	<ConversionKey>MaxIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="238">
+	<ConversionKey>MinIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="239">
+	<ConversionKey>MaxUIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="240">
+	<ConversionKey>SmallestFloat</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="241">
+	<ConversionKey>MaxFloat</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="242">
+	<ConversionKey>TypicalFloat</ConversionKey>
+	<ExpectedResult>12345</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="243">
+	<ConversionKey>TypicalFloatExp</ConversionKey>
+	<ExpectedResult>123450</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="244">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="245">
+	<ConversionKey>Zero</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="246">
+	<ConversionKey>One</ConversionKey>
+	<ExpectedResult>1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="247">
+	<ConversionKey>MinusOne</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="248">
+	<ConversionKey>Two</ConversionKey>
+	<ExpectedResult>2</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="249">
+	<ConversionKey>MaxTInt</ConversionKey>
+	<ExpectedResult>127</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="250">
+	<ConversionKey>MinTInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="251">
+	<ConversionKey>MaxUTInt</ConversionKey>
+	<ExpectedResult>255</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="252">
+	<ConversionKey>MaxTIntP1</ConversionKey>
+	<ExpectedResult>128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="253">
+	<ConversionKey>MinTIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="254">
+	<ConversionKey>MaxUTIntP1</ConversionKey>
+	<ExpectedResult>256</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="255">
+	<ConversionKey>MaxSInt</ConversionKey>
+	<ExpectedResult>32767</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="256">
+	<ConversionKey>MinSInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="257">
+	<ConversionKey>MaxUSInt</ConversionKey>
+	<ExpectedResult>65535</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="258">
+	<ConversionKey>MinSIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="259">
+	<ConversionKey>MaxSIntP1</ConversionKey>
+	<ExpectedResult>32768</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="260">
+	<ConversionKey>MaxUSIntP1</ConversionKey>
+	<ExpectedResult>65536</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="261">
+	<ConversionKey>MaxInt</ConversionKey>
+	<ExpectedResult>2147483647</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="262">
+	<ConversionKey>MinInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="263">
+	<ConversionKey>MaxUInt</ConversionKey>
+	<ExpectedResult>4294967295</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="264">
+	<ConversionKey>MaxIntP1</ConversionKey>
+	<ExpectedResult>2147483648</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="265">
+	<ConversionKey>MinIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="266">
+	<ConversionKey>MaxUIntP1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="267">
+	<ConversionKey>SmallestFloat</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="268">
+	<ConversionKey>MaxFloat</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="269">
+	<ConversionKey>TypicalFloat</ConversionKey>
+	<ExpectedResult>12345</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="270">
+	<ConversionKey>TypicalFloatExp</ConversionKey>
+	<ExpectedResult>123450</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="271">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="272">
+	<ConversionKey>Zero</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="273">
+	<ConversionKey>One</ConversionKey>
+	<ExpectedResult>1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="274">
+	<ConversionKey>MinusOne</ConversionKey>
+	<ExpectedResult>-1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="275">
+	<ConversionKey>Two</ConversionKey>
+	<ExpectedResult>2</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="276">
+	<ConversionKey>MaxTInt</ConversionKey>
+	<ExpectedResult>127</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="277">
+	<ConversionKey>MinTInt</ConversionKey>
+	<ExpectedResult>-128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="278">
+	<ConversionKey>MaxUTInt</ConversionKey>
+	<ExpectedResult>255</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="279">
+	<ConversionKey>MaxTIntP1</ConversionKey>
+	<ExpectedResult>128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="280">
+	<ConversionKey>MinTIntM1</ConversionKey>
+	<ExpectedResult>-129</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="281">
+	<ConversionKey>MaxUTIntP1</ConversionKey>
+	<ExpectedResult>256</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="282">
+	<ConversionKey>MaxSInt</ConversionKey>
+	<ExpectedResult>32767</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="283">
+	<ConversionKey>MinSInt</ConversionKey>
+	<ExpectedResult>-32768</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="284">
+	<ConversionKey>MaxUSInt</ConversionKey>
+	<ExpectedResult>65535</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="285">
+	<ConversionKey>MinSIntM1</ConversionKey>
+	<ExpectedResult>-32769</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="286">
+	<ConversionKey>MaxSIntP1</ConversionKey>
+	<ExpectedResult>32768</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="287">
+	<ConversionKey>MaxUSIntP1</ConversionKey>
+	<ExpectedResult>65536</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="288">
+	<ConversionKey>MaxInt</ConversionKey>
+	<ExpectedResult>2147483647</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="289">
+	<ConversionKey>MinInt</ConversionKey>
+	<ExpectedResult>-2147483648</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="290">
+	<ConversionKey>MaxUInt</ConversionKey>
+	<ExpectedResult>4294967295</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="291">
+	<ConversionKey>MaxIntP1</ConversionKey>
+	<ExpectedResult>2147483648</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="292">
+	<ConversionKey>MinIntM1</ConversionKey>
+	<ExpectedResult>-2147483649</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="293">
+	<ConversionKey>MaxUIntP1</ConversionKey>
+	<ExpectedResult>4294967296</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="294">
+	<ConversionKey>SmallestFloat</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="295">
+	<ConversionKey>MaxFloat</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="296">
+	<ConversionKey>TypicalFloat</ConversionKey>
+	<ExpectedResult>12345</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="297">
+	<ConversionKey>TypicalFloatExp</ConversionKey>
+	<ExpectedResult>123450</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="298">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="299">
+	<ConversionKey>Zero</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="300">
+	<ConversionKey>One</ConversionKey>
+	<ExpectedResult>1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="301">
+	<ConversionKey>MinusOne</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="302">
+	<ConversionKey>Two</ConversionKey>
+	<ExpectedResult>2</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="303">
+	<ConversionKey>MaxTInt</ConversionKey>
+	<ExpectedResult>127</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="304">
+	<ConversionKey>MinTInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="305">
+	<ConversionKey>MaxUTInt</ConversionKey>
+	<ExpectedResult>255</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="306">
+	<ConversionKey>MaxTIntP1</ConversionKey>
+	<ExpectedResult>128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="307">
+	<ConversionKey>MinTIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="308">
+	<ConversionKey>MaxUTIntP1</ConversionKey>
+	<ExpectedResult>256</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="309">
+	<ConversionKey>MaxSInt</ConversionKey>
+	<ExpectedResult>32767</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="310">
+	<ConversionKey>MinSInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="311">
+	<ConversionKey>MaxUSInt</ConversionKey>
+	<ExpectedResult>65535</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="312">
+	<ConversionKey>MinSIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="313">
+	<ConversionKey>MaxSIntP1</ConversionKey>
+	<ExpectedResult>32768</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="314">
+	<ConversionKey>MaxUSIntP1</ConversionKey>
+	<ExpectedResult>65536</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="315">
+	<ConversionKey>MaxInt</ConversionKey>
+	<ExpectedResult>2147483647</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="316">
+	<ConversionKey>MinInt</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="317">
+	<ConversionKey>MaxUInt</ConversionKey>
+	<ExpectedResult>4294967295</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="318">
+	<ConversionKey>MaxIntP1</ConversionKey>
+	<ExpectedResult>2147483648</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="319">
+	<ConversionKey>MinIntM1</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="320">
+	<ConversionKey>MaxUIntP1</ConversionKey>
+	<ExpectedResult>4294967296</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="321">
+	<ConversionKey>SmallestFloat</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="322">
+	<ConversionKey>MaxFloat</ConversionKey>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="323">
+	<ConversionKey>TypicalFloat</ConversionKey>
+	<ExpectedResult>12345</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="324">
+	<ConversionKey>TypicalFloatExp</ConversionKey>
+	<ExpectedResult>123450</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="325">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="326">
+	<ConversionKey>Zero</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="327">
+	<ConversionKey>One</ConversionKey>
+	<ExpectedResult>1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="328">
+	<ConversionKey>MinusOne</ConversionKey>
+	<ExpectedResult>-1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="329">
+	<ConversionKey>Two</ConversionKey>
+	<ExpectedResult>2</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="330">
+	<ConversionKey>MaxTInt</ConversionKey>
+	<ExpectedResult>127</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="331">
+	<ConversionKey>MinTInt</ConversionKey>
+	<ExpectedResult>-128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="332">
+	<ConversionKey>MaxUTInt</ConversionKey>
+	<ExpectedResult>255</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="333">
+	<ConversionKey>MaxTIntP1</ConversionKey>
+	<ExpectedResult>128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="334">
+	<ConversionKey>MinTIntM1</ConversionKey>
+	<ExpectedResult>-129</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="335">
+	<ConversionKey>MaxUTIntP1</ConversionKey>
+	<ExpectedResult>256</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="336">
+	<ConversionKey>MaxSInt</ConversionKey>
+	<ExpectedResult>32767</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="337">
+	<ConversionKey>MinSInt</ConversionKey>
+	<ExpectedResult>-32768</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="338">
+	<ConversionKey>MaxUSInt</ConversionKey>
+	<ExpectedResult>65535</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="339">
+	<ConversionKey>MinSIntM1</ConversionKey>
+	<ExpectedResult>-32769</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="340">
+	<ConversionKey>MaxSIntP1</ConversionKey>
+	<ExpectedResult>32768</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="341">
+	<ConversionKey>MaxUSIntP1</ConversionKey>
+	<ExpectedResult>65536</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="342">
+	<ConversionKey>SmallestFloat</ConversionKey>
+	<ExpectedResult>1.175494351e-38</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="343">
+	<ConversionKey>MaxFloat</ConversionKey>
+	<ExpectedResult>3.402823466e+38</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="344">
+	<ConversionKey>TypicalFloat</ConversionKey>
+	<ExpectedResult>12345.6789</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="345">
+	<ConversionKey>TypicalFloatExp</ConversionKey>
+	<ExpectedResult>1.2345e+5</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="346">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="347">
+	<ConversionKey>Zero</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="348">
+	<ConversionKey>One</ConversionKey>
+	<ExpectedResult>1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="349">
+	<ConversionKey>MinusOne</ConversionKey>
+	<ExpectedResult>-1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="350">
+	<ConversionKey>Two</ConversionKey>
+	<ExpectedResult>2</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="351">
+	<ConversionKey>MaxTInt</ConversionKey>
+	<ExpectedResult>127</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="352">
+	<ConversionKey>MinTInt</ConversionKey>
+	<ExpectedResult>-128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="353">
+	<ConversionKey>MaxUTInt</ConversionKey>
+	<ExpectedResult>255</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="354">
+	<ConversionKey>MaxTIntP1</ConversionKey>
+	<ExpectedResult>128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="355">
+	<ConversionKey>MinTIntM1</ConversionKey>
+	<ExpectedResult>-129</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="356">
+	<ConversionKey>MaxUTIntP1</ConversionKey>
+	<ExpectedResult>256</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="357">
+	<ConversionKey>MaxSInt</ConversionKey>
+	<ExpectedResult>32767</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="358">
+	<ConversionKey>MinSInt</ConversionKey>
+	<ExpectedResult>-32768</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="359">
+	<ConversionKey>MaxUSInt</ConversionKey>
+	<ExpectedResult>65535</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="360">
+	<ConversionKey>MinSIntM1</ConversionKey>
+	<ExpectedResult>-32769</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="361">
+	<ConversionKey>MaxSIntP1</ConversionKey>
+	<ExpectedResult>32768</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="362">
+	<ConversionKey>MaxUSIntP1</ConversionKey>
+	<ExpectedResult>65536</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="363">
+	<ConversionKey>SmallestFloat</ConversionKey>
+	<ExpectedResult>1.175494351e-38</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="364">
+	<ConversionKey>MaxFloat</ConversionKey>
+	<ExpectedResult>3.402823466e+38</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="365">
+	<ConversionKey>TypicalFloat</ConversionKey>
+	<ExpectedResult>12345.6789</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="366">
+	<ConversionKey>TypicalFloatExp</ConversionKey>
+	<ExpectedResult>1.2345e+5</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="367">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="368">
+	<ConversionKey>Zero</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="369">
+	<ConversionKey>One</ConversionKey>
+	<ExpectedResult>1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="370">
+	<ConversionKey>MinusOne</ConversionKey>
+	<ExpectedResult>-1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="371">
+	<ConversionKey>Two</ConversionKey>
+	<ExpectedResult>2</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="372">
+	<ConversionKey>MaxTInt</ConversionKey>
+	<ExpectedResult>127</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="373">
+	<ConversionKey>MinTInt</ConversionKey>
+	<ExpectedResult>-128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="374">
+	<ConversionKey>MaxUTInt</ConversionKey>
+	<ExpectedResult>255</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="375">
+	<ConversionKey>MaxTIntP1</ConversionKey>
+	<ExpectedResult>128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="376">
+	<ConversionKey>MinTIntM1</ConversionKey>
+	<ExpectedResult>-129</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="377">
+	<ConversionKey>MaxUTIntP1</ConversionKey>
+	<ExpectedResult>256</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="378">
+	<ConversionKey>MaxSInt</ConversionKey>
+	<ExpectedResult>32767</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="379">
+	<ConversionKey>MinSInt</ConversionKey>
+	<ExpectedResult>-32768</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="380">
+	<ConversionKey>MaxUSInt</ConversionKey>
+	<ExpectedResult>65535</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="381">
+	<ConversionKey>MinSIntM1</ConversionKey>
+	<ExpectedResult>-32769</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="382">
+	<ConversionKey>MaxSIntP1</ConversionKey>
+	<ExpectedResult>32768</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="383">
+	<ConversionKey>MaxUSIntP1</ConversionKey>
+	<ExpectedResult>65536</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="384">
+	<ConversionKey>MaxInt</ConversionKey>
+	<ExpectedResult>2147483647</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="385">
+	<ConversionKey>MinInt</ConversionKey>
+	<ExpectedResult>-2147483648</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="386">
+	<ConversionKey>MaxUInt</ConversionKey>
+	<ExpectedResult>4294967295</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="387">
+	<ConversionKey>MaxIntP1</ConversionKey>
+	<ExpectedResult>2147483648</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="388">
+	<ConversionKey>MinIntM1</ConversionKey>
+	<ExpectedResult>-2147483649</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="389">
+	<ConversionKey>MaxUIntP1</ConversionKey>
+	<ExpectedResult>4294967296</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="390">
+	<ConversionKey>SmallestFloat</ConversionKey>
+	<ExpectedResult>1.175494351e-38</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="391">
+	<ConversionKey>MaxFloat</ConversionKey>
+	<Precision>39</Precision>
+	<Scale>0</Scale>
+	<SQLState>22003</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="392">
+	<ConversionKey>TypicalFloat</ConversionKey>
+	<ExpectedResult>12345.678900000001</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="393">
+	<ConversionKey>TypicalFloatExp</ConversionKey>
+	<ExpectedResult>1.2345e+5</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Time" ID="394">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Date" ID="395">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Timestamp" ID="396">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Binary" ID="397">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="398">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="399">
+	<ConversionKey>Zero</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="400">
+	<ConversionKey>One</ConversionKey>
+	<ExpectedResult>1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="401">
+	<ConversionKey>MinusOne</ConversionKey>
+	<ExpectedResult>-1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="402">
+	<ConversionKey>Two</ConversionKey>
+	<ExpectedResult>2</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="403">
+	<ConversionKey>MaxTInt</ConversionKey>
+	<ExpectedResult>127</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="404">
+	<ConversionKey>MinTInt</ConversionKey>
+	<ExpectedResult>-128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="405">
+	<ConversionKey>MaxUTInt</ConversionKey>
+	<ExpectedResult>255</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="406">
+	<ConversionKey>MaxTIntP1</ConversionKey>
+	<ExpectedResult>128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="407">
+	<ConversionKey>MinTIntM1</ConversionKey>
+	<ExpectedResult>-129</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="408">
+	<ConversionKey>MaxUTIntP1</ConversionKey>
+	<ExpectedResult>256</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="409">
+	<ConversionKey>MaxSInt</ConversionKey>
+	<ExpectedResult>32767</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="410">
+	<ConversionKey>MinSInt</ConversionKey>
+	<ExpectedResult>-32768</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="411">
+	<ConversionKey>MaxUSInt</ConversionKey>
+	<ExpectedResult>65535</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="412">
+	<ConversionKey>MinSIntM1</ConversionKey>
+	<ExpectedResult>-32769</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="413">
+	<ConversionKey>MaxSIntP1</ConversionKey>
+	<ExpectedResult>32768</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="414">
+	<ConversionKey>MaxUSIntP1</ConversionKey>
+	<ExpectedResult>65536</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="415">
+	<ConversionKey>MaxInt</ConversionKey>
+	<ExpectedResult>2147483647</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="416">
+	<ConversionKey>MinInt</ConversionKey>
+	<ExpectedResult>-2147483648</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="417">
+	<ConversionKey>MaxUInt</ConversionKey>
+	<ExpectedResult>4294967295</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="418">
+	<ConversionKey>MaxIntP1</ConversionKey>
+	<ExpectedResult>2147483648</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="419">
+	<ConversionKey>MinIntM1</ConversionKey>
+	<ExpectedResult>-2147483649</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="420">
+	<ConversionKey>MaxUIntP1</ConversionKey>
+	<ExpectedResult>4294967296</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="421">
+	<ConversionKey>SmallestFloat</ConversionKey>
+	<ExpectedResult>1.175494351e-038</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="422">
+	<ConversionKey>MaxFloat</ConversionKey>
+	<ExpectedResult>3.402823466e+038</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="423">
+	<ConversionKey>TypicalFloat</ConversionKey>
+	<ExpectedResult>12345.6789</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="424">
+	<ConversionKey>TypicalFloatExp</ConversionKey>
+	<ExpectedResult>123450</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="425">
+	<ConversionKey>TypicalNumericOne</ConversionKey>
+	<ExpectedResult>1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="426">
+	<ConversionKey>TypicalNumericMinusOne</ConversionKey>
+	<ExpectedResult>-1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="427">
+	<ConversionKey>TypicalNumericThousand</ConversionKey>
+	<ExpectedResult>1000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="428">
+	<ConversionKey>TypicalNumericMinusThousand</ConversionKey>
+	<ExpectedResult>-1000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="429">
+	<ConversionKey>OnePlusFraction</ConversionKey>
+	<ExpectedResult>1.000001</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="430">
+	<ConversionKey>ZeroPlusFraction</ConversionKey>
+	<ExpectedResult>0.00001</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="431">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="432">
+	<ConversionKey>Zero</ConversionKey>
+	<ExpectedResult>0</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="433">
+	<ConversionKey>One</ConversionKey>
+	<ExpectedResult>1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="434">
+	<ConversionKey>MinusOne</ConversionKey>
+	<ExpectedResult>-1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="435">
+	<ConversionKey>Two</ConversionKey>
+	<ExpectedResult>2</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="436">
+	<ConversionKey>MaxTInt</ConversionKey>
+	<ExpectedResult>127</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="437">
+	<ConversionKey>MinTInt</ConversionKey>
+	<ExpectedResult>-128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="438">
+	<ConversionKey>MaxUTInt</ConversionKey>
+	<ExpectedResult>255</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="439">
+	<ConversionKey>MaxTIntP1</ConversionKey>
+	<ExpectedResult>128</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="440">
+	<ConversionKey>MinTIntM1</ConversionKey>
+	<ExpectedResult>-129</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="441">
+	<ConversionKey>MaxUTIntP1</ConversionKey>
+	<ExpectedResult>256</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="442">
+	<ConversionKey>MaxSInt</ConversionKey>
+	<ExpectedResult>32767</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="443">
+	<ConversionKey>MinSInt</ConversionKey>
+	<ExpectedResult>-32768</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="444">
+	<ConversionKey>MaxUSInt</ConversionKey>
+	<ExpectedResult>65535</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="445">
+	<ConversionKey>MinSIntM1</ConversionKey>
+	<ExpectedResult>-32769</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="446">
+	<ConversionKey>MaxSIntP1</ConversionKey>
+	<ExpectedResult>32768</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="447">
+	<ConversionKey>MaxUSIntP1</ConversionKey>
+	<ExpectedResult>65536</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="448">
+	<ConversionKey>MaxInt</ConversionKey>
+	<ExpectedResult>2147483647</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="449">
+	<ConversionKey>MinInt</ConversionKey>
+	<ExpectedResult>-2147483648</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="450">
+	<ConversionKey>MaxUInt</ConversionKey>
+	<ExpectedResult>4294967295</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="451">
+	<ConversionKey>MaxIntP1</ConversionKey>
+	<ExpectedResult>2147483648</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="452">
+	<ConversionKey>MinIntM1</ConversionKey>
+	<ExpectedResult>-2147483649</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="453">
+	<ConversionKey>MaxUIntP1</ConversionKey>
+	<ExpectedResult>4294967296</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="454">
+	<ConversionKey>SmallestFloat</ConversionKey>
+	<ExpectedResult>1.175494351e-038</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="455">
+	<ConversionKey>MaxFloat</ConversionKey>
+	<ExpectedResult>3.402823466e+038</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="456">
+	<ConversionKey>TypicalFloat</ConversionKey>
+	<ExpectedResult>12345.6789</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="457">
+	<ConversionKey>TypicalFloatExp</ConversionKey>
+	<ExpectedResult>123450</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="458">
+	<ConversionKey>TypicalNumericOne</ConversionKey>
+	<ExpectedResult>1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="459">
+	<ConversionKey>TypicalNumericMinusOne</ConversionKey>
+	<ExpectedResult>-1</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="460">
+	<ConversionKey>TypicalNumericThousand</ConversionKey>
+	<ExpectedResult>1000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="461">
+	<ConversionKey>TypicalNumericMinusThousand</ConversionKey>
+	<ExpectedResult>-1000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="462">
+	<ConversionKey>OnePlusFraction</ConversionKey>
+	<ExpectedResult>1.000001</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="463">
+	<ConversionKey>ZeroPlusFraction</ConversionKey>
+	<ExpectedResult>0.00001</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="464">
+	<ConversionKey>MinusOne</ConversionKey>
+	<ExpectedResult>INTERVAL -'1' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="465">
+	<ConversionKey>Two</ConversionKey>
+	<ExpectedResult>INTERVAL '2' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="466">
+	<ConversionKey>MaxTInt</ConversionKey>
+	<ExpectedResult>INTERVAL '127' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="467">
+	<ConversionKey>MinTInt</ConversionKey>
+	<ExpectedResult>INTERVAL -'128' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="468">
+	<ConversionKey>MaxUTInt</ConversionKey>
+	<ExpectedResult>INTERVAL '255' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="469">
+	<ConversionKey>MaxTIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '128' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="470">
+	<ConversionKey>MinTIntM1</ConversionKey>
+	<ExpectedResult>INTERVAL -'129' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="471">
+	<ConversionKey>MaxUTIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '256' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="472">
+	<ConversionKey>MaxSInt</ConversionKey>
+	<ExpectedResult>INTERVAL '32767' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="473">
+	<ConversionKey>MinSInt</ConversionKey>
+	<ExpectedResult>INTERVAL -'32768' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="474">
+	<ConversionKey>MaxUSInt</ConversionKey>
+	<ExpectedResult>INTERVAL '65535' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="475">
+	<ConversionKey>MinSIntM1</ConversionKey>
+	<ExpectedResult>INTERVAL -'32769' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="476">
+	<ConversionKey>MaxSIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '32768' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="477">
+	<ConversionKey>MaxUSIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '65536' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="478">
+	<ConversionKey>MinusOne</ConversionKey>
+	<ExpectedResult>INTERVAL -'1' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="479">
+	<ConversionKey>Two</ConversionKey>
+	<ExpectedResult>INTERVAL '2' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="480">
+	<ConversionKey>MaxTInt</ConversionKey>
+	<ExpectedResult>INTERVAL '127' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="481">
+	<ConversionKey>MinTInt</ConversionKey>
+	<ExpectedResult>INTERVAL -'128' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="482">
+	<ConversionKey>MaxUTInt</ConversionKey>
+	<ExpectedResult>INTERVAL '255' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="483">
+	<ConversionKey>MaxTIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '128' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="484">
+	<ConversionKey>MinTIntM1</ConversionKey>
+	<ExpectedResult>INTERVAL -'129' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="485">
+	<ConversionKey>MaxUTIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '256' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="486">
+	<ConversionKey>MaxSInt</ConversionKey>
+	<ExpectedResult>INTERVAL '32767' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="487">
+	<ConversionKey>MinSInt</ConversionKey>
+	<ExpectedResult>INTERVAL -'32768' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="488">
+	<ConversionKey>MaxUSInt</ConversionKey>
+	<ExpectedResult>INTERVAL '65535' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="489">
+	<ConversionKey>MinSIntM1</ConversionKey>
+	<ExpectedResult>INTERVAL -'32769' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="490">
+	<ConversionKey>MaxSIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '32768' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="491">
+	<ConversionKey>MaxUSIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '65536' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="492">
+	<ConversionKey>MinusOne</ConversionKey>
+	<ExpectedResult>INTERVAL -'1' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="493">
+	<ConversionKey>Two</ConversionKey>
+	<ExpectedResult>INTERVAL '2' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="494">
+	<ConversionKey>MaxTInt</ConversionKey>
+	<ExpectedResult>INTERVAL '127' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="495">
+	<ConversionKey>MinTInt</ConversionKey>
+	<ExpectedResult>INTERVAL -'128' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="496">
+	<ConversionKey>MaxUTInt</ConversionKey>
+	<ExpectedResult>INTERVAL '255' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="497">
+	<ConversionKey>MaxTIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '128' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="498">
+	<ConversionKey>MinTIntM1</ConversionKey>
+	<ExpectedResult>INTERVAL -'129' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="499">
+	<ConversionKey>MaxUTIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '256' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="500">
+	<ConversionKey>MaxSInt</ConversionKey>
+	<ExpectedResult>INTERVAL '32767' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="501">
+	<ConversionKey>MinSInt</ConversionKey>
+	<ExpectedResult>INTERVAL -'32768' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="502">
+	<ConversionKey>MaxUSInt</ConversionKey>
+	<ExpectedResult>INTERVAL '65535' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="503">
+	<ConversionKey>MinSIntM1</ConversionKey>
+	<ExpectedResult>INTERVAL -'32769' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="504">
+	<ConversionKey>MaxSIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '32768' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="505">
+	<ConversionKey>MaxUSIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '65536' DAY(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="506">
+	<ConversionKey>MinusOne</ConversionKey>
+	<ExpectedResult>INTERVAL -'1' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="507">
+	<ConversionKey>Two</ConversionKey>
+	<ExpectedResult>INTERVAL '2' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="508">
+	<ConversionKey>MaxTInt</ConversionKey>
+	<ExpectedResult>INTERVAL '127' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="509">
+	<ConversionKey>MinTInt</ConversionKey>
+	<ExpectedResult>INTERVAL -'128' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="510">
+	<ConversionKey>MaxUTInt</ConversionKey>
+	<ExpectedResult>INTERVAL '255' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="511">
+	<ConversionKey>MaxTIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '128' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="512">
+	<ConversionKey>MinTIntM1</ConversionKey>
+	<ExpectedResult>INTERVAL -'129' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="513">
+	<ConversionKey>MaxUTIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '256' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="514">
+	<ConversionKey>MaxSInt</ConversionKey>
+	<ExpectedResult>INTERVAL '32767' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="515">
+	<ConversionKey>MinSInt</ConversionKey>
+	<ExpectedResult>INTERVAL -'32768' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="516">
+	<ConversionKey>MaxUSInt</ConversionKey>
+	<ExpectedResult>INTERVAL '65535' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="517">
+	<ConversionKey>MinSIntM1</ConversionKey>
+	<ExpectedResult>INTERVAL -'32769' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="518">
+	<ConversionKey>MaxSIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '32768' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="519">
+	<ConversionKey>MaxUSIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '65536' HOUR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="520">
+	<ConversionKey>MinusOne</ConversionKey>
+	<ExpectedResult>INTERVAL -'1' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="521">
+	<ConversionKey>Two</ConversionKey>
+	<ExpectedResult>INTERVAL '2' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="522">
+	<ConversionKey>MaxTInt</ConversionKey>
+	<ExpectedResult>INTERVAL '127' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="523">
+	<ConversionKey>MinTInt</ConversionKey>
+	<ExpectedResult>INTERVAL -'128' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="524">
+	<ConversionKey>MaxUTInt</ConversionKey>
+	<ExpectedResult>INTERVAL '255' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="525">
+	<ConversionKey>MaxTIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '128' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="526">
+	<ConversionKey>MinTIntM1</ConversionKey>
+	<ExpectedResult>INTERVAL -'129' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="527">
+	<ConversionKey>MaxUTIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '256' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="528">
+	<ConversionKey>MaxSInt</ConversionKey>
+	<ExpectedResult>INTERVAL '32767' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="529">
+	<ConversionKey>MinSInt</ConversionKey>
+	<ExpectedResult>INTERVAL -'32768' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="530">
+	<ConversionKey>MaxUSInt</ConversionKey>
+	<ExpectedResult>INTERVAL '65535' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="531">
+	<ConversionKey>MinSIntM1</ConversionKey>
+	<ExpectedResult>INTERVAL -'32769' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="532">
+	<ConversionKey>MaxSIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '32768' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="533">
+	<ConversionKey>MaxUSIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '65536' MINUTE(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="534">
+	<ConversionKey>MinusOne</ConversionKey>
+	<ExpectedResult>INTERVAL -'1.0' SECOND(6,6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="535">
+	<ConversionKey>Two</ConversionKey>
+	<ExpectedResult>INTERVAL '2.0' SECOND(6,6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="536">
+	<ConversionKey>MaxTInt</ConversionKey>
+	<ExpectedResult>INTERVAL '127.0' SECOND(6,6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="537">
+	<ConversionKey>MinTInt</ConversionKey>
+	<ExpectedResult>INTERVAL -'128.0' SECOND(6,6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="538">
+	<ConversionKey>MaxUTInt</ConversionKey>
+	<ExpectedResult>INTERVAL '255.0' SECOND(6,6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="539">
+	<ConversionKey>MaxTIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '128.0' SECOND(6,6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="540">
+	<ConversionKey>MinTIntM1</ConversionKey>
+	<ExpectedResult>INTERVAL -'129.0' SECOND(6,6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="541">
+	<ConversionKey>MaxUTIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '256.0' SECOND(6,6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="542">
+	<ConversionKey>MaxSInt</ConversionKey>
+	<ExpectedResult>INTERVAL '32767.0' SECOND(6,6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="543">
+	<ConversionKey>MinSInt</ConversionKey>
+	<ExpectedResult>INTERVAL -'32768.0' SECOND(6,6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="544">
+	<ConversionKey>MaxUSInt</ConversionKey>
+	<ExpectedResult>INTERVAL '65535.0' SECOND(6,6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="545">
+	<ConversionKey>MinSIntM1</ConversionKey>
+	<ExpectedResult>INTERVAL -'32769.0' SECOND(6,6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="546">
+	<ConversionKey>MaxSIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '32768.0' SECOND(6,6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="547">
+	<ConversionKey>MaxUSIntP1</ConversionKey>
+	<ExpectedResult>INTERVAL '65536.0' SECOND(6,6)</ExpectedResult>
+</Test>
+
+</TestSet>
