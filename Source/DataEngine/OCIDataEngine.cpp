@@ -1271,7 +1271,7 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
                     static_cast<simba_uint32>(typeMeta->GetLengthOrIntervalPrecision());
                 break;
             }
-
+            case OCI_T_LBI:
             case OCI_T_LNG:
             case OCI_T_LVC:
             case OCI_T_LVB:
