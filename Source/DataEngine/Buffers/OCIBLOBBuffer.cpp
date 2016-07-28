@@ -83,6 +83,12 @@ inline bool ConvertFromBLOB(
     // Adjust the available data for the amount of offset.
     availableDataLength -= in_offset;
 
+    if (availableDataLength <= 0)
+    {
+        io_data->SetLength(0);
+        return false;
+    }
+
     // Determine how much to fetch, using the minimum of the available data length and the
     // maximum fetch size.
     oraub8 fetchLength = ((RETRIEVE_ALL_DATA != in_maxSize) && (availableDataLength > in_maxSize)) ?
