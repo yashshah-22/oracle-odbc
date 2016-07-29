@@ -7,17 +7,17 @@
     </Column>
     <Column>
       <Name><![CDATA[COLUMN1]]></Name>
-      <SQLType Type="SQL_DOUBLE" Precision="15" Scale="0" />
+      <SQLType Type="SQL_DOUBLE" Precision="53" Scale="0" />
     </Column>
   </ColumnDescriptions>
   <RowDescriptions RowCount="2">
     <Row RowNumber="1">
       <Cell><![CDATA[Max]]></Cell>
-      <Cell><![CDATA[]]></Cell>
+      <Cell><![CDATA[1.79769313486231e+307]]></Cell>
     </Row>
     <Row RowNumber="2">
       <Cell><![CDATA[Min]]></Cell>
-      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[2.2250748585072e-308]]></Cell>
     </Row>
   </RowDescriptions>
 </ResultSet>

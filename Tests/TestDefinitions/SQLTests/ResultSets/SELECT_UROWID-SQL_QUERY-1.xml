@@ -7,7 +7,7 @@
     </Column>
     <Column>
       <Name><![CDATA[COLUMN1]]></Name>
-      <SQLType Type="SQL_WCHAR" Precision="5333" Scale="0" />
+      <SQLType Type="SQL_WCHAR" Precision="18" Scale="0" />
     </Column>
   </ColumnDescriptions>
   <RowDescriptions RowCount="11">
