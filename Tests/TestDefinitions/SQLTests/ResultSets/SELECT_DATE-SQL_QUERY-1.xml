@@ -49,7 +49,7 @@
     </Row>
     <Row RowNumber="10">
       <Cell><![CDATA[MinDate-2]]></Cell>
-      <Cell><![CDATA[0000-01-01 00:00:00]]></Cell>
+      <Cell><![CDATA[-4712-01-01 00:00:00]]></Cell>
     </Row>
     <Row RowNumber="11">
       <Cell><![CDATA[Month DD YYYY]]></Cell>
@@ -65,7 +65,7 @@
     </Row>
     <Row RowNumber="14">
       <Cell><![CDATA[year 99 before the Common Era]]></Cell>
-      <Cell><![CDATA[0000-01-08 00:00:00]]></Cell>
+      <Cell><![CDATA[-4712-01-08 00:00:00]]></Cell>
     </Row>
     <Row RowNumber="15">
       <Cell><![CDATA[year and day of year]]></Cell>

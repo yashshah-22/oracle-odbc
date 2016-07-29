@@ -2,7 +2,7 @@
 <TestSet Name="SELECT_TIMESTAMP_LOCAL_TIMEZONE" JavaClass="com.simba.testframework.testcases.jdbc.resultvalidation.SqlTester" dotNetClass="SqlTester">
   <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="1">
     <SQL><![CDATA[SELECT * FROM internal_test.timestamp_local_timezone_table ORDER BY KeyColumn]]></SQL>
-    <ValidateColumns>true</ValidateColumns>
+    <ValidateColumns>false</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
 </TestSet>

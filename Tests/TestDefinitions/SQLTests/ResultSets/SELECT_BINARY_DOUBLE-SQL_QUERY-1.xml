@@ -7,7 +7,7 @@
     </Column>
     <Column>
       <Name><![CDATA[COLUMN1]]></Name>
-      <SQLType Type="SQL_DOUBLE" Precision="15" Scale="0" />
+      <SQLType Type="SQL_DOUBLE" Precision="53" Scale="0" />
     </Column>
   </ColumnDescriptions>
   <RowDescriptions RowCount="47">
@@ -45,11 +45,11 @@
     </Row>
     <Row RowNumber="9">
       <Cell><![CDATA[Infinity]]></Cell>
-      <Cell><![CDATA[]]></Cell>
+      <Cell><![CDATA[INFINITY]]></Cell>
     </Row>
     <Row RowNumber="10">
       <Cell><![CDATA[MaxDouble]]></Cell>
-      <Cell><![CDATA[]]></Cell>
+      <Cell><![CDATA[1.79769313486232e+308]]></Cell>
     </Row>
     <Row RowNumber="11">
       <Cell><![CDATA[MaxFloat]]></Cell>
@@ -137,7 +137,7 @@
     </Row>
     <Row RowNumber="32">
       <Cell><![CDATA[NotANumber]]></Cell>
-      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[NaN]]></Cell>
     </Row>
     <Row RowNumber="33">
       <Cell><![CDATA[Null]]></Cell>
@@ -153,7 +153,7 @@
     </Row>
     <Row RowNumber="36">
       <Cell><![CDATA[SmallestDouble]]></Cell>
-      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[2.2250738585072e-308]]></Cell>
     </Row>
     <Row RowNumber="37">
       <Cell><![CDATA[SmallestFloat]]></Cell>

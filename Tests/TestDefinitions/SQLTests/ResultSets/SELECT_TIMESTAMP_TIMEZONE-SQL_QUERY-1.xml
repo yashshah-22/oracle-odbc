@@ -13,23 +13,23 @@
   <RowDescriptions RowCount="11">
     <Row RowNumber="1">
       <Cell><![CDATA[MaxTStamp]]></Cell>
-      <Cell IsNull="true" />
+      <Cell><![CDATA[9999-12-31 11:10:33.12345 -08:00]]></Cell>
     </Row>
     <Row RowNumber="2">
       <Cell><![CDATA[MaxTimestampTimezone]]></Cell>
-      <Cell IsNull="true" />
+      <Cell><![CDATA[9999-12-31 11:10:33.12345 -08:00]]></Cell>
     </Row>
     <Row RowNumber="3">
       <Cell><![CDATA[MaxTimestampTimezonePDT]]></Cell>
-      <Cell IsNull="true" />
+      <Cell><![CDATA[9999-12-31 11:10:33.12345 -08:00]]></Cell>
     </Row>
     <Row RowNumber="4">
       <Cell><![CDATA[MinTimestampTimezone]]></Cell>
-      <Cell IsNull="true" />
+      <Cell><![CDATA[9999-12-31 11:10:33.12345 -08:00]]></Cell>
     </Row>
     <Row RowNumber="5">
       <Cell><![CDATA[MinTimestampTimezonePDT]]></Cell>
-      <Cell IsNull="true" />
+      <Cell><![CDATA[9999-12-31 11:10:33.12345 -08:00]]></Cell>
     </Row>
     <Row RowNumber="6">
       <Cell><![CDATA[Null]]></Cell>
@@ -37,23 +37,23 @@
     </Row>
     <Row RowNumber="7">
       <Cell><![CDATA[TimestampMicroSeconds]]></Cell>
-      <Cell IsNull="true" />
+      <Cell><![CDATA[9999-12-31 11:10:33.12345 -08:00]]></Cell>
     </Row>
     <Row RowNumber="8">
       <Cell><![CDATA[TimestampNanoSeconds]]></Cell>
-      <Cell IsNull="true" />
+      <Cell><![CDATA[9999-12-31 11:10:33.12345 -08:00]]></Cell>
     </Row>
     <Row RowNumber="9">
       <Cell><![CDATA[TypicalDate]]></Cell>
-      <Cell IsNull="true" />
+      <Cell><![CDATA[9999-12-31 11:10:33.12345 -08:00]]></Cell>
     </Row>
     <Row RowNumber="10">
       <Cell><![CDATA[TypicalTime]]></Cell>
-      <Cell IsNull="true" />
+      <Cell><![CDATA[9999-12-31 11:10:33.12345 -08:00]]></Cell>
     </Row>
     <Row RowNumber="11">
       <Cell><![CDATA[TypicalTimeBase24]]></Cell>
-      <Cell IsNull="true" />
+      <Cell><![CDATA[9999-12-31 11:10:33.12345 -08:00]]></Cell>
     </Row>
   </RowDescriptions>
 </ResultSet>

@@ -7,7 +7,7 @@
     </Column>
     <Column>
       <Name><![CDATA[COLUMN1]]></Name>
-      <SQLType Type="SQL_REAL" Precision="7" Scale="0" />
+      <SQLType Type="SQL_REAL" Precision="24" Scale="0" />
     </Column>
   </ColumnDescriptions>
   <RowDescriptions RowCount="44">
@@ -45,7 +45,7 @@
     </Row>
     <Row RowNumber="9">
       <Cell><![CDATA[Infinity]]></Cell>
-      <Cell><![CDATA[]]></Cell>
+      <Cell><![CDATA[INFINITY]]></Cell>
     </Row>
     <Row RowNumber="10">
       <Cell><![CDATA[MaxFloat]]></Cell>
@@ -129,7 +129,7 @@
     </Row>
     <Row RowNumber="30">
       <Cell><![CDATA[NotANumber]]></Cell>
-      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[NaN]]></Cell>
     </Row>
     <Row RowNumber="31">
       <Cell><![CDATA[Null]]></Cell>

@@ -61,7 +61,7 @@
     </Row>
     <Row RowNumber="13">
       <Cell><![CDATA[MaxFloatX10]]></Cell>
-      <Cell><![CDATA[3.402823466E+39]]></Cell>
+      <Cell><![CDATA[3402823466000000000000000000000000000000]]></Cell>
     </Row>
     <Row RowNumber="14">
       <Cell><![CDATA[MaxInt]]></Cell>
@@ -77,11 +77,11 @@
     </Row>
     <Row RowNumber="17">
       <Cell><![CDATA[MaxNumericNegDecimal]]></Cell>
-      <Cell><![CDATA[1.7014118346046923173168730371588410573E+41]]></Cell>
+      <Cell><![CDATA[170141183460469231731687303715884105728000]]></Cell>
     </Row>
     <Row RowNumber="18">
       <Cell><![CDATA[MaxNumericZeroDecimal]]></Cell>
-      <Cell><![CDATA[170141183460469231731687303715884105730]]></Cell>
+      <Cell><![CDATA[170141183460469231731687303715884105728]]></Cell>
     </Row>
     <Row RowNumber="19">
       <Cell><![CDATA[MaxSInt]]></Cell>
