@@ -192,13 +192,18 @@ namespace OracleOCI
             simba_size_t in_size, 
             simba_unsigned_native in_zeroBasedParamSetNum)
         {
-            assert(m_maxValueSize >= in_size);
-
+            //It is possible that in_size > m_maxValueSize if application set columnsize wrong.
+            //The implementation meet the standard, but it could be more flexible, resize buffer according to in_size
+            //For now, truncate the data out of buffer.
+            if (in_size > m_maxValueSize)
+            {
+                in_size = m_maxValueSize;
+            }
             memcpy(
                 GetBufferOf<std::vector<simba_byte>, simba_byte>(m_dataBuff) + 
                     m_valueBuffOffsets[in_zeroBasedParamSetNum], 
                 in_data, 
-                (m_maxValueSize >= in_size) ? in_size : m_maxValueSize);    //do not copy over m_maxValueSize just in case
+                in_size);
 
             m_valueLens[in_zeroBasedParamSetNum] = in_size;
         }
