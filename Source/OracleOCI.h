@@ -90,6 +90,9 @@ namespace OracleOCI
     #define OCI_IS_TIMESTAMP(in_sqlType) ((SQL_TYPE_TIMESTAMP == in_sqlType) || \
                                           (SQL_TIMESTAMP == in_sqlType))
 
+    // Maximum precision allowed for Oracle INTERVAL_YEAR_MONTH and INTERVAL_DAY_SECOND
+    #define OCI_MAX_INTERVAL_PRECISION 9
+
     // Defines the maximum buffer length for OCI error messages.
     const simba_int16 MAX_ERROR_BUFFER_LENGTH = 512; 
 
