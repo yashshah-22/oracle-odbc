@@ -87,14 +87,11 @@ bool OCISqlTypeMetadataFactory::SetCustomTypeDefaults(
 
             return true;
         }
-
         case SQLT_BFILEE:
         case SQLT_BLOB:
         case SQLT_CLOB:
         case SQLT_NUM:
         case SQLT_RDD:
-        case SQLT_INTERVAL_DS:
-        case SQLT_INTERVAL_YM:
         {
             this->SetupCustomMetadata(
                 io_typeMetadata,
@@ -102,6 +99,33 @@ bool OCISqlTypeMetadataFactory::SetCustomTypeDefaults(
                 io_typeMetadata.GetBufferOwnership());
 
             io_typeMetadata.SetLengthOrIntervalPrecision(oldLength);
+
+            return true;
+        }
+
+        case SQLT_INTERVAL_DS:
+        case SQL_INTERVAL_DAY_TO_SECOND:
+        {
+            this->SetupCustomMetadata(
+                io_typeMetadata,
+                in_sqlType,
+                io_typeMetadata.GetBufferOwnership());
+
+            io_typeMetadata.SetLengthOrIntervalPrecision(OCI_MAX_INTERVAL_PRECISION);
+            io_typeMetadata.SetPrecision(INTERVAL_WITH_SECONDS_PRECISION);
+
+            return true;
+        }
+
+        case SQLT_INTERVAL_YM:
+        case SQL_INTERVAL_YEAR_TO_MONTH:
+        {
+            this->SetupCustomMetadata(
+                io_typeMetadata,
+                in_sqlType,
+                io_typeMetadata.GetBufferOwnership());
+
+            io_typeMetadata.SetLengthOrIntervalPrecision(OCI_MAX_INTERVAL_PRECISION);
 
             return true;
         }
@@ -218,6 +242,7 @@ void OCISqlTypeMetadataFactory::SetupCustomMetadata(
         }
 
         case OCI_T_INTERVAL_DS:
+        case SQL_INTERVAL_DAY_TO_SECOND:
         {
             SetupStandardMetadata(io_typeMetadata, SQL_INTERVAL_DAY_TO_SECOND, false, in_bufferOwnership);
             io_typeMetadata.SetTypeName(OCI_TN_INTERVALDAY);
@@ -227,6 +252,7 @@ void OCISqlTypeMetadataFactory::SetupCustomMetadata(
         }
 
         case OCI_T_INTERVAL_YM:
+        case SQL_INTERVAL_YEAR_TO_MONTH:
         {
             SetupStandardMetadata(io_typeMetadata, SQL_INTERVAL_YEAR_TO_MONTH, false, in_bufferOwnership);
             io_typeMetadata.SetTypeName(OCI_TN_INTERVALYEAR);
