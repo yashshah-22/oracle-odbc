@@ -130,13 +130,9 @@ inline void ConvertToTDWNumeric(
     if (scale != 0)
     {
         tempStr.append("e");
-        if (SignT)
+        if (scale > 0)
         {
             tempStr.append("+");
-        }
-        else
-        {
-            tempStr.append("-");
         }
         tempStr.append(NumberConverter::ConvertToString(scale));
     }
