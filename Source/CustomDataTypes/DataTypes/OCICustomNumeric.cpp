@@ -81,7 +81,6 @@ inline void ConvertToTDWNumeric(
     // Get the base-100 digit for the exponent.
     simba_int8 exponent = *reinterpret_cast<simba_int8*>(in_buffer);
 
-    simba_string tempStr;
     simba_uint8 in_mantissaLen;
     if (SignT)
     {
@@ -92,57 +91,8 @@ inline void ConvertToTDWNumeric(
     {
         // Length - 2 since first byte is exponent, and the last byte is a tag value.
         in_mantissaLen = in_length - 2;
-        tempStr.append("-");
-    }
-
-    
-    while (in_mantissaLen--)
-    {
-        simba_int32 value = CalculateBase10Value<SignT>(*(++in_buffer));
-        tempStr.append(NumberConverter::ConvertToString(value));
     }
     
-    simba_int16 signValue = 1;
-    simba_int32 scale = 0;
-    if (SignT)
-    {
-        // Calculate the exponent and set the scale. The exponent is a base-100 digit with an 
-        // offset of 65. (MSB is sign bit, so subtract 128).
-        exponent -= 193; // 128 + 65
-
-                         // Set the scale. Since the value is 0.mantissa * 100^exponent, adjust the exponent to
-                         // treat it as mantissa * 100^exponent (subtraction of length) and since the numeric scale
-                         // is base 10, multiply by two to convert from base 100.
-        scale = (exponent - in_length + 2) * 2;
-    }
-    else
-    {
-        // Calculate the exponent and set the scale. The exponent for negative values is an inverted
-        // base-100 digit with an offset of 65. (MSB is sign bit, so subtract 128). Because it's
-        // inverted, use 255 - exponent.
-        exponent = 62 - exponent; // 255 - exponent - 65 - 128 = 62 - exponent
-
-                                  // Set the scale. Since the value is 0.mantissa * 100^exponent, adjust the exponent to
-                                  // treat it as mantissa * 100^exponent (subtraction of length) and since the numeric scale
-                                  // is base 10, multiply by two to convert from base 100.
-        scale = (exponent - in_length + 3) * 2;
-    }
-    if (scale != 0)
-    {
-        tempStr.append("e");
-        if (scale > 0)
-        {
-            tempStr.append("+");
-        }
-        tempStr.append(NumberConverter::ConvertToString(scale));
-    }
-    TDWExactNumericType numeric(tempStr);
-    io_numeric = numeric;
-    
-
-
-
-    /*
     // Calculate the length of mantissa that will fit in a uint64.
     simba_uint8 curMantissaLen = simba_min(in_mantissaLen, 9u);
     in_mantissaLen -= curMantissaLen;
@@ -246,7 +196,7 @@ inline void ConvertToTDWNumeric(
     TDWExactNumericType numeric(str);
     io_numeric = numeric;
     // ************ TDWExactNumericType::SetScale work around end
-    */
+    
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
