@@ -213,6 +213,20 @@ bool OCINonArraySimpleResultSet::RetrieveData(
                     in_maxSize);
             }
 
+            if (SQLT_LBI == m_userDataTypes[in_column])
+            {
+                /* For LONG RAW column, Oracle return as LONG VARRAW data type, 
+                   which contains length data in the first four bytes.
+                   skip the first four bytes to retrieve the real data.
+                */
+                return AttachVarLengthData(
+                    m_rowData[in_column],
+                    in_data,
+                    in_offset + OCI_T_LBI_LLENGTH,
+                    in_maxSize,
+                    m_cellLengths[in_column] + OCI_T_LBI_LLENGTH);
+            }
+
             return AttachVarLengthData(
                 m_rowData[in_column], 
                 in_data,

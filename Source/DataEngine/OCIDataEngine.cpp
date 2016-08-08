@@ -927,10 +927,14 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, OCIParam* 
         case OCI_T_LBI:          /* long binary */
         case OCI_T_LVB:          /* longer long binary */
         {
-            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                SQL_LONGVARBINARY,
-                true,
-                TDW_BUFFER_ATTACHED);
+            SqlTypeMetadata* metadata =
+                SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                    SQL_LONGVARBINARY,
+                    true,
+                    TDW_BUFFER_ATTACHED);
+            metadata->SetUserDataType(SQLT_LBI);
+            metadata->SetTypeName(OCI_TN_LONGRAW);
+            return metadata;
         }
 
         case OCI_T_RDD:          /* rowid descriptor */
