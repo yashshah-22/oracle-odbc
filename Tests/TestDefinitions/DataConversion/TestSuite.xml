@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?> 
 <TestSuite Name="Data Conversion"> 
-
   <TestSet SetFile="TestSets/Sql_Interval_Year_Month.xml" />
   <TestSet SetFile="TestSets/Sql_Interval_Day_Second.xml" />
   <TestSet SetFile="TestSets/Sql_Binary.xml" />
@@ -369,25 +368,25 @@
     <Ignorable StartId="595" EndId="599"> Invalid value in Oracle </Ignorable>
     <Ignorable StartId="606" EndId="608"> Invalid value in Oracle </Ignorable>
     
-    <Exclusion StartId="198" EndId="198"> Covered in C_TO_SQL_DECIMAL_2. </Exclusion>
-    <Exclusion StartId="202" EndId="202"> Covered in C_TO_SQL_DECIMAL_2. </Exclusion>
-    <Exclusion StartId="290" EndId="290"> Covered in C_TO_SQL_DECIMAL_2. </Exclusion>
-    <Exclusion StartId="294" EndId="294"> Covered in C_TO_SQL_DECIMAL_2. </Exclusion>
-    <Exclusion StartId="379" EndId="379"> Covered in C_TO_SQL_DECIMAL_2. </Exclusion>
-    <Exclusion StartId="383" EndId="383"> Covered in C_TO_SQL_DECIMAL_2. </Exclusion>
-    <Exclusion StartId="502" EndId="502"> Covered in C_TO_SQL_DECIMAL_2. </Exclusion>
-    <Exclusion StartId="506" EndId="506"> Covered in C_TO_SQL_DECIMAL_2. </Exclusion>
-    <Exclusion StartId="590" EndId="590"> Covered in C_TO_SQL_DECIMAL_2. </Exclusion>
-    <Exclusion StartId="594" EndId="594"> Covered in C_TO_SQL_DECIMAL_2. </Exclusion>
+    <Ignorable StartId="198" EndId="198"> Covered in C_TO_SQL_DECIMAL_2. </Ignorable>
+    <Ignorable StartId="202" EndId="202"> Covered in C_TO_SQL_DECIMAL_2. </Ignorable>
+    <Ignorable StartId="290" EndId="290"> Covered in C_TO_SQL_DECIMAL_2. </Ignorable>
+    <Ignorable StartId="294" EndId="294"> Covered in C_TO_SQL_DECIMAL_2. </Ignorable>
+    <Ignorable StartId="379" EndId="379"> Covered in C_TO_SQL_DECIMAL_2. </Ignorable>
+    <Ignorable StartId="383" EndId="383"> Covered in C_TO_SQL_DECIMAL_2. </Ignorable>
+    <Ignorable StartId="502" EndId="502"> Covered in C_TO_SQL_DECIMAL_2. </Ignorable>
+    <Ignorable StartId="506" EndId="506"> Covered in C_TO_SQL_DECIMAL_2. </Ignorable>
+    <Ignorable StartId="590" EndId="590"> Covered in C_TO_SQL_DECIMAL_2. </Ignorable>
+    <Ignorable StartId="594" EndId="594"> Covered in C_TO_SQL_DECIMAL_2. </Ignorable>
    
-    <Exclusion StartId="200" EndId="200"> Covered in C_TO_SQL_DECIMAL_3. </Exclusion>
-    <Exclusion StartId="208" EndId="208"> Covered in C_TO_SQL_DECIMAL_3. </Exclusion>
-    <Exclusion StartId="209" EndId="209"> Covered in C_TO_SQL_DECIMAL_3. </Exclusion>
-    <Exclusion StartId="305" EndId="305"> Covered in C_TO_SQL_DECIMAL_3. </Exclusion>
-    <Exclusion StartId="394" EndId="394"> Covered in C_TO_SQL_DECIMAL_3. </Exclusion>
-    <Exclusion StartId="435" EndId="436"> Covered in C_TO_SQL_DECIMAL_3. </Exclusion>
-    <Exclusion StartId="517" EndId="517"> Covered in C_TO_SQL_DECIMAL_3. </Exclusion>
-    <Exclusion StartId="605" EndId="605"> Covered in C_TO_SQL_DECIMAL_3. </Exclusion>
+    <Ignorable StartId="200" EndId="200"> Covered in C_TO_SQL_DECIMAL_3. </Ignorable>
+    <Ignorable StartId="208" EndId="208"> Covered in C_TO_SQL_DECIMAL_3. </Ignorable>
+    <Ignorable StartId="209" EndId="209"> Covered in C_TO_SQL_DECIMAL_3. </Ignorable>
+    <Ignorable StartId="305" EndId="305"> Covered in C_TO_SQL_DECIMAL_3. </Ignorable>
+    <Ignorable StartId="394" EndId="394"> Covered in C_TO_SQL_DECIMAL_3. </Ignorable>
+    <Ignorable StartId="435" EndId="436"> Covered in C_TO_SQL_DECIMAL_3. </Ignorable>
+    <Ignorable StartId="517" EndId="517"> Covered in C_TO_SQL_DECIMAL_3. </Ignorable>
+    <Ignorable StartId="605" EndId="605"> Covered in C_TO_SQL_DECIMAL_3. </Ignorable>
   </TestSet>
   <TestSet SetFile="TestSets/C_To_Sql_Decimal_2.xml">
     <Exclusion StartId="1" EndId="197"> Covered in previous test set. </Exclusion>
@@ -414,39 +413,35 @@
     <Ignorable StartId="200" EndId="200"> Valid conversion. </Ignorable>
     <Ignorable StartId="208" EndId="209"> Valid conversion. </Ignorable>
   </TestSet>
-  <TestSet SetFile="TestSets/C_To_Sql_Binary.xml" />
-  <TestSet SetFile="TestSets/C_To_Sql_VarBinary.xml" />
+  <TestSet SetFile="TestSets/C_To_Sql_Binary.xml">
+    <Ignorable StartId="2" EndId="10"> Faulty test case</Ignorable>
+  </TestSet>
+  <TestSet SetFile="TestSets/C_To_Sql_VarBinary.xml">
+    <Ignorable StartId="2" EndId="10"> Faulty test case</Ignorable>
+  </TestSet>
   <TestSet SetFile="TestSets/C_To_Sql_Char.xml">
-    <!--Ignorable StartId="233" EndId="233"> Oracle default fraction second precision is 6 </Ignorable>
-    <Ignorable StartId="235" EndId="235"> Oracle default fraction second precision is 6 </Ignorable>
-    <Ignorable StartId="272" EndId="272"> Valid in Oracle </Ignorable>
-    <Ignorable StartId="310" EndId="310"> Valid in Oracle </Ignorable>
-    <Ignorable StartId="386" EndId="386"> Valid in Oracle </Ignorable>
-    <Ignorable StartId="423" EndId="423"> Valid in Oracle </Ignorable-->
+    <Ignorable StartId="170" EndId="171"> Faulty test case</Ignorable>
+    <Ignorable StartId="174" EndId="175"> Faulty test case</Ignorable>
+    <Ignorable StartId="210" EndId="211"> Faulty test case</Ignorable>
+    <Ignorable StartId="214" EndId="215"> Faulty test case</Ignorable>
   </TestSet>
   <TestSet SetFile="TestSets/C_To_Sql_VarChar.xml">
-    <!--Ignorable StartId="233" EndId="233"> Oracle default fraction second precision is 6 </Ignorable>
-    <Ignorable StartId="235" EndId="235"> Oracle default fraction second precision is 6 </Ignorable>
-    <Ignorable StartId="272" EndId="272"> Valid in Oracle </Ignorable>
-    <Ignorable StartId="310" EndId="310"> Valid in Oracle </Ignorable>
-    <Ignorable StartId="386" EndId="386"> Valid in Oracle </Ignorable>
-    <Ignorable StartId="423" EndId="423"> Valid in Oracle </Ignorable-->
+    <Ignorable StartId="170" EndId="171"> Faulty test case</Ignorable>
+    <Ignorable StartId="174" EndId="175"> Faulty test case</Ignorable>
+    <Ignorable StartId="210" EndId="211"> Faulty test case</Ignorable>
+    <Ignorable StartId="214" EndId="215"> Faulty test case</Ignorable>
   </TestSet>
   <TestSet SetFile="TestSets/C_To_Sql_WChar.xml">
-    <!--Ignorable StartId="233" EndId="233"> Oracle default fraction second precision is 6 </Ignorable>
-    <Ignorable StartId="235" EndId="235"> Oracle default fraction second precision is 6 </Ignorable>
-    <Ignorable StartId="272" EndId="272"> Valid in Oracle </Ignorable>
-    <Ignorable StartId="314" EndId="314"> Valid in Oracle </Ignorable>
-    <Ignorable StartId="390" EndId="390"> Valid in Oracle </Ignorable>
-    <Ignorable StartId="431" EndId="431"> Valid in Oracle </Ignorable-->
+    <Ignorable StartId="170" EndId="171"> Faulty test case</Ignorable>
+    <Ignorable StartId="174" EndId="175"> Faulty test case</Ignorable>
+    <Ignorable StartId="210" EndId="211"> Faulty test case</Ignorable>
+    <Ignorable StartId="214" EndId="215"> Faulty test case</Ignorable>
   </TestSet>
   <TestSet SetFile="TestSets/C_To_Sql_WVarChar.xml">
-    <!--Ignorable StartId="233" EndId="233"> Oracle default fraction second precision is 6 </Ignorable>
-    <Ignorable StartId="235" EndId="235"> Oracle default fraction second precision is 6 </Ignorable>
-    <Ignorable StartId="272" EndId="272"> Valid in Oracle </Ignorable>
-    <Ignorable StartId="314" EndId="314"> Valid in Oracle </Ignorable>
-    <Ignorable StartId="390" EndId="390"> Valid in Oracle </Ignorable>
-    <Ignorable StartId="431" EndId="431"> Valid in Oracle </Ignorable-->
+    <Ignorable StartId="170" EndId="171"> Faulty test case</Ignorable>
+    <Ignorable StartId="174" EndId="175"> Faulty test case</Ignorable>
+    <Ignorable StartId="210" EndId="211"> Faulty test case</Ignorable>
+    <Ignorable StartId="214" EndId="215"> Faulty test case</Ignorable>
   </TestSet>
   <TestSet SetFile="TestSets/C_To_Sql_Interval_Year_Month.xml"/>
   <TestSet SetFile="TestSets/C_To_Sql_Interval_Day_Second.xml" />
