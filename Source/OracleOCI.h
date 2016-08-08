@@ -216,6 +216,8 @@ namespace OracleOCI
 
     #define OCI_T_PNTY   4241              /* pl/sql representation of named types */
 
+    #define OCI_T_LBI_LLENGTH               4   /*The length of leading length data retrieved from Oracle*/
+
     /// @brief Settings structure for the driver.
     struct OCISettings
     {
