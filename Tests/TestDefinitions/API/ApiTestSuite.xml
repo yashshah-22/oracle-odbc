@@ -245,26 +245,26 @@
         </ConnectionOutcome>
 
         <!-- A data source name that requires more data to establish a connection. -->
-        <IncompleteDSN>Sample Simba Oracle DSN</IncompleteDSN>
+        <IncompleteDSN>Bamboo DSN</IncompleteDSN>
 
-        <DSN>Sample Simba Oracle DSN</DSN>
+        <DSN>Bamboo DSN</DSN>
 		<UserName>ssltest</UserName>
 		<Password>Sunshine4u</Password>
 
         <!-- A working connection string. -->
-        <DriverConnectionString>DSN=Sample Simba Oracle DSN;UID=ssltest;PWD=Sunshine4u</DriverConnectionString>
+        <DriverConnectionString>DSN=Bamboo DSN;UID=ssltest;PWD=Sunshine4u</DriverConnectionString>
 
         <!-- Two sets of DSNs and their usernames and passwords to be used sequentially. -->
-        <DSN1>Sample Simba Oracle DSN</DSN1>
+        <DSN1>Bamboo DSN</DSN1>
         <Username1>ssltest</Username1>
         <Password1>Sunshine4u</Password1>
-        <DSN2>Sample Simba Oracle DSN</DSN2>
+        <DSN2>Bamboo DSN</DSN2>
         <Username2>ssltest</Username2>
         <Password2>Sunshine4u</Password2>
 
         <!-- Two connection strings to be used sequentially. The first data source should have the following catalog name. -->
-        <DriverConnectionString1>DSN=Sample Simba Oracle DSN;UID=ssltest;PWD=Sunshine4u</DriverConnectionString1>
-        <DriverConnectionString2>DSN=Sample Simba Oracle DSN;UID=ssltest;PWD=Sunshine4u</DriverConnectionString2>
+        <DriverConnectionString1>DSN=Bamboo DSN;UID=ssltest;PWD=Sunshine4u</DriverConnectionString1>
+        <DriverConnectionString2>DSN=Bamboo DSN;UID=ssltest;PWD=Sunshine4u</DriverConnectionString2>
         <CatalogName>postgres</CatalogName>
     </TestSet>
 
@@ -688,7 +688,7 @@
         <Exclusion StartId="128" EndId="128" driverManager="none"> The functionality is implemented by driver manager only </Exclusion>
         <!-- The DSN from the connection string used for this test set -->
         <Ignorable StartId="124" EndId="124">Not a problem, naming depends on the DSN Config</Ignorable>
-        <ExpectedDSN>Sample Simba Oracle DSN</ExpectedDSN>
+        <ExpectedDSN>Bamboo DSN</ExpectedDSN>
     </TestSet>
 
     <TestSet SetFile="API/TestSets/GetFunctions.xml" />
@@ -1308,7 +1308,7 @@
         <Exclusion StartId="14"  EndId="14">SQLProcedureColumns known bug</Exclusion>
 
         <!--connection information for testcases-->
-        <DSN>Sample Simba Oracle DSN</DSN>
+        <DSN>Bamboo DSN</DSN>
         <UID>ssltest</UID>
         <PWD>Sunshine4u</PWD>
 
@@ -1343,10 +1343,10 @@
         <Rows>2</Rows>
 
         <!-- Connection string with a different DSN (but the same driver) -->
-        <DSN2ConnectionString>DSN=SimbaOracle2</DSN2ConnectionString>
+        <DSN2ConnectionString>DSN=Bamboo DSN;UID=ssltest;PWD=Sunshine4u</DSN2ConnectionString>
 
         <!-- Expected value of SQL_DATASOURCE_NAME and SQL_USER_NAME when a connection with above connection string is made -->
-        <DSN2>SimbaOracle2</DSN2>
+        <DSN2>Bamboo DSN</DSN2>
         <UserName2>ssltest</UserName2>
     </TestSet>
 
@@ -1396,13 +1396,13 @@
         <Ignorable type="Bug" StartId="3" EndId="7">wrong error code</Ignorable>
         <Ignorable type="Bug" StartId="14" EndId="15">wrong error code</Ignorable>
 
-        <DSN>Sample Simba Oracle DSN</DSN>
+        <DSN>Bamboo DSN</DSN>
         <UID>ssltest</UID>
         <PWD>Sunshine4u</PWD>
         <UnauthorizedUID>UnauthorizedUID</UnauthorizedUID>
-        <DriverConnectionString>DRIVER=Simba Oracle ODBC Driver;TNS=rds-ssl-test;UID=ssltest;PWD=Sunshine4u</DriverConnectionString>
-        <InvalidAttributeConnectionString>DSN=Sample Simba Oracle DSN;TNS=rds-ssl-test;UID=ssltest;PWD=Sunshine4u;InvalidAtt=XYZ</InvalidAttributeConnectionString>
-        <UnauthorizedConnectionString>DSN=Sample Simba Oracle DSN;UID=ssltest;PWD=abc</UnauthorizedConnectionString>
+        <DriverConnectionString>DSN=Bamboo DSN;UID=ssltest;PWD=Sunshine4u</DriverConnectionString>
+        <InvalidAttributeConnectionString>DSN=Bamboo DSN;UID=ssltest;PWD=Sunshine4u;InvalidAtt=XYZ</InvalidAttributeConnectionString>
+        <UnauthorizedConnectionString>DSN=Bamboo DSN;UID=ssltest;PWD=abc</UnauthorizedConnectionString>
         <needsUIDOrPWD>true</needsUIDOrPWD>
     </TestSet>
 
@@ -1460,8 +1460,8 @@
         <Exclusion StartId="8" EndId="9">Procedure MultipleStatements_SP not set in test data</Exclusion>
         <Exclusion StartId="12" EndId="12">Procedure MultipleStatements_SP not set in test data</Exclusion>
 
-        <DriverConnectionDriver>DRIVER={Simba Oracle ODBC Driver};TNS=rds-ssl-test;uid=ssltest;pwd=Sunshine4u</DriverConnectionDriver>
-        <DSN>Sample Simba Oracle DSN</DSN>
+        <DriverConnectionDriver>DSN=Bamboo DSN;UID=ssltest;PWD=Sunshine4u</DriverConnectionDriver>
+        <DSN>Bamboo DSN</DSN>
         <UID>ssltest</UID>
         <PWD>Sunshine4u</PWD>
         
