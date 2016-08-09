@@ -79,29 +79,13 @@ Description=${dsn_description}
 Driver=${installation_root}/lib/lib${lowerbrandingfilename}${lowertrimmeddriverpublicname}odbc${libvar}.dylib
 
 # Required: These values can also be specified in the connection string.
-Server=[Server]
-Port=[Port]
-Database=[Database]
+HOST=[Host]
+PORT=[Port]
+SVC=[Svc]
 locale=en-US
 
 # Optional: These values can also be specified in the connection string.
-# sslmode=
-# KeepAlive=1
-# KeepAliveCount=0
-# KeepAliveTime=0
-# KeepAliveInterval=0
-# SingleRowMode=0
-# UseDeclareFetch=0
-# Fetch=100
-# UseMultipleStatements=0	
-# UseUnicode=1
-# BoolsAsChar=1
-# TextAsLongVarchar=1
-# MaxVarchar=255
-# MaxLongVarchar=8190
-# MaxBytea=255
-# ProxyHost=
-# ProxyPort=
+# TNS=
 
 EOF
 	close $outfh;

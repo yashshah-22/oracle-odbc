@@ -126,29 +126,13 @@ Description=${dsn_description32}
 Driver=${installation_root}/${libdir32}/lib${lowerbrandingfilename}${lowertrimmeddriverpublicname}odbc32${libvar}.so
 
 # Required: These values can also be specified in the connection string.
-Server=[Server]
-Port=[Port]
-Database=[Database]
+HOST=[HOST]
+PORT=[Port]
+SVC=[SVC]
 locale=en-US
 
 # Optional: These values can also be specified in the connection string.
-# sslmode=
-# KeepAlive=1
-# KeepAliveCount=0
-# KeepAliveTime=0
-# KeepAliveInterval=0
-# SingleRowMode=0
-# UseDeclareFetch=0
-# Fetch=100
-# UseMultipleStatements=0	
-# UseUnicode=1
-# BoolsAsChar=1
-# TextAsLongVarchar=1
-# MaxVarchar=255
-# MaxLongVarchar=8190
-# MaxBytea=255
-# ProxyHost=
-# ProxyPort=
+# TNS
 
 [${dsnname64}]
 # This key is not necessary and is only to give a description of the data source.
@@ -158,28 +142,13 @@ Description=${dsn_description64}
 Driver=${installation_root}/${libdir64}/lib${lowerbrandingfilename}${lowertrimmeddriverpublicname}odbc64${libvar}.so
 
 # Required: These values can also be specified in the connection string.
-Server=[Server]
-Port=[Port]
-Database=[Database]
+HOST=[Host]
+PORT=[Port]
+SVC=[Svc]
 locale=en-US
 
 # Optional: These values can also be specified in the connection string.
-# sslmode=
-# KeepAlive=1
-# KeepAliveCount=0
-# KeepAliveTime=0
-# KeepAliveInterval=0
-# SingleRowMode=0
-# UseDeclareFetch=0
-# Fetch=100
-# UseMultipleStatements=0	
-# UseUnicode=1
-# BoolsAsChar=1
-# TextAsLongVarchar=1
-# MaxVarchar=255
-# MaxLongVarchar
-# ProxyHost=
-# ProxyPort=
+# TNS=
 
 EOF
 	close $outfh;
