@@ -900,7 +900,7 @@
     <SQLType>SQL_REAL</SQLType>
     <QueryParameter>SelectQueryWithRealCol</QueryParameter>
     <Attribute>SQL_DESC_CONCISE_TYPE</Attribute>
-    <ExpectedValue>8</ExpectedValue>
+    <ExpectedValue>6</ExpectedValue>
     <ODBCVersion>SQL_OV_ODBC3</ODBCVersion>
   </Test>
 
@@ -909,7 +909,7 @@
     <SQLType>SQL_FLOAT</SQLType>
     <QueryParameter>SelectQueryWithFloatCol</QueryParameter>
     <Attribute>SQL_DESC_CONCISE_TYPE</Attribute>
-    <ExpectedValue>8</ExpectedValue>
+    <ExpectedValue>6</ExpectedValue>
     <ODBCVersion>SQL_OV_ODBC3</ODBCVersion>
   </Test>
 
@@ -3378,7 +3378,7 @@
     <SQLType>SQL_REAL</SQLType>
     <QueryParameter>SelectQueryWithRealCol</QueryParameter>
     <Attribute>SQL_DESC_TYPE</Attribute>
-    <ExpectedValue>8</ExpectedValue>
+    <ExpectedValue>6</ExpectedValue>
     <ODBCVersion>SQL_OV_ODBC3</ODBCVersion>
   </Test>
 
@@ -3387,7 +3387,7 @@
     <SQLType>SQL_FLOAT</SQLType>
     <QueryParameter>SelectQueryWithFloatCol</QueryParameter>
     <Attribute>SQL_DESC_TYPE</Attribute>
-    <ExpectedValue>8</ExpectedValue>
+    <ExpectedValue>6</ExpectedValue>
     <ODBCVersion>SQL_OV_ODBC3</ODBCVersion>
   </Test>
 

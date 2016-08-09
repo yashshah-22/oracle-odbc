@@ -8,8 +8,8 @@
     <DisplaySizeForBinaryCol>510</DisplaySizeForBinaryCol>
     <LengthForVarBinaryCol>255</LengthForVarBinaryCol>
     <DisplaySizeForVarBinaryCol>510</DisplaySizeForVarBinaryCol>
-    <LengthForLongVarBinaryCol>255</LengthForLongVarBinaryCol>
-    <DisplaySizeForLongVarBinaryCol>510</DisplaySizeForLongVarBinaryCol>
+    <LengthForLongVarBinaryCol>2147483647</LengthForLongVarBinaryCol>
+    <DisplaySizeForLongVarBinaryCol>4294967294</DisplaySizeForLongVarBinaryCol>
     <ColumnPrecisionForTimestampCol>26</ColumnPrecisionForTimestampCol>
     <DisplaySizeForTimestampCol>26</DisplaySizeForTimestampCol>
     <LengthForTimestampCol>26</LengthForTimestampCol>
@@ -221,9 +221,7 @@
     <GenerateMode>false</GenerateMode>
 
     <TestSet Name="ConnectionReuse" SetFile="API/TestSets/ConnectionReuse.xml">
-        <Exclusion StartId="1" EndId="1">Uses a SQL Server DSN.</Exclusion> -->
-        <Exclusion StartId="5" EndId="6">Uses a SQL Server DSN/Driver.</Exclusion>
-        <Ignorable StartId="2" EndId="4">DSN setup problem.</Ignorable>
+        <Exclusion StartId="6"  EndId="6">CatalogName not supported</Exclusion>
         <!-- Possible outcomes of connecting to a data source, with respect to supported driver managers. -->
         <ConnectionOutcome>
             <OutcomeType>Throw</OutcomeType>
@@ -249,7 +247,9 @@
         <!-- A data source name that requires more data to establish a connection. -->
         <IncompleteDSN>Sample Simba Oracle DSN</IncompleteDSN>
 
-        <DSN>Sample Simba Oracle DSN;UID=ssltest;PWD=Sunshine4u</DSN>
+        <DSN>Sample Simba Oracle DSN</DSN>
+		<UserName>ssltest</UserName>
+		<Password>Sunshine4u</Password>
 
         <!-- A working connection string. -->
         <DriverConnectionString>DSN=Sample Simba Oracle DSN;UID=ssltest;PWD=Sunshine4u</DriverConnectionString>
@@ -263,16 +263,8 @@
         <Password2>Sunshine4u</Password2>
 
         <!-- Two connection strings to be used sequentially. The first data source should have the following catalog name. -->
-        <DriverConnectionString1>
-              DSN=Sample Simba Oracle DSN;
-              UID=ssltest;
-              PWD=Sunshine4u;
-            </DriverConnectionString1>
-        <DriverConnectionString2>
-              DSN=Sample Simba Oracle DSN;
-              UID=ssltest;
-              PWD=Sunshine4u;
-            </DriverConnectionString2>
+        <DriverConnectionString1>DSN=Sample Simba Oracle DSN;UID=ssltest;PWD=Sunshine4u</DriverConnectionString1>
+        <DriverConnectionString2>DSN=Sample Simba Oracle DSN;UID=ssltest;PWD=Sunshine4u</DriverConnectionString2>
         <CatalogName>postgres</CatalogName>
     </TestSet>
 
