@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?> 
 <TestSuite Name="Data Conversion"> 
-  <TestSet SetFile="TestSets/Sql_Interval_Year_Month.xml" />
-  <TestSet SetFile="TestSets/Sql_Interval_Day_Second.xml" />
-  <TestSet SetFile="TestSets/Sql_Binary.xml" />
-  <TestSet SetFile="TestSets/Sql_VarBinary.xml" />
-  <TestSet SetFile="TestSets/Sql_Char.xml">
+  <TestSet SetFile="DataConversion/TestSets/Sql_Interval_Year_Month.xml" />
+  <TestSet SetFile="DataConversion/TestSets/Sql_Interval_Day_Second.xml" />
+  <TestSet SetFile="DataConversion/TestSets/Sql_Binary.xml" />
+  <TestSet SetFile="DataConversion/TestSets/Sql_VarBinary.xml" />
+  <TestSet SetFile="DataConversion/TestSets/Sql_Char.xml">
     <Ignorable StartId="74" EndId="74"> Oracle treats empty string as a NULL string </Ignorable>
     <Ignorable StartId="201" EndId="201"> Oracle treats empty string as a NULL string </Ignorable>
     <Ignorable StartId="328" EndId="328"> Oracle treats empty string as a NULL string </Ignorable>
@@ -21,7 +21,7 @@
     <Ignorable StartId="1756" EndId="1756"> Oracle treats empty string as a NULL string </Ignorable>
     <Ignorable StartId="1808" EndId="1808"> Oracle treats empty string as a NULL string </Ignorable>
   </TestSet>
-  <TestSet SetFile="TestSets/Sql_VarChar.xml">
+  <TestSet SetFile="DataConversion/TestSets/Sql_VarChar.xml">
     <Ignorable StartId="161" EndId="161"> Oracle treats empty string as a NULL string </Ignorable>
     <Ignorable StartId="242" EndId="242"> Oracle treats empty string as a NULL string </Ignorable>
     <Ignorable StartId="323" EndId="323"> Oracle treats empty string as a NULL string </Ignorable>
@@ -51,7 +51,7 @@
     <Ignorable StartId="2745" EndId="2745"> Oracle treats empty string as a NULL string </Ignorable>
     <Ignorable StartId="2872" EndId="2872"> Oracle treats empty string as a NULL string </Ignorable>
   </TestSet>
-  <TestSet SetFile="TestSets/Sql_WChar.xml">
+  <TestSet SetFile="DataConversion/TestSets/Sql_WChar.xml">
     <Ignorable StartId="74" EndId="74"> Oracle treats empty string as a NULL string </Ignorable>
     <Ignorable StartId="201" EndId="201"> Oracle treats empty string as a NULL string </Ignorable>
     <Ignorable StartId="328" EndId="328"> Oracle treats empty string as a NULL string </Ignorable>
@@ -68,7 +68,7 @@
     <Ignorable StartId="1756" EndId="1756"> Oracle treats empty string as a NULL string </Ignorable>
     <Ignorable StartId="1808" EndId="1808"> Oracle treats empty string as a NULL string </Ignorable>
   </TestSet>
-  <TestSet SetFile="TestSets/Sql_WVarChar.xml">
+  <TestSet SetFile="DataConversion/TestSets/Sql_WVarChar.xml">
     <Ignorable StartId="147" EndId="147"> Oracle treats empty string as a NULL string </Ignorable>
     <Ignorable StartId="221" EndId="221"> Oracle treats empty string as a NULL string </Ignorable>
     <Ignorable StartId="295" EndId="295"> Oracle treats empty string as a NULL string </Ignorable>
@@ -98,9 +98,9 @@
     <Ignorable StartId="2638" EndId="2638"> Oracle treats empty string as a NULL string </Ignorable>
     <Ignorable StartId="2765" EndId="2765"> Oracle treats empty string as a NULL string </Ignorable>
   </TestSet>
-  <TestSet SetFile="TestSets/Sql_Float.xml" />
-  <TestSet SetFile="TestSets/Sql_Double.xml"/>
-  <TestSet SetFile="TestSets/Sql_Decimal.xml">
+  <TestSet SetFile="DataConversion/TestSets/Sql_Float.xml" />
+  <TestSet SetFile="DataConversion/TestSets/Sql_Double.xml"/>
+  <TestSet SetFile="DataConversion/TestSets/Sql_Decimal.xml">
     <Ignorable StartId="28" EndId="28"> Not a valid NUMBER type value in Oracle</Ignorable>
     <Ignorable StartId="32" EndId="34"> Not a valid NUMBER type value in Oracle</Ignorable>
     <Ignorable StartId="41" EndId="43"> Not a valid NUMBER type value in Oracle</Ignorable>
@@ -231,7 +231,7 @@
     
     <Exclusion StartId="660" EndId="660"> Manually tested. </Exclusion>
   </TestSet>
-  <TestSet SetFile="TestSets/Sql_Decimal_2.xml">
+  <TestSet SetFile="DataConversion/TestSets/Sql_Decimal_2.xml">
     <SourceTableOverride>decimal_table_2</SourceTableOverride>
     <Exclusion StartId="1" EndId="28">Covered in previous test set. </Exclusion>
     <Exclusion StartId="29" EndId="30">Covered in previous test set. </Exclusion>
@@ -272,7 +272,7 @@
     <Ignorable StartId="598" EndId="598"> Success with info. LINUX </Ignorable>
     <Ignorable StartId="602" EndId="602"> Success with info. LINUX </Ignorable>
   </TestSet>
-  <TestSet SetFile="TestSets/Sql_Decimal_3.xml">
+  <TestSet SetFile="DataConversion/TestSets/Sql_Decimal_3.xml">
     <SourceTableOverride>decimal_table_3</SourceTableOverride>
     <Exclusion StartId="1" EndId="38">Covered in previous test set. </Exclusion>
     <Exclusion StartId="41" EndId="81">Covered in previous test set. </Exclusion>
@@ -306,26 +306,26 @@
     <Ignorable StartId="611" EndId="611"> Success with info. LINUX </Ignorable>
     <Ignorable StartId="610" EndId="610"> Success with info </Ignorable>
   </TestSet>
-  <TestSet SetFile="TestSets/Sql_Decimal_4.xml">
+  <TestSet SetFile="DataConversion/TestSets/Sql_Decimal_4.xml">
     <SourceTableOverride>decimal_table_4</SourceTableOverride>
     <Exclusion StartId="1" EndId="788">Covered in previous test set. </Exclusion>
     <Ignorable StartId="789" EndId="797"> SQL SUCCESS WITH INFO </Ignorable>
   </TestSet>
-  <TestSet SetFile="TestSets/Sql_Date.xml">
+  <TestSet SetFile="DataConversion/TestSets/Sql_Date.xml">
     <Ignorable StartId="46" EndId="48"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP.  </Ignorable>
     <Ignorable StartId="57" EndId="58"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP.  </Ignorable>
     <Ignorable StartId="60" EndId="61"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP.  </Ignorable>
   </TestSet>
-  <TestSet SetFile="TestSets/Sql_Real.xml">
+  <TestSet SetFile="DataConversion/TestSets/Sql_Real.xml">
     <SourceTableOverride>binary_float_table</SourceTableOverride>
   </TestSet>
-  <TestSet SetFile="TestSets/Sql_Timestamp.xml">
+  <TestSet SetFile="DataConversion/TestSets/Sql_Timestamp.xml">
     <Ignorable StartId="158" EndId="158"> Valid conversion, truncation handled by Oracle. </Ignorable>
     <Ignorable StartId="168" EndId="168"> Valid conversion, truncation handled by Oracle. </Ignorable>
     <Ignorable StartId="177" EndId="177"> Valid conversion, truncation handled by Oracle. </Ignorable>
   </TestSet>
 
-  <TestSet SetFile="TestSets/C_To_Sql_Float.xml">
+  <TestSet SetFile="DataConversion/TestSets/C_To_Sql_Float.xml">
     <Ignorable StartId="170" EndId="170"> Invalid value in Oracle </Ignorable>
     <Ignorable StartId="171" EndId="171"> Invalid value in Oracle </Ignorable>
     <Ignorable StartId="296" EndId="297"> Invalid value in Oracle </Ignorable>
@@ -338,8 +338,8 @@
     <Ignorable StartId="449" EndId="451"> Invalid value in Oracle </Ignorable>
     <Ignorable StartId="533" EndId="535"> Invalid value in Oracle </Ignorable>
   </TestSet>
-  <TestSet SetFile="TestSets/C_To_Sql_Double.xml" />
-  <TestSet SetFile="TestSets/C_To_Sql_Decimal.xml">
+  <TestSet SetFile="DataConversion/TestSets/C_To_Sql_Double.xml" />
+  <TestSet SetFile="DataConversion/TestSets/C_To_Sql_Decimal.xml">
     <Ignorable StartId="159" EndId="159"> Valid truncation in Oracle. </Ignorable>
     <Ignorable StartId="160" EndId="160"> Returned SQL_Error without error state  </Ignorable>
     <Ignorable StartId="161" EndId="161"> Returned SQL_SUCCESS </Ignorable>
@@ -388,7 +388,7 @@
     <Ignorable StartId="517" EndId="517"> Covered in C_TO_SQL_DECIMAL_3. </Ignorable>
     <Ignorable StartId="605" EndId="605"> Covered in C_TO_SQL_DECIMAL_3. </Ignorable>
   </TestSet>
-  <TestSet SetFile="TestSets/C_To_Sql_Decimal_2.xml">
+  <TestSet SetFile="DataConversion/TestSets/C_To_Sql_Decimal_2.xml">
     <Exclusion StartId="1" EndId="197"> Covered in previous test set. </Exclusion>
     <Exclusion StartId="199" EndId="201">Covered in previous test set. </Exclusion>
     <Exclusion StartId="202" EndId="289">Covered in previous test set. </Exclusion> 
@@ -401,7 +401,7 @@
     <Exclusion StartId="591" EndId="593">Covered in previous test set. </Exclusion>
     <Exclusion StartId="595" EndId="608">Covered in previous test set. </Exclusion>
   </TestSet>
-  <TestSet SetFile="TestSets/C_To_Sql_Decimal_3.xml">
+  <TestSet SetFile="DataConversion/TestSets/C_To_Sql_Decimal_3.xml">
     <Exclusion StartId="1" EndId="199"> Covered in previous test set. </Exclusion>
     <Exclusion StartId="201" EndId="207"> Covered in previous test set. </Exclusion>
     <Exclusion StartId="210" EndId="304"> Covered in previous test set. </Exclusion>
@@ -413,39 +413,39 @@
     <Ignorable StartId="200" EndId="200"> Valid conversion. </Ignorable>
     <Ignorable StartId="208" EndId="209"> Valid conversion. </Ignorable>
   </TestSet>
-  <TestSet SetFile="TestSets/C_To_Sql_Binary.xml">
+  <TestSet SetFile="DataConversion/TestSets/C_To_Sql_Binary.xml">
     <Ignorable StartId="2" EndId="10"> Faulty test case</Ignorable>
   </TestSet>
-  <TestSet SetFile="TestSets/C_To_Sql_VarBinary.xml">
+  <TestSet SetFile="DataConversion/TestSets/C_To_Sql_VarBinary.xml">
     <Ignorable StartId="2" EndId="10"> Faulty test case</Ignorable>
   </TestSet>
-  <TestSet SetFile="TestSets/C_To_Sql_Char.xml">
+  <TestSet SetFile="DataConversion/TestSets/C_To_Sql_Char.xml">
     <Ignorable StartId="170" EndId="171"> Faulty test case</Ignorable>
     <Ignorable StartId="174" EndId="175"> Faulty test case</Ignorable>
     <Ignorable StartId="210" EndId="211"> Faulty test case</Ignorable>
     <Ignorable StartId="214" EndId="215"> Faulty test case</Ignorable>
   </TestSet>
-  <TestSet SetFile="TestSets/C_To_Sql_VarChar.xml">
+  <TestSet SetFile="DataConversion/TestSets/C_To_Sql_VarChar.xml">
     <Ignorable StartId="170" EndId="171"> Faulty test case</Ignorable>
     <Ignorable StartId="174" EndId="175"> Faulty test case</Ignorable>
     <Ignorable StartId="210" EndId="211"> Faulty test case</Ignorable>
     <Ignorable StartId="214" EndId="215"> Faulty test case</Ignorable>
   </TestSet>
-  <TestSet SetFile="TestSets/C_To_Sql_WChar.xml">
+  <TestSet SetFile="DataConversion/TestSets/C_To_Sql_WChar.xml">
     <Ignorable StartId="170" EndId="171"> Faulty test case</Ignorable>
     <Ignorable StartId="174" EndId="175"> Faulty test case</Ignorable>
     <Ignorable StartId="210" EndId="211"> Faulty test case</Ignorable>
     <Ignorable StartId="214" EndId="215"> Faulty test case</Ignorable>
   </TestSet>
-  <TestSet SetFile="TestSets/C_To_Sql_WVarChar.xml">
+  <TestSet SetFile="DataConversion/TestSets/C_To_Sql_WVarChar.xml">
     <Ignorable StartId="170" EndId="171"> Faulty test case</Ignorable>
     <Ignorable StartId="174" EndId="175"> Faulty test case</Ignorable>
     <Ignorable StartId="210" EndId="211"> Faulty test case</Ignorable>
     <Ignorable StartId="214" EndId="215"> Faulty test case</Ignorable>
   </TestSet>
-  <TestSet SetFile="TestSets/C_To_Sql_Interval_Year_Month.xml"/>
-  <TestSet SetFile="TestSets/C_To_Sql_Interval_Day_Second.xml" />
-  <TestSet SetFile="TestSets/C_To_Sql_Date.xml">
+  <TestSet SetFile="DataConversion/TestSets/C_To_Sql_Interval_Year_Month.xml"/>
+  <TestSet SetFile="DataConversion/TestSets/C_To_Sql_Interval_Day_Second.xml" />
+  <TestSet SetFile="DataConversion/TestSets/C_To_Sql_Date.xml">
     <Ignorable StartId="217" EndId="218"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP. </Ignorable>
     <Ignorable StartId="224" EndId="225"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP. </Ignorable>
     <Ignorable StartId="261" EndId="262"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP. </Ignorable>
@@ -465,7 +465,7 @@
     <Ignorable StartId="619" EndId="620"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP. </Ignorable>
     <Ignorable StartId="627" EndId="628"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP. </Ignorable>
   </TestSet>
-  <TestSet SetFile="TestSets/C_To_Sql_Timestamp.xml">
+  <TestSet SetFile="DataConversion/TestSets/C_To_Sql_Timestamp.xml">
     <Ignorable StartId="220" EndId="220"> Valid conversion. Same behaviour as Oracle`s driver. </Ignorable>
     <Ignorable StartId="263" EndId="263"> Valid conversion. Same behaviour as Oracle`s driver. </Ignorable>
     <Ignorable StartId="309" EndId="309"> Valid conversion. Same behaviour as Oracle`s driver. </Ignorable>
@@ -476,5 +476,5 @@
     <Ignorable StartId="562" EndId="562"> Valid conversion. Same behaviour as Oracle`s driver. </Ignorable>
     <Ignorable StartId="607" EndId="607"> Valid conversion. Same behaviour as Oracle`s driver. </Ignorable>
   </TestSet>
-  <!--TestSet SetFile="TestSets/BinaryConversion.xml" /-->
+  <!--TestSet SetFile="DataConversion/TestSets/BinaryConversion.xml" /-->
 </TestSuite> 
