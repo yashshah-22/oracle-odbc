@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <TestEnvironment>
 	<ConnectionString>DSN=Bamboo DSN;HOST=ora-11-ssl.c8uf5nto7odw.us-east-1.rds.amazonaws.com;PORT=1521;UID=ssltest;PWD=Sunshine4u;SVC=ORCL</ConnectionString>
-	<SqlWcharEncoding>UTF-32</SqlWcharEncoding>	
+	<GenerateResults>false</GenerateResults>
+    <SqlWcharEncoding>UTF-32</SqlWcharEncoding>	
 </TestEnvironment>
