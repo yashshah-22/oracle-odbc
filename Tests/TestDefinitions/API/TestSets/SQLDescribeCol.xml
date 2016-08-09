@@ -93,13 +93,13 @@
 
   <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="17">
     <Description>SQLDescribeColW for SQL_REAL column</Description>
-    <SQLType>SQL_DOUBLE</SQLType>
+    <SQLType>SQL_FLOAT</SQLType>
     <QueryParameter>SelectQueryWithRealCol</QueryParameter>
   </Test>
 
   <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="18">
     <Description>SQLDescribeColW for SQL_FLOAT column</Description>
-    <SQLType>SQL_DOUBLE</SQLType>
+    <SQLType>SQL_FLOAT</SQLType>
     <QueryParameter>SelectQueryWithFloatCol</QueryParameter>
   </Test>
 
