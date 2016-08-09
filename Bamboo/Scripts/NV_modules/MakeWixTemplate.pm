@@ -66,15 +66,6 @@ sub AtaPerformAction {
       $release_notes_shortcut = "<Shortcut Id=\"ReleaseNotesShortcut\"    Target=\"[\$(var.PlatformProgramFilesFolder)]${brandingfilename} ${driverpublicname} ODBC Driver\\Release Notes.pdf\" Name=\"Release Notes\" Description=\"Opens the Release Notes\" WorkingDirectory=\"ProgramFilesFolder\"/>";   
       $install_guide_reference = "<RegistryValue Root=\"HKCU\" Key=\"Software\\${brandingfilename}\\${brandingfilename} ${PACKAGE_DBNAME} Driver\" Type=\"string\" Value=\"\" KeyPath=\"yes\" />";
     }
-    elsif ($branding eq "SimbaPostgres"){
-      #$guide_name = "Simba ODBC Driver for Amazon ${driverpublicname} Install Guide";    
-      #$documentation_start_tag = '<Component Id="Documentation" Guid="35CFDB11-02DC-4663-9718-72F4DCC1CE5D" Directory="INSTALL_ROOT">';
-      #$documentation_close_tag = '</Component>';
-      #$install_guide_shortcut = "<Shortcut Id=\"ManualShortcut\"    Target=\"[\$(var.PlatformProgramFilesFolder)]${brandingfilename} ${driverpublicname} ODBC Driver\\${guide_name}.pdf\" Name=\"${guide_name}\" Description=\"Opens the ${guide_name}\" WorkingDirectory=\"ProgramFilesFolder\"/>";   
-      #$release_notes_shortcut = "<Shortcut Id=\"ReleaseNotesShortcut\"    Target=\"[\$(var.PlatformProgramFilesFolder)]${brandingfilename} ${driverpublicname} ODBC Driver\\Release Notes.pdf\" Name=\"Release Notes\" Description=\"Opens the Release Notes\" WorkingDirectory=\"ProgramFilesFolder\"/>";   
-      #$install_guide_reference = "<RegistryValue Root=\"HKCU\" Key=\"Software\\${brandingfilename}\\${brandingfilename} ${PACKAGE_DBNAME} Driver\" Type=\"string\" Value=\"\" KeyPath=\"yes\" />";
-    }
-
     my $vwx_file = "variables.wxi";
 	open(my $outfh, ">", $vwx_file) or die "Open failed on $vwx_file\n";
 	print $outfh <<EOF;
@@ -228,27 +219,12 @@ EOF
 					<RegistryKey Id="${brandingfilename}${file_package_dbname}ODBCDSN" Key="\$(var.SampleDSN)" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="yes" >
                         <RegistryValue Id="Description" Name="Description" Value="\$(var.DSNDescription)" Type="string" />
                         <RegistryValue Id="Driver" Name="Driver" Value="\$(var.DriverRegistryEntryName)" Type="string" />
-                        <RegistryValue Id="Servername" Name="Servername" Value="your_${file_package_dbname}_server" Type="string" />
+                        <RegistryValue Id="Host" Name="Host" Value="your_${file_package_dbname}_server" Type="string" />
                         <RegistryValue Id="Port" Name="Port" Value="5439" Type="string" />
-                        <RegistryValue Id="Database" Name="Database" Value="test" Type="string" />
+                        <RegistryValue Id="SVC" Name="SVC" Value="test" Type="string" />
                         <RegistryValue Id="UID" Name="UID" Value="your_user_id" Type="string" />
                         <RegistryValue Id="locale" Name="locale" Value="en-US" Type="string" />
-                        <RegistryValue Id="KeepAlive" Name="KeepAlive" Value="1" Type="string" />
-                        <RegistryValue Id="KeepAliveCount" Name="KeepAliveCount" Value="0" Type="string" />
-                        <RegistryValue Id="KeepAliveTime" Name="KeepAlivesTime" Value="0" Type="string" />
-                        <RegistryValue Id="KeepAliveInterval" Name="KeepAliveInterval" Value="0" Type="string" />
-                        <RegistryValue Id="SingleRowMode" Name="SingleRowMode" Value="0" Type="string" />
-                        <RegistryValue Id="UseDeclareFetch" Name="UseDeclareFetch" Value="0" Type="string" />
-                        <RegistryValue Id="Fetch" Name="Fetch" Value="100" Type="string" />      
-                        <RegistryValue Id="UseMultipleStatements" Name="UseMultipleStatements" Value="0" Type="string" />
-                        <RegistryValue Id="UseUnicode" Name="UseUnicode" Value="1" Type="string" />
-                        <RegistryValue Id="BoolsAsChar" Name="BoolsAsChar" Value="1" Type="string" />
-                        <RegistryValue Id="TextAsLongVarchar" Name="TextAsLongVarchar" Value="1" Type="string" />
-                        <RegistryValue Id="MaxVarchar" Name="MaxVarchar" Value="255" Type="string" />
-                        <RegistryValue Id="MaxLongVarchar" Name="MaxLongVarchar" Value="8190" Type="string" />
-                        <RegistryValue Id="MaxBytea" Name="MaxBytea" Value="255" Type="string" />                      
-                        <RegistryValue Id="ProxyHost" Name="ProxyHost" Value="" Type="string" />                      
-                        <RegistryValue Id="ProxyPort" Name="ProxyPort" Value="" Type="string" />                      
+                        <RegistryValue Id="TNS" Name="TNS" Value="" Type="string" />                      
 					</RegistryKey>
 				</RegistryKey>
 				
