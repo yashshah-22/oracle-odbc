@@ -127,12 +127,12 @@ Driver=${installation_root}/${libdir32}/lib${lowerbrandingfilename}${lowertrimme
 
 # Required: These values can also be specified in the connection string.
 HOST=[HOST]
-PORT=[Port]
+PORT=[PORT]
 SVC=[SVC]
 locale=en-US
 
 # Optional: These values can also be specified in the connection string.
-# TNS
+# TNS=
 
 [${dsnname64}]
 # This key is not necessary and is only to give a description of the data source.
@@ -142,9 +142,9 @@ Description=${dsn_description64}
 Driver=${installation_root}/${libdir64}/lib${lowerbrandingfilename}${lowertrimmeddriverpublicname}odbc64${libvar}.so
 
 # Required: These values can also be specified in the connection string.
-HOST=[Host]
-PORT=[Port]
-SVC=[Svc]
+HOST=[HOST]
+PORT=[PORT]
+SVC=[SVC]
 locale=en-US
 
 # Optional: These values can also be specified in the connection string.
