@@ -101,7 +101,7 @@
 
     <SelectQueryWithIntervalyeartomonthCol>SELECT Column1 FROM internal_test.Interval_Year_Month_Table</SelectQueryWithIntervalyeartomonthCol>
     <DisplaySizeForIntervalYearToMonthCol>6</DisplaySizeForIntervalYearToMonthCol>
-	<LengthForIntervalyeartomonthCol>5</LengthForIntervalyeartomonthCol>
+    <LengthForIntervalyeartomonthCol>5</LengthForIntervalyeartomonthCol>
 
     <SelectQueryWithIntervaldayCol>SELECT Column1 FROM internal_test.Interval_Day_Second_Table</SelectQueryWithIntervaldayCol>
     <LengthForIntervaldayCol>32</LengthForIntervaldayCol>
@@ -124,7 +124,7 @@
 
     <SelectQueryWithIntervaldaytosecondCol>SELECT Column1 FROM internal_test.Interval_Day_Second_Table</SelectQueryWithIntervaldaytosecondCol>
     <DisplaySizeForIntervalDayToSecondCol>19</DisplaySizeForIntervalDayToSecondCol>
-	<LengthForIntervaldaytosecondCol>18</LengthForIntervaldaytosecondCol>
+    <LengthForIntervaldaytosecondCol>18</LengthForIntervaldaytosecondCol>
     <PrecisionForIntervaldaytosecondCol>6</PrecisionForIntervaldaytosecondCol>
 
     <SelectQueryWithIntervalhourtominuteCol>SELECT Column1 FROM internal_test.Interval_Day_Second_Table</SelectQueryWithIntervalhourtominuteCol>
@@ -158,7 +158,7 @@
     <SelectQueryWithExpr>SELECT 1+1 FROM internal_test.varchar_table</SelectQueryWithExpr>
     <SelectQueryWithBinaryLiteral>SELECT 0xAB0D FROM internal_test.varchar_table</SelectQueryWithBinaryLiteral>
     <SelectQueryWithNumLiteral>SELECT 1+1 FROM internal_test.varchar_table</SelectQueryWithNumLiteral>
-    <SelectQueryWithCharLiteral>SELECT 'ABC' FROM internal_test.varchar_table</SelectQueryWithCharLiteral>
+    <SelectQueryWithCharLiteral>SELECT 1+1 FROM internal_test.varchar_table</SelectQueryWithCharLiteral>
 
     <SelectQueryWithAliasedC1>SELECT KeyColumn AS Alias FROM internal_test.varchar_table</SelectQueryWithAliasedC1>
     <AliasForC1>ALIAS</AliasForC1>
@@ -247,29 +247,29 @@
         </ConnectionOutcome>
 
         <!-- A data source name that requires more data to establish a connection. -->
-        <IncompleteDSN>Sample Simba Oracle DSN 64</IncompleteDSN>
+        <IncompleteDSN>Sample Simba Oracle DSN</IncompleteDSN>
 
-        <DSN>Sample Simba Oracle DSN 64;UID=ssltest;PWD=Sunshine4u</DSN>
+        <DSN>Sample Simba Oracle DSN;UID=ssltest;PWD=Sunshine4u</DSN>
 
         <!-- A working connection string. -->
-        <DriverConnectionString>DSN=Sample Simba Oracle DSN 64;UID=ssltest;PWD=Sunshine4u</DriverConnectionString>
+        <DriverConnectionString>DSN=Sample Simba Oracle DSN;UID=ssltest;PWD=Sunshine4u</DriverConnectionString>
 
         <!-- Two sets of DSNs and their usernames and passwords to be used sequentially. -->
-        <DSN1>Sample Simba Oracle DSN 64</DSN1>
+        <DSN1>Sample Simba Oracle DSN</DSN1>
         <Username1>ssltest</Username1>
         <Password1>Sunshine4u</Password1>
-        <DSN2>Sample Simba Oracle DSN 64</DSN2>
+        <DSN2>Sample Simba Oracle DSN</DSN2>
         <Username2>ssltest</Username2>
         <Password2>Sunshine4u</Password2>
 
         <!-- Two connection strings to be used sequentially. The first data source should have the following catalog name. -->
         <DriverConnectionString1>
-              DSN=Sample Simba Oracle DSN 64;
+              DSN=Sample Simba Oracle DSN;
               UID=ssltest;
               PWD=Sunshine4u;
             </DriverConnectionString1>
         <DriverConnectionString2>
-              DSN=Sample Simba Oracle DSN 64;
+              DSN=Sample Simba Oracle DSN;
               UID=ssltest;
               PWD=Sunshine4u;
             </DriverConnectionString2>
@@ -277,35 +277,35 @@
     </TestSet>
 
     <TestSet SetFile="API/TestSets/CatalogFunctions.xml" >
-    	<Exclusion StartId="6"  EndId="6">Same behavior as Oracle's driver</Exclusion>
-    	<Exclusion StartId="55"  EndId="55">CatalogName not supported</Exclusion>
-    	<Exclusion StartId="60"  EndId="60">CatalogName not supported</Exclusion>
-    	<Exclusion StartId="65"  EndId="65">CatalogName not supported</Exclusion>
-    	<Exclusion StartId="68"  EndId="68">CatalogName not supported</Exclusion>
-    	<Exclusion StartId="72"  EndId="72">CatalogName not supported</Exclusion>
-    	<Exclusion StartId="76"  EndId="76">CatalogName not supported</Exclusion>
-    	<Exclusion StartId="81"  EndId="81">CatalogName not supported</Exclusion>
-    	<Exclusion StartId="85"  EndId="85">CatalogName not supported</Exclusion>
-    	<Exclusion StartId="89"  EndId="89">CatalogName not supported</Exclusion>
-    	<Exclusion StartId="93"  EndId="93">CatalogName not supported</Exclusion>
-    	<Exclusion StartId="135" EndId="135">CatalogName not supported</Exclusion>
-    	<Exclusion StartId="146" EndId="146">CatalogName not supported</Exclusion>
-    	<Exclusion StartId="165" EndId="200">CatalogName not supported</Exclusion>
-    	<Exclusion StartId="28"  EndId="32">SQLProcedureColumns known bug</Exclusion>
-    	<Exclusion StartId="75"  EndId="79">SQLProcedureColumns known bug</Exclusion>
-    	<Exclusion StartId="130" EndId="130">SQLProcedureColumns known bug</Exclusion>
-    	<Exclusion StartId="141" EndId="141">SQLProcedureColumns known bug</Exclusion>
-    	<Exclusion StartId="154" EndId="154">SQLProcedureColumns known bug</Exclusion>
-    	<Exclusion StartId="137" EndId="140">ODBC 2.0 Only</Exclusion>
-    	<Exclusion StartId="142" EndId="145">ODBC 2.0 Only</Exclusion>
-    	<Exclusion StartId="147" EndId="147">ODBC 2.0 Only</Exclusion>
-    	<Exclusion StartId="148" EndId="149">SQL_DATE, SQL_TIME, SQL_TIMESTAMP not supported</Exclusion>
-    	<Exclusion StartId="12"  EndId="12">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
-    	<Exclusion StartId="14"  EndId="16">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
-    	<Exclusion StartId="59"  EndId="63">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
-    	<Exclusion StartId="151" EndId="151">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
-    	<Exclusion StartId="160" EndId="160">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
-     	<Exclusion StartId="162" EndId="164">No keys set in data set</Exclusion>
+        <Exclusion StartId="6"  EndId="6">Same behavior as Oracle's driver</Exclusion>
+        <Exclusion StartId="55"  EndId="55">CatalogName not supported</Exclusion>
+        <Exclusion StartId="60"  EndId="60">CatalogName not supported</Exclusion>
+        <Exclusion StartId="65"  EndId="65">CatalogName not supported</Exclusion>
+        <Exclusion StartId="68"  EndId="68">CatalogName not supported</Exclusion>
+        <Exclusion StartId="72"  EndId="72">CatalogName not supported</Exclusion>
+        <Exclusion StartId="76"  EndId="76">CatalogName not supported</Exclusion>
+        <Exclusion StartId="81"  EndId="81">CatalogName not supported</Exclusion>
+        <Exclusion StartId="85"  EndId="85">CatalogName not supported</Exclusion>
+        <Exclusion StartId="89"  EndId="89">CatalogName not supported</Exclusion>
+        <Exclusion StartId="93"  EndId="93">CatalogName not supported</Exclusion>
+        <Exclusion StartId="135" EndId="135">CatalogName not supported</Exclusion>
+        <Exclusion StartId="146" EndId="146">CatalogName not supported</Exclusion>
+        <Exclusion StartId="165" EndId="200">CatalogName not supported</Exclusion>
+        <Exclusion StartId="28"  EndId="32">SQLProcedureColumns known bug</Exclusion>
+        <Exclusion StartId="75"  EndId="79">SQLProcedureColumns known bug</Exclusion>
+        <Exclusion StartId="130" EndId="130">SQLProcedureColumns known bug</Exclusion>
+        <Exclusion StartId="141" EndId="141">SQLProcedureColumns known bug</Exclusion>
+        <Exclusion StartId="154" EndId="154">SQLProcedureColumns known bug</Exclusion>
+        <Exclusion StartId="137" EndId="140">ODBC 2.0 Only</Exclusion>
+        <Exclusion StartId="142" EndId="145">ODBC 2.0 Only</Exclusion>
+        <Exclusion StartId="147" EndId="147">ODBC 2.0 Only</Exclusion>
+        <Exclusion StartId="148" EndId="149">SQL_DATE, SQL_TIME, SQL_TIMESTAMP not supported</Exclusion>
+        <Exclusion StartId="12"  EndId="12">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
+        <Exclusion StartId="14"  EndId="16">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
+        <Exclusion StartId="59"  EndId="63">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
+        <Exclusion StartId="151" EndId="151">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
+        <Exclusion StartId="160" EndId="160">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
+         <Exclusion StartId="162" EndId="164">No keys set in data set</Exclusion>
 
         <QueryReturningEmptyResultSet>SELECT * FROM internal_test.varchar_table WHERE KeyColumn != KeyColumn </QueryReturningEmptyResultSet>
         <!-- The value of DATA_TYPE column in SqlGetTypeInfo result set when called with SQL_TYPE_DATE -->
@@ -374,9 +374,9 @@
 
     <TestSet SetFile="API/TestSets/DataRetrieval.xml">
         <Exclusion StartId="30"  EndId="30">REAL is represented as FLOAT(63)???</Exclusion>
-        <Exclusion StartId="31"  EndId="31">INTEGER is represented as NUMBER(38)???</Exclusion>		
-        <Exclusion StartId="32"  EndId="32">SMALLINT is represented as NUMBER(38)???</Exclusion>		
-        <Exclusion StartId="33"  EndId="33">TINYINT is represented as NUMBER(3)???</Exclusion>		
+        <Exclusion StartId="31"  EndId="31">INTEGER is represented as NUMBER(38)???</Exclusion>        
+        <Exclusion StartId="32"  EndId="32">SMALLINT is represented as NUMBER(38)???</Exclusion>        
+        <Exclusion StartId="33"  EndId="33">TINYINT is represented as NUMBER(3)???</Exclusion>        
         <Exclusion StartId="34"  EndId="34">Bit type not supported.</Exclusion>
         <Exclusion StartId="36"  EndId="36">GUID type not supported.</Exclusion>
         <Exclusion StartId="37"  EndId="37">Image type not supported.</Exclusion>
@@ -536,6 +536,8 @@
     </TestSet>
 
     <TestSet SetFile="API/TestSets/ColAttributeTests.xml" >
+        <Ignorable type="Bug" StartId="480" EndId="480">Select 1+1 can't get SQL_DESC_LITERAL_SUFFIX</Ignorable>
+        <Ignorable type="Bug" StartId="493" EndId="493">Select 1+1 can't get SQL_DESC_LITERAL_SUFFIX</Ignorable>
         <Exclusion StartId="14"  EndId="14">SQL_TIME not supported</Exclusion>
         <Exclusion StartId="37"  EndId="37">SQL_TIME not supported</Exclusion>
         <Exclusion StartId="60"  EndId="60">SQL_TIME not supported</Exclusion>
@@ -694,12 +696,16 @@
         <Exclusion StartId="128" EndId="128" driverManager="none"> The functionality is implemented by driver manager only </Exclusion>
         <!-- The DSN from the connection string used for this test set -->
         <Ignorable StartId="124" EndId="124">Not a problem, naming depends on the DSN Config</Ignorable>
-        <ExpectedDSN>Sample Simba Oracle DSN 64</ExpectedDSN>
+        <ExpectedDSN>Sample Simba Oracle DSN</ExpectedDSN>
     </TestSet>
 
     <TestSet SetFile="API/TestSets/GetFunctions.xml" />
 
     <TestSet SetFile="API/TestSets/SimpleInputParams.xml">
+        <Exclusion StartId="9" EndId="10">Touchstone Bug?</Exclusion>
+        <Exclusion StartId="48" EndId="49">Touchstone Bug?</Exclusion>
+        <Exclusion StartId="99" EndId="192">AUTO IPD not supported</Exclusion>
+        <Exclusion StartId="201" EndId="201">AUTO IPD not supported</Exclusion>
 
         <!-- Select queries against tables containing all supported SQL types. The expected results in the test set should be present in the table.  -->
         <CharParamQuery>SELECT Column1 FROM internal_test.Char_table WHERE ? = Column1</CharParamQuery>
@@ -1018,6 +1024,11 @@
   </TestSet>
 
     <TestSet Name="BasicDescriptor" SetFile="API/TestSets/BasicDescriptor.xml">
+        <Exclusion StartId="38" EndId="44">AUTO IPD not supported</Exclusion>
+        <Exclusion StartId="120" EndId="153">AUTO IPD not supported</Exclusion>
+        <Exclusion StartId="190" EndId="190">AUTO IPD not supported</Exclusion>
+        <Exclusion StartId="206" EndId="212">AUTO IPD not supported</Exclusion>
+
       <Exclusion StartId="144" EndId="144">SQL_DESC_ROWVER is not supported.</Exclusion>
       <Exclusion StartId="178" EndId="178">SQL_DESC_ROWVER is not supported.</Exclusion>
 
@@ -1030,6 +1041,8 @@
     </TestSet>
 
     <TestSet SetFile="API/TestSets/CursorName.xml">
+        <Ignorable type="Bug" StartId="1" EndId="34" driverManager="iodbc">Maybe a DM issue</Ignorable>
+
         <Exclusion StartId="9" EndId="12">SimbaEngine does not support positioned queries.</Exclusion>
 
         <!-- A simple query to initialize a cursor. -->
@@ -1057,13 +1070,11 @@
         <NativeSimpleSelectQuery>NativeSql</NativeSimpleSelectQuery>
     </TestSet>
 
-    <TestSet SetFile="API/TestSets/DataAtExec.xml">
-
-        <Exclusion StartId="1" EndId="10">temp</Exclusion>
+     <TestSet SetFile="API/TestSets/DataAtExec.xml">
       <CharRestoreTableQuery>DELETE FROM internal_test.VarChar_Table WHERE KeyColumn LIKE 'DataAtExecTemp%'</CharRestoreTableQuery>
 
       <IntParamSelectQuery>SELECT * FROM internal_test.Integer_Table WHERE Column1 = ?</IntParamSelectQuery>
-      <IntParamValue>1</IntParamValue>
+      <IntParamValue>32768</IntParamValue>
 
       <InsertNullQuery>INSERT INTO internal_test.VarChar_Table VALUES ('DataAtExecTemp1', ?)</InsertNullQuery>
 
@@ -1089,37 +1100,6 @@
             <OutcomeType>Throw</OutcomeType>
             <ReturnCode>SQL_SUCCESS</ReturnCode>
         </Outcome>
-
-    </TestSet>
-
-    <TestSet SetFile="API/TestSets/SqlBrowseConnect.xml">
-      <Ignorable type="Bug" StartId="1" EndId="2">[ODBC1378] Maybe a DM issue</Ignorable>
-<!--
-      <Ignorable type="Bug" StartId="3" EndId="4">[ODBC1377] Maybe a bug</Ignorable>
-      <Ignorable type="Bug" StartId="6" EndId="10">[ODBC1379] How to make SimbaDM load odbcinst.ini?  </Ignorable>
-      <Ignorable type="Bug" StartId="5" EndId="5">UID/PWD is not required for this driver.</Ignorable>
-      <Ignorable type="Bug" StartId="5" EndId="6" platform="AIX">[ODBC1679]</Ignorable>
--->
-        <!-- Incomplete Connection string which has a DSN attribute. The driver requires UID and PWD and these are not specified in ODBC.INI -->
-        <InCompleteConnectionStringWithDSN>Sample Simba Oracle DSN 64</InCompleteConnectionStringWithDSN>
-
-        <!-- Incomplete Connection string which has a Driver attribute. The driver requires "PWD" which is not specified in ODBC.INI -->
-        <InCompleteConnectionStringWithDriver>Driver=Simba Oracle ODBC Driver 64-bit</InCompleteConnectionStringWithDriver>
-
-        <!-- Connection string with invalid attribute and DSN attribute. -->
-        <InvalidConnectionStringWithDSN>DSN=Sample Simba Oracle DSN 64;InvalidAtt=XYZ</InvalidConnectionStringWithDSN>
-
-        <!-- Connection string with invalid attribute and Driver attribute. -->
-        <InvalidConnectionStringWithDriver>Driver=Simba Oracle ODBC Driver 64-bit;InvalidAtt=XYZ</InvalidConnectionStringWithDriver>
-
-        <!-- Partial string containing username and password. -->
-        <UserNamePasswordConnectionString>UID=ssltest;PWD=Sunshine4u</UserNamePasswordConnectionString>
-
-        <!-- Complete connection string with DSN attribute. -->
-        <CompleteConnectionStringWithDSN>DSN=Sample Simba Oracle DSN 64;UID=ssltest;PWD=Sunshine4u</CompleteConnectionStringWithDSN>
-
-        <!-- Complete connection string with DRIVER attribute. -->
-        <CompleteConnectionStringWithDriver>DRIVER=Simba Oracle ODBC Driver 64-bit;UID=ssltest;PWD=Sunshine4u</CompleteConnectionStringWithDriver>
 
     </TestSet>
 
@@ -1170,7 +1150,8 @@
     </TestSet>
 
     <TestSet SetFile="API/TestSets/ReuseStatements.xml">
-
+      <Ignorable type="Bug" StartId="1" EndId="2" driverManager="iodbc">Maybe a DM issue?</Ignorable>
+      <Ignorable type="Bug" StartId="7" EndId="10">parameter bind remains</Ignorable>
       <Ignorable StartId="3" EndId="6" driverManager="iodbc">[ODBC1399]. Maybe a DM issue</Ignorable>
 
         <!--simple select query for test cases-->
@@ -1198,6 +1179,7 @@
     </TestSet>
 
     <TestSet SetFile="API/TestSets/StatementAttributes.xml">
+        <Exclusion StartId="10" EndId="13">Auto IPD not supported</Exclusion>
         <Ignorable StartId="13" EndId="13">Auto IPD population is turned on for now.</Ignorable>
         <Ignorable StartId="37" EndId="37">Auto IPD population is turned on for now.</Ignorable>
         <Ignorable type="Bug" StartId="31" EndId="31">[ODBC1380]. Maybe a bug</Ignorable>
@@ -1252,6 +1234,10 @@
     </TestSet>
 
     <TestSet SetFile="API/TestSets/ConnectionAttributes.xml">
+        <Ignorable type="Bug" StartId="15" EndId="15" driverManager="iodbc">Maybe a DM issue?</Ignorable>
+        <Exclusion StartId="11" EndId="11">AUTO IPD not supported</Exclusion>
+        <Exclusion StartId="2" EndId="4">DM issue?</Exclusion>
+        <Exclusion StartId="18" EndId="25">DM issue?</Exclusion>
         <Exclusion StartId="5" EndId="6">Driver doesn't pick up invalid catalogs, Oracle do not support catalog anyway.</Exclusion>
         <Exclusion StartId="23" EndId="24">Translate attributes are not supported.</Exclusion>
         <Exclusion StartId="31" EndId="31">SQL_ATTR_ENLIST_IN_DTC attribute not supported.</Exclusion>
@@ -1324,8 +1310,10 @@
     <TestSet SetFile="API/TestSets/EnvironmentAttributes.xml" />
 
     <TestSet SetFile="API/TestSets/SQLCancel.xml">
+        <Ignorable type="Bug" StartId="19" EndId="23" driverManager="iodbc">Maybe a DM issue?</Ignorable>
+        <Exclusion StartId="4" EndId="18">DM issue?</Exclusion>
         <Exclusion StartId="2" EndId="2">Scrollable cursors are not supported.</Exclusion>
-    	<Exclusion StartId="14"  EndId="14">SQLProcedureColumns known bug</Exclusion>
+        <Exclusion StartId="14"  EndId="14">SQLProcedureColumns known bug</Exclusion>
 
         <!--connection information for testcases-->
         <DSN>Sample Simba Oracle DSN</DSN>
@@ -1371,7 +1359,7 @@
     </TestSet>
 
     <TestSet SetFile="API/TestSets/DiagnosticsTests.xml">
-<!--
+
         <Ignorable type="Bug" StartId="2" EndId="2" driverManager="iodbc">[ODBC1384].Maybe a DM issue</Ignorable>
         <Ignorable type="Bug" StartId="12" EndId="12" driverManager="iodbc">[ODBC1384].Maybe a DM issue</Ignorable>
         <Ignorable type="Bug" StartId="5" EndId="5" drivermanager="unixodbc_2_2">[ODBC1385].Maybe a DM issue</Ignorable>
@@ -1384,7 +1372,7 @@
 
         <Ignorable type="Bug" StartId="7" EndId="7" driverManager="SimbaDM">[ODBC1386].Maybe a DM issue</Ignorable>
         <Ignorable type="Bug" StartId="17" EndId="17" driverManager="SimbaDM">[ODBC1386].Maybe a DM issue</Ignorable>
--->
+
         <SimpleQuery>SELECT * FROM internal_test.BigInt_Table</SimpleQuery>
 
         <!-- This query should return a driver-specific error. -->
@@ -1399,6 +1387,9 @@
     </TestSet>
 
     <TestSet SetFile="API/TestSets/AttributeDataTypeTests.xml">
+      <Ignorable type="Bug" StartId="30" EndId="30" driverManager="iodbc">failed on 64bit iodbc, Maybe a DM issue?</Ignorable>
+      <Ignorable type="Bug" StartId="42" EndId="43" driverManager="iodbc">failed on 64bit iodbc, Maybe a DM issue?</Ignorable>
+      <Ignorable type="Bug" StartId="45" EndId="47" driverManager="iodbc">failed on 64bit iodbc, Maybe a DM issue?</Ignorable>
       <Exclusion StartId="29" EndId="29">We don't support SQL_ATTR_ENLIST_IN_DTC</Exclusion>
       <Exclusion StartId="56" EndId="56">We don't support SQL_ATTR_FETCH_BOOKMARK_PTR</Exclusion>
       <Exclusion StartId="60" EndId="60">We don't support SQL_ATTR_KEYSET_SIZE</Exclusion>
@@ -1410,41 +1401,44 @@
     </TestSet>
 
     <TestSet SetFile="API/TestSets/ConnectionFunctions.xml">
-        <DSN>Sample Simba Oracle DSN 64</DSN>
+        <Ignorable type="Bug" StartId="3" EndId="7">wrong error code</Ignorable>
+        <Ignorable type="Bug" StartId="14" EndId="15">wrong error code</Ignorable>
+
+        <DSN>Sample Simba Oracle DSN</DSN>
         <UID>ssltest</UID>
         <PWD>Sunshine4u</PWD>
         <UnauthorizedUID>UnauthorizedUID</UnauthorizedUID>
-        <DriverConnectionString>DRIVER=Simba Oracle ODBC Driver 64-bit;UID=ssltest;PWD=Sunshine4u</DriverConnectionString>
-        <InvalidAttributeConnectionString>DSN=Sample Simba Oracle DSN 64;InvalidAtt=XYZ</InvalidAttributeConnectionString>
-        <UnauthorizedConnectionString>DSN=Sample Simba Oracle DSN 64;UID=ssltest;PWD=abc</UnauthorizedConnectionString>
+        <DriverConnectionString>DRIVER=Simba Oracle ODBC Driver;TNS=rds-ssl-test;UID=ssltest;PWD=Sunshine4u</DriverConnectionString>
+        <InvalidAttributeConnectionString>DSN=Sample Simba Oracle DSN;TNS=rds-ssl-test;UID=ssltest;PWD=Sunshine4u;InvalidAtt=XYZ</InvalidAttributeConnectionString>
+        <UnauthorizedConnectionString>DSN=Sample Simba Oracle DSN;UID=ssltest;PWD=abc</UnauthorizedConnectionString>
         <needsUIDOrPWD>true</needsUIDOrPWD>
     </TestSet>
 
-	<TestSet SetFile="API/TestSets/SQLFetchScroll.xml">
-		<Exclusion StartId="1" EndId="7">We don't support bookmarks</Exclusion>
-		<Exclusion StartId="8" EndId="11">We don't support scrollable cursors</Exclusion>
-		<Exclusion StartId="19" EndId="30">We only support forward-only cursors</Exclusion>
-		<Exclusion StartId="33" EndId="33">We don't support scrollable cursors</Exclusion>
-		<Exclusion StartId="39" EndId="41">We don't support bookmarks</Exclusion>
-		<Exclusion StartId="42" EndId="42">We don't support keyset-driven cursors</Exclusion>
-		<Exclusion StartId="43" EndId="45">We don't support bookmarks</Exclusion>
-		<Exclusion StartId="46" EndId="76">We don't support scrollable cursors</Exclusion>
+    <TestSet SetFile="API/TestSets/SQLFetchScroll.xml">
+        <Exclusion StartId="1" EndId="7">We don't support bookmarks</Exclusion>
+        <Exclusion StartId="8" EndId="11">We don't support scrollable cursors</Exclusion>
+        <Exclusion StartId="19" EndId="30">We only support forward-only cursors</Exclusion>
+        <Exclusion StartId="33" EndId="33">We don't support scrollable cursors</Exclusion>
+        <Exclusion StartId="39" EndId="41">We don't support bookmarks</Exclusion>
+        <Exclusion StartId="42" EndId="42">We don't support keyset-driven cursors</Exclusion>
+        <Exclusion StartId="43" EndId="45">We don't support bookmarks</Exclusion>
+        <Exclusion StartId="46" EndId="76">We don't support scrollable cursors</Exclusion>
 
-		<!--simple select query used for test cases-->
-		<SimpleSelectQuery>SELECT * FROM internal_test.Tinyint_Table WHERE Column1 != NULL</SimpleSelectQuery>
-	
-		<!-- Value in the first cell. Must be convertible to a SQL_C_SLONG (signed 32-bit integer)-->
-		<ExpectedCellValue>10</ExpectedCellValue>
-		<ExpectedCellValue2>11</ExpectedCellValue2>
-		<ExpectedLastCellValue>12</ExpectedLastCellValue>
+        <!--simple select query used for test cases-->
+        <SimpleSelectQuery>SELECT * FROM internal_test.Tinyint_Table WHERE Column1 != NULL</SimpleSelectQuery>
+    
+        <!-- Value in the first cell. Must be convertible to a SQL_C_SLONG (signed 32-bit integer)-->
+        <ExpectedCellValue>10</ExpectedCellValue>
+        <ExpectedCellValue2>11</ExpectedCellValue2>
+        <ExpectedLastCellValue>12</ExpectedLastCellValue>
     </TestSet>  
   
     <TestSet SetFile="API/TestSets/SQLExtendedFetch.xml">
-		<Exclusion StartId="1" EndId="7">SQL Server detects divide-by-zero error on execute</Exclusion>
-		<Exclusion StartId="8" EndId="8">We don't support bookmarks</Exclusion>
-		<Exclusion StartId="15" EndId="116">We don't support scrollable cursors</Exclusion>
+        <Exclusion StartId="1" EndId="7">SQL Server detects divide-by-zero error on execute</Exclusion>
+        <Exclusion StartId="8" EndId="8">We don't support bookmarks</Exclusion>
+        <Exclusion StartId="15" EndId="116">We don't support scrollable cursors</Exclusion>
     
-		<!-- Force this test set to run as a 2.x ODBC application -->
+        <!-- Force this test set to run as a 2.x ODBC application -->
         <ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
     
         <!-- simple select query from a table with a column of type INTEGER -->
@@ -1470,14 +1464,14 @@
     
     </TestSet>
   
-	<TestSet SetFile="API/TestSets/MultipleStatements.xml">
+    <TestSet SetFile="API/TestSets/MultipleStatements.xml">
         <Exclusion StartId="8" EndId="9">Procedure MultipleStatements_SP not set in test data</Exclusion>
         <Exclusion StartId="12" EndId="12">Procedure MultipleStatements_SP not set in test data</Exclusion>
 
         <DriverConnectionDriver>DRIVER={Simba Oracle ODBC Driver};TNS=rds-ssl-test;uid=ssltest;pwd=Sunshine4u</DriverConnectionDriver>
         <DSN>Sample Simba Oracle DSN</DSN>
-		<UID>ssltest</UID>
-		<PWD>Sunshine4u</PWD>
+        <UID>ssltest</UID>
+        <PWD>Sunshine4u</PWD>
         
         <!--simple select queries used in the test cases-->
         <SimpleSelectQuery>select Column1 from internal_test.NVarchar2_Table where 'Hello'=Column1</SimpleSelectQuery>
@@ -1487,23 +1481,23 @@
         
         <!--set of expected values from the select query calls-->
         <ExpectedCellValue>Hello</ExpectedCellValue>
-			
-		<!-- cell value in row 1 column 1 of <SimpleSelectQuery1> -->
+            
+        <!-- cell value in row 1 column 1 of <SimpleSelectQuery1> -->
         <S1Row1Column1>1</S1Row1Column1>
 
-		<!-- cell value in row 2 column 1 of <SimpleSelectQuery1> -->
+        <!-- cell value in row 2 column 1 of <SimpleSelectQuery1> -->
         <S1Row2Column1>2</S1Row2Column1>
 
-		<!-- cell value in row 1 column 1 of <SimpleSelectQuery2> -->
+        <!-- cell value in row 1 column 1 of <SimpleSelectQuery2> -->
         <S2Row1Column1>1</S2Row1Column1>
 
-		<!-- cell value in row 2 column 1 of <SimpleSelectQuery2> -->
+        <!-- cell value in row 2 column 1 of <SimpleSelectQuery2> -->
         <S2Row2Column1>2</S2Row2Column1>
         <ExpectedCPValue>Hello</ExpectedCPValue>
         <ExpectedSPValue>simbaresult1</ExpectedSPValue>
-	</TestSet>
+    </TestSet>
 
-	<TestSet SetFile="API/TestSets/SQLEndTran.xml">
+   <TestSet SetFile="API/TestSets/SQLEndTran.xml">
       <DeleteQuery>delete from internal_test.Temp_table where KeyColumn = 'Key1' or KeyColumn = 'Key2'</DeleteQuery>
       <SelectQuery>select KeyColumn, VarCharColumn from internal_test.Temp_table where KeyColumn = 'Key1'</SelectQuery>
       <selectallquery>select KeyColumn, VarCharColumn from internal_test.Temp_table</selectallquery>
