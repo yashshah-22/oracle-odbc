@@ -4052,7 +4052,7 @@
     <SQLType>No SQL type</SQLType>
     <QueryParameter>SelectQueryWithCharLiteral</QueryParameter>
     <Attribute>SQL_DESC_LABEL</Attribute>
-    <TestSuiteParamForExpectedValue>ABC</TestSuiteParamForExpectedValue>
+    <TestSuiteParamForExpectedValue>DefaultLabelForExpr</TestSuiteParamForExpectedValue>
     <ODBCVersion>SQL_OV_ODBC3</ODBCVersion>
   </Test>
 
