@@ -99,7 +99,7 @@ ${drivername}=Installed
 
 [${drivername}]
 Description=${driver_description}
-Driver=${installation_root}/lib/lib${lowerbrandingfilename}${lowertrimmeddriverpublicname}odbc${libvar}.dylib
+Driver=${installation_root}/lib/lib${lowertrimmeddriverpublicname}odbc${libvar}.dylib
 EOF
 	close $outfh;
 
