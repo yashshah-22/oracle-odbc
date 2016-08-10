@@ -21,6 +21,7 @@ sub AtaPerformAction {
 	my ($hashRef) = @_;
 	
 	my $basedir = $hashRef->{baseDir};
+    my $arch = $hashRef->{BAMBOO_ARCH};
     my $bitness = ATA::Bamboo::HelperFunctions::deriveBitness($arch);
 	ATA::Common::Core::CheckRequiredKeys($hashRef,
 			'BAMBOO_VS_PROPS_FILE',
@@ -36,8 +37,8 @@ sub AtaPerformAction {
 	);
 	my $drv_bundle_dir = "${basedir}/_driver${bitness}";
 	ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${drv_bundle_dir}/lib/libclntshcore.so.12.1", "${basedir}/lib");
-	ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${drv_bundle_dir}/lib/libclntsh.so.12.1 ", "${basedir}/lib");
-	ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${drv_bundle_dir}/lib/libocci.so.12.1 ", "${basedir}/lib");
+	ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${drv_bundle_dir}/lib/libclntsh.so.12.1", "${basedir}/lib");
+	ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${drv_bundle_dir}/lib/libocci.so.12.1", "${basedir}/lib");
 	ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${drv_bundle_dir}/lib/libnnz12.so", "${basedir}/lib");
 	ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${drv_bundle_dir}/lib/libociei.so", "${basedir}/lib");
 	ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${drv_bundle_dir}/lib/libons.so", "${basedir}/lib");
@@ -45,7 +46,7 @@ sub AtaPerformAction {
 	ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${drv_bundle_dir}/lib/libmql1.so", "${basedir}/lib");
 	
 	say "==========Successful completion of Driver::DriverOdbcFunctionalTestExtra::AtaPerformAction==========";
-	return $rc;
+	return 0;
 }
 
 1;
