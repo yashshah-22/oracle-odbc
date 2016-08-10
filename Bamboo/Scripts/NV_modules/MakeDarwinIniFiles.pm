@@ -79,9 +79,9 @@ Description=${dsn_description}
 Driver=${installation_root}/lib/lib${lowertrimmeddriverpublicname}odbc${libvar}.dylib
 
 # Required: These values can also be specified in the connection string.
-HOST=[HOST]
-PORT=[PORT]
-SVC=[SVC]
+HOST=52.205.183.184
+PORT=1521
+SVC=ORCL
 locale=en-US
 
 # Optional: These values can also be specified in the connection string.

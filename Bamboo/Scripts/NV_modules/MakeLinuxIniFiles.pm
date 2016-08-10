@@ -126,9 +126,9 @@ Description=${dsn_description32}
 Driver=${installation_root}/${libdir32}/lib${lowertrimmeddriverpublicname}odbc32${libvar}.so
 
 # Required: These values can also be specified in the connection string.
-HOST=[HOST]
-PORT=[PORT]
-SVC=[SVC]
+HOST=52.205.183.184
+PORT=1521
+SVC=ORCL
 locale=en-US
 
 # Optional: These values can also be specified in the connection string.
@@ -142,9 +142,9 @@ Description=${dsn_description64}
 Driver=${installation_root}/${libdir64}/lib${lowertrimmeddriverpublicname}odbc64${libvar}.so
 
 # Required: These values can also be specified in the connection string.
-HOST=[HOST]
-PORT=[PORT]
-SVC=[SVC]
+HOST=52.205.183.184
+PORT=1521
+SVC=ORCL
 locale=en-US
 
 # Optional: These values can also be specified in the connection string.
