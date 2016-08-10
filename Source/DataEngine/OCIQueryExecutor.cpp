@@ -723,7 +723,7 @@ void OCIQueryExecutor::CopyInputParamToParamArrayBuffer(
     OCIParamArray& in_paramArray,
     bool in_isUnsigned)
 {   
-    if (NULL != in_data)
+    if (NULL != in_data && in_dataLen > 0)
     {
         in_paramArray.SetNotNull(in_zeroBasedParamSetIndex);
 
