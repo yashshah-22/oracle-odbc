@@ -49,11 +49,11 @@
     </Row>
     <Row RowNumber="10">
       <Cell><![CDATA[MaxBInt]]></Cell>
-      <Cell><![CDATA[9223372036854780000]]></Cell>
+      <Cell><![CDATA[9223372036854775807]]></Cell>
     </Row>
     <Row RowNumber="11">
       <Cell><![CDATA[MaxBIntP1]]></Cell>
-      <Cell><![CDATA[9223372036854780000]]></Cell>
+      <Cell><![CDATA[9223372036854775808]]></Cell>
     </Row>
     <Row RowNumber="12">
       <Cell><![CDATA[MaxFloat]]></Cell>
@@ -61,7 +61,7 @@
     </Row>
     <Row RowNumber="13">
       <Cell><![CDATA[MaxFloatX10]]></Cell>
-      <Cell><![CDATA[3.402823466E+39]]></Cell>
+      <Cell><![CDATA[3402823466000000000000000000000000000000]]></Cell>
     </Row>
     <Row RowNumber="14">
       <Cell><![CDATA[MaxInt]]></Cell>
@@ -73,15 +73,15 @@
     </Row>
     <Row RowNumber="16">
       <Cell><![CDATA[MaxNumericMaxDecimal]]></Cell>
-      <Cell><![CDATA[.170141183460469]]></Cell>
+      <Cell><![CDATA[.170141183460469231731687303715884105728]]></Cell>
     </Row>
     <Row RowNumber="17">
       <Cell><![CDATA[MaxNumericNegDecimal]]></Cell>
-      <Cell><![CDATA[1.70141183460469E+41]]></Cell>
+      <Cell><![CDATA[170141183460469231731687303715884105728000]]></Cell>
     </Row>
     <Row RowNumber="18">
       <Cell><![CDATA[MaxNumericZeroDecimal]]></Cell>
-      <Cell><![CDATA[170141183460469000000000000000000000000]]></Cell>
+      <Cell><![CDATA[170141183460469231731687303715884105728]]></Cell>
     </Row>
     <Row RowNumber="19">
       <Cell><![CDATA[MaxSInt]]></Cell>
@@ -101,11 +101,11 @@
     </Row>
     <Row RowNumber="23">
       <Cell><![CDATA[MaxUBInt]]></Cell>
-      <Cell><![CDATA[18446744073709600000]]></Cell>
+      <Cell><![CDATA[18446744073709551615]]></Cell>
     </Row>
     <Row RowNumber="24">
       <Cell><![CDATA[MaxUBIntP1]]></Cell>
-      <Cell><![CDATA[18446744073709600000]]></Cell>
+      <Cell><![CDATA[18446744073709551616]]></Cell>
     </Row>
     <Row RowNumber="25">
       <Cell><![CDATA[MaxUInt]]></Cell>
@@ -133,11 +133,11 @@
     </Row>
     <Row RowNumber="31">
       <Cell><![CDATA[MinBInt]]></Cell>
-      <Cell><![CDATA[-9223372036854780000]]></Cell>
+      <Cell><![CDATA[-9223372036854775808]]></Cell>
     </Row>
     <Row RowNumber="32">
       <Cell><![CDATA[MinBIntM1]]></Cell>
-      <Cell><![CDATA[-9223372036854780000]]></Cell>
+      <Cell><![CDATA[-9223372036854775809]]></Cell>
     </Row>
     <Row RowNumber="33">
       <Cell><![CDATA[MinInt]]></Cell>
@@ -177,7 +177,7 @@
     </Row>
     <Row RowNumber="42">
       <Cell><![CDATA[OnePlusFraction]]></Cell>
-      <Cell><![CDATA[1.000001]]></Cell>
+      <Cell><![CDATA[1.]]></Cell>
     </Row>
     <Row RowNumber="43">
       <Cell><![CDATA[SmallestDouble]]></Cell>
