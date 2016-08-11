@@ -9,7 +9,7 @@
     <LengthForVarBinaryCol>255</LengthForVarBinaryCol>
     <DisplaySizeForVarBinaryCol>510</DisplaySizeForVarBinaryCol>
     <LengthForLongVarBinaryCol>2147483647</LengthForLongVarBinaryCol>
-    <DisplaySizeForLongVarBinaryCol>4294967294</DisplaySizeForLongVarBinaryCol>
+    <DisplaySizeForLongVarBinaryCol>2147483647</DisplaySizeForLongVarBinaryCol>
     <ColumnPrecisionForTimestampCol>26</ColumnPrecisionForTimestampCol>
     <DisplaySizeForTimestampCol>26</DisplaySizeForTimestampCol>
     <LengthForTimestampCol>26</LengthForTimestampCol>
@@ -663,6 +663,7 @@
         <Exclusion StartId="401" EndId="401">SQL_INTERVAL_MINUTE_TO_SECOND not supported</Exclusion>
         <Exclusion StartId="448" EndId="448">SQL_INTERVAL_MINUTE_TO_SECOND not supported</Exclusion>
         <Exclusion StartId="468" EndId="468">SQL_DESC_TABLE_NAME not supported, same behavior as Oracle's driver</Exclusion>
+        <Ignorable type="Bug" StartId="128" EndId="128">SQL_DESC_DISPLAY_SIZE of LongVarBinary is not really meaningful.</Ignorable>
         <Ignorable type="Bug" StartId="180" EndId="182">[ODBC1372] Fails on most all tested platforms. Likely a test case issue.</Ignorable>
         <Ignorable type="Bug" StartId="481" EndId="481">[ODBC1373] Fails on most all tested platforms. Likely a test case issue.</Ignorable>
         <Ignorable type="Bug" StartId="502" EndId="502">[ODBC1372] Fails on most all tested platforms. Likely a test case issue.</Ignorable>
