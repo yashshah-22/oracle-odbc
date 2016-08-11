@@ -337,6 +337,16 @@
     <Ignorable StartId="322" EndId="324"> Invalid value in Oracle </Ignorable>
     <Ignorable StartId="449" EndId="451"> Invalid value in Oracle </Ignorable>
     <Ignorable StartId="533" EndId="535"> Invalid value in Oracle </Ignorable>
+    
+    <Exclusion StartId="171" EndId="171"> OCI Bug hangs driver </Exclusion>
+    <Exclusion StartId="237" EndId="238"> OCI Bug hangs driver </Exclusion>
+    <Exclusion StartId="297" EndId="297"> OCI Bug hangs driver </Exclusion>
+    <Exclusion StartId="322" EndId="323"> OCI Bug hangs driver </Exclusion>
+    <Exclusion StartId="386" EndId="386"> OCI Bug hangs driver </Exclusion>
+    <Exclusion StartId="597" EndId="597"> OCI Bug hangs driver </Exclusion>
+    <Exclusion StartId="449" EndId="490"> OCI Bug hangs driver </Exclusion>
+    <Exclusion StartId="509" EndId="509"> OCI Bug hangs driver </Exclusion>
+    <Exclusion StartId="533" EndId="534"> OCI Bug hangs driver </Exclusion>
   </TestSet>
   <TestSet SetFile="DataConversion/TestSets/C_To_Sql_Double.xml" />
   <TestSet SetFile="DataConversion/TestSets/C_To_Sql_Decimal.xml">
