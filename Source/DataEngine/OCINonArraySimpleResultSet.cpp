@@ -108,6 +108,9 @@ bool OCINonArraySimpleResultSet::RetrieveData(
         in_data->SetNull(true);
         return false;
     }
+    else {
+        in_data->SetNull(false);
+    }
 
     switch (in_data->GetMetadata()->GetTDWType())
     {

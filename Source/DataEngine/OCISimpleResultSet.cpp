@@ -170,6 +170,9 @@ bool OCISimpleResultSet::RetrieveData(
         in_data->SetNull(true);
         return false;
     }
+    else {
+        in_data->SetNull(false);
+    }
 
     assert(m_tdwTypes[in_column] == in_data->GetMetadata()->GetTDWType());
     switch (m_tdwTypes[in_column])
