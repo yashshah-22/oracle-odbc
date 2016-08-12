@@ -136,7 +136,7 @@ inline bool ConvertFromCLOB(
     if (in_isWide)
     {
         io_data->SetLength(
-            simba_wstring::WideCharStringLength(reinterpret_cast<const wchar_t*>(io_data->GetBuffer()), static_cast<simba_uint32>(maxBytesLeft))*2);
+            simba_wstring::WideCharStringLength(reinterpret_cast<const wchar_t*>(io_data->GetBuffer()), static_cast<simba_uint32>(maxBytesLeft)) * sizeof(WCHAR));
     }
     else
     {
