@@ -197,6 +197,9 @@
         <DBMeta_186>true</DBMeta_186> <!-- deletesAreDetected -->
         <DBMeta_187>true</DBMeta_187> <!-- insertsAreDetected -->
     </TestSet>
-
+    
+    <TestSet SetFile="TestSets/TestSet_CatalogFunction.xml">
+        
+    </TestSet>
     
 </TestSuite>

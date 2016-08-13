@@ -1,0 +1,1115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestSet JavaClass="com.simba.testframework.testcases.jdbc.databasemetadata.CatalogFunctionTests" Name="CatalogFunction">
+<!-- test simba Catalog-->
+    <Test JavaMethod="testGetCatalogs" ID="1">
+    </Test>
+    <!-- test simba Schema-->
+    <Test JavaMethod="testGetSchemas" ID="2">
+    </Test>
+    <!-- test simba Schema-->
+    <Test JavaMethod="testGetTableTypes" ID="3">
+    </Test>
+    <!-- test get type info-->
+    <Test JavaMethod="testGetTypeInfo" ID="4">
+    </Test>
+    <!-- TODO: ideally we should test get all tables in a database, but need to be careful about different version -->
+    <!-- test get all tables in a schema info-->
+	<Test JavaMethod="testGetTables" ID="5">
+    </Test>
+    <Test JavaMethod="testGetTables" ID="6">
+        <TableType>TABLE</TableType> 
+    </Test>
+    <Test JavaMethod="testGetTables" ID="7">
+        <CatalogName>internal_test_j2o</CatalogName>
+        <TableType>TABLE</TableType>
+    </Test>
+    <Test JavaMethod="testGetTables" ID="8">
+        <!--CatalogName></CatalogName-->
+        <SchemaNamePattern>INTERNAL_TEST_J2O</SchemaNamePattern>
+        <!--TableNamePattern></TableNamePattern>
+        <TableType>TABLE</TableType-->
+    </Test>
+    <!-- test get all tables in a schema info-->
+    <Test JavaMethod="testGetTables" ID="9">
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaNamePattern>internal_test_j2o</SchemaNamePattern>
+        <TableNamePattern>emp</TableNamePattern>
+        <TableType>TABLE</TableType>
+    </Test>
+    <Test JavaMethod="testGetTables" ID="10">
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaNamePattern>internal_test_j2o</SchemaNamePattern>
+        <TableNamePattern>integer_table</TableNamePattern>
+        <TableType>TABLE</TableType>
+    </Test>
+    <!--  get column info -->
+    <Test JavaMethod="testGetColumns" ID="11">
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaNamePattern>internal_test_j2o</SchemaNamePattern>
+        <TableNamePattern>emp</TableNamePattern>
+        <ColumnNamePattern>first_name</ColumnNamePattern>
+    </Test>
+    <Test JavaMethod="testGetColumns" ID="12" >
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaNamePattern>internal_test_j2o</SchemaNamePattern>
+        <TableNamePattern>emp</TableNamePattern>
+    </Test>
+    <Test JavaMethod="testGetColumns" ID="13" >
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaNamePattern>internal_test_j2o</SchemaNamePattern>
+    </Test>
+
+    <!--  get primary key column info -->
+    <Test JavaMethod="testGetPrimaryKeys" ID="14">
+        <Description>Testing with null catalog name</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>primary_table1</TableName>
+    </Test>
+
+    <Test JavaMethod="testGetPrimaryKeys" ID="15">
+        <Description>Testing with empty catalog name</Description>
+        <CatalogName></CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>primary_table1</TableName>
+    </Test>
+
+
+    <Test JavaMethod="testGetPrimaryKeys" ID="16">
+        <Description>Testing with null catalog and schema</Description>
+        <!-- <CatalogName></CatalogName>-->
+        <!-- <SchemaName></SchemaName>-->
+        <TableName>primary_table1</TableName>
+    </Test>
+
+    <Test JavaMethod="testGetPrimaryKeys" ID="17">
+        <Description>Testing with all null arguments</Description>
+        <!-- <CatalogName></CatalogName>-->
+        <!-- <SchemaName></SchemaName>-->
+        <!-- <TableName></TableName>-->
+    </Test>
+
+    <Test JavaMethod="testGetPrimaryKeys" ID="18">
+        <Description>Testing with a empty catalog name and null schema name</Description>
+        <CatalogName></CatalogName>
+        <!-- <SchemaName></SchemaName>-->
+        <TableName>primary_table1</TableName>
+    </Test>
+
+    <Test JavaMethod="testGetPrimaryKeys" ID="19">
+        <Description>Testing with a empty schema</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName></SchemaName>
+        <TableName>primary_table1</TableName>
+    </Test>
+
+    <Test JavaMethod="testGetPrimaryKeys" ID="20">
+        <Description>Testing with a null schema name</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <!-- <SchemaName></SchemaName>-->
+        <TableName>primary_table1</TableName>
+    </Test>
+
+    <Test JavaMethod="testGetPrimaryKeys" ID="21">
+        <Description>Testing with a empty catalog and schema</Description>
+        <CatalogName></CatalogName>
+        <SchemaName></SchemaName>
+        <TableName>primary_table1</TableName>
+    </Test>
+
+    <Test JavaMethod="testGetPrimaryKeys" ID="22">
+        <Description>Testing with a unexisting catalog -- This will return the all the pks because the catalog is ignored</Description>
+        <CatalogName>unexistingCatalog</CatalogName>
+        <!-- <SchemaName></SchemaName>-->
+        <!-- <TableName></TableName>-->
+    </Test>
+
+    <Test JavaMethod="testGetPrimaryKeys" ID="23">
+        <Description>Testing with a unexisting schema</Description>
+        <!-- <CatalogName></CatalogName>-->
+        <SchemaName>unexistingSchema</SchemaName>
+        <!-- <TableName></TableName>-->
+    </Test>
+
+    <Test JavaMethod="testGetPrimaryKeys" ID="24">
+        <Description>Testing with a unexisting schema  -- This will return the all the pks because the catalog is ignored</Description>
+        <CatalogName>unexistingCatalog</CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <!-- <TableName></TableName>-->
+    </Test>
+
+    <Test JavaMethod="testGetPrimaryKeys" ID="25">
+        <Description>Testing with a unexisting schema</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName>unexistingSchema</SchemaName>
+        <!-- <TableName></TableName>-->
+    </Test>
+
+        <Test JavaMethod="testGetPrimaryKeys" ID="26">
+        <Description>Testing with a unexisting table</Description>
+        <!-- <CatalogName></CatalogName>-->
+        <!-- <SchemaName></SchemaName>-->
+        <TableName>unexistingTable</TableName>
+    </Test>
+
+    <Test JavaMethod="testGetPrimaryKeys" ID="27">
+        <Description>Testing with a unexisting table</Description>
+        <!-- <CatalogName></CatalogName>-->
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>unexistingTable</TableName>
+    </Test>
+
+    <Test JavaMethod="testGetPrimaryKeys" ID="28">
+        <Description>Testing with a unexisting table</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <!-- <SchemaName></SchemaName>-->
+        <TableName>unexistingTable</TableName>
+    </Test>
+
+    <Test JavaMethod="testGetPrimaryKeys" ID="29">
+        <Description>Testing with a unexisting table</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>unexistingTable</TableName>
+    </Test>
+
+    <Test JavaMethod="testGetPrimaryKeys" ID="30">
+        <Description>Testing with all empty catalog and schema names and null table name</Description>
+        <CatalogName></CatalogName>
+        <SchemaName></SchemaName>
+        <!-- <TableName></TableName>-->
+    </Test>
+
+    <!--  get imported key column info -->
+    <Test JavaMethod="testGetImportedKeys" ID="31">
+        <Description>Testing with all null arguments</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <!-- <SchemaName></SchemaName> -->
+        <!-- <TableName></TableName> -->
+    </Test>
+
+    <Test JavaMethod="testGetImportedKeys" ID="32">
+        <Description>Testing with non-null catalog name</Description>
+        <CatalogName>unexistingCatalog</CatalogName>
+        <!-- <SchemaName></SchemaName> -->
+        <!-- <TableName></TableName> -->
+    </Test>
+
+    <Test JavaMethod="testGetImportedKeys" ID="33">
+        <Description>Testing with non-null schema name</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <SchemaName>unexistingSchema</SchemaName>
+        <!-- <TableName></TableName> -->
+    </Test>
+
+    <Test JavaMethod="testGetImportedKeys" ID="34">
+        <Description>Testing with non-null table name</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <!-- <SchemaName></SchemaName> -->
+        <TableName>unexistingTable</TableName>
+    </Test>
+
+    <Test JavaMethod="testGetImportedKeys" ID="35">
+        <Description>Testing with all non-null names</Description>
+        <CatalogName>unexistingCatalog</CatalogName>
+        <SchemaName>unexistingSchema</SchemaName>
+        <TableName>unexistingTable</TableName>
+    </Test>
+
+    <!--  get exported key column info -->
+    <Test JavaMethod="testGetExportedKeys" ID="36">
+        <Description>Testing with all null arguments</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <!-- <SchemaName></SchemaName> -->
+        <!-- <TableName></TableName> -->
+    </Test>
+
+    <Test JavaMethod="testGetExportedKeys" ID="37">
+        <Description>Testing with non-null catalog name</Description>
+        <CatalogName>unexistingCatalog</CatalogName>
+        <!-- <SchemaName></SchemaName> -->
+        <!-- <TableName></TableName> -->
+    </Test>
+
+    <Test JavaMethod="testGetExportedKeys" ID="38">
+        <Description>Testing with non-null schema name</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <SchemaName>unexistingSchema</SchemaName>
+        <!-- <TableName></TableName> -->
+    </Test>
+
+    <Test JavaMethod="testGetExportedKeys" ID="39">
+        <Description>Testing with non-null table name</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <!-- <SchemaName></SchemaName> -->
+        <TableName>unexistingTable</TableName>
+    </Test>
+
+    <Test JavaMethod="testGetExportedKeys" ID="40">
+        <Description>Testing with all non-null names</Description>
+        <CatalogName>unexistingCatalog</CatalogName>
+        <SchemaName>unexistingSchema</SchemaName>
+        <TableName>unexistingTable</TableName>
+    </Test>
+
+    <Test JavaMethod="testGetCrossReference" ID="41">
+        <Description>Testing with all non-null arguments</Description>
+        <PrimaryCatalogName>internal_test_j2o</PrimaryCatalogName>
+        <PrimarySchemaName>internal_test_j2o</PrimarySchemaName>
+        <PrimaryTableName>emp</PrimaryTableName>
+        <ForeignCatalogName>internal_test_j2o</ForeignCatalogName>
+        <ForeignSchemaName>internal_test_j2o</ForeignSchemaName>
+        <ForeignTableName>Orders</ForeignTableName>
+    </Test>
+
+    <Test JavaMethod="testGetCrossReference" ID="42">
+        <Description>Testing with null primary catalog name</Description>
+        <!--PrimaryCatalogName>simba</PrimaryCatalogName-->
+        <PrimarySchemaName>internal_test_j2o</PrimarySchemaName>
+        <PrimaryTableName>emp</PrimaryTableName>
+        <ForeignCatalogName>internal_test_j2o</ForeignCatalogName>
+        <ForeignSchemaName>internal_test_j2o</ForeignSchemaName>
+        <ForeignTableName>Orders</ForeignTableName>
+    </Test>
+
+    <Test JavaMethod="testGetCrossReference" ID="43">
+        <Description>Testing with empty primary catalog name</Description>
+        <PrimaryCatalogName></PrimaryCatalogName>
+        <PrimarySchemaName>internal_test_j2o</PrimarySchemaName>
+        <PrimaryTableName>emp</PrimaryTableName>
+        <ForeignCatalogName>internal_test_j2o</ForeignCatalogName>
+        <ForeignSchemaName>internal_test_j2o</ForeignSchemaName>
+        <ForeignTableName>Orders</ForeignTableName>
+    </Test>
+
+    <Test JavaMethod="testGetCrossReference" ID="44">
+        <Description>Testing with null primary schema name</Description>
+        <PrimaryCatalogName>internal_test_j2o</PrimaryCatalogName>
+        <!--PrimarySchemaName>internal_test_j2o</PrimarySchemaName-->
+        <PrimaryTableName>emp</PrimaryTableName>
+        <ForeignCatalogName>internal_test_j2o</ForeignCatalogName>
+        <ForeignSchemaName>internal_test_j2o</ForeignSchemaName>
+        <ForeignTableName>Orders</ForeignTableName>
+    </Test>
+
+    <Test JavaMethod="testGetCrossReference" ID="45">
+        <Description>Testing with empty primary schema name</Description>
+        <PrimaryCatalogName>internal_test_j2o</PrimaryCatalogName>
+        <PrimarySchemaName></PrimarySchemaName>
+        <PrimaryTableName>emp</PrimaryTableName>
+        <ForeignCatalogName>internal_test_j2o</ForeignCatalogName>
+        <ForeignSchemaName>internal_test_j2o</ForeignSchemaName>
+        <ForeignTableName>Orders</ForeignTableName>
+    </Test>
+
+    <Test JavaMethod="testGetCrossReference" ID="46">
+        <Description>Testing with null foreign catalog name</Description>
+        <PrimaryCatalogName>internal_test_j2o</PrimaryCatalogName>
+        <PrimarySchemaName>internal_test_j2o</PrimarySchemaName>
+        <PrimaryTableName>emp</PrimaryTableName>
+        <!--ForeignCatalogName>simba</ForeignCatalogName-->
+        <ForeignSchemaName>internal_test_j2o</ForeignSchemaName>
+        <ForeignTableName>Orders</ForeignTableName>
+    </Test>
+
+    <Test JavaMethod="testGetCrossReference" ID="47">
+        <Description>Testing with empty foreign catalog name</Description>
+        <PrimaryCatalogName>internal_test_j2o</PrimaryCatalogName>
+        <PrimarySchemaName>internal_test_j2o</PrimarySchemaName>
+        <PrimaryTableName>emp</PrimaryTableName>
+        <ForeignCatalogName></ForeignCatalogName>
+        <ForeignSchemaName>internal_test_j2o</ForeignSchemaName>
+        <ForeignTableName>Orders</ForeignTableName>
+    </Test>
+
+    <Test JavaMethod="testGetCrossReference" ID="48">
+        <Description>Testing with null foreign schema name</Description>
+        <PrimaryCatalogName>internal_test_j2o</PrimaryCatalogName>
+        <PrimarySchemaName>internal_test_j2o</PrimarySchemaName>
+        <PrimaryTableName>emp</PrimaryTableName>
+        <ForeignCatalogName>internal_test_j2o</ForeignCatalogName>
+        <!--ForeignSchemaName>internal_test_j2o</ForeignSchemaName-->
+        <ForeignTableName>Orders</ForeignTableName>
+    </Test>
+
+    <Test JavaMethod="testGetCrossReference" ID="49">
+        <Description>Testing with empty foreign schema name</Description>
+        <PrimaryCatalogName>internal_test_j2o</PrimaryCatalogName>
+        <PrimarySchemaName>internal_test_j2o</PrimarySchemaName>
+        <PrimaryTableName>emp</PrimaryTableName>
+        <ForeignCatalogName>internal_test_j2o</ForeignCatalogName>
+        <ForeignSchemaName></ForeignSchemaName>
+        <ForeignTableName>Orders</ForeignTableName>
+    </Test>
+
+    <!-- testGetTablePrivileges -->
+    <Test JavaMethod="testGetTablePrivileges" ID="50">
+        <Description>Testing with all null arguments</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <!-- <SchemaNamePattern></SchemaNamePattern> -->
+        <!-- <TableNamePattern></TableNamePattern> -->
+    </Test>
+
+    <Test JavaMethod="testGetTablePrivileges" ID="51">
+        <Description>Testing with non-null catalog name</Description>
+        <CatalogName>unexistingCatalog</CatalogName>
+        <!-- <SchemaNamePattern></SchemaNamePattern> -->
+        <!-- <TableNamePattern></TableNamePattern> -->
+    </Test>
+
+    <Test JavaMethod="testGetTablePrivileges" ID="52">
+        <Description>Testing with non-null schema name</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <SchemaNamePattern>%</SchemaNamePattern>
+        <!-- <TableNamePattern></TableNamePattern> -->
+    </Test>
+
+    <Test JavaMethod="testGetTablePrivileges" ID="53">
+        <Description>Testing with non-null table name</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <!-- <SchemaNamePattern></SchemaNamePattern> -->
+        <TableNamePattern>%</TableNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetTablePrivileges" ID="54">
+        <Description>Testing with all non-null names</Description>
+        <CatalogName>unexistingCatalog</CatalogName>
+        <SchemaNamePattern>%</SchemaNamePattern>
+        <TableNamePattern>%</TableNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetTablePrivileges" ID="55">
+        <Description>Testing with all null arguments</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <SchemaNamePattern>%</SchemaNamePattern>
+        <TableNamePattern>%</TableNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetTablePrivileges" ID="56">
+        <Description>Testing with an unexisting schema</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <SchemaNamePattern>unexistingSchema</SchemaNamePattern>
+        <TableNamePattern>%</TableNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetTablePrivileges" ID="57">
+        <Description>Testing with all null arguments</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <SchemaNamePattern>int%</SchemaNamePattern>
+        <TableNamePattern>%</TableNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetTablePrivileges" ID="58">
+        <Description>Testing with all null arguments</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <SchemaNamePattern>internal_test_j2o</SchemaNamePattern>
+        <TableNamePattern>%_table</TableNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetTablePrivileges" ID="59">
+        <Description>Testing with all null arguments</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <SchemaNamePattern>internal_test_j2o</SchemaNamePattern>
+        <TableNamePattern>emp</TableNamePattern>
+    </Test>
+
+    <!--testGetAttributes  -->
+    <Test JavaMethod="testGetAttributes" ID="60">
+        <Description>Testing with all null arguments</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <!-- <SchemaNamePattern></SchemaNamePattern> -->
+        <!-- <TypeNamePattern></TypeNamePattern> -->
+        <!-- <AttributeNamePattern></AttributeNamePattern>-->
+    </Test>
+
+    <Test JavaMethod="testGetAttributes" ID="61">
+        <Description>Testing with non-null catalog name</Description>
+        <CatalogName>unexistingCatalog</CatalogName>
+        <!-- <SchemaNamePattern></SchemaNamePattern> -->
+        <!-- <TypeNamePattern></TypeNamePattern> -->
+        <!-- <AttributeNamePattern></AttributeNamePattern>-->
+    </Test>
+
+    <Test JavaMethod="testGetAttributes" ID="62">
+        <Description>Testing with non-null schema name</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <SchemaNamePattern>%</SchemaNamePattern>
+        <!-- <TypeNamePattern></TypeNamePattern> -->
+        <!-- <AttributeNamePattern></AttributeNamePattern>-->
+    </Test>
+
+    <Test JavaMethod="testGetAttributes" ID="63">
+        <Description>Testing with non-null table name</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <!-- <SchemaNamePattern></SchemaNamePattern> -->
+        <TypeNamePattern>%</TypeNamePattern>
+        <!-- <AttributeNamePattern></AttributeNamePattern>-->
+    </Test>
+
+    <Test JavaMethod="testGetAttributes" ID="64">
+        <Description>Testing with all non-null names</Description>
+        <CatalogName>unexistingCatalog</CatalogName>
+        <SchemaNamePattern>%</SchemaNamePattern>
+        <TypeNamePattern>%</TypeNamePattern>
+        <AttributeNamePattern>%</AttributeNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetAttributes" ID="65">
+        <Description>Testing with CatalogName arguments null only</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <SchemaNamePattern>%</SchemaNamePattern>
+        <TypeNamePattern>%</TypeNamePattern>
+        <AttributeNamePattern>%</AttributeNamePattern>
+    </Test>
+
+    <!-- Test getUDT -->
+        <Test JavaMethod="testGetUDTs" ID="66">
+        <Description>Testing with all non-null arguments</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaNamePattern>internal_test_j2o</SchemaNamePattern>
+        <TypeNamePattern>%</TypeNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetUDTs" ID="67">
+        <Description>Testing with null catalog name</Description>
+        <!-- <CatalogName>internal_test_j2o</CatalogName> -->
+        <SchemaNamePattern>internal_test_j2o</SchemaNamePattern>
+        <TypeNamePattern>%</TypeNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetUDTs" ID="68">
+        <Description>Testing with empty catalog name</Description>
+        <CatalogName></CatalogName>
+        <SchemaNamePattern>internal_test_j2o</SchemaNamePattern>
+        <TypeNamePattern>%</TypeNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetUDTs" ID="69">
+        <Description>Testing with empty schema name pattern</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaNamePattern></SchemaNamePattern>
+        <TypeNamePattern>%</TypeNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetUDTs" ID="70">
+        <Description>Testing with schema name pattern with _</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaNamePattern>inter_al_test</SchemaNamePattern>
+        <TypeNamePattern>%</TypeNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetUDTs" ID="71">
+        <Description>Testing with schema name pattern with %</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaNamePattern>in%</SchemaNamePattern>
+        <TypeNamePattern>%</TypeNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetUDTs" ID="72">
+        <Description>Testing with schema name pattern with _ and %</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaNamePattern>_nt%</SchemaNamePattern>
+        <TypeNamePattern>%</TypeNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetBestRowIdentifier" ID="73">
+        <Description>Testing with all non-null arguments</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>emp</TableName>
+        <Scope>bestRowTemporary</Scope>
+        <Nullable>true</Nullable>
+    </Test>
+
+    <Test JavaMethod="testGetBestRowIdentifier" ID="74">
+        <Description>Testing with a null catalog name</Description>
+        <!--CatalogName>simba</CatalogName-->
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>emp</TableName>
+        <Scope>bestRowTemporary</Scope>
+        <Nullable>true</Nullable>
+    </Test>
+
+    <Test JavaMethod="testGetBestRowIdentifier" ID="75">
+        <Description>Testing with an empty catalog name</Description>
+        <CatalogName></CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>emp</TableName>
+        <Scope>bestRowTemporary</Scope>
+        <Nullable>true</Nullable>
+    </Test>
+
+    <Test JavaMethod="testGetBestRowIdentifier" ID="76">
+        <Description>Testing with a null schema name</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <!--SchemaName>internal_test_j2o</SchemaName-->
+        <TableName>emp</TableName>
+        <Scope>bestRowTemporary</Scope>
+        <Nullable>true</Nullable>
+    </Test>
+
+    <Test JavaMethod="testGetBestRowIdentifier" ID="77">
+        <Description>Testing with an empty schema name</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName></SchemaName>
+        <TableName>emp</TableName>
+        <Scope>bestRowTemporary</Scope>
+        <Nullable>true</Nullable>
+    </Test>
+
+    <Test JavaMethod="testGetBestRowIdentifier" ID="78">
+        <Description>Testing with another scope</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>emp</TableName>
+        <Scope>bestRowTransaction</Scope>
+        <Nullable>true</Nullable>
+    </Test>
+
+    <Test JavaMethod="testGetBestRowIdentifier" ID="79">
+        <Description>Testing with another scope</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>emp</TableName>
+        <Scope>bestRowSession</Scope>
+        <Nullable>true</Nullable>
+    </Test>
+
+    <Test JavaMethod="testGetBestRowIdentifier" ID="80">
+        <Description>Testing with nullable set to false</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>emp</TableName>
+        <Scope>bestRowTemporary</Scope>
+        <Nullable>false</Nullable>
+    </Test>
+
+        <Test JavaMethod="testGetColumnPrivileges" ID="81">
+        <Description>Testing with all non-null arguments</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>emp</TableName>
+        <ColumnNamePattern>emp_id</ColumnNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetColumnPrivileges" ID="82">
+        <Description>Testing with a null catalog name</Description>
+        <!--CatalogName>simba</CatalogName-->
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>emp</TableName>
+        <ColumnNamePattern>emp_id</ColumnNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetColumnPrivileges" ID="83">
+        <Description>Testing with an empty catalog name</Description>
+        <CatalogName></CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>emp</TableName>
+        <ColumnNamePattern>emp_id</ColumnNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetColumnPrivileges" ID="84">
+        <Description>Testing with a null schema name</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <!--SchemaName>internal_test_j2o</SchemaName-->
+        <TableName>emp</TableName>
+        <ColumnNamePattern>emp_id</ColumnNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetColumnPrivileges" ID="85">
+        <Description>Testing with an empty schema name</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName></SchemaName>
+        <TableName>emp</TableName>
+        <ColumnNamePattern>emp_id</ColumnNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetColumnPrivileges" ID="86">
+        <Description>Testing with a calumn name pattern with _</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>emp</TableName>
+        <ColumnNamePattern>e_p_id</ColumnNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetColumnPrivileges" ID="87">
+        <Description>Testing with a column name pattern with %</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>emp</TableName>
+        <ColumnNamePattern>emp_i%</ColumnNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetColumnPrivileges" ID="88">
+        <Description>Testing with a column name pattern with _ and %</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>emp</TableName>
+        <ColumnNamePattern>e_p_i%</ColumnNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetColumnPrivileges" ID="89">
+        <Description>Testing with a null column name pattern</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>emp</TableName>
+        <!--ColumnNamePattern>emp_id</ColumnNamePattern-->
+    </Test>
+
+        <Test JavaMethod="testGetIndexInfo" ID="90">
+        <Description>Testing with all non-null arguments</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>emp</TableName>
+        <Unique>true</Unique>
+        <Approximate>true</Approximate>
+    </Test>
+
+    <Test JavaMethod="testGetIndexInfo" ID="91">
+        <Description>Testing with null catalog name</Description>
+        <!--CatalogName>simba</CatalogName-->
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>emp</TableName>
+        <Unique>true</Unique>
+        <Approximate>true</Approximate>
+    </Test>
+
+    <Test JavaMethod="testGetIndexInfo" ID="92">
+        <Description>Testing with empty catalog name</Description>
+        <CatalogName></CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>emp</TableName>
+        <Unique>true</Unique>
+        <Approximate>true</Approximate>
+    </Test>
+
+    <Test JavaMethod="testGetIndexInfo" ID="93">
+        <Description>Testing with null schema name</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <!--SchemaName>internal_test_j2o</SchemaName-->
+        <TableName>emp</TableName>
+        <Unique>true</Unique>
+        <Approximate>true</Approximate>
+    </Test>
+
+    <Test JavaMethod="testGetIndexInfo" ID="94">
+        <Description>Testing with empty schema name</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName></SchemaName>
+        <TableName>emp</TableName>
+        <Unique>true</Unique>
+        <Approximate>true</Approximate>
+    </Test>
+
+    <Test JavaMethod="testGetIndexInfo" ID="95">
+        <Description>Testing with unique set to false</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>emp</TableName>
+        <Unique>false</Unique>
+        <Approximate>true</Approximate>
+    </Test>
+
+    <Test JavaMethod="testGetIndexInfo" ID="96">
+        <Description>Testing with approximate set to false</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>emp</TableName>
+        <Unique>true</Unique>
+        <Approximate>false</Approximate>
+    </Test>
+
+    <Test JavaMethod="testGetIndexInfo" ID="97">
+        <Description>Testing with unique and approximate set to false</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>emp</TableName>
+        <Unique>false</Unique>
+        <Approximate>false</Approximate>
+    </Test>
+
+       <Test JavaMethod="testGetSuperTables" ID="98">
+        <Description>Testing with all non-null arguments</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaNamePattern>internal_test_j2o</SchemaNamePattern>
+        <TableNamePattern>emp</TableNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetSuperTables" ID="99">
+        <Description>Testing with null catalog name</Description>
+        <!--CatalogName>simba</CatalogName-->
+        <SchemaNamePattern>internal_test_j2o</SchemaNamePattern>
+        <TableNamePattern>emp</TableNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetSuperTables" ID="100">
+        <Description>Testing with empty catalog name</Description>
+        <CatalogName></CatalogName>
+        <SchemaNamePattern>internal_test_j2o</SchemaNamePattern>
+        <TableNamePattern>emp</TableNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetSuperTables" ID="101">
+        <Description>Testing with empty schema name pattern</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaNamePattern></SchemaNamePattern>
+        <TableNamePattern>emp</TableNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetSuperTables" ID="102">
+        <Description>Testing with schema name pattern with _</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaNamePattern>inter_al_test</SchemaNamePattern>
+        <TableNamePattern>emp</TableNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetSuperTables" ID="103">
+        <Description>Testing with schema name pattern with %</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaNamePattern>int%</SchemaNamePattern>
+        <TableNamePattern>emp</TableNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetSuperTables" ID="104">
+        <Description>Testing with schema name pattern with _ and %</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaNamePattern>_int%</SchemaNamePattern>
+        <TableNamePattern>emp</TableNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetSuperTables" ID="105">
+        <Description>Testing with table name pattern with _</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaNamePattern>internal_test_j2o</SchemaNamePattern>
+        <TableNamePattern>e_p</TableNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetSuperTables" ID="106">
+        <Description>Testing with table name pattern with %</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaNamePattern>internal_test_j2o</SchemaNamePattern>
+        <TableNamePattern>e%p</TableNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetSuperTables" ID="107">
+        <Description>Testing with table name pattern with _ and %</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaNamePattern>internal_test_j2o</SchemaNamePattern>
+        <TableNamePattern>%_tabl_</TableNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetSuperTypes" ID="108">
+        <Description>Testing with all non-null arguments</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaNamePattern>internal_test_j2o</SchemaNamePattern>
+        <TypeNamePattern>%</TypeNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetSuperTypes" ID="109">
+        <Description>Testing with null catalog name</Description>
+        <!--CatalogName>simba</CatalogName-->
+        <SchemaNamePattern>internal_test_j2o</SchemaNamePattern>
+        <TypeNamePattern>%</TypeNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetSuperTypes" ID="110">
+        <Description>Testing with empty catalog name</Description>
+        <CatalogName></CatalogName>
+        <SchemaNamePattern>internal_test_j2o</SchemaNamePattern>
+        <TypeNamePattern>%</TypeNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetSuperTypes" ID="111">
+        <Description>Testing with empty schema name pattern</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaNamePattern></SchemaNamePattern>
+        <TypeNamePattern>%</TypeNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetSuperTypes" ID="112">
+        <Description>Testing with schema name pattern with _</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaNamePattern>inter_al_test</SchemaNamePattern>
+        <TypeNamePattern>%</TypeNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetSuperTypes" ID="113">
+        <Description>Testing with schema name pattern with %</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaNamePattern>int%</SchemaNamePattern>
+        <TypeNamePattern>%</TypeNamePattern>
+    </Test>
+
+    <Test JavaMethod="testGetSuperTypes" ID="114">
+        <Description>Testing with schema name pattern with _ and %</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaNamePattern>_int%</SchemaNamePattern>
+        <TypeNamePattern>%</TypeNamePattern>
+    </Test>
+
+        <Test JavaMethod="testGetVersionColumns" ID="115">
+        <Description>Testing with all non-null arguments</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>emp</TableName>
+    </Test>
+
+    <Test JavaMethod="testGetVersionColumns" ID="116">
+        <Description>Testing with null catalog name</Description>
+        <!--CatalogName>simba</CatalogName-->
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>emp</TableName>
+    </Test>
+
+    <Test JavaMethod="testGetVersionColumns" ID="117">
+        <Description>Testing with empty catalog name</Description>
+        <CatalogName></CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>emp</TableName>
+    </Test>
+
+    <Test JavaMethod="testGetVersionColumns" ID="118">
+        <Description>Testing with null schema name</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <!--SchemaName>internal_test_j2o</SchemaName-->
+        <TableName>emp</TableName>
+    </Test>
+
+    <Test JavaMethod="testGetVersionColumns" ID="119">
+        <Description>Testing with empty schema name</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName></SchemaName>
+        <TableName>emp</TableName>
+    </Test>
+	
+	<!-- Testing getImportedKeys with real tables -->
+	
+    <Test JavaMethod="testGetImportedKeys" ID="120">
+        <Description>Testing with non-null catalog name</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <!-- <SchemaName></SchemaName> -->
+        <!-- <TableName></TableName> -->
+    </Test>
+
+    <Test JavaMethod="testGetImportedKeys" ID="121">
+        <Description>Testing with non-null schema name</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <SchemaName>internal_test_j2o</SchemaName>
+        <!-- <TableName></TableName> -->
+    </Test>
+
+    <Test JavaMethod="testGetImportedKeys" ID="122">
+        <Description>Testing with non-null table name</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <!-- <SchemaName></SchemaName> -->
+        <TableName>foreign_table1</TableName>
+    </Test>
+
+    <Test JavaMethod="testGetImportedKeys" ID="123">
+        <Description>Testing with all non-null names</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>foreign_table1</TableName>
+    </Test>
+	
+	<Test JavaMethod="testGetImportedKeys" ID="124">
+        <Description>Testing with non-null schema and table names</Description>
+        <!--<CatalogName></CatalogName>-->
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>foreign_table1</TableName>
+    </Test>
+	
+	<Test JavaMethod="testGetImportedKeys" ID="125">
+        <Description>Testing with non-null table name with no foreign keys</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <!-- <SchemaName></SchemaName> -->
+        <TableName>primary_table1</TableName>
+    </Test>
+
+    <Test JavaMethod="testGetImportedKeys" ID="126">
+        <Description>Testing with all non-null names, table with no foreign keys</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>primary_table1</TableName>
+    </Test>
+	
+	<Test JavaMethod="testGetImportedKeys" ID="127">
+        <Description>Testing with non-null schema and table names, table with no foreign keys</Description>
+        <!--<CatalogName></CatalogName>-->
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>primary_table1</TableName>
+    </Test>
+	
+    <!--  Testing getExportedKey column info with real tables -->
+   
+    <Test JavaMethod="testGetExportedKeys" ID="128">
+        <Description>Testing with non-null catalog name</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <!-- <SchemaName></SchemaName> -->
+        <!-- <TableName></TableName> -->
+    </Test>
+
+    <Test JavaMethod="testGetExportedKeys" ID="129">
+        <Description>Testing with non-null schema name</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <SchemaName>internal_test_j2o</SchemaName>
+        <!-- <TableName></TableName> -->
+    </Test>
+
+    <Test JavaMethod="testGetExportedKeys" ID="130">
+        <Description>Testing with non-null table name</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <!-- <SchemaName></SchemaName> -->
+        <TableName>primary_table1</TableName>
+    </Test>
+
+	<Test JavaMethod="testGetExportedKeys" ID="131">
+        <Description>Testing with non-null table and schema names</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>primary_table1</TableName>
+    </Test>
+	
+    <Test JavaMethod="testGetExportedKeys" ID="132">
+        <Description>Testing with all non-null names</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>primary_table1</TableName>
+    </Test>
+
+	<Test JavaMethod="testGetExportedKeys" ID="133">
+        <Description>Testing with non-null table name, table with no exported keys</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <!-- <SchemaName></SchemaName> -->
+        <TableName>foreign_table1</TableName>
+    </Test>
+
+	<Test JavaMethod="testGetExportedKeys" ID="134">
+        <Description>Testing with non-null table and schema names, table with no exported keys</Description>
+        <!-- <CatalogName></CatalogName> -->
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>foreign_table1</TableName>
+    </Test>
+	
+    <Test JavaMethod="testGetExportedKeys" ID="135">
+        <Description>Testing with all non-null names, table with no exported keys</Description>
+        <CatalogName>internal_test_j2o</CatalogName>
+        <SchemaName>internal_test_j2o</SchemaName>
+        <TableName>foreign_table1</TableName>
+    </Test>
+	
+	<!-- Test getCrossReference with real tables -->
+    <Test JavaMethod="testGetCrossReference" ID="136">
+        <Description>Testing with all non-null arguments</Description>
+        <PrimaryCatalogName>internal_test_j2o</PrimaryCatalogName>
+        <PrimarySchemaName>internal_test_j2o</PrimarySchemaName>
+        <PrimaryTableName>primary_table1</PrimaryTableName>
+        <ForeignCatalogName>internal_test_j2o</ForeignCatalogName>
+        <ForeignSchemaName>internal_test_j2o</ForeignSchemaName>
+        <ForeignTableName>foreign_table1</ForeignTableName>
+    </Test>
+	
+	<Test JavaMethod="testGetCrossReference" ID="137">
+        <Description>Testing with all non-null arguments, tables in wrong order</Description>
+        <PrimaryCatalogName>internal_test_j2o</PrimaryCatalogName>
+        <PrimarySchemaName>internal_test_j2o</PrimarySchemaName>
+        <PrimaryTableName>foreign_table1</PrimaryTableName>
+        <ForeignCatalogName>internal_test_j2o</ForeignCatalogName>
+        <ForeignSchemaName>internal_test_j2o</ForeignSchemaName>
+        <ForeignTableName>primary_table1</ForeignTableName>
+    </Test>
+
+    <Test JavaMethod="testGetCrossReference" ID="138">
+        <Description>Testing with null primary catalog name</Description>
+        <!--PrimaryCatalogName>simba</PrimaryCatalogName-->
+        <PrimarySchemaName>internal_test_j2o</PrimarySchemaName>
+        <PrimaryTableName>primary_table1</PrimaryTableName>
+        <ForeignCatalogName>internal_test_j2o</ForeignCatalogName>
+        <ForeignSchemaName>internal_test_j2o</ForeignSchemaName>
+        <ForeignTableName>foreign_table1</ForeignTableName>
+    </Test>
+
+    <Test JavaMethod="testGetCrossReference" ID="139">
+        <Description>Testing with empty primary catalog name</Description>
+        <PrimaryCatalogName></PrimaryCatalogName>
+        <PrimarySchemaName>internal_test_j2o</PrimarySchemaName>
+        <PrimaryTableName>primary_table1</PrimaryTableName>
+        <ForeignCatalogName>internal_test_j2o</ForeignCatalogName>
+        <ForeignSchemaName>internal_test_j2o</ForeignSchemaName>
+        <ForeignTableName>foreign_table1</ForeignTableName>
+    </Test>
+
+    <Test JavaMethod="testGetCrossReference" ID="140">
+        <Description>Testing with null primary schema name</Description>
+        <PrimaryCatalogName>internal_test_j2o</PrimaryCatalogName>
+        <!--PrimarySchemaName>internal_test_j2o</PrimarySchemaName-->
+        <PrimaryTableName>primary_table1</PrimaryTableName>
+        <ForeignCatalogName>internal_test_j2o</ForeignCatalogName>
+        <ForeignSchemaName>internal_test_j2o</ForeignSchemaName>
+        <ForeignTableName>foreign_table1</ForeignTableName>
+    </Test>
+
+    <Test JavaMethod="testGetCrossReference" ID="142">
+        <Description>Testing with empty primary schema name</Description>
+        <PrimaryCatalogName>internal_test_j2o</PrimaryCatalogName>
+        <PrimarySchemaName></PrimarySchemaName>
+        <PrimaryTableName>primary_table1</PrimaryTableName>
+        <ForeignCatalogName>internal_test_j2o</ForeignCatalogName>
+        <ForeignSchemaName>internal_test_j2o</ForeignSchemaName>
+        <ForeignTableName>foreign_table1</ForeignTableName>
+    </Test>
+
+    <Test JavaMethod="testGetCrossReference" ID="143">
+        <Description>Testing with null foreign catalog name</Description>
+        <PrimaryCatalogName>internal_test_j2o</PrimaryCatalogName>
+        <PrimarySchemaName>internal_test_j2o</PrimarySchemaName>
+        <PrimaryTableName>primary_table1</PrimaryTableName>
+        <!--ForeignCatalogName>simba</ForeignCatalogName-->
+        <ForeignSchemaName>internal_test_j2o</ForeignSchemaName>
+        <ForeignTableName>foreign_table1</ForeignTableName>
+    </Test>
+
+    <Test JavaMethod="testGetCrossReference" ID="144">
+        <Description>Testing with empty foreign catalog name</Description>
+        <PrimaryCatalogName>internal_test_j2o</PrimaryCatalogName>
+        <PrimarySchemaName>internal_test_j2o</PrimarySchemaName>
+        <PrimaryTableName>primary_table1</PrimaryTableName>
+        <ForeignCatalogName></ForeignCatalogName>
+        <ForeignSchemaName>internal_test_j2o</ForeignSchemaName>
+        <ForeignTableName>foreign_table1</ForeignTableName>
+    </Test>
+
+    <Test JavaMethod="testGetCrossReference" ID="145">
+        <Description>Testing with null foreign schema name</Description>
+        <PrimaryCatalogName>internal_test_j2o</PrimaryCatalogName>
+        <PrimarySchemaName>internal_test_j2o</PrimarySchemaName>
+        <PrimaryTableName>primary_table1</PrimaryTableName>
+        <ForeignCatalogName>internal_test_j2o</ForeignCatalogName>
+        <!--ForeignSchemaName>internal_test_j2o</ForeignSchemaName-->
+        <ForeignTableName>foreign_table1</ForeignTableName>
+    </Test>
+
+    <Test JavaMethod="testGetCrossReference" ID="146">
+        <Description>Testing with empty foreign schema name</Description>
+        <PrimaryCatalogName>internal_test_j2o</PrimaryCatalogName>
+        <PrimarySchemaName>internal_test_j2o</PrimarySchemaName>
+        <PrimaryTableName>primary_table1</PrimaryTableName>
+        <ForeignCatalogName>internal_test_j2o</ForeignCatalogName>
+        <ForeignSchemaName></ForeignSchemaName>
+        <ForeignTableName>foreign_table1</ForeignTableName>
+    </Test>
+	
+	<Test JavaMethod="testGetCrossReference" ID="147">
+        <Description>Testing with all empty filters</Description>
+        <PrimaryCatalogName></PrimaryCatalogName>
+        <PrimarySchemaName></PrimarySchemaName>
+        <PrimaryTableName></PrimaryTableName>
+        <ForeignCatalogName></ForeignCatalogName>
+        <ForeignSchemaName></ForeignSchemaName>
+        <ForeignTableName></ForeignTableName>
+    </Test>
+	
+	<Test JavaMethod="testGetCrossReference" ID="148">
+        <Description>Testing with all null filters</Description>
+    </Test>
+</TestSet>
