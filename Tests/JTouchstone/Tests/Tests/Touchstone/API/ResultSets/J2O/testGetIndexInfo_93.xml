@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[TABLE_CAT]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TABLE_SCHEM]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TABLE_NAME]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[NON_UNIQUE]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[INDEX_QUALIFIER]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[INDEX_NAME]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TYPE]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[ORDINAL_POSITION]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN_NAME]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="4000" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[ASC_OR_DESC]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[CARDINALITY]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[PAGES]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[FILTER_CONDITION]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions>
+  </RowDescriptions>
+</ResultSet>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[PKTABLE_CAT]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[PKTABLE_SCHEM]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[PKTABLE_NAME]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[PKCOLUMN_NAME]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="4000" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[FKTABLE_CAT]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[FKTABLE_SCHEM]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[FKTABLE_NAME]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[FKCOLUMN_NAME]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="4000" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[KEY_SEQ]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[UPDATE_RULE]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[DELETE_RULE]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[FK_NAME]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[PK_NAME]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[DEFERRABILITY]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions>
+  </RowDescriptions>
+</ResultSet>
