@@ -289,6 +289,7 @@ namespace OracleOCI
         // @param in_dataLen                The source data size in bytes.
         // @param in_paramArray             The param array to copy the value to.
         // @param in_isUnsigned             Indicate whehter the value is unsigned.
+        // @param in_precision              The input parameter precision
         void CopyInputParamToParamArrayBuffer(
             simba_int16 in_sqlType,
             simba_unsigned_native in_zeroBasedParamSetIndex, 
@@ -296,7 +297,8 @@ namespace OracleOCI
             const simba_byte* in_data,
             simba_uint32 in_dataLen,
             OCIParamArray& in_paramArray,
-            bool in_isUnsigned);
+            bool in_isUnsigned,
+            simba_uint16 in_precision);
 
         // @brief Setup the parameter array buffer.
         //

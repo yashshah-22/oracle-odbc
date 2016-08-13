@@ -310,7 +310,8 @@ void OCIQueryExecutor::FinalizePushedParamData()
                         data, 
                         dataLen, 
                         *paramArray, 
-                        (*pushedParamArrayIter)->m_isUnsigned);
+                        (*pushedParamArrayIter)->m_isUnsigned,
+                        0);
                 }
                 else
                 {
@@ -420,6 +421,7 @@ void OCIQueryExecutor::Execute(
                     simba_uint32 dataLen = 0;
                     const simba_byte* data = reinterpret_cast<const simba_byte*>(
                         inputSrc->GetInputData(dataLen));
+                    SqlData* srcData = inputSrc->GetInputSqlData();
 
                     CopyInputParamToParamArrayBuffer(
                         inputSrc->GetSqlType(),
@@ -428,7 +430,8 @@ void OCIQueryExecutor::Execute(
                         data,
                         dataLen,
                         *m_paramSets[zeroBasedParamNum],
-                        inputSrc->IsUnsigned());
+                        inputSrc->IsUnsigned(),
+                        srcData->GetMetadata()->GetPrecision());
                 }
             }
 
@@ -721,7 +724,8 @@ void OCIQueryExecutor::CopyInputParamToParamArrayBuffer(
     const simba_byte* in_data,
     simba_uint32 in_dataLen,
     OCIParamArray& in_paramArray,
-    bool in_isUnsigned)
+    bool in_isUnsigned,
+    simba_uint16 in_precision)
 {   
     if (NULL != in_data && in_dataLen > 0)
     {
@@ -881,7 +885,7 @@ void OCIQueryExecutor::CopyInputParamToParamArrayBuffer(
             case SQL_INTERVAL_DAY_TO_SECOND:
             {
                 simba_string intervalStr(reinterpret_cast<const TDWDaySecondInterval*>
-                    (in_data)->ToString());
+                    (in_data)->ToString(in_precision));
 
                 in_paramArray.InsertValue(
                     reinterpret_cast<const simba_byte*>(intervalStr.c_str()), 
