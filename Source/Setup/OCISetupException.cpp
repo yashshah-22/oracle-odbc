@@ -19,16 +19,16 @@ using namespace Simba::OracleOCI;
 // Static ==========================================================================================
 static const UINT RESOURCE_CODES[OCISetupException::CFG_DLG_ERROR_LAST] = 
 { 
-    IDS_ERROR_INVALID_HWND, 
-    IDS_ERROR_INVALID_KEYWORD_VALUE, 
-    IDS_ERROR_INVALID_NAME, 
-    IDS_ERROR_INVALID_REQUEST_TYPE, 
-    IDS_ERROR_REQUEST_FAILED, 
-    IDS_ERROR_DRIVER_SPECIFIC,
-    IDS_ERROR_REGISTRY_WRITE,
+    IDS_ERROR_INVALID_HWND_1, 
+    IDS_ERROR_INVALID_KEYWORD_VALUE_1, 
+    IDS_ERROR_INVALID_NAME_1, 
+    IDS_ERROR_INVALID_REQUEST_TYPE_1, 
+    IDS_ERROR_REQUEST_FAILED_1, 
+    IDS_ERROR_DRIVER_SPECIFIC_1,
+    IDS_ERROR_REGISTRY_WRITE_1,
     IDS_ERROR_INVALID_PORT,
-    IDS_ERROR_INVALID_MAX_LOG_NUM,
-    IDS_ERROR_INVALID_MAX_LOG_SIZE
+    IDS_ERROR_INVALID_MAX_LOG_NUM_1,
+    IDS_ERROR_INVALID_MAX_LOG_SIZE_1
 };
 
 // Public ==========================================================================================

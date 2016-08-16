@@ -431,7 +431,10 @@ void OCIMainDialog::Initialize(HWND in_dialogHandle, LPARAM in_lParam)
 
         // Hide some of the configuration settings and disable others if this is a connection
         // dialog.
-        EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_DSN), FALSE);
+        if (!settings->GetDSN().IsEmpty())
+        {
+            EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_DSN), FALSE);
+        }
         EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_DESC), FALSE);
         ShowWindow(GetDlgItem(in_dialogHandle, IDC_BUTTON_TEST), SW_HIDE);
         ShowWindow(GetDlgItem(in_dialogHandle, IDC_BUTTON_LOGGING), SW_HIDE);
@@ -502,9 +505,9 @@ void OCIMainDialog::InitializeText(HWND in_dialogHandle, bool in_isConnDialog)
     OCIResourceHelper::LoadStringResource(IDS_BUTTON_TEST, string);
     SetDlgItemText(in_dialogHandle, IDC_BUTTON_TEST, string);
 
-    OCIResourceHelper::LoadStringResource(IDS_BUTTON_OK, string);
+    OCIResourceHelper::LoadStringResource(IDS_BUTTON_OK_1, string);
     SetDlgItemText(in_dialogHandle, IDOK, string);
 
-    OCIResourceHelper::LoadStringResource(IDS_BUTTON_CANCEL, string);
+    OCIResourceHelper::LoadStringResource(IDS_BUTTON_CANCEL_1, string);
     SetDlgItemText(in_dialogHandle, IDCANCEL, string);
 }
