@@ -54,6 +54,12 @@
 	xcopy /Y /D "$(OCI_LIB_PATH)\oci.dll" "$(XCOPY_OUT_DIR)"
 	xcopy /Y /D "$(OCI_LIB_PATH)\oraociei12.dll" "$(XCOPY_OUT_DIR)"
 	xcopy /Y /D "$(OCI_LIB_PATH)\oraons.dll" "$(XCOPY_OUT_DIR)"
+	xcopy /Y /D "$(OCI_LIB_PATH)\ociw32.dll" "$(XCOPY_OUT_DIR)"
+	xcopy /Y /D "$(OCI_LIB_PATH)\oramysql12.dll" "$(XCOPY_OUT_DIR)"
+	xcopy /Y /D "$(OCI_LIB_PATH)\orannzsbb12.dll" "$(XCOPY_OUT_DIR)"
+	xcopy /Y /D "$(OCI_LIB_PATH)\oraocci12.dll" "$(XCOPY_OUT_DIR)"
+	xcopy /Y /D "$(OCI_LIB_PATH)\orasql12.dll" "$(XCOPY_OUT_DIR)"
+	xcopy /Y /D "$(OCI_LIB_PATH)\ocijdbc12.dll" "$(XCOPY_OUT_DIR)"
 	
 	</DRV_XCOPY>
     <XCOPY>$(STD_POSTBLD_XCOPY)$(DRV_XCOPY)</XCOPY>
