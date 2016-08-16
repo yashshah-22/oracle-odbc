@@ -49,7 +49,7 @@ bool OCILoggingDialog::Show(HWND in_parentWindow, OCIDSNConfiguration& in_config
     // warning C4800: 'INT_PTR' : forcing value to bool 'true' or 'false' (performance warning)
     return (false != DialogBoxParam(
         OCIResourceHelper::GetModuleInstance(),
-        MAKEINTRESOURCE(IDD_DIALOG_LOGGING),
+        MAKEINTRESOURCE(IDD_DIALOG_LOGGING_1),
         in_parentWindow,
         reinterpret_cast<DLGPROC>(ActionProc),
         reinterpret_cast<LPARAM>(&in_configSettings)));
@@ -97,9 +97,9 @@ INT_PTR OCILoggingDialog::ActionProc(
                     }
 
                     case IDC_EDIT_LOGNAMESPACE:
-                    case IDC_EDIT_LOGPATH:
-                    case IDC_EDIT_LOGSIZE:
-                    case IDC_EDIT_LOGNUM:
+                    case IDC_EDIT_LOGPATH_1:
+                    case IDC_EDIT_LOGSIZE_1:
+                    case IDC_EDIT_LOGNUM_1:
                     {
                         // Only changes to required fields will be checked for disabling/enabling of 
                         // OK button.
@@ -112,7 +112,7 @@ INT_PTR OCILoggingDialog::ActionProc(
                         break;
                     }
 
-                    case IDC_COMBO_LOGLEVEL:
+                    case IDC_COMBO_LOGLEVEL_1:
                     {
                         if (CBN_SELCHANGE == HIWORD(wParam))
                         {
@@ -186,7 +186,7 @@ void OCILoggingDialog::CheckEnableButtons(HWND in_dialogHandle)
 {
     bool isLoggingEnabled = (0 != SendDlgItemMessage(
         in_dialogHandle, 
-        IDC_COMBO_LOGLEVEL, 
+        IDC_COMBO_LOGLEVEL_1, 
         CB_GETCURSEL, 
         0, 
         0));
@@ -194,9 +194,9 @@ void OCILoggingDialog::CheckEnableButtons(HWND in_dialogHandle)
 
     if (isLoggingEnabled)
     {
-        enableOK = !IsEditEmpty(in_dialogHandle, IDC_EDIT_LOGPATH);
-        enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_LOGSIZE);
-        enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_LOGNUM);
+        enableOK = !IsEditEmpty(in_dialogHandle, IDC_EDIT_LOGPATH_1);
+        enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_LOGSIZE_1);
+        enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_LOGNUM_1);
     }
 
     // If any required fields are empty, then disable the OK button.
@@ -210,16 +210,16 @@ void OCILoggingDialog::CheckEnableLoggingOptions(HWND in_dialogHandle)
     // disable the other options.
     bool isLoggingEnabled = (0 != SendDlgItemMessage(
         in_dialogHandle, 
-        IDC_COMBO_LOGLEVEL, 
+        IDC_COMBO_LOGLEVEL_1, 
         CB_GETCURSEL, 
         0, 
         0));
 
     // Get the components and set the enabled status of each.
-    EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_LOGPATH), isLoggingEnabled);
+    EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_LOGPATH_1), isLoggingEnabled);
     EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_LOGNAMESPACE), isLoggingEnabled);
-    EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_LOGNUM), isLoggingEnabled);
-    EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_LOGSIZE), isLoggingEnabled);
+    EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_LOGNUM_1), isLoggingEnabled);
+    EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_LOGSIZE_1), isLoggingEnabled);
 
     CheckEnableButtons(in_dialogHandle);
 }
@@ -246,17 +246,17 @@ void OCILoggingDialog::DoOkAction(HWND in_dialogHandle)
     // Record the logging level
     LRESULT index = SendDlgItemMessage(
         in_dialogHandle, 
-        IDC_COMBO_LOGLEVEL, 
+        IDC_COMBO_LOGLEVEL_1, 
         CB_GETCURSEL, 
         0, 
         0);
 
     config->SetLogLevel(
         NumberConverter::ConvertInt32ToWString(static_cast<simba_int32>(index + LOG_MIN)));
-    config->SetLogPath(GetEditText(in_dialogHandle, IDC_EDIT_LOGPATH));
+    config->SetLogPath(GetEditText(in_dialogHandle, IDC_EDIT_LOGPATH_1));
     config->SetLogNamespace(GetEditText(in_dialogHandle, IDC_EDIT_LOGNAMESPACE));
-    config->SetLogMaxSize(GetEditText(in_dialogHandle, IDC_EDIT_LOGSIZE));
-    config->SetLogMaxNum(GetEditText(in_dialogHandle, IDC_EDIT_LOGNUM));
+    config->SetLogMaxSize(GetEditText(in_dialogHandle, IDC_EDIT_LOGSIZE_1));
+    config->SetLogMaxNum(GetEditText(in_dialogHandle, IDC_EDIT_LOGNUM_1));
 
     EndDialog(in_dialogHandle, true);
 }
@@ -282,7 +282,7 @@ void OCILoggingDialog::Initialize(HWND in_dialogHandle, LPARAM in_lParam)
     // Clear the contents of the log level combo-box.
     SendDlgItemMessage(
         in_dialogHandle, 
-        IDC_COMBO_LOGLEVEL, 
+        IDC_COMBO_LOGLEVEL_1, 
         CB_RESETCONTENT, 
         0, 
         0);
@@ -292,7 +292,7 @@ void OCILoggingDialog::Initialize(HWND in_dialogHandle, LPARAM in_lParam)
     {
         SendDlgItemMessage(
             in_dialogHandle,
-            IDC_COMBO_LOGLEVEL,
+            IDC_COMBO_LOGLEVEL_1,
             CB_ADDSTRING,
             0,
             reinterpret_cast<LPARAM>(LOG_LEVELS[level - LOG_MIN]));
@@ -301,16 +301,16 @@ void OCILoggingDialog::Initialize(HWND in_dialogHandle, LPARAM in_lParam)
     // Set the selection to the correct level.
     SendDlgItemMessage(
         in_dialogHandle, 
-        IDC_COMBO_LOGLEVEL, 
+        IDC_COMBO_LOGLEVEL_1, 
         CB_SETCURSEL, 
         Simba::DSI::DSILog::ConvertStringToLogLevel(settings->GetLogLevel()) - LOG_MIN, 
         0);
 
     // Set the log file textbox.
-    SetEditText(in_dialogHandle, IDC_EDIT_LOGPATH, settings->GetLogPath());
+    SetEditText(in_dialogHandle, IDC_EDIT_LOGPATH_1, settings->GetLogPath());
     SetEditText(in_dialogHandle, IDC_EDIT_LOGNAMESPACE, settings->GetLogNamespace());
-    SetEditText(in_dialogHandle, IDC_EDIT_LOGNUM, settings->GetLogMaxNum());
-    SetEditText(in_dialogHandle, IDC_EDIT_LOGSIZE, settings->GetLogMaxSize());
+    SetEditText(in_dialogHandle, IDC_EDIT_LOGNUM_1, settings->GetLogMaxNum());
+    SetEditText(in_dialogHandle, IDC_EDIT_LOGSIZE_1, settings->GetLogMaxSize());
 
     CheckEnableLoggingOptions(in_dialogHandle);
 }
@@ -319,30 +319,30 @@ void OCILoggingDialog::Initialize(HWND in_dialogHandle, LPARAM in_lParam)
 void OCILoggingDialog::InitializeText(HWND in_dialogHandle)
 {
     CString string;
-    OCIResourceHelper::LoadStringResource(IDS_LOGGING_TITLE, string);
+    OCIResourceHelper::LoadStringResource(IDS_LOGGING_TITLE_1, string);
     SetWindowText(in_dialogHandle, string);
 
-    OCIResourceHelper::LoadStringResource(IDS_STATIC_LOGLEVEL, string);
-    SetDlgItemText(in_dialogHandle, IDC_STATIC_LOGLEVEL, string);
+    OCIResourceHelper::LoadStringResource(IDS_STATIC_LOGLEVEL_1, string);
+    SetDlgItemText(in_dialogHandle, IDC_STATIC_LOGLEVEL_1, string);
 
-    OCIResourceHelper::LoadStringResource(IDS_STATIC_LOGPATH, string);
-    SetDlgItemText(in_dialogHandle, IDC_STATIC_LOGPATH, string);
+    OCIResourceHelper::LoadStringResource(IDS_STATIC_LOGPATH_1, string);
+    SetDlgItemText(in_dialogHandle, IDC_STATIC_LOGPATH_1, string);
 
     OCIResourceHelper::LoadStringResource(IDS_STATIC_LOGNAMESPACE_1, string);
     SetDlgItemText(in_dialogHandle, IDC_STATIC_LOGNAMESPACE_1, string);
 
-    OCIResourceHelper::LoadStringResource(IDS_STATIC_ROTATION, string);
-    SetDlgItemText(in_dialogHandle, IDC_STATIC_ROTATION, string);
+    OCIResourceHelper::LoadStringResource(IDS_STATIC_ROTATION_1, string);
+    SetDlgItemText(in_dialogHandle, IDC_STATIC_ROTATION_1, string);
 
-    OCIResourceHelper::LoadStringResource(IDS_STATIC_LOGNUM, string);
-    SetDlgItemText(in_dialogHandle, IDC_STATIC_LOGNUM, string);
+    OCIResourceHelper::LoadStringResource(IDS_STATIC_LOGNUM_1, string);
+    SetDlgItemText(in_dialogHandle, IDC_STATIC_LOGNUM_1, string);
 
-    OCIResourceHelper::LoadStringResource(IDS_STATIC_LOGSIZE, string);
-    SetDlgItemText(in_dialogHandle, IDC_STATIC_LOGSIZE, string);
+    OCIResourceHelper::LoadStringResource(IDS_STATIC_LOGSIZE_1, string);
+    SetDlgItemText(in_dialogHandle, IDC_STATIC_LOGSIZE_1, string);
 
-    OCIResourceHelper::LoadStringResource(IDS_BUTTON_OK, string);
+    OCIResourceHelper::LoadStringResource(IDS_BUTTON_OK_1, string);
     SetDlgItemText(in_dialogHandle, IDOK, string);
 
-    OCIResourceHelper::LoadStringResource(IDS_BUTTON_CANCEL, string);
+    OCIResourceHelper::LoadStringResource(IDS_BUTTON_CANCEL_1, string);
     SetDlgItemText(in_dialogHandle, IDCANCEL, string);
 }

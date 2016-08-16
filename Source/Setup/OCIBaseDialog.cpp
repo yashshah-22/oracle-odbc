@@ -29,7 +29,7 @@ using namespace std;
 void OCIBaseDialog::ShowErrorDialog(HWND in_dialogHandle, const simba_wstring& in_errorMessage)
 {
     CString title;
-    OCIResourceHelper::LoadStringResource(IDS_CONFIG_ERROR_TITLE, title);
+    OCIResourceHelper::LoadStringResource(IDS_CONFIG_ERROR_TITLE_1, title);
 
     // Get the error message for the exception.
     wstring errMsg = in_errorMessage.GetAsPlatformWString();

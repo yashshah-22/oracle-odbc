@@ -1,5 +1,6 @@
 // Microsoft Visual C++ generated resource script.
 //
+#include "OracleODBCProductVersion.h"
 #include "resource.h"
 
 #define APSTUDIO_READONLY_SYMBOLS
@@ -89,7 +90,7 @@ LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_CAN
 // Dialog
 //
 
-IDD_DIALOG_LOGGING DIALOGEX 0, 0, 204, 138
+IDD_DIALOG_LOGGING_1 DIALOGEX 0, 0, 204, 138
 STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Logging Configuration"
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
@@ -109,7 +110,7 @@ BEGIN
     PUSHBUTTON      "Cancel",IDCANCEL,149,119,50,14
 END
 
-IDD_DIALOG_TESTRESULT DIALOGEX 0, 0, 289, 86
+IDD_DIALOG_TESTRESULT_1 DIALOGEX 0, 0, 289, 86
 STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Test Results"
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
@@ -127,15 +128,12 @@ END
 #ifdef APSTUDIO_INVOKED
 GUIDELINES DESIGNINFO
 BEGIN
-    "IDD_DIALOG_LOGGING", DIALOG
+    "IDD_DIALOG_LOGGING_1", DIALOG
     BEGIN
-        , 50
     END
 
-    "IDD_DIALOG_TESTRESULT", DIALOG
+    "IDD_DIALOG_TESTRESULT_1", DIALOG
     BEGIN
-        , 50
-        , 3276800, 1398734904
     END
 END
 #endif    // APSTUDIO_INVOKED
@@ -171,11 +169,44 @@ END
 //
 // String Table
 //
-
+STRINGTABLE
+BEGIN
+    IDS_ERROR_INVALID_HWND_1  "Invalid window handle."
+    IDS_ERROR_INVALID_KEYWORD_VALUE_1 "Invalid keyword-value pairs."
+    IDS_ERROR_INVALID_NAME_1  "Invalid driver or translator name."
+    IDS_ERROR_INVALID_REQUEST_TYPE_1 "Invalid type of request."
+    IDS_ERROR_REQUEST_FAILED_1 "Request failed."
+    IDS_ERROR_DRIVER_SPECIFIC_1 "Driver- or translator-specific error."
+    IDS_ERROR_SETUP_DSN_EMPTY_DSN_1 "Data Source Name value cannot be empty."
+    IDS_CONFIG_ERROR_TITLE_1  "DSN Configuration Error"
+	
+	IDS_ERROR_SETUP_DSN_INVALID_DSN_1 
+                            "Data Source Name value cannot contain any of the following characters: []{}(),;?*=!@\\"
+    IDS_ERROR_REGISTRY_WRITE_1 
+                            "Error writing changes to registry, ensure proper permissions have been granted."
+	IDS_BUTTON_OK_1           "OK"
+    IDS_BUTTON_CANCEL_1       "Cancel"
+	IDS_LOGGING_TITLE_1       "Logging Options"
+    IDS_STATIC_LOGLEVEL_1     "Log Level:"
+    IDS_STATIC_LOGPATH_1      "Log Path:"
+	
+	IDS_TEST_RESULT_TITLE_1   "Test Results"
+    IDS_TEST_FAILURE_1        "FAILED!\r\n\r\n"
+    IDS_TEST_SUCCESS_1        "SUCCESS! \r\n\r\nSuccessfully connected to data source!"
+	
+	IDS_STATIC_LOGNUM_1       "Max Number Files:"
+    IDS_STATIC_LOGSIZE_1      "Max File Size (MB):"
+    IDS_STATIC_ROTATION_1     "Log Rotation"
+    IDS_ERROR_INVALID_MAX_LOG_NUM_1 
+                            "Invalid value for the maximum number of log files to use in rotation, valid values are [0, 4294967295]."
+    IDS_ERROR_INVALID_MAX_LOG_SIZE_1 
+                            "Invalid value for the maximum size of each log file in MB, valid values are [0, 4096]."
+END
+    
 STRINGTABLE
 BEGIN
     IDS_ERROR_SETUP_DSN_INVALID_DSN_TITLE "Invalid Data Source Name"
-    IDS_BUTTON_TEST         "Test..."
+	IDS_BUTTON_TEST         "Test..."
     IDS_BUTTON_LOGGING      "Logging Options..."
     IDS_BROWSE_TITLE        "Select Data Directory"
     IDS_STATIC_VERSION_32   " (32 bit)"

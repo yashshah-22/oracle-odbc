@@ -38,7 +38,7 @@ bool OCITestResultDialog::Show(HWND in_parentWindow, TestSettings& in_settings)
     // warning C4800: 'INT_PTR' : forcing value to bool 'true' or 'false' (performance warning)
     return (false != DialogBoxParam(
         OCIResourceHelper::GetModuleInstance(),
-        MAKEINTRESOURCE(IDD_DIALOG_TESTRESULT),
+        MAKEINTRESOURCE(IDD_DIALOG_TESTRESULT_1),
         in_parentWindow,
         reinterpret_cast<DLGPROC>(ActionProc),
         reinterpret_cast<LPARAM>(&in_settings)));
@@ -185,7 +185,7 @@ void OCITestResultDialog::Initialize(HWND in_dialogHandle, LPARAM in_lParam)
             "Initialize",
             "Test connected successfully.");
 
-        resultDetail = OCIResourceHelper::LoadStringResource(IDS_TEST_SUCCESS);
+        resultDetail = OCIResourceHelper::LoadStringResource(IDS_TEST_SUCCESS_1);
     }
     catch (ErrorException& e)
     {
@@ -196,22 +196,22 @@ void OCITestResultDialog::Initialize(HWND in_dialogHandle, LPARAM in_lParam)
             "Initialize", 
             "%s", 
             errorMsg.GetAsPlatformString().c_str());
-        resultDetail = OCIResourceHelper::LoadStringResource(IDS_TEST_FAILURE) + errorMsg;
+        resultDetail = OCIResourceHelper::LoadStringResource(IDS_TEST_FAILURE_1) + errorMsg;
     }
 
     SetCursorArrow();
 
     // Set the text boxes.
-    SetEditText(in_dialogHandle, IDC_EDIT_TESTRESULT, resultDetail);
+    SetEditText(in_dialogHandle, IDC_EDIT_TESTRESULT_1, resultDetail);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCITestResultDialog::InitializeText(HWND in_dialogHandle)
 {
     CString string;
-    OCIResourceHelper::LoadStringResource(IDS_TEST_RESULT_TITLE, string);
+    OCIResourceHelper::LoadStringResource(IDS_TEST_RESULT_TITLE_1, string);
     SetWindowText(in_dialogHandle, string);
 
-    OCIResourceHelper::LoadStringResource(IDS_BUTTON_OK, string);
+    OCIResourceHelper::LoadStringResource(IDS_BUTTON_OK_1, string);
     SetDlgItemText(in_dialogHandle, IDOK, string);
 }
