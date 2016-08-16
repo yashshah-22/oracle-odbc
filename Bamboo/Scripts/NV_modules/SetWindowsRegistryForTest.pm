@@ -21,7 +21,7 @@ sub setWindowsRegistry {
 	my ($hashRef) = @_;
 
 	my $branding = $hashRef->{BAMBOO_DRV_BRAND};
-	my $publicname = "Memphis";
+	my $publicname = "Oracle";
 	my $outdir = ATA::Bamboo::HelperFunctions::calculateOutdirFromArch($hashRef->{BAMBOO_ARCH},$hashRef->{BAMBOO_COMPILER});
 	my $basedir = $hashRef->{baseDir};
 	# Win32
@@ -45,6 +45,10 @@ sub setWindowsRegistry {
 		$Registry->{"HKEY_LOCAL_MACHINE/SOFTWARE/Wow6432Node/ODBC/ODBC.INI/Bamboo DSN"}= {
 			"/Description" => "Sample ${branding} ${publicname} DSN",
 			"/Driver" => "${branding} ${publicname} ODBC Driver",
+			"/HOST" => "ora-11-ssl.c8uf5nto7odw.us-east-1.rds.amazonaws.com",
+			"/PORT" => "1521",
+			"/SVC" => "ORCL",
+			"/USETNS" => "false",
 			
 		};
 		
@@ -83,6 +87,10 @@ sub setWindowsRegistry {
 		$Registry->{"HKEY_LOCAL_MACHINE/SOFTWARE/ODBC/ODBC.INI/Bamboo DSN"}= {
 			"/Description" => "Sample ${branding} ${publicname} DSN",
 			"/Driver" => "${branding} ${publicname} ODBC Driver",
+			"/HOST" => "ora-11-ssl.c8uf5nto7odw.us-east-1.rds.amazonaws.com",
+			"/PORT" => "1521",
+			"/SVC" => "ORCL",
+			"/USETNS" => "false",
 		};
 		$Registry->{"HKEY_LOCAL_MACHINE/SOFTWARE/ODBC/ODBC.INI/ODBC Data Sources"}= {
 			"Bamboo DSN" => "${branding} ${publicname} ODBC Driver",
