@@ -35,7 +35,7 @@ Driver 1.1.0.
  * If the required DNS value was not defined the resulting error dialog 
    would not permit the user to enter the DNS information.
    
- * Driver would incorrectly convert some Unicade characters when converting 
+ * Driver would incorrectly convert some Unicode characters when converting 
    to SQL_WCHAR and SQL_WVARCHAR.
 
  * SQL_ERROR when LONGVARBINARY data is retrieved. * SQL_ERROR when BLOB 
@@ -51,7 +51,7 @@ Driver 1.1.0.
 * Setting a NULL parameter with SQLPutData causes "Access violation executing 
   location" in a later SQLParamData call.
 
- * The driver teturns SQL_NO_DATA_FOUND when query is executed with two 
+ * The driver returns SQL_NO_DATA_FOUND when query is executed with two 
    data-at-exec parameters. Use SQL_DATA_AT_EXEC or SQL_LEN_DATA_AT_EXEC and
    SQLPutData.
 
