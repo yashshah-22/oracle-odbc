@@ -32,8 +32,14 @@ the data source, the driver, or an application.
 Resolved Issues The following issues are resolved in Simba Oracle ODBC 
 Driver 1.1.0. 
 
-* SQL_ERROR when LONGVARBINARY data is retrieved. * SQL_ERROR when BLOB 
-  data is retrieved.
+ * If the required DNS value was not defined the resulting error dialog 
+   would not permit the user to enter the DNS information.
+   
+ * Driver would incorrectly convert some Unicade characters when converting 
+   to SQL_WCHAR and SQL_WVARCHAR.
+
+ * SQL_ERROR when LONGVARBINARY data is retrieved. * SQL_ERROR when BLOB 
+   data is retrieved.
 
  * The driver returns incorrect data when converting NCLOB to other data types.
 
