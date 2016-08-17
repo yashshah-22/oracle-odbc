@@ -52,7 +52,7 @@ Driver 1.1.0.
   location" in a later SQLParamData call.
 
  * The driver returns SQL_NO_DATA_FOUND when query is executed with two 
-   data-at-exec parameters. Use SQL_DATA_AT_EXEC or SQL_LEN_DATA_AT_EXEC and
+   data-at-exec parameters. Includes SQL_DATA_AT_EXEC or SQL_LEN_DATA_AT_EXEC and
    SQLPutData.
 
  * Heap corruption occurs when a string parameter is bound with column size 
