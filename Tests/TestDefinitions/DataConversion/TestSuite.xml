@@ -430,28 +430,36 @@
     <Ignorable StartId="2" EndId="10"> Faulty test case</Ignorable>
   </TestSet>
   <TestSet SetFile="DataConversion/TestSets/C_To_Sql_Char.xml">
-    <Ignorable StartId="170" EndId="171"> Faulty test case</Ignorable>
-    <Ignorable StartId="174" EndId="175"> Faulty test case</Ignorable>
-    <Ignorable StartId="210" EndId="211"> Faulty test case</Ignorable>
-    <Ignorable StartId="214" EndId="215"> Faulty test case</Ignorable>
+    <Ignorable StartId="233" EndId="233"> Oracle default fraction second precision is 6 </Ignorable>
+    <Ignorable StartId="235" EndId="235"> Oracle default fraction second precision is 6 </Ignorable>
+    <Ignorable StartId="272" EndId="272"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="310" EndId="310"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="386" EndId="386"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="423" EndId="423"> Valid in Oracle </Ignorable>
   </TestSet>
   <TestSet SetFile="DataConversion/TestSets/C_To_Sql_VarChar.xml">
-    <Ignorable StartId="170" EndId="171"> Faulty test case</Ignorable>
-    <Ignorable StartId="174" EndId="175"> Faulty test case</Ignorable>
-    <Ignorable StartId="210" EndId="211"> Faulty test case</Ignorable>
-    <Ignorable StartId="214" EndId="215"> Faulty test case</Ignorable>
+    <Ignorable StartId="233" EndId="233"> Oracle default fraction second precision is 6 </Ignorable>
+    <Ignorable StartId="235" EndId="235"> Oracle default fraction second precision is 6 </Ignorable>
+    <Ignorable StartId="272" EndId="272"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="310" EndId="310"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="386" EndId="386"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="423" EndId="423"> Valid in Oracle </Ignorable>
   </TestSet>
   <TestSet SetFile="DataConversion/TestSets/C_To_Sql_WChar.xml">
-    <Ignorable StartId="170" EndId="171"> Faulty test case</Ignorable>
-    <Ignorable StartId="174" EndId="175"> Faulty test case</Ignorable>
-    <Ignorable StartId="210" EndId="211"> Faulty test case</Ignorable>
-    <Ignorable StartId="214" EndId="215"> Faulty test case</Ignorable>
+    <Ignorable StartId="233" EndId="233"> Oracle default fraction second precision is 6 </Ignorable>
+    <Ignorable StartId="235" EndId="235"> Oracle default fraction second precision is 6 </Ignorable>
+    <Ignorable StartId="272" EndId="272"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="314" EndId="314"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="390" EndId="390"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="431" EndId="431"> Valid in Oracle </Ignorable>
   </TestSet>
   <TestSet SetFile="DataConversion/TestSets/C_To_Sql_WVarChar.xml">
-    <Ignorable StartId="170" EndId="171"> Faulty test case</Ignorable>
-    <Ignorable StartId="174" EndId="175"> Faulty test case</Ignorable>
-    <Ignorable StartId="210" EndId="211"> Faulty test case</Ignorable>
-    <Ignorable StartId="214" EndId="215"> Faulty test case</Ignorable>
+    <Ignorable StartId="233" EndId="233"> Oracle default fraction second precision is 6 </Ignorable>
+    <Ignorable StartId="235" EndId="235"> Oracle default fraction second precision is 6 </Ignorable>
+    <Ignorable StartId="272" EndId="272"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="314" EndId="314"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="390" EndId="390"> Valid in Oracle </Ignorable>
+    <Ignorable StartId="431" EndId="431"> Valid in Oracle </Ignorable>
   </TestSet>
   <TestSet SetFile="DataConversion/TestSets/C_To_Sql_Interval_Year_Month.xml"/>
   <TestSet SetFile="DataConversion/TestSets/C_To_Sql_Interval_Day_Second.xml" />
