@@ -60,8 +60,8 @@
 	xcopy /Y /D "$(OCI_LIB_PATH)\oraocci12.dll" "$(XCOPY_OUT_DIR)"
 	xcopy /Y /D "$(OCI_LIB_PATH)\orasql12.dll" "$(XCOPY_OUT_DIR)"
 	xcopy /Y /D "$(OCI_LIB_PATH)\ocijdbc12.dll" "$(XCOPY_OUT_DIR)"
-	xcopy /Y /D "$(THIRDPARTY_DIR)\VSRuntime\msvcp120.dll" "$(XCOPY_OUT_DIR)"
-	xcopy /Y /D "$(THIRDPARTY_DIR)\VSRuntime\msvcp140.dll" "$(XCOPY_OUT_DIR)"
+	xcopy /Y /D "$(P4_ROOT)\Drivers\OracleODBC\ThirdParty\VSRuntime\msvcp120.dll" "$(XCOPY_OUT_DIR)"
+	xcopy /Y /D "$(P4_ROOT)\Drivers\OracleODBC\ThirdParty\VSRuntime\msvcp140.dll" "$(XCOPY_OUT_DIR)"
 	
 	</DRV_XCOPY>
     <XCOPY>$(STD_POSTBLD_XCOPY)$(DRV_XCOPY)</XCOPY>
