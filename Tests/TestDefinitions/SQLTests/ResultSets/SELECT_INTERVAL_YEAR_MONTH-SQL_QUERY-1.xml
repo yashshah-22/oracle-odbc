@@ -7,7 +7,7 @@
     </Column>
     <Column>
       <Name><![CDATA[COLUMN1]]></Name>
-      <SQLType Type="SQL_INTERVAL_YEAR_TO_MONTH" Precision="0" Scale="0" />
+      <SQLType Type="SQL_INTERVAL_YEAR_TO_MONTH" Precision="5" Scale="0" />
     </Column>
   </ColumnDescriptions>
   <RowDescriptions RowCount="12">
