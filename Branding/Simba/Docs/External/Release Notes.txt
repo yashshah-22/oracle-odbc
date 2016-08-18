@@ -32,6 +32,8 @@ the data source, the driver, or an application.
 Resolved Issues The following issues are resolved in Simba Oracle ODBC 
 Driver 1.1.0. 
 
+ * When "Table Type" input is "%", an SQL_ERROR is returned.
+
  * If the required DNS value was not defined the resulting error dialog 
    would not permit the user to enter the DNS information.
    
