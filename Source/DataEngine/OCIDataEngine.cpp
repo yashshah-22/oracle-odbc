@@ -135,7 +135,7 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
             std::vector<simba_wstring> tableTypes;
             tableTypes.push_back(TABLE_TYPE_TABLE);
             tableTypes.push_back(TABLE_TYPE_VIEW);
-            return new DSITableTypeOnlyMetadataSource(in_restrictions);
+            return new DSITableTypeOnlyMetadataSource(in_restrictions, tableTypes);
         }
 
         case DSI_COLUMNS_METADATA:
