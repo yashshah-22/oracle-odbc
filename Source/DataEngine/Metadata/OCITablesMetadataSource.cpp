@@ -133,11 +133,18 @@ void OCITablesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restrict
         simba_wstring tableTypeList = itr->second;
         tableTypeList.ToUpper();
 
-        // Search for the "TABLE" string.
-        typeFlags[TABLE] = (tableTypeList.Find(TABLE_TYPE_TABLE) != SIMBA_NPOS);
+        // Search for SQL_ALL_TABLE_TYPES.
+        if (tableTypeList.Find(SQL_ALL_TABLE_TYPES) != SIMBA_NPOS) {
+            typeFlags[TABLE] = TRUE;
+            typeFlags[VIEW] = TRUE;
+        }
+        else {
+            // Search for the "TABLE" string.
+            typeFlags[TABLE] = (tableTypeList.Find(TABLE_TYPE_TABLE) != SIMBA_NPOS);
 
-        // Search for the "VIEW" string.
-        typeFlags[VIEW] = (tableTypeList.Find(TABLE_TYPE_VIEW) != SIMBA_NPOS);
+            // Search for the "VIEW" string.
+            typeFlags[VIEW] = (tableTypeList.Find(TABLE_TYPE_VIEW) != SIMBA_NPOS);
+        }
 
         // Make sure that some table type is true, because if this restriction exists then the 
         // TABLE_TYPE field was not empty.
