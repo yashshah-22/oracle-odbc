@@ -28,7 +28,8 @@
     <TestSet SetFile="SQLTests/TestSets/SELECT_MAX_VARBINARY.xml">
         <ValidateColumns>true</ValidateColumns>
     </TestSet> 
-    <TestSet SetFile="SQLTests/TestSets/SELECT_INTERVAL_DAY_SECOND.xml">
+<!--
+   <TestSet SetFile="SQLTests/TestSets/SELECT_INTERVAL_DAY_SECOND.xml">
         <ValidateColumns>false</ValidateColumns>
     </TestSet> 
     <TestSet SetFile="SQLTests/TestSets/SELECT_INTERVAL_YEAR_MONTH.xml">
@@ -37,6 +38,7 @@
     <TestSet SetFile="SQLTests/TestSets/SELECT_INTERVAL_YEAR_9_MONTH.xml">
         <ValidateColumns>false</ValidateColumns>
     </TestSet>  
+-->
     <TestSet SetFile="SQLTests/TestSets/SELECT_DATE.xml">
         <ValidateColumns>true</ValidateColumns>
     </TestSet>
