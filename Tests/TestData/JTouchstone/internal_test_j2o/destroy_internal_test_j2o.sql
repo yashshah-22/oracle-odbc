@@ -1,0 +1,35 @@
+DROP TABLE internal_test_j2o.BIGINT_TABLE;
+DROP TABLE internal_test_j2o.BINARY_DOUBLE_TABLE;
+DROP TABLE internal_test_j2o.BINARY_FLOAT_TABLE;
+DROP TABLE internal_test_j2o.BINARY_TABLE;
+DROP TABLE internal_test_j2o.NCLOB_TABLE;
+DROP TABLE internal_test_j2o.CLOB_TABLE;
+DROP TABLE internal_test_j2o.BLOB_TABLE;
+DROP TABLE internal_test_j2o.CHAR_TABLE;
+DROP TABLE internal_test_j2o.DATE_TABLE;
+DROP TABLE internal_test_j2o.DECIMAL_TABLE;
+DROP TABLE internal_test_j2o.DECIMAL_TABLE_2;
+DROP TABLE internal_test_j2o.DECIMAL_TABLE_3;
+DROP TABLE internal_test_j2o.DECIMAL_TABLE_4;
+DROP TABLE internal_test_j2o.DOUBLE_TABLE:
+DROP TABLE internal_test_j2o.FLOAT_TABLE;
+DROP TABLE internal_test_j2o.INTEGER_TABLE;
+DROP TABLE internal_test_j2o.INTERVAL_DAY_SECOND_TABLE;
+DROP TABLE internal_test_j2o.INTERVAL_YEAR_MONTH_TABLE;
+DROP TABLE internal_test_j2o.LONGVARBINARY_TABLE;
+DROP TABLE internal_test_j2o.WCHAR_TABLE;
+DROP TABLE internal_test_j2o.NUMBER_TABLE;
+DROP TABLE internal_test_j2o.NUMERIC_TABLE;
+DROP TABLE internal_test_j2o.REAL_TABLE;
+DROP TABLE internal_test_j2o.SMALLINT_TABLE;
+DROP TABLE internal_test_j2o.TIMESTAMP_TABLE;
+DROP TABLE internal_test_j2o.TINYINT_TABLE;
+DROP TABLE internal_test_j2o.VARBINARY_TABLE;
+DROP TABLE internal_test_j2o.LONGVARBINARY_TABLE;
+DROP TABLE internal_test_j2o.WVARCHAR_TABLE;
+DROP TABLE internal_test_j2o.VARCHAR_TABLE;
+DROP TABLE internal_test_j2o.EMP_TABLE;
+
+
+
+

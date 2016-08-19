@@ -5,78 +5,79 @@
     <Password>Sunshine4u</Password>
     
     <ConnectionString>jdbc:j2o://ConnectionString='DSN=Simba Oracle DSN 64;HOST=ora-11-ssl.c8uf5nto7odw.us-east-1.rds.amazonaws.com;PORT=1521;UID=ssltest;PWD=Sunshine4u;SVC=ORCL';</ConnectionString>   
-    <BaselineDirectory>ResultSets/J2O</BaselineDirectory>
+    <!--ConnectionString>jdbc:oracle:thin:ssltest/Sunshine4u@52.205.183.184:1521:ORCL</ConnectionString-->
+    <BaselineDirectory>Results/JDBC41</BaselineDirectory>
     
-    <!-- Test Postgres database metadata information -->
+    <!-- Test Oracle database metadata information -->
     <TestSet SetFile="TestSets/TestSet_DatabaseMetaData.xml">
         <Ignorable StartID="189" EndID="189"> function not defined </Ignorable>
-        <DBMeta_2>true</DBMeta_2> <!-- isReadOnly -->
+        <DBMeta_2>false</DBMeta_2> <!-- isReadOnly -->
         <DBMeta_3>true</DBMeta_3> <!-- supportsConvert -->
         <DBMeta_4>true</DBMeta_4> <!-- allProceduresAreCallable -->
         <DBMeta_5>true</DBMeta_5> <!-- allTablesAreSelectable -->
-        <DBMeta_6>false</DBMeta_6> <!-- dataDefinitionsCausesTransactionCommit -->
+        <DBMeta_6>true</DBMeta_6> <!-- dataDefinitionsCausesTransactionCommit -->
         <DBMeta_7>false</DBMeta_7> <!-- dataDefinitionsIgnoredInTransactions -->
         <DBMeta_8>false</DBMeta_8> <!-- doesMaxRowSizeIncludeBlobs -->
-        <DBMeta_9>true</DBMeta_9> <!-- isCatalogAtStart -->
+        <DBMeta_9>false</DBMeta_9> <!-- isCatalogAtStart -->
         <DBMeta_10>false</DBMeta_10> <!-- locatorsUpdateCopy -->
-        <DBMeta_11>true</DBMeta_11> <!-- nullPlusNonNullIsNull -->
+        <DBMeta_11>false</DBMeta_11> <!-- nullPlusNonNullIsNull -->
         <DBMeta_12>false</DBMeta_12> <!-- nullsAreSortedAtEnd -->
         <DBMeta_13>false</DBMeta_13> <!-- nullsAreSortedAtStart -->
         <DBMeta_14>false</DBMeta_14> <!-- nullsAreSortedHigh -->
         <DBMeta_15>true</DBMeta_15> <!-- nullsAreSortedLow -->
         <DBMeta_16>false</DBMeta_16> <!-- storesLowerCaseIdentifiers -->
         <DBMeta_17>false</DBMeta_17> <!-- storesLowerCaseQuotedIdentifiers -->
-        <DBMeta_18>true</DBMeta_18> <!-- storesMixedCaseIdentifiers -->
+        <DBMeta_18>false</DBMeta_18> <!-- storesMixedCaseIdentifiers -->
         <DBMeta_19>false</DBMeta_19> <!-- storesMixedCaseQuotedIdentifiers -->
-        <DBMeta_20>false</DBMeta_20> <!-- storesUpperCaseIdentifiers -->
+        <DBMeta_20>true</DBMeta_20> <!-- storesUpperCaseIdentifiers -->
         <DBMeta_21>false</DBMeta_21> <!-- storesUpperCaseQuotedIdentifiers -->
-        <DBMeta_22>false</DBMeta_22> <!-- supportsAlterTableWithAddColumn -->
+        <DBMeta_22>true</DBMeta_22> <!-- supportsAlterTableWithAddColumn -->
         <DBMeta_23>false</DBMeta_23> <!-- supportsAlterTableWithDropColumn -->
         <DBMeta_24>true</DBMeta_24> <!-- supportsANSI92EntryLevelSQL -->
         <DBMeta_25>false</DBMeta_25> <!-- supportsANSI92FullSQL -->
         <DBMeta_26>false</DBMeta_26> <!-- supportsANSI92IntermediateSQL -->
         <DBMeta_27>false</DBMeta_27> <!-- supportsBatchUpdates -->
         <DBMeta_28>true</DBMeta_28> <!-- supportsCatalogsInDataManipulation -->
-        <DBMeta_29>true</DBMeta_29> <!-- supportsCatalogsInIndexDefinitions -->
-        <DBMeta_30>true</DBMeta_30> <!-- supportsCatalogsInPrivilegeDefinitions -->
+        <DBMeta_29>false</DBMeta_29> <!-- supportsCatalogsInIndexDefinitions -->
+        <DBMeta_30>false</DBMeta_30> <!-- supportsCatalogsInPrivilegeDefinitions -->
         <DBMeta_31>true</DBMeta_31> <!-- supportsCatalogsInProcedureCalls -->
-        <DBMeta_32>true</DBMeta_32> <!-- supportsCatalogsInTableDefinitions -->
+        <DBMeta_32>false</DBMeta_32> <!-- supportsCatalogsInTableDefinitions -->
         <DBMeta_33>true</DBMeta_33> <!-- supportsColumnAliasing -->
         <DBMeta_34>true</DBMeta_34> <!-- supportsCoreSQLGrammar -->
         <DBMeta_35>true</DBMeta_35> <!-- supportsCorrelatedSubqueries -->
-        <DBMeta_36>true</DBMeta_36> <!-- supportsDataDefinitionAndDataManipulationTransactions -->
+        <DBMeta_36>false</DBMeta_36> <!-- supportsDataDefinitionAndDataManipulationTransactions -->
         <DBMeta_37>false</DBMeta_37> <!-- supportsDataManipulationTransactionsOnly -->
         <DBMeta_38>false</DBMeta_38> <!-- supportsDifferentTableCorrelationNames -->
         <DBMeta_39>true</DBMeta_39> <!-- supportsExpressionsInOrderBy -->
         <DBMeta_40>false</DBMeta_40> <!-- supportsExtendedSQLGrammar -->
-        <DBMeta_41>true</DBMeta_41> <!-- supportsFullOuterJoins -->
+        <DBMeta_41>false</DBMeta_41> <!-- supportsFullOuterJoins -->
         <DBMeta_42>false</DBMeta_42> <!-- supportsGetGeneratedKeys -->
         <DBMeta_43>true</DBMeta_43> <!-- supportsGroupBy -->
         <DBMeta_44>true</DBMeta_44> <!-- supportsGroupByBeyondSelect -->
         <DBMeta_45>false</DBMeta_45> <!-- supportsGroupByUnrelated -->
         <DBMeta_46>false</DBMeta_46> <!-- supportsIntegrityEnhancementFacility -->
-        <DBMeta_47>false</DBMeta_47> <!-- supportsLimitedOuterJoins -->
+        <DBMeta_47>true</DBMeta_47> <!-- supportsLimitedOuterJoins -->
         <DBMeta_48>true</DBMeta_48> <!-- supportsMinimumSQLGrammar -->
         <DBMeta_49>false</DBMeta_49> <!-- supportsMixedCaseIdentifiers -->
         <DBMeta_50>true</DBMeta_50> <!-- supportsMixedCaseQuotedIdentifiers -->
         <DBMeta_51>false</DBMeta_51> <!-- supportsMultipleOpenResultSets -->
-        <DBMeta_52>false</DBMeta_52> <!-- supportsMultipleResultSets -->
+        <DBMeta_52>true</DBMeta_52> <!-- supportsMultipleResultSets -->
         <DBMeta_53>true</DBMeta_53> <!-- supportsMultipleTransactions -->
         <DBMeta_54>false</DBMeta_54> <!-- supportsNamedParameters -->
-        <DBMeta_55>false</DBMeta_55> <!-- supportsNonNullableColumns -->
-        <DBMeta_56>false</DBMeta_56> <!-- supportsOpenCursorsAcrossCommit -->
-        <DBMeta_57>false</DBMeta_57> <!-- supportsOpenCursorsAcrossRollback -->
+        <DBMeta_55>true</DBMeta_55> <!-- supportsNonNullableColumns -->
+        <DBMeta_56>true</DBMeta_56> <!-- supportsOpenCursorsAcrossCommit -->
+        <DBMeta_57>true</DBMeta_57> <!-- supportsOpenCursorsAcrossRollback -->
         <DBMeta_58>true</DBMeta_58> <!-- supportsOpenStatementsAcrossCommit -->
         <DBMeta_59>true</DBMeta_59> <!-- supportsOpenStatementsAcrossRollback -->
         <DBMeta_60>false</DBMeta_60> <!-- supportsOrderByUnrelated -->
-        <DBMeta_61>false</DBMeta_61> <!-- supportsOuterJoins -->
+        <DBMeta_61>true</DBMeta_61> <!-- supportsOuterJoins -->
         <DBMeta_62>false</DBMeta_62> <!-- supportsPositionedDelete -->
         <DBMeta_63>false</DBMeta_63> <!-- supportsPositionedUpdate -->
-        <DBMeta_64>true</DBMeta_64> <!-- supportsSavepoints -->
+        <DBMeta_64>false</DBMeta_64> <!-- supportsSavepoints -->
         <DBMeta_65>true</DBMeta_65> <!-- supportsSchemasInDataManipulation -->
         <DBMeta_66>true</DBMeta_66> <!-- supportsSchemasInIndexDefinitions -->
         <DBMeta_67>true</DBMeta_67> <!-- supportsSchemasInPrivilegeDefinitions -->
-        <DBMeta_68>false</DBMeta_68> <!-- supportsSchemasInProcedureCalls -->
+        <DBMeta_68>true</DBMeta_68> <!-- supportsSchemasInProcedureCalls -->
         <DBMeta_69>true</DBMeta_69> <!-- supportsSchemasInTableDefinitions -->
         <DBMeta_70>false</DBMeta_70> <!-- supportsSelectForUpdate -->
         <DBMeta_71>false</DBMeta_71> <!-- supportsStatementPooling -->
@@ -91,52 +92,52 @@
         <DBMeta_80>true</DBMeta_80> <!-- supportsUnionAll -->
         <DBMeta_81>false</DBMeta_81> <!-- usesLocalFilePerTable -->
         <DBMeta_82>false</DBMeta_82> <!-- usesLocalFiles -->
-        <DBMeta_83>.</DBMeta_83> <!-- getCatalogSeparator -->
-        <DBMeta_84>catalog</DBMeta_84> <!-- getCatalogTerm -->
-        <DBMeta_85>PostgreSQL</DBMeta_85> <!-- getDatabaseProductName -->
-        <DBMeta_86>08.00.0002</DBMeta_86> <!-- getDatabaseProductVersion -->
-        <DBMeta_87>RedshiftJDBC</DBMeta_87> <!-- getDriverName -->
+        <DBMeta_83>@</DBMeta_83> <!-- getCatalogSeparator -->
+        <DBMeta_84>Database Link</DBMeta_84> <!-- getCatalogTerm -->
+        <DBMeta_85>Oracle</DBMeta_85> <!-- getDatabaseProductName -->
+        <DBMeta_86>11.02.0040</DBMeta_86> <!-- getDatabaseProductVersion -->
+        <DBMeta_87>JDBCToODBC</DBMeta_87> <!-- getDriverName -->
         <DBMeta_88>01.01.05.0005</DBMeta_88> <!-- getDriverVersion -->
-        <DBMeta_89></DBMeta_89> <!-- getExtraNameCharacters -->
+        <DBMeta_89>$#</DBMeta_89> <!-- getExtraNameCharacters -->
         <DBMeta_90>"</DBMeta_90> <!-- getIdentifierQuoteString -->
-        <DBMeta_91>ABS,ACOS,ASIN,ATAN,ATAN2,CEILING,COS,COT,DEGREES,EXP,FLOOR,LOG,LOG10,MOD,PI,POWER,RADIANS,RAND,ROUND,SIGN,SIN,SQRT,TAN,TRUNCATE</DBMeta_91> <!-- getNumericFunctions -->
-        <DBMeta_92>procedure</DBMeta_92> <!-- getProcedureTerm -->
-        <DBMeta_93>schema</DBMeta_93> <!-- getSchemaTerm -->
+        <DBMeta_91>ABS,CEILING,COS,EXP,FLOOR,LOG,LOG10,MOD,PI,POWER,RADIANS,SIGN,SIN,SQRT,TAN,TRUNCATE </DBMeta_91> <!-- getNumericFunctions -->
+        <DBMeta_92>Procedure</DBMeta_92> <!-- getProcedureTerm -->
+        <DBMeta_93>Owner</DBMeta_93> <!-- getSchemaTerm -->
         <DBMeta_94>\</DBMeta_94> <!-- getSearchStringEscape -->
-        <DBMeta_95></DBMeta_95> <!-- getSQLKeywords -->
-        <DBMeta_96>ASCII,CHAR,CHAR_LENGTH,CHARACTER_LENGTH,CONCAT,INSERT,LCASE,LEFT,LENGTH,LOCATE,LOCATE2,LTRIM,OCTET_LENGTH,POSITION,REPEAT,REPLACE,RIGHT,RTRIM,SOUNDEX,SPACE,SUBSTRING,UCASE</DBMeta_96> <!-- getStringFunctions -->
-        <DBMeta_97>DATABASE,IFNULL,USER</DBMeta_97> <!-- getSystemFunctions -->
-        <DBMeta_98>CURDATE,CURRENT_DATE,CURRENT_TIME,CURRENT_TIMESTAMP,CURTIME,DAYNAME,DAYOFMONTH,DAYOFWEEK,DAYOFYEAR,HOUR,MINUTE,MONTH,MONTHNAME,NOW,QUARTER,SECOND,TIMESTAMPADD,TIMESTAMPDIFF,WEEK,YEAR</DBMeta_98> <!-- getTimeDateFunctions -->
+        <DBMeta_95>ACCESS,AUDIT,BLOB,BFILE,CLOB,NCLOB,CLUSTER,COMMENT,COMPRESS,EXCLUSIVE,FILE,IDENTIFIED,INCREMENT,INITIAL,LOCK,LONG,MAXEXTENTS,MINUS,MODE,MODIFY,NOAUDIT,NOCOMPRESS,NOWAIT,NUMBER,OFFLINE,ONLINE,PCTFREE,RAW,RENAME,RESOURCE,ROW,ROWID,ROWLABEL,ROWNUM,SHARE,START,SUCCESSFUL,SYNONYM,SYSDATE,TRIGGER,UID,VAL </DBMeta_95> <!-- getSQLKeywords -->
+        <DBMeta_96>ASCII,CHAR,CONCAT,INSERT,LCASE,LEFT,LENGTH,LOCATE,LOCATE2,LTRIM,REPEAT,REPLACE,RIGHT,RTRIM,SOUNDEX,SPACE,SUBSTRING,UCASE </DBMeta_96> <!-- getStringFunctions -->
+        <DBMeta_97>IFNULL,USER</DBMeta_97> <!-- getSystemFunctions -->
+        <DBMeta_98>CURDATE,CURTIME,DAYNAME,DAYOFMONTH,DAYOFWEEK,DAYOFYEAR,HOUR,MINUTE,MONTH,MONTHNAME,NOW,QUARTER,SECOND,WEEK,YEAR </DBMeta_98> <!-- getTimeDateFunctions -->
         <DBMeta_99>jdbc:simba://</DBMeta_99> <!-- getURL -->
-        <DBMeta_100>User</DBMeta_100> <!-- getUserName -->
-        <DBMeta_101>8</DBMeta_101> <!-- getDatabaseMajorVersion -->
-        <DBMeta_102>0</DBMeta_102> <!-- getDatabaseMinorVersion -->
-        <DBMeta_103>TRANSACTION_READ_UNCOMMITTED</DBMeta_103> <!-- getDefaultTransactionIsolation -->
-        <DBMeta_104>1</DBMeta_104> <!-- getDriverMajorVersion -->
-        <DBMeta_105>1</DBMeta_105> <!-- getDriverMinorVersion -->
+        <DBMeta_100>ssltest</DBMeta_100> <!-- getUserName -->
+        <DBMeta_101>11</DBMeta_101> <!-- getDatabaseMajorVersion -->
+        <DBMeta_102>2</DBMeta_102> <!-- getDatabaseMinorVersion -->
+        <DBMeta_103>2</DBMeta_103> <!-- getDefaultTransactionIsolation -->
+        <DBMeta_104>10</DBMeta_104> <!-- getDriverMajorVersion -->
+        <DBMeta_105>0</DBMeta_105> <!-- getDriverMinorVersion -->
         <DBMeta_106>4</DBMeta_106> <!-- getJDBCMajorVersion -->
         <DBMeta_107>1</DBMeta_107> <!-- getJDBCMinorVersion -->
         <DBMeta_108>0</DBMeta_108> <!-- getMaxBinaryLiteralLength -->
-        <DBMeta_109>127</DBMeta_109> <!-- getMaxCatalogNameLength -->
+        <DBMeta_109>0</DBMeta_109> <!-- getMaxCatalogNameLength -->
         <DBMeta_110>0</DBMeta_110> <!-- getMaxCharLiteralLength -->
-        <DBMeta_111>127</DBMeta_111> <!-- getMaxColumnNameLength -->
+        <DBMeta_111>30</DBMeta_111> <!-- getMaxColumnNameLength -->
         <DBMeta_112>0</DBMeta_112> <!-- getMaxColumnsInGroupBy -->
         <DBMeta_113>0</DBMeta_113> <!-- getMaxColumnsInIndex -->
         <DBMeta_114>0</DBMeta_114> <!-- getMaxColumnsInOrderBy -->
-        <DBMeta_115>1664</DBMeta_115> <!-- getMaxColumnsInSelect -->
-        <DBMeta_116>1600</DBMeta_116> <!-- getMaxColumnsInTable -->
+        <DBMeta_115>1000</DBMeta_115> <!-- getMaxColumnsInSelect -->
+        <DBMeta_116>1000</DBMeta_116> <!-- getMaxColumnsInTable -->
         <DBMeta_117>0</DBMeta_117> <!-- getMaxConnections -->
-        <DBMeta_118>127</DBMeta_118> <!-- getMaxCursorNameLength -->
-        <DBMeta_119>0</DBMeta_119> <!-- getMaxIndexLength -->
-        <DBMeta_120>0</DBMeta_120> <!-- getMaxProcedureNameLength -->
+        <DBMeta_118>30</DBMeta_118> <!-- getMaxCursorNameLength -->
+        <DBMeta_119>123</DBMeta_119> <!-- getMaxIndexLength -->
+        <DBMeta_120>92</DBMeta_120> <!-- getMaxProcedureNameLength -->
         <DBMeta_121>0</DBMeta_121> <!-- getMaxRowSize -->
-        <DBMeta_122>127</DBMeta_122> <!-- getMaxSchemaNameLength -->
+        <DBMeta_122>30</DBMeta_122> <!-- getMaxSchemaNameLength -->
         <DBMeta_123>0</DBMeta_123> <!-- getMaxStatementLength -->
-        <DBMeta_124>1</DBMeta_124> <!-- getMaxStatements -->
-        <DBMeta_125>127</DBMeta_125> <!-- getMaxTableNameLength -->
+        <DBMeta_124>0</DBMeta_124> <!-- getMaxStatements -->
+        <DBMeta_125>30</DBMeta_125> <!-- getMaxTableNameLength -->
         <DBMeta_126>0</DBMeta_126> <!-- getMaxTablesInSelect -->
-        <DBMeta_127>127</DBMeta_127> <!-- getMaxUserNameLength -->
-        <DBMeta_128>CLOSE_CURSORS_AT_COMMIT</DBMeta_128> <!-- getResultSetHoldability -->
+        <DBMeta_127>30</DBMeta_127> <!-- getMaxUserNameLength -->
+        <DBMeta_128>1</DBMeta_128> <!-- getResultSetHoldability -->
         <DBMeta_129>sqlStateSQL99</DBMeta_129> <!-- getSQLStateType -->
         <DBMeta_130></DBMeta_130> <!-- supportsConvertFromArray -->
         <DBMeta_131></DBMeta_131> <!-- supportsConvertFromBigint -->
@@ -173,12 +174,12 @@
         <DBMeta_162>false</DBMeta_162> <!-- supportsScrollInsensitiveResultSetConcurrency -->
         <DBMeta_163>false</DBMeta_163> <!-- supportsScrollSensitiveResultSetConcurrency -->
         <DBMeta_164>false</DBMeta_164> <!-- supportsFakeResultSetConcurrency -->
-        <DBMeta_165>false</DBMeta_165> <!-- supportsResultSetHoldabilityHoldOverCommit -->
-        <DBMeta_166>true</DBMeta_166> <!-- supportsResultSetHoldabilityCloseOverCommit -->
+        <DBMeta_165>true</DBMeta_165> <!-- supportsResultSetHoldabilityHoldOverCommit -->
+        <DBMeta_166>false</DBMeta_166> <!-- supportsResultSetHoldabilityCloseOverCommit -->
         <DBMeta_167>false</DBMeta_167> <!-- supportsResultSetHoldabilityFake -->
         <DBMeta_168>false</DBMeta_168> <!-- supportsTransactionIsolationNone -->
         <DBMeta_169>true</DBMeta_169> <!-- supportsTransactionIsolationReadCommitted -->
-        <DBMeta_170>true</DBMeta_170> <!-- supportsTransactionIsolationReadUncommitted -->
+        <DBMeta_170>false</DBMeta_170> <!-- supportsTransactionIsolationReadUncommitted -->
         <DBMeta_171>false</DBMeta_171> <!-- supportsTransactionIsolationRepeatableRead -->
         <DBMeta_172>true</DBMeta_172> <!-- supportsTransactionIsolationSerializable -->
         <DBMeta_173>false</DBMeta_173> <!-- supportsTransactionIsolationFake -->
@@ -196,10 +197,82 @@
         <DBMeta_185>true</DBMeta_185> <!-- supportsLikeEscapeClause -->
         <DBMeta_186>true</DBMeta_186> <!-- deletesAreDetected -->
         <DBMeta_187>true</DBMeta_187> <!-- insertsAreDetected -->
+        <DBMeta_187>2</DBMeta_187> <!-- defaultTransactionIsolationCompare -->
+        <Ignorable StartID="190" EndID="190"> Connection property cannot be set via ODBC </Ignorable>
     </TestSet>
     
-    <TestSet SetFile="TestSets/TestSet_CatalogFunction.xml">
+    <!-- Databasemetadata jdbc 4 tests -->
+    <TestSet SetFile="TestSets/TestSet_DatabaseMetaData_4.xml">
+        <!--Ignorable StartID="1" EndID="2"> Not all functions supported in ODBC </Ignorable>
+		<Ignorable StartID="6" EndID="7"> SQL Server does not have column "SPECIFIC_NAME" that is being checked by the test method. </Ignorable>
+		<Ignorable StartID="11" EndID="12"> SQL Server does not have column "SPECIFIC_NAME" that is being checked by the test method. </Ignorable>
+		<Ignorable StartID="19" EndID="19"> SQL Server does not have column "SPECIFIC_NAME" that is being checked by the test method. </Ignorable-->
+    </TestSet>
+
+	<!-- Databasemetadata jdbc 4.1 tests -->
+	<TestSet SetFile="TestSets/TestSet_DatabaseMetaData_41.xml" >
+		<!--Ignorable StartID="2" EndID="2"> When running with the Microsoft SQL Server JDBC driver this returns true so the test will always fail. If we are using Simba JDBC which does not support getGeneratedKeys() in the Statement class, getGeneratedKeys will always return an empty ResultSet, therefore, this function will always return false and the test will pass.</Ignorable-->
+    </TestSet>
+    
+    <!-- Basic connection test -->
+    <TestSet SetFile="TestSets/TestSet_Connection.xml">
+        <ConnectionStringBadAuth><![CDATA[jdbc:j2o://ConnectionString='DSN=Simba Oracle DSN 64;HOST=ora-11-ssl.c8uf5nto7odw.us-east-1.rds.amazonaws.com;PORT=9999;UID=ssltest;PWD=Sunshine4u;SVC=ORCL';]]></ConnectionStringBadAuth>
+        <ConnectionStringNoAuth><![CDATA[jdbc:j2o://ConnectionString='DSN=Simba Oracle DSN 64;HOST=ora-11-ssl.c8uf5nto7odw.us-east-1.rds.amazonaws.com;PORT=1521;SVC=ORCL';]]></ConnectionStringNoAuth>
+        <IncompleteConnectionString><![CDATA[jdbc:j2o://ConnectionString='DSN=Simba Oracle DSN 64;HOST=ora-11-ssl.c8uf5nto7odw.us-east-1.rds.amazonaws.com;PORT=1521;UID=ssltest;PWD=Sunshine4u';]]></IncompleteConnectionString>
+        <PropertiesString>
+            <![CDATA[
+                SVC=ORCL
+            ]]>
+        </PropertiesString>
+        <ConflictingPropertiesString>
+            <![CDATA[
+                Schema=internal_test_j2o_2
+            ]]>
+        </ConflictingPropertiesString>
+        <InvalidProtocolConnectionString><![CDATA[jdbc:error://jdbc:j2o://ConnectionString='DSN=Simba Oracle DSN 64;HOST=ora-11-ssl.c8uf5nto7odw.us-east-1.rds.amazonaws.com;PORT=1521;UID=ssltest;PWD=Sunshine4u;SVC=ORCL';]]></InvalidProtocolConnectionString>
+        <InvalidProtocolErrorMessage><![CDATA[No suitable driver found for jdbc:j2o://ConnectionString='DSN=Simba Oracle DSN 64;HOST=ora-11-ssl.c8uf5nto7odw.us-east-1.rds.amazonaws.com;PORT=1521;UID=ssltest;PWD=Sunshine4u;SVC=ORCL';]]></InvalidProtocolErrorMessage>
+        <InvalidHostConnectionString><![CDATA[jdbc:j2o://ConnectionString='DSN=Simba Oracle DSN 64;HOST=unknownhost;PORT=1521;UID=ssltest;PWD=Sunshine4u;SVC=ORCL';]]></InvalidHostConnectionString>
+        
+        <InvalidPortConnectionString><![CDATA[jdbc:j2o://ConnectionString='DSN=Simba Oracle DSN 64;HOST=ora-11-ssl.c8uf5nto7odw.us-east-1.rds.amazonaws.com;PORT=9999;UID=ssltest;PWD=Sunshine4u;SVC=ORCL';]]></InvalidPortConnectionString>
+        
+        <MissingHostConnectionString><![CDATA[jdbc:j2o://ConnectionString='DSN=Simba Oracle DSN 64;PORT=1521;UID=ssltest;PWD=Sunshine4u;SVC=ORCL';]]></MissingHostConnectionString>
+        
+        <MissingPortConnectionString><![CDATA[jdbc:j2o://ConnectionString='DSN=Simba Oracle DSN 64;HOST=ora-11-ssl.c8uf5nto7odw.us-east-1.rds.amazonaws.com;UID=ssltest;PWD=Sunshine4u;SVC=ORCL';]]></MissingPortConnectionString>
+        
+        <MissingSchemaConnectionString><![CDATA[jdbc:j2o://ConnectionString='DSN=Simba Oracle DSN 64;HOST=ora-11-ssl.c8uf5nto7odw.us-east-1.rds.amazonaws.com;PORT=1521;UID=ssltest;PWD=Sunshine4u';]]></MissingSchemaConnectionString>
         
     </TestSet>
+	
+    <TestSet SetFile="TestSets/TestSet_CatalogFunction.xml">
+        <!--Ignorable StartID="17" EndID="17"> UNIX ODBC error: Invalid use of null pointer </Ignorable>
+        <Ignorable StartID="23" EndID="25"> UNIX ODBC error: Invalid use of null pointer </Ignorable>
+        <Ignorable StartID="30" EndID="30"> UNIX ODBC error: Invalid use of null pointer </Ignorable-->
+        
+        <Ignorable StartID="1" EndID="1"> ODBC driver does not support catalog name </Ignorable>
+        <!--Ignorable StartID="5" EndID="10"> Oracle server getTables() returns only 5 columns (even though the documentation shows that it should be returning the same number of columns:https://msdn.microsoft.com/en-us/library/ms378769(v=sql.110).aspx) . JTouchstone is expecting 10. </Ignorable-->
+		<Ignorable StartID="22" EndID="22"> ODBC driver does not support catalog name </Ignorable>
+        <Ignorable StartID="32" EndID="32"> ODBC driver does not support catalog name </Ignorable>
+        <Ignorable StartID="40" EndID="40"> ODBC driver does not support catalog name </Ignorable>
+        <Ignorable StartID="51" EndID="51"> ODBC driver does not support catalog name </Ignorable>
+        <Ignorable StartID="54" EndID="54"> ODBC driver does not support catalog name </Ignorable>
+        
+        <Ignorable StartID="60" EndID="72"> Featured unsupported by Oracle's JDBC driver, unable to generate results </Ignorable>
+        <Ignorable StartID="98" EndID="114"> Featured unsupported by Oracle's JDBC driver, unable to generate results </Ignorable>
+        <Ignorable StartID="120" EndID="120"> ODBC driver does not support catalog name </Ignorable>
+        <Ignorable StartID="121" EndID="121"> No foreign_table1 </Ignorable>
+        <Ignorable StartID="128" EndID="128"> ODBC driver does not support catalog name </Ignorable>
+        <Ignorable StartID="129" EndID="129"> No primary_table1 </Ignorable>
+    </TestSet>
+    
+    <TestSet SetFile="TestSets/TestSet_Statement_41.xml">
+        <ExpectException>false</ExpectException>
+    </TestSet>
+    
+    <TestSet SetFile="TestSets/TestSet_Connection_41.xml">
+    </TestSet>
+    
+    <!-- Contains INSERT statements, bridge is read only -->
+	<!--TestSet SetFile="TestSets/TestSet_PreparedStatement_41.xml">
+    </TestSet-->
     
 </TestSuite>
