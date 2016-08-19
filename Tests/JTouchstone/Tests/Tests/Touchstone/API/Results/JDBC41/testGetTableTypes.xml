@@ -8,7 +8,7 @@
   </ColumnDescriptions>
   <RowDescriptions>
     <Row RowNumber="1">
-      <Cell><![CDATA[SYNONYM]]></Cell>
+      <Cell><![CDATA[SYSTEM]]></Cell>
     </Row>
     <Row RowNumber="2">
       <Cell><![CDATA[TABLE]]></Cell>

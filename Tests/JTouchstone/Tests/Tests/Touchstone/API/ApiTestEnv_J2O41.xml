@@ -3,4 +3,5 @@
     <Driver>com.simba.j2o.jdbc41.Driver</Driver>   
     <SqlWCharEncoding>UTF-16</SqlWCharEncoding>    
     <GenerateResults>false</GenerateResults>
+    <BaselineDirectory>Results/JDBC41</BaselineDirectory>
 </TestEnvironment>

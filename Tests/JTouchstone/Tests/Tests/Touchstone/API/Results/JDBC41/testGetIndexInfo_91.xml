@@ -55,5 +55,20 @@
     </Column>
   </ColumnDescriptions>
   <RowDescriptions>
+    <Row RowNumber="1">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell>
+      <Cell><![CDATA[EMP]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[12]]></Cell>
+      <Cell><![CDATA[5]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
   </RowDescriptions>
 </ResultSet>

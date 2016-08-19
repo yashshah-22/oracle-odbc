@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestSet Name="Connection41" JavaClass="com.simba.testframework.testcases.jdbc41.ConnectionTests">
+
+<!-- Test new setSchema() and getSchema for JDBC4.1-->
+     <Test JavaMethod="select_test" ID="1">
+        <ExpectException>false</ExpectException>
+
+        <MethodInvocation ID="1">
+            <Method>setSchema</Method>
+            <Argument ID="1">
+                <Type>String</Type>
+                <Value>null</Value>
+            </Argument>
+        </MethodInvocation>
+    </Test>
+
+    <Test JavaMethod="select_test" ID="2">
+        <ExpectException>false</ExpectException>
+
+        <MethodInvocation ID="1">
+            <Method>getSchema</Method>
+        </MethodInvocation>
+    </Test>
+
+    <Test JavaMethod="select_test" ID="3">
+        <ExpectException>true</ExpectException>
+        <ErrorSetting>ClosedConnection</ErrorSetting>
+
+        <MethodInvocation ID="1">
+            <Method>setSchema</Method>
+            <Argument ID="1">
+                <Type>String</Type>
+                <Value>null</Value>
+            </Argument>
+        </MethodInvocation>
+    </Test>
+
+    <Test JavaMethod="select_test" ID="4">
+        <ExpectException>true</ExpectException>
+        <ErrorSetting>ClosedConnection</ErrorSetting>
+
+        <MethodInvocation ID="1">
+            <Method>getSchema</Method>
+        </MethodInvocation>
+    </Test>
+
+    <!-- Test new setNetworkTimeout() and getNetworkTimeout() for JDBC4.1-->
+    <!-- Methods are not supported yet -->
+
+    <Test JavaMethod="select_test" ID="5">
+    <ExpectException>true</ExpectException>
+    <ErrorSetting>NotSupported</ErrorSetting>
+
+    <MethodInvocation ID="1">
+        <Method>setNetworkTimeout</Method>
+            <Argument ID="1">
+                <Type>Executor</Type>
+                <Value>null</Value>
+            </Argument>
+            <Argument ID="2">
+                <Type>int</Type>
+                <Value>0</Value>
+            </Argument>
+        </MethodInvocation>
+    </Test>
+
+    <Test JavaMethod="select_test" ID="6">
+        <ExpectException>true</ExpectException>
+        <ErrorSetting>NotSupported</ErrorSetting>
+
+        <MethodInvocation ID="1">
+            <Method>getNetworkTimeout</Method>
+        </MethodInvocation>
+    </Test>
+</TestSet>

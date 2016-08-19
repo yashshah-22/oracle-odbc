@@ -15,10 +15,10 @@
             <testEnv>ApiTestEnv_J2O41.xml</testEnv>
             <testSuite>ApiTestSuite_J2O41.xml</testSuite>
         </testSet>
-        <!--testSet>
+        <testSet>
             <testEnv>DataConversionTestEnv_J2O41.xml</testEnv>
-            <testSuite>DataConversionTestSuite.xml</testSuite>
-        </testSet-->
+            <testSuite>TestSuite_DataConversion.xml</testSuite>
+        </testSet>
     	<!--testSet>
 			<testEnv>DataConversionTestEnv_J2O41.xml</testEnv>
 			<testSuite>DataConversionTestSuite_CToSql.xml</testSuite>
