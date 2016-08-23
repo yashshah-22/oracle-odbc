@@ -20,9 +20,12 @@ sub AtaPerformAction {
 	my $dspecific_dir = "${drv_dir}/Bamboo";
 	my $arch = $hashRef->{BAMBOO_ARCH};
 	my $drv_bundle_dir = "./_drv_bundle";
-	my $os = ATA::Bamboo::HelperFunctions::getOSName();
+	my ($os_ver,$os_name,$os_family) = ATA::Bamboo::HelperFunctions::getOSVersion();
     my $bitness = ATA::Bamboo::HelperFunctions::deriveBitness($arch);
-	my $oci_dir = "${basedir}/../Drivers/OracleODBC/ThirdParty/OracleOCI/12.1.0.2.0/centos5/gcc4_4/release${bitness}/lib";
+	if ($os_name eq "osx") {
+		my $bitness = "3264"
+	}
+	my $oci_dir = "${basedir}/../Drivers/OracleODBC/ThirdParty/OracleOCI/12.1.0.2.0/${os_ver}/$ENV{BAMBOO_COMPILER}/release${bitness}/lib";
 	
 	# copy the OCI library files for packaging
 	say "Stashing OCI library files ...";
