@@ -21,9 +21,9 @@ sub AtaPerformAction {
 	my $arch = $hashRef->{BAMBOO_ARCH};
 	my $drv_bundle_dir = "./_drv_bundle";
 	my ($os_ver,$os_name,$os_family) = ATA::Bamboo::HelperFunctions::getOSVersion();
-    my $bitness = ATA::Bamboo::HelperFunctions::deriveBitness($arch);
+	my $bitness = ATA::Bamboo::HelperFunctions::deriveBitness($arch);
 	if ($os_name eq "osx") {
-		my $bitness = "3264"
+		$bitness = "3264";
 	}
 	my $oci_dir = "${basedir}/../Drivers/OracleODBC/ThirdParty/OracleOCI/12.1.0.2.0/${os_ver}/$ENV{BAMBOO_COMPILER}/release${bitness}/lib";
 	
