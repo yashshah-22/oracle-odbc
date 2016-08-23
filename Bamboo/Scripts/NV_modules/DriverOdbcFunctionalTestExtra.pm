@@ -44,6 +44,12 @@ sub AtaPerformAction {
 	ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${drv_bundle_dir}/lib/libons.so", "${basedir}/lib");
 	ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${drv_bundle_dir}/lib/libipc1.so", "${basedir}/lib");
 	ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${drv_bundle_dir}/lib/libmql1.so", "${basedir}/lib");
+	ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${drv_bundle_dir}/lib/libclntshcore.dylib.12.1", "${basedir}/lib");
+	ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${drv_bundle_dir}/lib/libclntsh.dylib.12.1", "${basedir}/lib");
+	ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${drv_bundle_dir}/lib/libocci.dylib.12.1", "${basedir}/lib");
+	ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${drv_bundle_dir}/lib/libnnz12.dylib", "${basedir}/lib");
+	ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${drv_bundle_dir}/lib/libociei.dylib", "${basedir}/lib");
+	ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${drv_bundle_dir}/lib/libons.dylib", "${basedir}/lib");
 	
 	say "==========Successful completion of Driver::DriverOdbcFunctionalTestExtra::AtaPerformAction==========";
 	return 0;
