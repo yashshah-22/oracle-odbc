@@ -15,6 +15,7 @@
 	<S_OCI_V>12.1.0.2.0</S_OCI_V>
 	<S_TOOLS_V>Maintenance\1.0</S_TOOLS_V>
 	<S_SLICK_V>Maintenance\1.0</S_SLICK_V>
+	<S_GTEST_V>1.7</S_GTEST_V>
     <DRIVERSHARED_DIR>$(P4_ROOT)\Drivers\DriverShared</DRIVERSHARED_DIR>
     <RENORMALIZATIONSUPPORT_DIR>$(DRIVERSHARED_DIR)\RenormalizationSupport\Development\Dev01</RENORMALIZATIONSUPPORT_DIR>
     <DRIVERSUPPORT_DIR>$(DRIVERSHARED_DIR)\DriverSupport\$(S_SEN_V)</DRIVERSUPPORT_DIR>
@@ -34,13 +35,13 @@
 	<OCI_LIB_PATH>$(P4_ROOT)\Drivers\OracleODBC\ThirdParty\OracleOCI\$(S_OCI_V)\$(C_BLD_RELDIR)\lib</OCI_LIB_PATH>
 	<VSRUNTIME_LIB_PATH>$(P4_ROOT)\Drivers\OracleODBC\ThirdParty\VSRuntime\$(C_BLD_RELDIR)</VSRUNTIME_LIB_PATH>
 	<SEN_INCLUDE_LIST>$(SLICK_DIR)\$(C_BLD_DIR)\include;$(TOOLS_DIR)\$(C_BLD_DIR)\include;$(SIMBAENGINE_DIR)\Include\DSI;$(SIMBAENGINE_DIR)\Include;$(SIMBAENGINE_DIR)\Include\DSI\Client;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\Threading;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBAENGINE_DIR)\Source\DSI\C++\Include;$(SIMBAENGINE_DIR)\Source\Support\Include;$(SIMBAENGINE_DIR)\Include\Support\Queues;$(SIMBAENGINE_DIR)\Include\Support</SEN_INCLUDE_LIST>
-    <DRV_INCLUDE_LIST>.;.\Core;.\CustomDataTypes;.\CustomDataTypes\Converters;.\CustomDataTypes\DataTypes;.\DataEngine;.\DataEngine\Buffers;.\DataEngine\Metadata;.\Resources;.\Setup;$(P4_ROOT)\Drivers\OracleODBC\ThirdParty\OracleOCI\$(S_OCI_V)\$(C_BLD_RELDIR)\include</DRV_INCLUDE_LIST>
+    <DRV_INCLUDE_LIST>.;.\Core;.\CustomDataTypes;.\CustomDataTypes\Converters;.\CustomDataTypes\DataTypes;.\DataEngine;.\DataEngine\Buffers;.\DataEngine\Metadata;.\Resources;.\Setup;$(P4_ROOT)\Drivers\OracleODBC\ThirdParty\OracleOCI\$(S_OCI_V)\$(C_BLD_RELDIR)\include;$(THIRDPARTY_DIR)\gtest\$(S_GTEST_V)\$(C_BLD_RELDIR)\include</DRV_INCLUDE_LIST>
     <DRV_EXT_INCLUDE_LIST>$(DRIVERSUPPORT_DIR)\Include;$(RENORMALIZATIONSUPPORT_DIR)\Include;$(DRIVERSHARED_DIR)\SchemaToolkit\$(S_SCHEMATOOLKIT_V)\SchemaMap\C++\Source\Schema;$(THIRDPARTY_DIR)\openssl\$(S_OPENSSL_V)\$(C_BLD_RELDIR)\include;$(THIRDPARTY_DIR)\libcURL\$(S_CURL_V)\$(C_BLD_RELDIR)\include;$(THIRDPARTY_DIR)\rapidjson\$(S_RAPIDJSON_V)\include;$(DRIVERSHARED_DIR)\SchemaToolkit\$(S_SCHEMATOOLKIT_V)\LCI\C++\Include</DRV_EXT_INCLUDE_LIST>
 	<DRV_EXT_NIX_INCLUDE_LIST>$(P4_ROOT)\Drivers\OracleODBC\ThirdParty\OracleOCI\$(S_OCI_V)\$(C_BLD_RELDIR)\include</DRV_EXT_NIX_INCLUDE_LIST>
-    <DRV_LIBRARY_LIST>DSBaseResource.res;SimbaDriverSupport$(C_BITNESS).lib;User32.lib;Comdlg32.lib;ociw32.lib;oci.lib;SimbaDSI.lib;SimbaODBC.lib;SimbaSupport.lib;shell32.lib;odbccp32.lib;Dbghelp.lib;wsock32.lib;libeay32.lib</DRV_LIBRARY_LIST>
+    <DRV_LIBRARY_LIST>DSBaseResource.res;SimbaDriverSupport$(C_BITNESS).lib;User32.lib;Comdlg32.lib;ociw32.lib;oci.lib;SimbaDSI.lib;SimbaODBC.lib;SimbaSupport.lib;shell32.lib;odbccp32.lib;Dbghelp.lib;wsock32.lib;libeay32.lib;gtest.lib</DRV_LIBRARY_LIST>
     <DRV_NIX_LIBRARY_LIST>$(OPENSSLLIB_PATH)\libssl.a,$(OPENSSLLIB_PATH)\libcrypto.a</DRV_NIX_LIBRARY_LIST>
     <DRV_NIX_SEN_LIBRARY_LIST>libSimbaSupport.a,libSimbaDSI.a,libSimbaODBC.a</DRV_NIX_SEN_LIBRARY_LIST>
-	<DRV_LIBRARY_DIRS>$(SLICK_DIR)\$(C_BLD_DIR)\lib;$(TOOLS_DIR)\$(C_BLD_DIR)\lib;$(SIMBAENGINE_DIR)\Lib\$(C_BLD_DIR);$(OCI_LIB_PATH);$(THIRDPARTY_DIR)\openssl\$(S_OPENSSL_V)\$(C_BLD_RELDIR)\lib;$(DRIVERSUPPORT_DIR)\Lib\$(C_BLD_DIR);$(DRIVERSHARED_DIR)\SchemaToolkit\$(S_SCHEMATOOLKIT_V)\SchemaMap\C++\Lib\$(C_BLD_DIR);$(THIRDPARTY_DIR)\openssl\$(S_OPENSSL_V)\$(C_BLD_RELDIR)\lib;$(THIRDPARTY_DIR)\libcURL\$(S_CURL_V)\$(C_BLD_RELDIR)\lib;$(THIRDPARTY_DIR)\zlib\$(S_ZLIB_V)\$(C_BLD_RELDIR)\lib;$(DRIVERSHARED_DIR)\SchemaToolkit\$(S_SCHEMATOOLKIT_V)\LCI\C++\Lib\$(C_BLD_DIR)</DRV_LIBRARY_DIRS>
+	<DRV_LIBRARY_DIRS>$(SLICK_DIR)\$(C_BLD_DIR)\lib;$(TOOLS_DIR)\$(C_BLD_DIR)\lib;$(SIMBAENGINE_DIR)\Lib\$(C_BLD_DIR);$(OCI_LIB_PATH);$(THIRDPARTY_DIR)\openssl\$(S_OPENSSL_V)\$(C_BLD_RELDIR)\lib;$(DRIVERSUPPORT_DIR)\Lib\$(C_BLD_DIR);$(DRIVERSHARED_DIR)\SchemaToolkit\$(S_SCHEMATOOLKIT_V)\SchemaMap\C++\Lib\$(C_BLD_DIR);$(THIRDPARTY_DIR)\openssl\$(S_OPENSSL_V)\$(C_BLD_RELDIR)\lib;$(THIRDPARTY_DIR)\libcURL\$(S_CURL_V)\$(C_BLD_RELDIR)\lib;$(THIRDPARTY_DIR)\zlib\$(S_ZLIB_V)\$(C_BLD_RELDIR)\lib;$(DRIVERSHARED_DIR)\SchemaToolkit\$(S_SCHEMATOOLKIT_V)\LCI\C++\Lib\$(C_BLD_DIR);$(THIRDPARTY_DIR)\gtest\$(S_GTEST_V)\$(C_BLD_RELDIR)</DRV_LIBRARY_DIRS>
     <DRV_NIX_LICENSE_LIBRARY>$(SIMBASHARED_DIR)\Licensing\$(S_LICENSE_V)\$(C_BLD_RELDIR)\lib\libLicense$(C_BITNESS)_Release.a</DRV_NIX_LICENSE_LIBRARY>
     <DRV_NIX_BUILD_LIBS></DRV_NIX_BUILD_LIBS>
 	<DRV_NIX_SOURCE_BUILD_LIBS>$(DRIVERSUPPORT_DIR)/Source $(SIMBAENGINE_DIR)/Source/Support $(SIMBAENGINE_DIR)/Source/DSI/C++ $(SIMBAENGINE_DIR)/Source/ODBC</DRV_NIX_SOURCE_BUILD_LIBS>
@@ -97,6 +98,10 @@
     </BuildMacro>
 	<BuildMacro Include="S_OCI_V">
       <Value>$(S_OCI_V)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+	<BuildMacro Include="S_GTEST_V">
+      <Value>$(S_GTEST_V)</Value>
       <EnvironmentVariable>true</EnvironmentVariable>
     </BuildMacro>
 	<BuildMacro Include="OCI_LIB_PATH">
