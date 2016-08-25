@@ -666,11 +666,11 @@
 </Test>
 
 <Test Name="C_Double_TO_SQL" ID="170">
-	<InputValue>1.175494351e-38</InputValue>
+	<InputValue>1.175494351e-038</InputValue>
 </Test>
 
 <Test Name="C_Double_TO_SQL" ID="171">
-	<InputValue>3.402823466e+38</InputValue>
+	<InputValue>3.402823466e+038</InputValue>
 </Test>
 
 <Test Name="C_Double_TO_SQL" ID="172">
@@ -682,11 +682,11 @@
 </Test>
 
 <Test Name="C_Double_TO_SQL" ID="174">
-	<InputValue>1.175494351e-39</InputValue>
+	<InputValue>1.175494351e-039</InputValue>
 </Test>
 
 <Test Name="C_Double_TO_SQL" ID="175">
-	<InputValue>3.402823466e+39</InputValue>
+	<InputValue>3.402823466e+039</InputValue>
 </Test>
 
 <Test Name="C_Double_TO_SQL" ID="176">

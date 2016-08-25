@@ -792,7 +792,6 @@
 
 <Test Name="C_Numeric_TO_SQL" ID="198">
 	<InputValue>1.175494351e-38</InputValue>
-	<SQLState>22003</SQLState>
 </Test>
 
 <Test Name="C_Numeric_TO_SQL" ID="199">
