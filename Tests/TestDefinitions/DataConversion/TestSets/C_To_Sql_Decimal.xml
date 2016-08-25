@@ -658,7 +658,7 @@
 
 <Test Name="C_Double_TO_SQL" ID="166">
 	<InputValue>12345.6789</InputValue>
-	<SQLState>01S07</SQLState>
+	<ExpectedValue>12346</ExpectedValue>
 </Test>
 
 <Test Name="C_Double_TO_SQL" ID="167">
@@ -678,8 +678,7 @@
 
 <Test Name="C_Double_TO_SQL" ID="170">
 	<InputValue>2.2250738585072014e-308</InputValue>
-	<SQLState>01S07</SQLState>
-        <ExpectedValue>0</ExpectedValue>
+    <ExpectedValue>0</ExpectedValue>
 </Test>
 
 <Test Name="C_Double_TO_SQL" ID="171">
