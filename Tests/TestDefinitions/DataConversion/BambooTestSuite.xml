@@ -317,7 +317,7 @@
     <Ignorable StartId="60" EndId="61"> Valid conversion. Driver maps DATE to SQL_TIMESTAMP.  </Ignorable>
   </TestSet>
   <TestSet SetFile="DataConversion/TestSets/Sql_Real.xml">
-    <SourceTableOverride>binary_float_table</SourceTableOverride>
+    <SourceTableOverride>real_table</SourceTableOverride>
   </TestSet>
   <TestSet SetFile="DataConversion/TestSets/Sql_Timestamp.xml">
     <Ignorable StartId="158" EndId="158"> Valid conversion, truncation handled by Oracle. </Ignorable>
