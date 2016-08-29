@@ -172,31 +172,7 @@ inline void ConvertToTDWNumeric(
         io_numeric.Negate();
     }
 
-    // ************ TDWExactNumericType::SetScale work around start
-    // since SetScale is not working, we have to adjust the precision manually.
-    if (scale > 0)
-    {
-        for (simba_uint16 i = 0; i < scale; i++)
-        {
-            io_numeric *= 10;
-        }
-    }
-    else if (scale < 0)
-    {
-        for (simba_uint16 i = 0; i < -(scale); i++)
-        {
-            io_numeric /= 10;
-        }
-    }
-
-    // after adjust the precision, the TDWExactNumericType may store a huge number inside the word,
-    // so we have to create another TDWExactNumericType to reduce the size of the word, 
-    // otherwise we will receive overflow error when we convert to any int data type.
-    simba_string str = io_numeric.ToString(true);
-    TDWExactNumericType numeric(str);
-    io_numeric = numeric;
-    // ************ TDWExactNumericType::SetScale work around end
-    
+    io_numeric.MultiplyByTenToThePowerOf(scale);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
