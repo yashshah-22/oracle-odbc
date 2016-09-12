@@ -9,12 +9,8 @@
 #define VER_PRODUCTVERSION_STR  "1.1.0.1014\0"
 #define VER_PRODUCTVERSION_WSTR L"1.1.0.1014\0"
 
-#define VER_COMPANYNAME_STR     "ACL Services Ltd\0"
-#define VER_LEGALCOPYRIGHT_STR  "Copyright (c) 2012-2016 ACL Services Ltd\0"
-#define VER_LEGALTRADEMARKS_STR "ACL® is a registered trademark of ACL Services Ltd\0"
-#define VER_VERSION_STR         "1.1.0.1014"
-
-#define VER_FILEDESC_STR        "ACL Connector for Oracle"
-#define VER_PRODUCTNAME_STR     "ACL Connector for Oracle"
+#define VER_COMPANYNAME_STR     "Simba Technologies Incorporated\0"
+#define VER_LEGALCOPYRIGHT_STR  "Copyright (c) 2012-2016 Simba Technologies Incorporated\0"
+#define VER_LEGALTRADEMARKS_STR "Simba® is a registered trademark of Simba Technologies Incorporated\0"
 
 #define USENGLISH_UNICODE       "100904b0"
