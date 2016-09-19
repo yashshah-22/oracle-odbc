@@ -212,6 +212,7 @@
 	</Test>
 	<Test Name="SQLGETINFO_SQLUINTEGER" ID="62">
 		<InfoType>SQL_CATALOG_USAGE</InfoType>
+		<ExpectedValueParameter>CatalogUsage</ExpectedValueParameter>
 	</Test>
 	<Test Name="SQLGETINFO_SQLUINTEGER" ID="63">
 		<InfoType>SQL_CREATE_ASSERTION</InfoType>
@@ -483,6 +484,7 @@
 	</Test>
 	<Test Name="SQLGETINFO_STRING" ID="148">
 		<InfoType>SQL_CATALOG_NAME</InfoType>
+		<ExpectedValueParameter>CatalogName</ExpectedValueParameter>
 	</Test>
 	<Test Name="SQLGETINFO_STRING" ID="149">
 		<InfoType>SQL_CATALOG_NAME_SEPARATOR</InfoType>

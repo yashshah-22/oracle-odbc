@@ -690,6 +690,8 @@
         <!-- The DSN from the connection string used for this test set -->
         <Ignorable StartId="124" EndId="124">Not a problem, naming depends on the DSN Config</Ignorable>
         <ExpectedDSN>Bamboo DSN</ExpectedDSN>
+        <CatalogUsage>0</CatalogUsage>
+        <CatalogName>N</CatalogName>
     </TestSet>
 
     <TestSet SetFile="API/TestSets/GetFunctions.xml" />
