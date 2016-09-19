@@ -692,15 +692,13 @@ void OCIConnection::SetConnectionPropertyValues()
             DSI_AT_CONSTRAINT_INITIALLY_IMMEDIATE |
             DSI_AT_CONSTRAINT_DEFERRABLE |
             DSI_AT_CONSTRAINT_NON_DEFERRABLE));
-    SetProperty(DSI_CONN_CATALOG_LOCATION, AttributeData::MakeNewUInt16AttributeData(DSI_CL_END));
+    SetProperty(DSI_CONN_CATALOG_LOCATION, AttributeData::MakeNewUInt16AttributeData(0));
     SetProperty(DSI_CONN_CATALOG_NAME, AttributeData::MakeNewWStringAttributeData(L"N"));
-    SetProperty(DSI_CONN_CATALOG_NAME_SEPARATOR, AttributeData::MakeNewWStringAttributeData("@"));
-    SetProperty(DSI_CONN_CATALOG_TERM, AttributeData::MakeNewWStringAttributeData(L"Database Link"));
+    SetProperty(DSI_CONN_CATALOG_NAME_SEPARATOR, AttributeData::MakeNewWStringAttributeData(""));
+    SetProperty(DSI_CONN_CATALOG_TERM, AttributeData::MakeNewWStringAttributeData(L""));
     SetProperty(
         DSI_CONN_CATALOG_USAGE,
-        AttributeData::MakeNewUInt32AttributeData(
-            DSI_CU_DML_STATEMENTS |
-            DSI_CU_PROCEDURE_INVOCATION));
+        AttributeData::MakeNewUInt32AttributeData(0));
     SetProperty(
         DSI_CONN_CONCAT_NULL_BEHAVIOR,
         AttributeData::MakeNewUInt16AttributeData(DSI_CB_NON_NULL));
