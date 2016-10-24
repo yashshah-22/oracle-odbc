@@ -1,7 +1,7 @@
 Simba Technologies Incorporated
-Simba Microsoft SQL Server ODBC Driver Software Client Computer EULA
+Simba Oracle ODBC Driver Software Client Computer EULA
 
-SIMBA MICROSOFT SQL SERVER ODBC DRIVER SOFTWARE CLIENT COMPUTER END-USER LICENSE AGREEMENT (EULA)
+SIMBA ORACLE ODBC DRIVER SOFTWARE CLIENT COMPUTER END-USER LICENSE AGREEMENT (EULA)
 
 IMPORTANT – READ CAREFULLY: THIS IS A LEGAL AGREEMENT BETWEEN YOU AND SIMBA TECHNOLOGIES INCORPORATED ("SIMBA"). PLEASE 
 READ THIS AGREEMENT CAREFULLY BEFORE DOWNLOADING, INSTALLING OR USING THE PROGRAM (HEREINAFTER DEFINED). THE PROGRAM MAY 
@@ -20,7 +20,7 @@ UNDER ANY LAWS OR REGULATIONS IN ANY JURISDICTION THAT REQUIRE AN ORIGINAL (NON-
 RETENTION OF NON-ELECTRONIC RECORDS TO THE EXTENT PERMITTED UNDER APPLICABLE LAW. IF YOU DO NOT AGREE TO THE TERMS AND 
 CONDITIONS OR THIS AGREEMENT, DO NOT PROCEED WITH THE DOWNLOAD, INSTALLATION OR USE OF THE PROGRAM.
 
-1. License Grant. This Agreement governs your use of SIMBA’s Microsoft SQL Server ODBC Driver computer software program 
+1. License Grant. This Agreement governs your use of SIMBA’s Oracle ODBC Driver computer software program 
 (the "PROGRAM"). You represent and warrant that you have authorized the download and installation of the PROGRAM, or 
 the owner of the computer has authorized you to do so. Your rights to use and reproduce the PROGRAM are expressly set 
 out in this Agreement. 
@@ -184,5 +184,5 @@ status or should you become registered for the purposes of the Excise Tax Act.
 938 West 8th Avenue, Vancouver, BC V5Z 1E5- Canada
 Tel: 604-633-0008/ Fax: 604-633-0004
 Org 2015-09-11
-Microsoft SQL Server is a trademark or registered trademark of Microsoft Corporation or its subsidiaries in Canada, the 
+Oracle is a trademark or registered trademark of Oracle or its subsidiaries in Canada, the 
 United States and/or other countries. All other trademarks are trademarks of their respective owners.
