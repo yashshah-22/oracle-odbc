@@ -33,7 +33,7 @@ sub AtaPerformAction {
     ATA::Bamboo::HelperFunctions::RecursiveCopyWrapper("${oci_dir}/*","${drv_bundle_dir}/lib");
     # copy the icu library files for packaging
     say "Stashing icu library files ...";
-    ATA::Bamboo::HelperFunctions::RecursiveCopyWrapper("${icu_dir}/*","${drv_bundle_dir}/lib_icu"};
+    ATA::Bamboo::HelperFunctions::RecursiveCopyWrapper("${icu_dir}/*","${drv_bundle_dir}/lib_icu");
 	
 	say "==========Successful completion of Driver::StashDriverExtra::AtaPerformAction==========";
     return 0;
