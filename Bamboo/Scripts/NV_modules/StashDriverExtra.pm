@@ -26,10 +26,14 @@ sub AtaPerformAction {
 		$bitness = "3264";
 	}
 	my $oci_dir = "${basedir}/../Drivers/OracleODBC/ThirdParty/OracleOCI/12.1.0.2.0/${os_ver}/$ENV{BAMBOO_COMPILER}/release${bitness}/lib";
+    my $icu_dir = "${basedir}/../ThirdParty/icu/53.1/${os_ver}/$ENV{BAMBOO_COMPILER}/release${bitness}/lib";
 	
 	# copy the OCI library files for packaging
 	say "Stashing OCI library files ...";
     ATA::Bamboo::HelperFunctions::RecursiveCopyWrapper("${oci_dir}/*","${drv_bundle_dir}/lib");
+    # copy the icu library files for packaging
+    say "Stashing icu library files ...";
+    ATA::Bamboo::HelperFunctions::RecursiveCopyWrapper("${icu_dir}/*","${drv_bundle_dir}/lib_icu"};
 	
 	say "==========Successful completion of Driver::StashDriverExtra::AtaPerformAction==========";
     return 0;
