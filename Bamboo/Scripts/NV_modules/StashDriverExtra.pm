@@ -25,8 +25,8 @@ sub AtaPerformAction {
 	if ($os_name eq "osx") {
 		$bitness = "3264";
 	}
-	my $oci_dir = "${basedir}/../Drivers/OracleODBC/ThirdParty/OracleOCI/12.1.0.2.0/${os_ver}/$ENV{BAMBOO_COMPILER}/release${bitness}/lib";
-    my $icu_dir = "${basedir}/../ThirdParty/icu/53.1/${os_ver}/$ENV{BAMBOO_COMPILER}/release${bitness}/lib";
+	my $oci_dir = "${basedir}/../Drivers/OracleODBC/ThirdParty/OracleOCI/12.1.0.2.0/${os_ver}/$ENV{BAMBOO_COMPILER}/release${bitness}mt/lib";
+    my $icu_dir = "${basedir}/../ThirdParty/icu/53.1/${os_ver}/$ENV{BAMBOO_COMPILER}/release${bitness}mt/lib";
 	
 	# copy the OCI library files for packaging
 	say "Stashing OCI library files ...";
