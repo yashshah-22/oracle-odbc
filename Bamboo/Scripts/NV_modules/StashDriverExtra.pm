@@ -22,24 +22,14 @@ sub AtaPerformAction {
 	my $drv_bundle_dir = "./_drv_bundle";
 	my ($os_ver,$os_name,$os_family) = ATA::Bamboo::HelperFunctions::getOSVersion();
 	my $bitness = ATA::Bamboo::HelperFunctions::deriveBitness($arch);
-    my $library_type = "dll";
-	if ($os_name eq "centos") {
-        $library_type = "so"
-    }
-    if ($os_name eq "osx") {
+	if ($os_name eq "osx") {
 		$bitness = "3264";
-        $library_type = "dylib"
 	}
-	my $oci_dir = "${basedir}/../Drivers/OracleODBC/ThirdParty/OracleOCI/12.1.0.2.0/${os_ver}/$ENV{BAMBOO_COMPILER}/release${bitness}mt/lib";
-    my $icu_dir = "${basedir}/../ThirdParty/icu/53.1/${os_ver}/$ENV{BAMBOO_COMPILER}/release${bitness}mt/lib";
+	my $oci_dir = "${basedir}/../Drivers/OracleODBC/ThirdParty/OracleOCI/12.1.0.2.0/${os_ver}/$ENV{BAMBOO_COMPILER}/release${bitness}/lib";
 	
 	# copy the OCI library files for packaging
-    say "Letting the days go ${os_name}";
 	say "Stashing OCI library files ...";
-    ATA::Bamboo::HelperFunctions::RecursiveCopyWrapper("${oci_dir}/*.${library_type}","${drv_bundle_dir}/lib");
-    # copy the icu library files for packaging
-    say "Stashing icu library files ...";
-    ATA::Bamboo::HelperFunctions::RecursiveCopyWrapper("${icu_dir}/*.${library_type}","${drv_bundle_dir}/lib");
+    ATA::Bamboo::HelperFunctions::RecursiveCopyWrapper("${oci_dir}/*","${drv_bundle_dir}/lib");
 	
 	say "==========Successful completion of Driver::StashDriverExtra::AtaPerformAction==========";
     return 0;

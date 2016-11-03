@@ -58,7 +58,9 @@ sub AtaPerformAction {
     {
         ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/${branding}/*.tdc", "${driver_dir}/");
     }
-
+    
+    ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${drv_bundle_dir}/lib_icu/*", "${driver_dir}/lib/${bitness}");
+    
     say "==========Successful completion of CommonPackageExtra==========";
 
     return 0;
