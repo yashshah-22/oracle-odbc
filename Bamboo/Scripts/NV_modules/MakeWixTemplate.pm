@@ -220,7 +220,7 @@ EOF
                         <RegistryValue Id="Description" Name="Description" Value="\$(var.DSNDescription)" Type="string" />
                         <RegistryValue Id="Driver" Name="Driver" Value="\$(var.DriverRegistryEntryName)" Type="string" />
                         <RegistryValue Id="Host" Name="Host" Value="your_${file_package_dbname}_server" Type="string" />
-                        <RegistryValue Id="Port" Name="Port" Value="5439" Type="string" />
+                        <RegistryValue Id="Port" Name="Port" Value="1521" Type="string" />
                         <RegistryValue Id="SVC" Name="SVC" Value="test" Type="string" />
                         <RegistryValue Id="UID" Name="UID" Value="your_user_id" Type="string" />
                         <RegistryValue Id="locale" Name="locale" Value="en-US" Type="string" />
