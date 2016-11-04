@@ -23,11 +23,6 @@ sub AtaPerformAction {
     my $os = ATA::Bamboo::HelperFunctions::getOSName();
     my $bitness = ATA::Bamboo::HelperFunctions::deriveBitness($arch);
     my $drv_bundle_dir = "${basedir}/_driver${bitness}";
-    # Set the bitness to 64 for OSX.
-    if ( $bitness eq "" )
-    {
-        $bitness = "64";
-    }
 
     my $drv_build_result_dir = $hashRef->{BAMBOO_DRV_BUILD_RESULT_DIR};
     my $branding = $hashRef->{BAMBOO_DRV_BRAND};
