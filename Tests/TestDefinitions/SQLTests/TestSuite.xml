@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?> 
 <TestSuite Name="Oracle SQL Tests">
+    <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=ssltest;PWD=Sunshine4u;SVC=ORCL</ConnectionString>
     <BaselineDirectory>SQLTests/ResultSets</BaselineDirectory>
     <TestSet SetFile="SQLTests/TestSets/SELECT_ROWID.xml">
         <ValidateColumns>true</ValidateColumns>
