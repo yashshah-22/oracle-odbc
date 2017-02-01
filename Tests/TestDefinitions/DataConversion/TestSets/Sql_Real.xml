@@ -1723,12 +1723,12 @@
 
 <Test Name="SQL_TO_C_Numeric" ID="343">
 	<ConversionKey>OnePlusFraction</ConversionKey>
-	<ExpectedResult>1.000001</ExpectedResult>
+    <SQLState>01S07</SQLState>
 </Test>
 
 <Test Name="SQL_TO_C_Numeric" ID="344">
 	<ConversionKey>ZeroPlusFraction</ConversionKey>
-	<ExpectedResult>0.00001</ExpectedResult>
+    <SQLState>01S07</SQLState>
 </Test>
 
 <Test Name="SQL_TO_C_Time" ID="345">
