@@ -81,7 +81,7 @@ sub AtaPerformAction {
 ##   The DriverUnicodeEncoding setting will cause SimbaDM to run in UTF-8 when set to 2 or UTF-16 when set to 1.
 
 [Driver]
-DriverManagerEncoding=UTF-32
+#DriverManagerEncoding=UTF-32
 ErrorMessagesPath=${installation_root}/ErrorMessages
 LogPath=[LogPath]
 SwapFilePath=/tmp
@@ -91,7 +91,7 @@ SwapFilePath=/tmp
 
 # Generic ODBCInstLib
 #   iODBC
-ODBCInstLib=libiodbcinst.${libext}
+#ODBCInstLib=libiodbcinst.${libext}
 
 #   SimbaDM / unixODBC
 #ODBCInstLib=libodbcinst.${libext}
