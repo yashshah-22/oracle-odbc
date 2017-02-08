@@ -62,8 +62,8 @@ sub setWindowsRegistry {
 
 		$Registry->{"HKEY_LOCAL_MACHINE/SOFTWARE/Wow6432Node/ODBC/ODBCINST.INI/${branding} ${publicname} ODBC Driver"}= {
 			"/Description" => "${branding} ${publicname} ODBC Driver",
-			"Driver" => "${basedir}\\_driver32\\lib\\${branding}${publicname}ODBC32.dll",
-			"Setup" => "${basedir}\\_driver32\\lib\\${branding}${publicname}ODBC32.dll",
+			"Driver" => "${basedir}\\_driver32\\lib\\${branding}${publicname}ODBC_sb32.dll",
+			"Setup" => "${basedir}\\_driver32\\lib\\${branding}${publicname}ODBC_sb32.dll",
 		};
 		
 		$Registry->{"HKEY_LOCAL_MACHINE/SOFTWARE/Wow6432Node/${branding}/"} = {};
@@ -100,8 +100,8 @@ sub setWindowsRegistry {
 		};
 		$Registry->{"HKEY_LOCAL_MACHINE/SOFTWARE/ODBC/ODBCINST.INI/${branding} ${publicname} ODBC Driver"}= {
 			"/Description" => "${branding} ${publicname} ODBC Driver",
-			"Driver" => "${basedir}\\_driver64\\lib\\${branding}${publicname}ODBC64.dll",
-			"Setup" => "${basedir}\\_driver64\\lib\\${branding}${publicname}ODBC64.dll",
+			"Driver" => "${basedir}\\_driver64\\lib\\${branding}${publicname}ODBC_sb64.dll",
+			"Setup" => "${basedir}\\_driver64\\lib\\${branding}${publicname}ODBC_sb64.dll",
 		};
 
 		$Registry->{"HKEY_LOCAL_MACHINE/SOFTWARE/${branding}/"} = {};

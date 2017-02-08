@@ -2,14 +2,14 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ImportGroup Label="PropertySheets" />
   <PropertyGroup Label="UserMacros">
-    <S_WINDOWS_NAME>SimbaOracleODBC</S_WINDOWS_NAME>
-    <S_NIX_SONAME_PREFIX>liboracleodbc</S_NIX_SONAME_PREFIX>
+    <S_WINDOWS_NAME>OracleODBC_sb</S_WINDOWS_NAME>
+    <S_NIX_SONAME_PREFIX>liboracleodbc_sb</S_NIX_SONAME_PREFIX>
     <S_NIX_MAKEFILE_PROJECTNAME>OracleODBC</S_NIX_MAKEFILE_PROJECTNAME>
     <S_SEN_V>Maintenance\10.0</S_SEN_V>
     <S_LICENSE_V>Maintenance\1.0</S_LICENSE_V>
     <S_SCHEMATOOLKIT_V></S_SCHEMATOOLKIT_V>
     <S_ICU_V>53.1</S_ICU_V>
-    <S_OPENSSL_V>1.0.1</S_OPENSSL_V>
+    <S_OPENSSL_V>1.0.2</S_OPENSSL_V>
 	<S_JAVAJDK_V>oracle_8u66</S_JAVAJDK_V>
 	<S_LOG4J_V>log4j-1.2.17</S_LOG4J_V>
 	<S_OCI_V>12.1.0.2.0</S_OCI_V>
