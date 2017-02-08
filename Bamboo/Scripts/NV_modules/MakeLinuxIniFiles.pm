@@ -123,7 +123,7 @@ ${dsnname64}=${drivername64}
 Description=${dsn_description32}
 
 # Driver: The location where the ODBC driver is installed to.
-Driver=${installation_root}/${libdir32}/lib${lowertrimmeddriverpublicname}odbc32${libvar}.so
+Driver=${installation_root}/${libdir32}/lib${lowertrimmeddriverpublicname}odbc_sb32${libvar}.so
 
 # Required: These values can also be specified in the connection string.
 HOST=52.205.183.184
@@ -139,7 +139,7 @@ locale=en-US
 Description=${dsn_description64}
 
 # Driver: The location where the ODBC driver is installed to.
-Driver=${installation_root}/${libdir64}/lib${lowertrimmeddriverpublicname}odbc64${libvar}.so
+Driver=${installation_root}/${libdir64}/lib${lowertrimmeddriverpublicname}odbc_sb64${libvar}.so
 
 # Required: These values can also be specified in the connection string.
 HOST=52.205.183.184
@@ -162,11 +162,11 @@ ${drivername64}=Installed
 
 [${drivername32}]
 Description=${driver_description32}
-Driver=${installation_root}/${libdir32}/lib${lowertrimmeddriverpublicname}odbc32${libvar}.so
+Driver=${installation_root}/${libdir32}/lib${lowertrimmeddriverpublicname}odbc_sb32${libvar}.so
 
 [${drivername64}]
 Description=${driver_description64}
-Driver=${installation_root}/${libdir64}/lib${lowertrimmeddriverpublicname}odbc64${libvar}.so
+Driver=${installation_root}/${libdir64}/lib${lowertrimmeddriverpublicname}odbc_sb64${libvar}.so
 EOF
 	close $outfh;
 

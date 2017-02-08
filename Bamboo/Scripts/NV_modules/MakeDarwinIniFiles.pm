@@ -76,7 +76,7 @@ ${dsnname}=${drivername}
 Description=${dsn_description}
 
 # Driver: The location where the ODBC driver is installed to.
-Driver=${installation_root}/lib/lib${lowertrimmeddriverpublicname}odbc${libvar}.dylib
+Driver=${installation_root}/lib/lib${lowertrimmeddriverpublicname}odbc_sbu${libvar}.dylib
 
 # Required: These values can also be specified in the connection string.
 HOST=52.205.183.184
@@ -99,7 +99,7 @@ ${drivername}=Installed
 
 [${drivername}]
 Description=${driver_description}
-Driver=${installation_root}/lib/lib${lowertrimmeddriverpublicname}odbc${libvar}.dylib
+Driver=${installation_root}/lib/lib${lowertrimmeddriverpublicname}odbc_sbu${libvar}.dylib
 EOF
 	close $outfh;
 
