@@ -3,10 +3,34 @@ Simba Oracle ODBC Driver Release Notes
 ============================================================================= 
 
 The release notes provide details of enhancements, features, and known issues 
-in Simba Oracle ODBC Driver 1.1.0, as well as the version history. 
+in Simba Oracle ODBC Driver 1.1.1, as well as the version history. 
 
 
-1.1.0 ======================================================================= 
+1.1.1 ======================================================================= 
+
+Released 2017-02-10
+
+Resolved Issues 
+The following issues are resolved in Simba Oracle ODBC Driver 1.1.1. 
+
+ * SQLGetInfo() return wrong value on Catalog related attributes.
+
+ * java.lang.UnsatisfiedLinkError: no sbicudt53_64 in java.library.path.
+
+ * Exception in thread "main" java.lang.NoSuchMethodError: setUnsignedBigInt.
+
+
+Known Issues
+The following are known issues that you may encounter due to limitations in 
+the data source, the driver, or an application.
+
+ * When converting extremely large values to SQL_FLOAT
+   (9.99999999999999e+125 or greater) the driver can stop responding.
+
+   
+Version History =============================================================
+
+1.1.0 -----------------------------------------------------------------------
 
 Released 2016-10-27
 
@@ -63,174 +87,6 @@ The following issues are resolved in Simba Oracle ODBC Driver 1.1.0.
  * When retrieving numeric values with decimals as character types, the driver
    does not properly NULL-terminate the values.
 
-   
-Known Issues
-The following are known issues that you may encounter due to limitations in 
-the data source, the driver, or an application.
-
- * When converting extremely large values to SQL_FLOAT (9.99999999999999e+125 
-   or greater) the driver can stop responding.
-
-   
-Version History ==============================================================
-
-1.0.9 ------------------------------------------------------------------------
-
-Released 2016-06-30
-
-Enhancements & New Features 
-
- * Updated names for files, folders, and user interface elements
-
-   Various parts of the driver, such as the installed files, folders, and 
-   user interface elements, have been updated for consistency. For more 
-   information, see the Simba Oracle ODBC Driver Installation and 
-   Configuration Guide.
-
-   
-1.0.8 ------------------------------------------------------------------------
-
-Released 2015-07-29
-
-Enhancements & New Features 
-
- * Driver logging added to the DSN setup dialog box
-
-   You can now configure logging by using the options available in the Simba 
-   Oracle ODBC Driver DSN Setup dialog box.
-
-
-Resolved Issues 
-The following issues were resolved in Simba Oracle ODBC Driver 1.0.8. 
-
- * Driver retrieves CLOB data incorrectly when the database character set is 
-   W8MSWIN1252.
-
- * Driver reports character type column metadata incorrectly.
-
- * When working with ODBC 2x modes, the driver reports DateTime data types 
-   incorrectly.
-
- * When executing a SELECT command on metadata from a NUMBER column that has a 
-   scale greater than 38, the driver reports the decimal digits incorrectly.
-
- * Driver reports incorrect NUM_PREC_RADIX values for INTEGER data.
-
- * Driver reports incorrect column size for interval data types.
-
- * When calling SQLColumns, the driver reports metadata for ROWID columns 
-   incorrectly.
-
- * Driver reports incorrect metadata for timestamp columns.
-
- * When retrieving unknown data types from the server, the driver terminates 
-   unexpectedly.
-
-
-1.0.7 ------------------------------------------------------------------------
-
-Released 2014-06-23
-   
-Resolved Issues 
-The following issues were resolved in Simba Oracle ODBC Driver 1.0.7. 
-
- * Driver reports incorrect type names for result set columns.
-
-
-1.0.6 ------------------------------------------------------------------------
-
-Released 2014-05-28
-   
-Resolved Issues 
-The following issues were resolved in Simba Oracle ODBC Driver 1.0.6. 
-
- * Driver retrieves Unicode CLOB and NCLOB data incorrectly.
- 
-
-1.0.5 ------------------------------------------------------------------------
-
-Released 2014-05-07
-   
-Resolved Issues 
-The following issues were resolved in Simba Oracle ODBC Driver 1.0.5. 
-
- * Driver retrieves Unicode data in VARCHAR and VARCHAR2 columns incorrectly.
-
- 
-1.0.4 ------------------------------------------------------------------------
-
-Released 2014-04-28
-   
-Resolved Issues 
-The following issues were resolved in Simba Oracle ODBC Driver 1.0.4. 
-
- * Driver handles metadata and queries that contain Unicode data incorrectly.
-
- * In some cases, when calling SQLExecute and the statement handles are not 
-   freed, the driver returns a bad_alloc error.
-
-
-1.0.3 ------------------------------------------------------------------------
-
-Released 2014-03-07
-
-Enhancements & New Features 
-
- * Added connection testing functionality in the DSN setup dialog box
-
-   You can now use the Test button in the Simba Oracle ODBC Driver DSN Setup 
-   dialog box to confirm whether your DSN is configured correctly.
-
- * Added driver version info to the DSN setup dialog box
-
-   The Simba Oracle ODBC Driver DSN Setup dialog box now displays the version 
-   number of the driver.
-
-
-1.0.2 ------------------------------------------------------------------------
-
-Released 2014-03-04
-   
-Resolved Issues 
-The following issues were resolved in Simba Oracle ODBC Driver 1.0.2. 
-
- * Driver returns incorrect type metadata for some result set columns.
-
- * When calling the SQLColumns API, the driver returns incorrect metadata.
-
- 
-1.0.1 ------------------------------------------------------------------------
-
-Released 2014-02-20
-
-Enhancements & New Features 
-
- * Improved performance for DML operations involving parameter arrays
-
-   Driver performance when handling INSERT, UPDATE, or DELETE operations 
-   involving parameter arrays has improved.
-
-   
-Resolved Issues 
-The following issues were resolved in Simba Oracle ODBC Driver 1.0.1. 
-
- * In some cases, the driver fails to execute EXPLAIN PLAN queries.
- 
- * When calling the SQLTables API with Table Type restrictions set, an error 
-   occurs.
-
- * When calling the SQLColumns API, the driver returns a columns in 
-   alphabetical order instead of the order determined by the ODBC standard.
-
- * Driver cannot read tables that contain LONG columns.
-
- 
-1.0.0 ------------------------------------------------------------------------
-
-Released 2014-01-10
-
- * Version 1.0.0 was the initial release of the Simba Oracle ODBC Driver. 
-
 
 ============================================================================== 
 Contact Us 
@@ -240,17 +96,11 @@ If you have difficulty using the Simba Oracle ODBC Driver, please contact our
 Technical Support staff. We welcome your questions, comments and feature 
 requests. 
 
-Technical Support is available Monday to Friday from 8 a.m. to 6 p.m. Pacific 
-Time. 
-
 Important: To help us assist you, prior to contacting Technical Support please 
 prepare a detailed summary of the client and server environment including 
 operating system, product version, patch level and configuration. 
 
-You can contact Technical Support via: 
- * E-mail: support@simba.com 
- * Web site: www.simba.com
- * Telephone: (604) 633-0008 Extension 3
- * Fax: (604) 633-0004 
+You can contact Technical Support via the Magnitude Support Community at 
+http://magnitudesoftware.com/online-support/.
 
-You can also follow us on Twitter @SimbaTech 
+You can also follow us on Twitter @SimbaTech and @Mag_SW
