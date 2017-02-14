@@ -53,7 +53,7 @@ sub AtaPerformAction {
 	say "Value of staging root: ${staging_root}";
 	say "Value of resource_root: ${resource_root}";
 
-    ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/${branding}/Docs/*", "${resource_root}/docs");
+    ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/${branding}/Docs/*", "${staging_root}/docs");
 
     
     say "==========Successful completion of CommonPackageExtraOEM==========";
