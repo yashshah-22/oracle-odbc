@@ -1,6 +1,6 @@
 #!/usr/bin/perl
 # Declare the module
-package Driver::CommonPackageExtra;
+package Driver::CommonPackageExtraOEM;
 # This 'import' allows the module to export functions.
 use Exporter qw(import);
 
