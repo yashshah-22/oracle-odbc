@@ -97,7 +97,23 @@ sub AtaPerformAction {
 		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/${branding}/third-party-licenses.txt", "${pkg32_root_dir}/");
 		
 		#TODO: Copy ICU libs
-    }
+		
+		#Remove OCI libs 32-bit
+		while ($lib_file = glob("$(lib32_dir)/*") 
+		{
+			if ($lib_file != "OracleODBC_sb32.dll" && $lib_file != "libeay32.dll") {
+				unlink($lib_file);
+			}
+		}
+
+		#Remove OCI libs 64-bit
+		while ($lib_file = glob("$(lib64_dir)/*") 
+		{
+			if ($lib_file != "OracleODBC_sb64.dll" && $lib_file != "libeay32.dll") {
+				unlink($lib_file);
+			}
+		}
+	}
 
     if ($os eq "centos")
     {
