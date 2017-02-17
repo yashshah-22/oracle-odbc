@@ -90,11 +90,12 @@ sub AtaPerformAction {
         my $doc_dir = "${staging_root}/docs";
 		
 		#Copy docs
-		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/${branding}/Docs/*", "${doc_dir}/");
+		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/Simba/Docs/External/release-notes.txt", "${doc_dir}/");
+		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/Simba/Docs/External/'Simba Oracle ODBC Driver Install and Configuration Guide.pdf'", "${doc_dir}/");
 		
 		#Copy third-party-licenses.txt to both package bitnesses
-		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/${branding}/third-party-licenses.txt", "${pkg32_root_dir}/");
-		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/${branding}/third-party-licenses.txt", "${pkg64_root_dir}/");
+		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/Simba/Docs/third-party-licenses.txt", "${pkg32_root_dir}/");
+		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/Simba/Docs/third-party-licenses.txt", "${pkg64_root_dir}/");
 		
 		#TODO: Copy ICU libs
 		
@@ -153,11 +154,12 @@ sub AtaPerformAction {
         my $doc_dir = "${staging_root}/docs";
 
 		#Copy docs
-		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/${branding}/Docs/*", "${doc_dir}/");
+		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/Simba/Docs/External/release-notes.txt", "${doc_dir}/");
+		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/Simba/Docs/External/'Simba Oracle ODBC Driver Install and Configuration Guide.pdf'", "${doc_dir}/");
 		
 		#Copy third-party-licenses.txt to both package bitnesses
-		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/${branding}/third-party-licenses.txt", "${pkg32_root_dir}/");
-		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/${branding}/third-party-licenses.txt", "${pkg64_root_dir}/");
+		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/Simba/Docs/third-party-licenses.txt", "${pkg32_root_dir}/");
+		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/Simba/Docs/third-party-licenses.txt", "${pkg64_root_dir}/");
 
 		say "Attempting to remove 32-bit OCI libs";
 		
@@ -209,11 +211,13 @@ sub AtaPerformAction {
         my $setup_dir = "${staging_root}/setup";
         my $doc_dir = "${staging_root}/docs";
 
+		
 		#Copy docs
-		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/${branding}/Docs/*", "${doc_dir}/");
+		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/Simba/Docs/External/release-notes.txt", "${doc_dir}/");
+		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/Simba/Docs/External/'Simba Oracle ODBC Driver Install and Configuration Guide.pdf'", "${doc_dir}/");
 		
 		#Copy third-party-licenses.txt
-		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/${branding}/third-party-licenses.txt", "${pkg_root_dir}/");
+		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/Simba/Docs/third-party-licenses.txt", "${pkg_root_dir}/");
 
 		say "Attempting to remove OCI libs";
 		
