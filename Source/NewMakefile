@@ -1,0 +1,28 @@
+include $(or ${RULES}, $$RULES)
+
+liboracleodbc.a     : OCIAbstractColumnMetadataSource.o  OCIBLOBBuffer.o  OCICLOBBuffer.o  OCIColumnPrivilegesMetadataSource.o  OCIColumnsMetadataSource.o  OCIConnection.o  OCICustomNumeric.o  OCICustomTimestamp.o  OCIDataEngine.o  OCIDataTypes.o  OCIDriver.o  OCIEnvironment.o  OCIFetchThread.o  OCIForeignKeysMetadataSource.o  OCIMetadataSource.o  OCINonArraySimpleResultSet.o  OCINumericBuffer.o  OCIPrimaryKeysMetadataSource.o  OCIProcedureColumnsMetadataSource.o  OCIProceduresMetadataSource.o  OCIQueryExecutor.o  OCISchemaOnlyMetadataSource.o  OCISimpleResultSet.o  OCISpecialColumnsMetadataSource.o  OCISqlConverterFactory.o  OCISqlDataFactory.o  OCISqlTypeMetadataFactory.o  OCISqlTypeMetadata.o  OCIStatement.o  OCIStatisticsMetadataSource.o  OCISTCCharToBinaryCvt.o  OCISTCDaySecondIntervalToBinaryCvt.o  OCISTCNumericToBinaryCvt.o  OCISTCNumericToCharCvt.o  OCISTCRealToBinaryCvt.o  OCISTCTimestampToBinaryCvt.o  OCISTCTimestampTZToCharCvt.o  OCISTCYearMonthIntervalToBinaryCvt.o  OCIStringColumn.o  OCITablePrivilegesMetadataSource.o  OCITablesMetadataSource.o  OCITimestampBuffer.o  OCITypeInfoMetadataSource.o  OCIUtilityFactory.o  OCIVarLengthBuffer.o  OCIWVarCharColumn.cpp OracleODBCUtils.o
+
+srcdirs             = $.  $./Core  $./CustomDataTypes  $./CustomDataTypes/Converters  $./CustomDataTypes/DataTypes  $./DataEngine  $./DataEngine/Buffers  $./DataEngine/Metadata  $./Resources  $./Setup
+
+#---- IMPORTS
+
+OCI_DIR             = ${P4_ROOT}/Drivers/OracleODBC/ThirdParty/OracleOCI/${S_OCI_V}/${VARCONFIG}
+OCI_FLAGS           = -I${OCI_DIR}/include
+OCI_LIBS            = -L${OCI_DIR}/lib -locci -lclntsh
+
+#---- >GMAKE
+install             : liboracleodbc.${SO}
+
+CPPFLAGS            += $(addprefix -I, ${srcdirs})
+CPPFLAGS            += ${DRVSUPP_FLAGS}  ${OCI_FLAGS}  ${OPENSSL_FLAGS}
+LDLIBS              += ${DRVSUPP_LIBS}   ${OCI_LIBS}   ${OPENSSL_LIBS}  -lrt
+
+vpath %.cpp         ${srcdirs}
+
+#NOTES:
+# .props specifies dirs redundantly:
+#   OCI_LIB_PATH                ${P4_ROOT}/Drivers/OracleODBC/ThirdParty/OracleOCI/${S_OCI_V}/${C_BLD_RELDIR}/lib
+#   DRV_EXT_NIX_INCLUDE_LIST    ${P4_ROOT}/Drivers/OracleODBC/ThirdParty/OracleOCI/${S_OCI_V}/${C_BLD_RELDIR}/include
+# .props provides S_*_V 
+# DRVSUPP_* includes SEN(ODBC,DSI,SUPPORT)
+# This uses Posix realtime api (-lrt)??
