@@ -94,25 +94,47 @@ sub AtaPerformAction {
 		
 		#Copy third-party-licenses.txt to both package bitnesses
 		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/${branding}/third-party-licenses.txt", "${pkg32_root_dir}/");
-		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/${branding}/third-party-licenses.txt", "${pkg32_root_dir}/");
+		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/${branding}/third-party-licenses.txt", "${pkg64_root_dir}/");
 		
 		#TODO: Copy ICU libs
 		
-		#Remove OCI libs 32-bit
-		while ($lib_file = glob("$(lib32_dir)/*") 
-		{
-			if ($lib_file != "OracleODBC_sb32.dll" && $lib_file != "libeay32.dll") {
-				unlink($lib_file);
-			}
-		}
+		say "Attempting to remove 32-bit OCI libs";
+		
+		opendir(DH32, ${lib32_dir}) or warn "Unable to open directory for 32-bit OCI libs";
+		my @files = readdir(DH32);
+		closedir(DH32);
 
-		#Remove OCI libs 64-bit
-		while ($lib_file = glob("$(lib64_dir)/*") 
+		foreach my $file (@files)
 		{
-			if ($lib_file != "OracleODBC_sb64.dll" && $lib_file != "libeay32.dll") {
-				unlink($lib_file);
+			# skip . and ..
+			next if($file =~ /^\.$/);
+			next if($file =~ /^\.\.$/);
+			if ($file ne "OracleODBC_sb32.dll" and $file ne "libeay32.dll" and $file !~ /sbicu/ and $file !~ /sbtestplug/) {
+				unlink("${lib32_dir}/${file}") or warn "Unable to remove: ${file}";
 			}
+			# $file is the file used on this iteration of the loop
 		}
+		
+		say "Finished removing 32-bit OCI libs";
+		
+		say "Attempting to remove 64-bit OCI libs";
+		
+		opendir(DH64, ${lib64_dir}) or warn "Unable to open directory for 64-bit OCI libs";
+		my @files = readdir(DH64);
+		closedir(DH64);
+
+		foreach my $file (@files)
+		{
+			# skip . and ..
+			next if($file =~ /^\.$/);
+			next if($file =~ /^\.\.$/);
+			if ($file ne "OracleODBC_sb64.dll" and $file ne "libeay32.dll" and $file !~ /sbicu/ and $file !~ /sbtestplug/) {
+				unlink("${lib64_dir}/${file}") or warn "Unable to remove: ${file}";
+			}
+			# $file is the file used on this iteration of the loop
+		}
+		
+		say "Finished removing 64-bit OCI libs";
 	}
 
     if ($os eq "centos")
@@ -135,7 +157,45 @@ sub AtaPerformAction {
 		
 		#Copy third-party-licenses.txt to both package bitnesses
 		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/${branding}/third-party-licenses.txt", "${pkg32_root_dir}/");
-		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/${branding}/third-party-licenses.txt", "${pkg32_root_dir}/");		
+		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/${branding}/third-party-licenses.txt", "${pkg64_root_dir}/");
+
+		say "Attempting to remove 32-bit OCI libs";
+		
+		opendir(DH32, ${lib32_dir}) or warn "Unable to open directory for 32-bit OCI libs";
+		my @files = readdir(DH32);
+		closedir(DH32);
+
+		foreach my $file (@files)
+		{
+			# skip . and ..
+			next if($file =~ /^\.$/);
+			next if($file =~ /^\.\.$/);
+			if ($file ne "liboracleodbc_sb32.so") {
+				unlink("${lib32_dir}/${file}") or warn "Unable to remove: ${file}";
+			}
+			# $file is the file used on this iteration of the loop
+		}
+		
+		say "Finished removing 32-bit OCI libs";
+		
+		say "Attempting to remove 64-bit OCI libs";
+		
+		opendir(DH64, ${lib64_dir}) or warn "Unable to open directory for 64-bit OCI libs";
+		my @files = readdir(DH64);
+		closedir(DH64);
+
+		foreach my $file (@files)
+		{
+			# skip . and ..
+			next if($file =~ /^\.$/);
+			next if($file =~ /^\.\.$/);
+			if ($file ne "liboracleodbc_sb64.so") {
+				unlink("${lib64_dir}/${file}") or warn "Unable to remove: ${file}";
+			}
+			# $file is the file used on this iteration of the loop
+		}
+		
+		say "Finished removing 64-bit OCI libs";		
     }
 
     if ($os eq "osx")
@@ -154,6 +214,25 @@ sub AtaPerformAction {
 		
 		#Copy third-party-licenses.txt
 		ATA::Bamboo::HelperFunctions::RecursiveGlobCopyWrapper("${inst_bundle_dir}/Branding/${branding}/third-party-licenses.txt", "${pkg_root_dir}/");
+
+		say "Attempting to remove OCI libs";
+		
+		opendir(DH, ${lib_dir}) or warn "Unable to open directory for OCI libs";
+		my @files = readdir(DH);
+		closedir(DH);
+
+		foreach my $file (@files)
+		{
+			# skip . and ..
+			next if($file =~ /^\.$/);
+			next if($file =~ /^\.\.$/);
+			if ($file ne "liboracleodbc_sbu.dylib") {
+				unlink("${lib_dir}/${file}") or warn "Unable to remove: ${file}";
+			}
+			# $file is the file used on this iteration of the loop
+		}
+		
+		say "Finish removing OCI libs";
     }
 
     say "=========Successful completion of CommonPackageExtraOEM==========";

@@ -53,7 +53,7 @@
 	xcopy /Y /D "$(OCI_LIB_PATH)\oraociei12.dll" "$(XCOPY_OUT_DIR)"
 	xcopy /Y /D "$(OCI_LIB_PATH)\oraons.dll" "$(XCOPY_OUT_DIR)"
 	xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\$(S_OPENSSL_V)\$(C_BLD_RELDIR)\bin\libeay32.dll" "$(XCOPY_OUT_DIR)"
-	
+	xcopy /Y /D "$(THIRDPARTY_DIR)\icu\$(S_ICU_V)\$(C_BLD_RELDIR)\lib\*" "$(XCOPY_OUT_DIR)"
 	</DRV_XCOPY>
     <XCOPY>$(STD_POSTBLD_XCOPY)$(DRV_XCOPY)</XCOPY>
     <S_VS_COMP_OPT>/GL /O2 /MP</S_VS_COMP_OPT>
