@@ -4,4 +4,7 @@
   <driver-name>ACL Connector for Oracle</driver-name>
   <product-name>ACL Connector for Oracle</product-name>
   <licensee-name>ACL Services Ltd</licensee-name>
+  <contract-reference>none</contract-reference>
+  <license-enforcement>weak</license-enforcement>
+  <license-type>term</license-type>
 </branding>
