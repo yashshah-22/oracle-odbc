@@ -1,0 +1,38 @@
+REGEDIT4
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\ODBC\ODBC.INI]
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\ODBC\ODBC.INI\ODBC Data Sources]
+"Sample ACL Oracle DSN"="ACL Connector for Oracle"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\ODBC\ODBC.INI\Sample ACL Oracle DSN]
+"Driver"="ACL Connector for Oracle"
+"Description"="Sample ACL Oracle DSN"
+"Host"="your_oracle_server"
+"Port"="your_port_number"
+"SVC"="your_oracle_service_name"
+"USETNS"="true_or_false"
+"TNS"="your_oracle_TNS_for_ssl"
+"RowsFetchedPerBlock"="1000"
+"UseNativeQuery"="0"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\ODBC\ODBCINST.INI]
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\ODBC\ODBCINST.INI\ODBC Drivers]
+"ACL Connector for Oracle"="Installed"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\ODBC\ODBCINST.INI\ACL Connector for Oracle]
+"Description"="ACL Connector for Oracle 1.1"
+"Driver"="<INSTALLDIR>\\lib\\OracleODBC_sb32.dll"
+"Setup"="<INSTALLDIR>\\lib\\OracleODBC_sb32.dll"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\ACL]
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\ACL\ACL Connector for Oracle]
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\ACL\ACL Connector for Oracle\Driver]
+"DriverManagerEncoding"="UTF-16"
+"ErrorMessagesPath"="<INSTALLDIR>\\ErrorMessages"
+"LogLevel"="0"
+"LogNamespace"=""
+"LogPath"=""
