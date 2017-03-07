@@ -16,12 +16,12 @@
             <!-- ODBC INI -->
             <RegistryKey Id="OdbcIni" Root="HKLM" Key="Software\ODBC\ODBC.INI" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="no">
                 <RegistryKey Id="OdbcDataSources" Key="ODBC Data Sources" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="no">
-                    <RegistryValue Id="OdbcDsnEntry" Name="$(var.SampleDSN)" Value="$(var.DriverRegistryEntryName)" Type="string" />
+                    <RegistryValue Id="OdbcDsnEntry" Name="$(var.ShortVendorName) $(var.DataSource) ODBC DSN" Value="$(var.DriverRegistryEntryName)" Type="string" />
                 </RegistryKey>
-                <RegistryKey Id="DSNEntry" Key="$(var.SampleDSN)" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="yes" >                    
+                <RegistryKey Id="$(var.ShortVendorName)$(var.DataSource)ODBCDSN" Key="$(var.ShortVendorName) $(var.DataSource) ODBC DSN" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="yes" >                    
                     <RegistryValue Id="Description" Name="Description" Value="$(var.ShortVendorName) $(var.DataSource) ODBC DSN" Type="string" />
                     <RegistryValue Id="Driver" Name="Driver" Value="$(var.DriverRegistryEntryName)" Type="string" />
-                    <RegistryValue Id="Host" Name="Server" Value="" Type="your_Oracle_server" />
+                    <RegistryValue Id="Host" Name="Server" Value="your_Oracle_server" Type="string" />
                     <RegistryValue Id="Port" Name="Port" Value="1521" Type="string" />
                     <RegistryValue Id="locale" Name="locale" Value="en-US" Type="string" />
                     <RegistryValue Id="SVC" Name="SVC" Value="test" Type="string" />
@@ -36,7 +36,7 @@
                     <RegistryValue Id="OdbcDriversEntry" Name="$(var.DriverRegistryEntryName)" Value="Installed" Type="string" />
                 </RegistryKey>
                 <RegistryKey Id="DriversEntry" Key="$(var.DriverRegistryEntryName)" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="yes" >
-                    <RegistryValue Id="DriversDesc" Name="Description" Value="$(var.DriverDescription)" Type="string" />
+                    <RegistryValue Id="DriversDesc" Name="Description" Value="$(var.DriverDescription) $(var.MajorVersion).$(var.MinorVersion)" Type="string" />
                     <RegistryValue Id="DriverDriver" Name="Driver" Value="[INSTALLFOLDER]lib\$(var.DriverDLLName).dll" Type="string" />
                     <RegistryValue Id="DriverSetup" Name="Setup" Value="[INSTALLFOLDER]lib\$(var.DriverDLLName).dll" Type="string" />
                 </RegistryKey>
