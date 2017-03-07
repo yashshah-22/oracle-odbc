@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+    <?include $(sys.CURRENTDIR)\Config.Common.wxi?>
+    <?include $(sys.CURRENTDIR)\Config.Variables.wxi?>
+    <Fragment>
+        <Component Id="RegistryEntries" Guid="*" Directory="INSTALLFOLDER">        
+            <!-- Simba INI -->
+            <RegistryKey Id="VendorKey" Root="HKLM" Key="Software\$(var.ShortVendorName)\$(var.DriverRegistryEntryName)\Driver" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="yes">
+                <RegistryValue Id="DMEncoding" Name="DriverManagerEncoding" Value="UTF-16" Type="string" KeyPath="yes"/>
+                <RegistryValue Id="EMPath" Name="ErrorMessagesPath" Value="[INSTALLFOLDER]ErrorMessages" Type="string" />
+                <RegistryValue Id="LogLevel" Name="LogLevel" Value="0" Type="string" />
+                <RegistryValue Id="LogNamespace" Name="LogNamespace" Value="" Type="string" />
+                <RegistryValue Id="LogPath" Name="LogPath" Value="" Type="string" />
+            </RegistryKey>
+        
+            <!-- ODBC INI -->
+            <RegistryKey Id="OdbcIni" Root="HKLM" Key="Software\ODBC\ODBC.INI" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="no">
+                <RegistryKey Id="OdbcDataSources" Key="ODBC Data Sources" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="no">
+                    <RegistryValue Id="OdbcDsnEntry" Name="$(var.ShortVendorName) $(var.DataSource) ODBC DSN" Value="$(var.DriverRegistryEntryName)" Type="string" />
+                </RegistryKey>
+                <RegistryKey Id="$(var.ShortVendorName)$(var.DataSource)ODBCDSN" Key="$(var.ShortVendorName) $(var.DataSource) ODBC DSN" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="yes" >                    
+                    <RegistryValue Id="Description" Name="Description" Value="$(var.ShortVendorName) $(var.DataSource) ODBC DSN" Type="string" />
+                    <RegistryValue Id="Driver" Name="Driver" Value="$(var.DriverRegistryEntryName)" Type="string" />
+                    <RegistryValue Id="Host" Name="Server" Value="" Type="your_Oracle_server" />
+                    <RegistryValue Id="Port" Name="Port" Value="1521" Type="string" />
+                    <RegistryValue Id="locale" Name="locale" Value="en-US" Type="string" />
+                    <RegistryValue Id="SVC" Name="SVC" Value="test" Type="string" />
+                    <RegistryValue Id="TNS" Name="TNS" Value="" Type="string" />
+                    <RegistryValue Id="UID" Name="UID" Value="your_user_id" Type="string" />
+                </RegistryKey>
+            </RegistryKey>
+            
+            <!-- ODBCINST INI -->
+            <RegistryKey Id="OdbcInst" Root="HKLM" Key="Software\ODBC\ODBCINST.INI" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="no">
+                <RegistryKey Id="OdbcDrivers" Key="ODBC Drivers" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="no">
+                    <RegistryValue Id="OdbcDriversEntry" Name="$(var.DriverRegistryEntryName)" Value="Installed" Type="string" />
+                </RegistryKey>
+                <RegistryKey Id="DriversEntry" Key="$(var.DriverRegistryEntryName)" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="yes" >
+                    <RegistryValue Id="DriversDesc" Name="Description" Value="$(var.DriverDescription) $(var.MajorVersion).$(var.MinorVersion)" Type="string" />
+                    <RegistryValue Id="DriverDriver" Name="Driver" Value="[INSTALLFOLDER]lib\$(var.DriverDLLName).dll" Type="string" />
+                    <RegistryValue Id="DriverSetup" Name="Setup" Value="[INSTALLFOLDER]lib\$(var.DriverDLLName).dll" Type="string" />
+                </RegistryKey>
+            </RegistryKey>
+        </Component>
+    </Fragment>
+</Wix>
