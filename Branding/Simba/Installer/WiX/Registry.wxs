@@ -16,9 +16,9 @@
             <!-- ODBC INI -->
             <RegistryKey Id="OdbcIni" Root="HKLM" Key="Software\ODBC\ODBC.INI" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="no">
                 <RegistryKey Id="OdbcDataSources" Key="ODBC Data Sources" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="no">
-                    <RegistryValue Id="OdbcDsnEntry" Name="$(var.ShortVendorName) $(var.DataSource) ODBC DSN" Value="$(var.DriverRegistryEntryName)" Type="string" />
+                    <RegistryValue Id="OdbcDsnEntry" Name="$(var.SampleDSN)" Value="$(var.DriverRegistryEntryName)" Type="string" />
                 </RegistryKey>
-                <RegistryKey Id="DSNEntry" Key="$(var.ShortVendorName) $(var.DataSource) ODBC DSN" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="yes" >                    
+                <RegistryKey Id="DSNEntry" Key="$(var.SampleDSN)" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="yes" >                    
                     <RegistryValue Id="Description" Name="Description" Value="$(var.ShortVendorName) $(var.DataSource) ODBC DSN" Type="string" />
                     <RegistryValue Id="Driver" Name="Driver" Value="$(var.DriverRegistryEntryName)" Type="string" />
                     <RegistryValue Id="Host" Name="Server" Value="" Type="your_Oracle_server" />
