@@ -21,7 +21,7 @@
                 <RegistryKey Id="$(var.ShortVendorName)$(var.DataSource)ODBCDSN" Key="$(var.ShortVendorName) $(var.DataSource) ODBC DSN" ForceCreateOnInstall="yes" ForceDeleteOnUninstall="yes" >                    
                     <RegistryValue Id="Description" Name="Description" Value="$(var.ShortVendorName) $(var.DataSource) ODBC DSN" Type="string" />
                     <RegistryValue Id="Driver" Name="Driver" Value="$(var.DriverRegistryEntryName)" Type="string" />
-                    <RegistryValue Id="Host" Name="Server" Value="your_Oracle_server" Type="string" />
+                    <RegistryValue Id="Host" Name="Host" Value="your_Oracle_server" Type="string" />
                     <RegistryValue Id="Port" Name="Port" Value="1521" Type="string" />
                     <RegistryValue Id="locale" Name="locale" Value="en-US" Type="string" />
                     <RegistryValue Id="SVC" Name="SVC" Value="test" Type="string" />
