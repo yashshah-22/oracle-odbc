@@ -24,7 +24,7 @@
                     <RegistryValue Id="Host" Name="Host" Value="your_Oracle_server" Type="string" />
                     <RegistryValue Id="Port" Name="Port" Value="1521" Type="string" />
                     <RegistryValue Id="locale" Name="locale" Value="en-US" Type="string" />
-                    <RegistryValue Id="SVC" Name="SVC" Value="test" Type="string" />
+                    <RegistryValue Id="SVC" Name="SVC" Value="ORCL" Type="string" />
                     <RegistryValue Id="USETNS" Name="USETNS" Value="false" Type="string" />
                     <RegistryValue Id="UID" Name="UID" Value="your_user_id" Type="string" />
                 </RegistryKey>
