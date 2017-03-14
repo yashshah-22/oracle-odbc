@@ -11,12 +11,12 @@ if [ ! -d "$IODBCINST_DIR" ]; then
   mkdir "$IODBCINST_DIR"
 fi
 
-/opt/simba/oracleodbc/Tools/DriverInstaller > /tmp/oracleodbc_postinstall.log
+/Library/simba/oracleodbc/Tools/DriverInstaller "Simba Oracle ODBC Driver" "/Library/simba/oracleodbc/lib/liboracleodbc_sbu.dylib" > /tmp/oracleodbc_postinstall.log
 
 if [ ! -f "$HOME/Library/ODBC/odbcinst.ini" ]; then
-	cp "/opt/simba/oracleodbc/Setup/odbcinst.ini" "$HOME/Library/ODBC/"
+	cp "/Library/simba/oracleodbc/Setup/odbcinst.ini" "$HOME/Library/ODBC/"
 fi
 
 if [ ! -f "$IODBCINST_FILE" ]; then
-	cp "/opt/simba/oracleodbc/Setup/odbcinst.ini" "$IODBCINST_DIR"
+	cp "/Library/simba/oracleodbc/Setup/odbcinst.ini" "$IODBCINST_DIR"
 fi
