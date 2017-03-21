@@ -6,6 +6,7 @@
         <Component Id="ProgramMenuDir" Guid="$(var.StartMenuGUID)" Directory="ProgramMenuDir">
             <RemoveFolder Id="ProgramMenuDir" On="uninstall" />
             <RegistryValue Root="HKCU" Key="Software\$(var.ShortVendorName)\$(var.DriverRegistryEntryName)" Type="string" Value="" KeyPath="yes" />
+            <Shortcut Id="ODBCAdminShortcut" Target="$(var.OdbcAdminPath)" Name="$(var.OdbcAdminName)" Description="Opens the $(var.OdbcAdminName)" WorkingDirectory="SystemFolder" />
             <?ifdef InstallGuideURL?>
                 <Shortcut Id="InstallGuideShortcut" Name="$(var.ShortVendorName) ODBC Driver for $(var.DataSource) Install Guide" Description="Opens $(var.ShortVendorName) ODBC Driver for $(var.DataSource) Install Guide" Target="[InstallGuideURL]" Icon="InstallGuideIcon.ico">
                     <Icon Id="InstallGuideIcon.ico" SourceFile="$(var.IconPath)" />
