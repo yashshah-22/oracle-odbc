@@ -1028,6 +1028,7 @@
       <Exclusion StartId="144" EndId="144">SQL_DESC_ROWVER is not supported.</Exclusion>
       <Exclusion StartId="178" EndId="178">SQL_DESC_ROWVER is not supported.</Exclusion>
 
+      <Ignorable StartId="16" EndId="17" driverManager="unixodbc">DM issue?</Ignorable>
       <Ignorable StartId="231" EndId="231">Microsoft does not support SQL_DESC_NUM_PREC_RADIX at all, so we support it as read-only.</Ignorable>
       <Ignorable StartId="248" EndId="248">Microsoft does not support SQL_DESC_NUM_PREC_RADIX at all, so we support it as read-only.</Ignorable>
 
@@ -1067,6 +1068,8 @@
     </TestSet>
 
      <TestSet SetFile="API/TestSets/DataAtExec.xml">
+	  <Exclusion StartId="12" EndId="13" platform="OSX">ORCL-235.</Exclusion>
+	  <Exclusion StartId="12" EndId="13" platform="Linux">ORCL-235.</Exclusion>
       <CharRestoreTableQuery>DELETE FROM internal_test.VarChar_Table WHERE KeyColumn LIKE 'DataAtExecTemp%'</CharRestoreTableQuery>
 
       <IntParamSelectQuery>SELECT * FROM internal_test.Integer_Table WHERE Column1 = ?</IntParamSelectQuery>
@@ -1149,6 +1152,9 @@
       <Ignorable type="Bug" StartId="1" EndId="2" driverManager="iodbc">Maybe a DM issue?</Ignorable>
       <Ignorable type="Bug" StartId="7" EndId="10">parameter bind remains</Ignorable>
       <Ignorable StartId="3" EndId="6" driverManager="iodbc">[ODBC1399]. Maybe a DM issue</Ignorable>
+	  
+	  <Exclusion StartId="1" EndId="1" platform="OSX">ORCL-235.</Exclusion>
+	  <Exclusion StartId="1" EndId="1" platform="Linux">ORCL-235.</Exclusion>
 
         <!--simple select query for test cases-->
         <SimpleSelectQuery>SELECT Column1 FROM internal_test.VarChar_table WHERE KeyColumn = 'AlphaNumeric1'</SimpleSelectQuery>
@@ -1177,6 +1183,7 @@
     <TestSet SetFile="API/TestSets/StatementAttributes.xml">
         <Exclusion StartId="10" EndId="13">Auto IPD not supported</Exclusion>
         <Ignorable StartId="13" EndId="13">Auto IPD population is turned on for now.</Ignorable>
+        <Ignorable StartId="26" EndId="27" driverManager="unixodbc">DM issue?</Ignorable>
         <Ignorable StartId="37" EndId="37">Auto IPD population is turned on for now.</Ignorable>
         <Ignorable type="Bug" StartId="31" EndId="31">[ODBC1380]. Maybe a bug</Ignorable>
         <Exclusion StartId="38" EndId="38">Attribute identifier invalid or not supported.</Exclusion>
@@ -1307,6 +1314,7 @@
 
     <TestSet SetFile="API/TestSets/SQLCancel.xml">
         <Ignorable type="Bug" StartId="19" EndId="23" driverManager="iodbc">Maybe a DM issue?</Ignorable>
+        <Ignorable StartId="21" EndId="23" driverManager="unixodbc">DM issue?</Ignorable>
         <Exclusion StartId="4" EndId="18">DM issue?</Exclusion>
         <Exclusion StartId="2" EndId="2">Scrollable cursors are not supported.</Exclusion>
         <Exclusion StartId="14"  EndId="14">SQLProcedureColumns known bug</Exclusion>
