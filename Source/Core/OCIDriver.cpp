@@ -3,7 +3,7 @@
 ///
 ///  OCIDriver implementation.
 ///
-///  Copyright (C) 2008-2014 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2017 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCIDriver.h"
@@ -26,6 +26,7 @@ OCIDriver::OCIDriver() : DSIDriver(), m_driverLog("oracle_driver.log")
 
     // Register the OCIMessages.xml error messages file for handling by DSIMessageSource.
     m_msgSrc->RegisterMessages(ERROR_MESSAGES_FILE, ORACLEOCI_ERROR);
+    m_msgSrc->RegisterMessages(DS_ERROR_MESSAGES_FILE, DS_ERROR);
     m_msgSrc->SetVendorName(DSProductHelper::GetVendorName());
 
     SetProperty(DSI_DRIVER_ACTIVE_ENVIRONMENTS, AttributeData::MakeNewUInt16AttributeData(1));

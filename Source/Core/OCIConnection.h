@@ -3,14 +3,14 @@
 ///
 ///  OracleOCI Driver DSIConnection implementation.
 ///
-///  Copyright (C) 2008-2014 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2017 Simba Technologies Incorporated.
 // =================================================================================================
 
 #ifndef _SIMBA_ORACLEOCI_OCICONNECTION_H_
 #define _SIMBA_ORACLEOCI_OCICONNECTION_H_
 
 #include "OracleOCI.h"
-#include "DSIConnection.h"
+#include "Core/DSLockableConnection.h"
 
 #include "AutoPtr.h"
 
@@ -33,11 +33,19 @@ namespace OracleOCI
     /// Typedef for the name of a component mapped to its ID.
     typedef std::map<simba_wstring, simba_int32> NameIdMap;
 
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
     /// @brief OCIConnection implementation class.
     ///
     /// Connects to an Oracle DB via OCILogon which establishes a connection for a single user 
     /// for the current database connection.
-    class OCIConnection : public Simba::DSI::DSIConnection
+    ///
+    /// Note: Since right now we are inheriting from the DSLockableConnection class, 
+    /// if it's need to override these method: GetCustomProperty, GetCustomPropertyType
+    /// and IsCustomProperty in the future, we also need to integrate and call these
+    /// method from DSLockableConnection class. Details please refer to: CL216066
+    ///
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
+    class OCIConnection : public Simba::DriverSupport::DSLockableConnection
     {
     // Public ======================================================================================
     public:

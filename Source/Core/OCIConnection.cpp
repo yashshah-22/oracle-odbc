@@ -3,7 +3,7 @@
 ///
 ///  OCIConnection implementation.
 ///
-///  Copyright (C) 2008-2014 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2017 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCIConnection.h"
@@ -46,7 +46,7 @@ using namespace Simba::DriverSupport;
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIConnection::OCIConnection(OCIEnvironment* in_environment) :
-    DSIConnection(in_environment),
+    DSLockableConnection(in_environment),
     m_log(in_environment->GetLog()), 
     m_ociService(NULL),
     m_ociSPool(NULL),

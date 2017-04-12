@@ -3,7 +3,7 @@
 ///
 ///  OracleOCI Driver DSIStatement implementation.
 ///
-///  Copyright (C) 2008-2014 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2017 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCIStatement.h"
@@ -16,6 +16,7 @@
 
 using namespace Simba::OracleOCI;
 using namespace Simba::DSI;
+using namespace Simba::DriverSupport;
 
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -63,6 +64,9 @@ OCIStatement::~OCIStatement()
 IDataEngine* OCIStatement::CreateDataEngine()
 {
     ENTRANCE_LOG(GetLog(), LOG_NAMESPACE, "OCIStatement", "CreateDataEngine");
+
+    DSLockableConnection::CheckDriverLocking();
+
     m_ociArrayFetchRows = 5333;
     return new OCIDataEngine(this, &m_context);
 }
