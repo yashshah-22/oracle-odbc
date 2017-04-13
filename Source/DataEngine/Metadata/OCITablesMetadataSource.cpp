@@ -21,6 +21,7 @@ using namespace Simba::DSI;
 // Table types
 static const simba_int32 TABLE = 0;
 static const simba_int32 VIEW = 1;
+static const simba_int32 SYNONYM = 2;
         
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -89,6 +90,15 @@ bool OCITablesMetadataSource::GetMetadata(
                         in_maxSize);
                 }
                 
+                case SYNONYM:
+                {
+                    return DSITypeUtilities::OutputWVarCharStringData(
+                        &TABLE_TYPE_SYNONYM,
+                        in_data,
+                        in_offset,
+                        in_maxSize);
+                }
+
                 default:
                 {
                     in_data->SetNull(true);
@@ -119,40 +129,52 @@ void OCITablesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restrict
     // VIEW = 1
 
     // This array should be the size of the # of table types supported by the driver (currently 2)
-    bool typeFlags[2];
+    bool typeFlags[3];
 
     // By default, select all table types
-    typeFlags[TABLE] = typeFlags[VIEW] = true;
+    typeFlags[TABLE] = typeFlags[VIEW] = typeFlags[SYNONYM] = true;
 
 
     DSIMetadataRestrictions::const_iterator itr = in_restrictions.find(DSI_TABLE_TYPE_COLUMN_TAG);
     if (itr != in_restrictions.end())
     {
+        //clear type flags to set them according to user input
+        typeFlags[TABLE] = typeFlags[VIEW] = typeFlags[SYNONYM] = false;
+
         // We need to search the message in upper case in order to match correctly with the 
         // TABLE_TYPE constants
         simba_wstring tableTypeList = itr->second;
-        tableTypeList.ToUpper();
 
-        // Search for SQL_ALL_TABLE_TYPES.
-        if (tableTypeList.Find(SQL_ALL_TABLE_TYPES) != SIMBA_NPOS) {
-            typeFlags[TABLE] = TRUE;
-            typeFlags[VIEW] = TRUE;
-        }
-        else {
-            // Search for the "TABLE" string.
-            typeFlags[TABLE] = (tableTypeList.Find(TABLE_TYPE_TABLE) != SIMBA_NPOS);
+        simba_int32 pos = 0;
+        simba_wstring token;
 
-            // Search for the "VIEW" string.
-            typeFlags[VIEW] = (tableTypeList.Find(TABLE_TYPE_VIEW) != SIMBA_NPOS);
-        }
-
-        // Make sure that some table type is true, because if this restriction exists then the 
-        // TABLE_TYPE field was not empty.
-        if ((typeFlags + sizeof(typeFlags)) == std::find(typeFlags, typeFlags + sizeof(typeFlags), true))
+        while (pos != SIMBA_NPOS)
         {
-            // If there is no true value in the type flags, then the user entered some unsupported 
-            // type and we should throw an error.
-            OCITHROWGEN1("OCIInvalidTableType", tableTypeList);
+            token = tableTypeList.Tokenize(pos, L",");
+            token.Trim();
+            // Search for SQL_ALL_TABLE_TYPES.
+            if (token.IsEqual(SQL_ALL_TABLE_TYPES))
+            {
+                typeFlags[TABLE] = TRUE;
+                typeFlags[VIEW] = TRUE;
+                typeFlags[SYNONYM] = TRUE;
+            }
+            else if (token.IsEqual(TABLE_TYPE_TABLE, false))
+            {
+                typeFlags[TABLE] = TRUE;
+            }
+            else if (token.IsEqual(TABLE_TYPE_VIEW, false))
+            {
+                typeFlags[VIEW] = TRUE;
+            }
+            else if (token.IsEqual(TABLE_TYPE_SYNONYM, false))
+            {
+                typeFlags[SYNONYM] = TRUE;
+            }
+            else
+            {
+                OCITHROWGEN1("OCIInvalidTableType", token);
+            }
         }
     }
 
@@ -163,7 +185,7 @@ void OCITablesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restrict
     {
         if (!itr->second.IsEmpty())
         {
-            whereClause += L"OWNER LIKE '";
+            whereClause += L"ALL_TABLES.OWNER LIKE '";
             simba_wstring schema = itr->second;
             schema.Replace("'", "''");
             whereClause += schema;
@@ -183,7 +205,7 @@ void OCITablesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restrict
                 whereClause += L" AND ";
             }
 
-            whereClause += L"TABLE_NAME LIKE '";
+            whereClause += L"ALL_TABLES.TABLE_NAME LIKE '";
             simba_wstring table = itr->second;
             table.Replace("'", "''");
             whereClause += table;
@@ -196,6 +218,9 @@ void OCITablesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restrict
     {
         whereClause = "WHERE " + whereClause;
     }
+
+    //keep the original value for multiple replacements
+    simba_wstring originalWhereClause = whereClause;
 
     // Now we construct the query.
     m_query = SQLTABLES_BEGINQUERY;
@@ -219,7 +244,32 @@ void OCITablesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restrict
 
         // Add the main select statement and where clause.
         m_query += SQLTABLES_QUERY_ALL_VIEWS;
-        m_query += whereClause.Replace(L"TABLE_NAME", "VIEW_NAME");
+        whereClause.Replace(L"ALL_TABLES", L"ALL_VIEWS");
+        whereClause.Replace(L"TABLE_NAME", L"VIEW_NAME");
+        m_query += whereClause;
+    }
+
+    // Add the SELECT - FROM ALL_SYNONYMS clause.
+    if (typeFlags[SYNONYM])
+    {
+        // Add a UNION clause if this isn't the first case.
+        if (typeFlags[TABLE] || typeFlags[VIEW])
+        {
+            m_query += " UNION ";
+        }
+
+        // Add the main select statement and where clause for table synonyms.
+        m_query += SQLTABLES_QUERY_ALL_TABLE_SYNONYMS;
+        whereClause = originalWhereClause;
+        whereClause.Replace(L"ALL_TABLES", L"ALL_SYNONYMS");
+        whereClause.Replace(L"TABLE_NAME", L"SYNONYM_NAME");
+        m_query += whereClause;
+
+        m_query += " UNION ";
+
+        // Add the main select statement and where clause for view synonyms.
+        m_query += SQLTABLES_QUERY_ALL_VIEW_SYNONYMS;
+        m_query += whereClause;
     }
 
     m_query += SQLTABLES_ENDQUERY;
