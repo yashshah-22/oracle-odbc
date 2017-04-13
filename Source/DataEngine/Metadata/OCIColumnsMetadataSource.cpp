@@ -205,7 +205,10 @@ bool OCIColumnsMetadataSource::GetMetadata(
 
                 if (m_isTypeFlags[WIDE_CHARACTER_TF])
                 {
-                    bufferLen *= m_targetCodeUnitSize;
+                    if (bufferLen < SIMBA_INT32_MAX)
+                    {
+                        bufferLen *= m_targetCodeUnitSize;
+                    }
                 }
             }
             else if (OCI_IS_TIMESTAMP(m_dataType))
@@ -349,7 +352,10 @@ bool OCIColumnsMetadataSource::GetMetadata(
 
                 if (m_isTypeFlags[WIDE_CHARACTER_TF])
                 {
-                    charOctetLen *= m_targetCodeUnitSize;
+                    if (charOctetLen < SIMBA_INT32_MAX)
+                    {
+                        charOctetLen *= m_targetCodeUnitSize;
+                    }
                 }
             }
             else
