@@ -165,15 +165,7 @@ OCIQueryExecutor::~OCIQueryExecutor()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIQueryExecutor::CancelExecute()
 {
-    try
-    {
-        sword errCode = OCIBreak(m_context->m_svcHandle, m_context->m_errorHandle);
-        CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
-    }
-    catch (...)
-    {
-        // Do nothing.
-    }
+    // Do nothing.
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

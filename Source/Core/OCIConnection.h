@@ -235,6 +235,15 @@ namespace OracleOCI
         /// it stays that way.
         virtual void DoReset();
 
+        /// @brief Notify that a cancel of the current operation was requested by the application.
+        /// 
+        /// The SEN calls this function when the SQLCancelHandle ODBC function is called on
+        /// a connection handle corresponding to this connection object. The objective for the DSII
+        /// is then to set flags or any other mean to notify the operation that it was canceled.
+        /// 
+        /// A DSII can override it if it is able to handle a cancel.
+        virtual void OnCancel();
+
     // Private =====================================================================================
     private:
         /// @brief Helper function to build the Oracle connection string.
