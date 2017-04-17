@@ -82,3 +82,18 @@ void OCIStatement::SetArrayFetchRows(simba_uint16 in_arrayFetchRows)
 {
     m_ociArrayFetchRows = in_arrayFetchRows;
 }
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIStatement::OnCancel()
+{
+    try
+    {
+        sword errCode = OCIBreak(m_context.m_svcHandle, m_context.m_errorHandle);
+        CHK_OCI_SUCCESS(m_context.m_errorHandle, errCode);
+    }
+    catch (...)
+    {
+        // Do nothing.
+    }
+}
+

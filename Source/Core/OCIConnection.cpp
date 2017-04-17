@@ -581,6 +581,21 @@ void OCIConnection::DoReset()
     SetConnectionPropertyValues();
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIConnection::OnCancel()
+{
+    try
+    {
+        OCIError* ociError = GetParentOciEnvironment()->GetOciErrorHandle();
+        sword errCode = OCIBreak(m_ociService, ociError);
+        CHK_OCI_SUCCESS(ociError, errCode);
+    }
+    catch (...)
+    {
+        // Do nothing.
+    }
+}
+
 // Private =========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 simba_string OCIConnection::CreateConnectionString(
