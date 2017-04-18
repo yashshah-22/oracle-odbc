@@ -152,6 +152,13 @@ void OCITablesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restrict
         {
             token = tableTypeList.Tokenize(pos, L",");
             token.Trim();
+            //remove '' from beginning and end
+            simba_int32 length = token.GetLength();
+            if ((length >= 2) && (token.CharAt(0) == '\'') && (token.CharAt(length - 1)) == '\'')
+            {
+                token = token.Substr(1, length - 2);
+            }
+
             // Search for SQL_ALL_TABLE_TYPES.
             if (token.IsEqual(SQL_ALL_TABLE_TYPES))
             {
@@ -170,6 +177,16 @@ void OCITablesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restrict
             else if (token.IsEqual(TABLE_TYPE_SYNONYM, false))
             {
                 typeFlags[SYNONYM] = TRUE;
+            }
+            else if (token.IsEqual(TABLE_TYPE_ALIAS, false))
+            {
+                //for now we don't support alias, but it's a valid keyword, so just ignore it.
+                continue;
+            }
+            else if (token.IsEqual(TABLE_TYPE_SYSTEM, false))
+            {
+                //for now we don't support system, but it's a valid keyword, so just ignore it.
+                continue;
             }
             else
             {

@@ -19,6 +19,8 @@ namespace OracleOCI
     const simba_wstring TABLE_TYPE_TABLE("TABLE");
     const simba_wstring TABLE_TYPE_VIEW("VIEW");
     const simba_wstring TABLE_TYPE_SYNONYM("SYNONYM");
+    const simba_wstring TABLE_TYPE_ALIAS("ALIAS");
+    const simba_wstring TABLE_TYPE_SYSTEM("SYSTEM");
 
     // Defines the valid values for NULLABLE columns.
     simba_char* const NULLABLE_YES = "YES";
