@@ -37,7 +37,7 @@
     <DRV_INCLUDE_LIST>.;.\Core;.\CustomDataTypes;.\CustomDataTypes\Converters;.\CustomDataTypes\DataTypes;.\DataEngine;.\DataEngine\Buffers;.\DataEngine\Metadata;.\Resources;.\Setup;$(P4_ROOT)\Drivers\OracleODBC\ThirdParty\OracleOCI\$(S_OCI_V)\$(C_BLD_RELDIR)\include</DRV_INCLUDE_LIST>
     <DRV_EXT_INCLUDE_LIST>$(DRIVERSUPPORT_DIR)\Include;$(RENORMALIZATIONSUPPORT_DIR)\Include;$(DRIVERSHARED_DIR)\SchemaToolkit\$(S_SCHEMATOOLKIT_V)\SchemaMap\C++\Source\Schema;$(THIRDPARTY_DIR)\openssl\$(S_OPENSSL_V)\$(C_BLD_RELDIR)\include;$(THIRDPARTY_DIR)\libcURL\$(S_CURL_V)\$(C_BLD_RELDIR)\include;$(THIRDPARTY_DIR)\rapidjson\$(S_RAPIDJSON_V)\include;$(DRIVERSHARED_DIR)\SchemaToolkit\$(S_SCHEMATOOLKIT_V)\LCI\C++\Include</DRV_EXT_INCLUDE_LIST>
 	<DRV_EXT_NIX_INCLUDE_LIST>$(P4_ROOT)\Drivers\OracleODBC\ThirdParty\OracleOCI\$(S_OCI_V)\$(C_BLD_RELDIR)\include</DRV_EXT_NIX_INCLUDE_LIST>
-    <DRV_LIBRARY_LIST>DSBaseResource.res;SimbaDriverSupport$(C_BITNESS).lib;User32.lib;Comdlg32.lib;ociw32.lib;oci.lib;SimbaDSI.lib;SimbaODBC.lib;SimbaSupport.lib;shell32.lib;odbccp32.lib;Dbghelp.lib;wsock32.lib;libeay32.lib</DRV_LIBRARY_LIST>
+    <DRV_LIBRARY_LIST>DSBaseResource.res;SimbaDriverSupport$(C_BITNESS).lib;User32.lib;Comdlg32.lib;oci.lib;SimbaDSI.lib;SimbaODBC.lib;SimbaSupport.lib;shell32.lib;odbccp32.lib;Dbghelp.lib;wsock32.lib;libeay32.lib</DRV_LIBRARY_LIST>
     <DRV_NIX_LIBRARY_LIST>$(OPENSSLLIB_PATH)\libssl.a,$(OPENSSLLIB_PATH)\libcrypto.a</DRV_NIX_LIBRARY_LIST>
     <DRV_NIX_SEN_LIBRARY_LIST>libSimbaSupport.a,libSimbaDSI.a,libSimbaODBC.a</DRV_NIX_SEN_LIBRARY_LIST>
 	<DRV_LIBRARY_DIRS>$(SLICK_DIR)\$(C_BLD_DIR)\lib;$(TOOLS_DIR)\$(C_BLD_DIR)\lib;$(SIMBAENGINE_DIR)\Lib\$(C_BLD_DIR);$(OCI_LIB_PATH);$(THIRDPARTY_DIR)\openssl\$(S_OPENSSL_V)\$(C_BLD_RELDIR)\lib;$(DRIVERSUPPORT_DIR)\Lib\$(C_BLD_DIR);$(DRIVERSHARED_DIR)\SchemaToolkit\$(S_SCHEMATOOLKIT_V)\SchemaMap\C++\Lib\$(C_BLD_DIR);$(THIRDPARTY_DIR)\openssl\$(S_OPENSSL_V)\$(C_BLD_RELDIR)\lib;$(THIRDPARTY_DIR)\libcURL\$(S_CURL_V)\$(C_BLD_RELDIR)\lib;$(THIRDPARTY_DIR)\zlib\$(S_ZLIB_V)\$(C_BLD_RELDIR)\lib;$(DRIVERSHARED_DIR)\SchemaToolkit\$(S_SCHEMATOOLKIT_V)\LCI\C++\Lib\$(C_BLD_DIR)</DRV_LIBRARY_DIRS>
@@ -53,7 +53,9 @@
 	xcopy /Y /D "$(OCI_LIB_PATH)\oraociei12.dll" "$(XCOPY_OUT_DIR)"
 	xcopy /Y /D "$(OCI_LIB_PATH)\oraons.dll" "$(XCOPY_OUT_DIR)"
 	xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\$(S_OPENSSL_V)\$(C_BLD_RELDIR)\bin\libeay32.dll" "$(XCOPY_OUT_DIR)"
-	xcopy /Y /D "$(THIRDPARTY_DIR)\icu\$(S_ICU_V)\$(C_BLD_RELDIR)\lib\*" "$(XCOPY_OUT_DIR)"
+        xcopy /Y /D "$(THIRDPARTY_DIR)\icu\$(S_ICU_V)\$(C_BLD_RELDIR)\lib\sbicudt53_$(C_BITNESS).dll" "$(XCOPY_OUT_DIR)"
+        xcopy /Y /D "$(THIRDPARTY_DIR)\icu\$(S_ICU_V)\$(C_BLD_RELDIR)\lib\sbicuin53_$(C_BITNESS).dll" "$(XCOPY_OUT_DIR)"
+        xcopy /Y /D "$(THIRDPARTY_DIR)\icu\$(S_ICU_V)\$(C_BLD_RELDIR)\lib\sbicuuc53_$(C_BITNESS).dll" "$(XCOPY_OUT_DIR)"
 	</DRV_XCOPY>
     <XCOPY>$(STD_POSTBLD_XCOPY)$(DRV_XCOPY)</XCOPY>
     <S_VS_COMP_OPT>/GL /O2 /MP</S_VS_COMP_OPT>
