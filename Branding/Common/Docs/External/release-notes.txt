@@ -3,24 +3,29 @@ Simba Oracle ODBC Driver Release Notes
 ============================================================================= 
 
 The release notes provide details of enhancements, features, and known issues 
-in Simba Oracle ODBC Driver 1.1.2, as well as the version history. 
+in Simba Oracle ODBC Driver 1.1.3, as well as the version history. 
 
 
-1.1.2 ======================================================================= 
+1.1.3 ======================================================================= 
 
-Released 2017-03-20
+Released 2017-04-28
+
+Enhancements and New Features
+
+ * Support Synonym type for SQLTables()
+ 
+   The driver now supports Synonym tables.
+   
 
 Resolved Issues 
-The following issues are resolved in Simba Oracle ODBC Driver 1.1.2. 
+The following issues are resolved in Simba Oracle ODBC Driver 1.1.3. 
 
- * Truncation error with repeated SQLGetData() calls.
+ * When a query fails due to an invalid DATA_AT_EXEC parameter, the driver
+   later stops responding when attempting to disconnect from the data source.
+   This only affects Linux and macOS versions.
 
-   Previously, when making repeated SQLFetch() and SQLGetData() calls with a
-   small buffer, the driver would continue to retrieve characters from the
-   same row, rather than retrieving the first characters from each row. The
-   driver now retrieves the first few characters from the correct row.
-
- * Segmentation fault in Driver Manager detection on Linux.
+ * When returning octet lenght of NCLOB columns using SQLColAttributes
+   (SQL_DESC_OCTET_LENGTH), valuse returned may exceed maximum expected values.
 
 
 Known Issues
@@ -32,6 +37,23 @@ the data source, the driver, or an application.
 
    
 Version History =============================================================
+
+1.1.2 -----------------------------------------------------------------------
+
+Released 2017-03-20
+
+Resolved Issues 
+The following issues were resolved in Simba Oracle ODBC Driver 1.1.2. 
+
+ * Truncation error with repeated SQLGetData() calls.
+
+   Previously, when making repeated SQLFetch() and SQLGetData() calls with a
+   small buffer, the driver would continue to retrieve characters from the
+   same row, rather than retrieving the first characters from each row. The
+   driver now retrieves the first few characters from the correct row.
+
+ * Segmentation fault in Driver Manager detection on Linux.
+
 
 1.1.1 ----------------------------------------------------------------------- 
 
