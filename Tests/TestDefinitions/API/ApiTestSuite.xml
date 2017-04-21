@@ -222,6 +222,7 @@
     <GenerateMode>false</GenerateMode>
 
     <TestSet Name="ConnectionReuse" SetFile="API/TestSets/ConnectionReuse.xml">
+        <Ignorable type="Bug" StartId="1" EndId="1" platform="WINDOWS">Return SQL_ERROR instead of SQL_NEED_DATA. Can not reproduce locally. Environment issue?</Ignorable>
         <Exclusion StartId="6"  EndId="6">CatalogName not supported</Exclusion>
         <!-- Possible outcomes of connecting to a data source, with respect to supported driver managers. -->
         <ConnectionOutcome>
@@ -1068,8 +1069,6 @@
     </TestSet>
 
      <TestSet SetFile="API/TestSets/DataAtExec.xml">
-	  <Exclusion StartId="12" EndId="13" platform="OSX">ORCL-235.</Exclusion>
-	  <Exclusion StartId="12" EndId="13" platform="Linux">ORCL-235.</Exclusion>
       <CharRestoreTableQuery>DELETE FROM internal_test.VarChar_Table WHERE KeyColumn LIKE 'DataAtExecTemp%'</CharRestoreTableQuery>
 
       <IntParamSelectQuery>SELECT * FROM internal_test.Integer_Table WHERE Column1 = ?</IntParamSelectQuery>
