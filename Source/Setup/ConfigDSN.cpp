@@ -17,12 +17,37 @@
 #include "OCISetupException.h"
 #include "OracleODBCUtils.h"
 #include "SimbaSettingReader.h"
+#include "SharedSingletonManager.h"
 
 #include <odbcinst.h>
 
 using namespace Simba::OracleOCI;
 using namespace Simba::DSI;
 using namespace std;
+
+namespace
+{
+    // Helpers =========================================================================================
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
+    /// @brief Helper class to automatically instantiate and release references to the
+    ///        SharedSingletonManager.
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
+    class AutoSharedSingletonManager
+    {
+    public:
+        /// @brief Constructor.
+        AutoSharedSingletonManager()
+        {
+            SharedSingletonManager::Initialize(false);
+        }
+
+        /// @brief Destructor.
+        ~AutoSharedSingletonManager()
+        {
+            SharedSingletonManager::Uninitialize();
+        }
+    };
+}
 
 //==================================================================================================
 /// @brief Implements logic common to ConfigDSN() and ConfigDSNW().
@@ -50,6 +75,8 @@ BOOL INSTAPI ConfigDSNInternal(
     const simba_wstring& in_driverDescription,
     const simba_wstring& in_attributes)
 {
+    AutoSharedSingletonManager autoSingleton;
+
     OracleODBCUtils::SetProductInfo();
     SimbaSettingReader::InitializeInstance(OracleODBCUtils::GetConfigBranding(), L"Driver");
     simba_handle handle = 0;
