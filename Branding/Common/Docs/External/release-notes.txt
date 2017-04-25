@@ -16,6 +16,11 @@ Enhancements and New Features
  
    The driver now supports Synonym tables.
    
+ * Driver-specific error message locale settings
+
+    You can now specify the locale for the driver error messages by using the 
+    Locale or DriverLocale configuration options.
+   
 
 Resolved Issues 
 The following issues are resolved in Simba Oracle ODBC Driver 1.1.3. 
