@@ -27,6 +27,7 @@
 #include "SqlData.h"
 #include "SqlDataFactory.h"
 #include "OracleODBCUtils.h"
+#include "Core/DSConnectionUtils.h"
 
 #include <algorithm>
 #include <functional>
@@ -492,6 +493,12 @@ void OCIConnection::UpdateConnectionSettings(
     ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "UpdateConnectionSettings");
     const Variant * var = NULL;
     bool checkConfilct = true;
+
+    //Check the connection settings, if it contains LOCALE, update the connection locale and set isLocaleSet to true
+    if (DSConnectionUtils::UpdateConnectionLocale(in_connectionSettings, GetWarningListener(), *m_log, m_locale))
+    {
+        m_isLocaleSet = true;
+    }
 
 #ifdef _MSC_VER
     // On windows, both TNS and Host setting exist in registry.
