@@ -36,9 +36,9 @@
 
 
     <SelectQueryWithWLongVarCharCol>SELECT Column1 FROM internal_test.NClob_Table</SelectQueryWithWLongVarCharCol>
-    <LengthForWLongVarcharCol>2147483647</LengthForWLongVarcharCol>
-    <DisplaySizeForWLongVarcharCol>2147483647</DisplaySizeForWLongVarcharCol>
-    <Octetlengthforwlongvarcharcol>2147483647</Octetlengthforwlongvarcharcol>
+    <LengthForWLongVarcharCol>1073741823</LengthForWLongVarcharCol>
+    <DisplaySizeForWLongVarcharCol>1073741823</DisplaySizeForWLongVarcharCol>
+    <Octetlengthforwlongvarcharcol>1073741823</Octetlengthforwlongvarcharcol>
 
     <SelectQueryWithSSmallIntCol>SELECT Column1 FROM internal_test.smallint_table</SelectQueryWithSSmallIntCol>
 
