@@ -1284,8 +1284,13 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
             case OCI_T_BFILEE:
             case OCI_T_CFILEE:
             {
-                colMeta->m_charOrBinarySize = SIMBA_INT32_MAX;
-                typeMeta->SetLengthOrIntervalPrecision(SIMBA_INT32_MAX);
+                simba_uint32 octetLength = SIMBA_INT32_MAX;
+                if (typeMeta->IsWideCharacterType())
+                {
+                    octetLength /= EncodingInfo::GetNumBytesInCodeUnit(typeMeta->GetEncoding());
+                }
+                colMeta->m_charOrBinarySize = octetLength;
+                typeMeta->SetLengthOrIntervalPrecision(octetLength);
                 break;
             }
 
