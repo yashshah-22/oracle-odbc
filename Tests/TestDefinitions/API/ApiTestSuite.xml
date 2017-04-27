@@ -1069,6 +1069,7 @@
     </TestSet>
 
      <TestSet SetFile="API/TestSets/DataAtExec.xml">
+	  <Exclusion StartId="13" EndId="13" driverManager="unixodbc">Not allowed by unixodbc</Exclusion>
       <CharRestoreTableQuery>DELETE FROM internal_test.VarChar_Table WHERE KeyColumn LIKE 'DataAtExecTemp%'</CharRestoreTableQuery>
 
       <IntParamSelectQuery>SELECT * FROM internal_test.Integer_Table WHERE Column1 = ?</IntParamSelectQuery>
@@ -1152,9 +1153,6 @@
       <Ignorable type="Bug" StartId="7" EndId="10">parameter bind remains</Ignorable>
       <Ignorable StartId="3" EndId="6" driverManager="iodbc">[ODBC1399]. Maybe a DM issue</Ignorable>
 	  
-	  <Exclusion StartId="1" EndId="1" platform="OSX">ORCL-235.</Exclusion>
-	  <Exclusion StartId="1" EndId="1" platform="Linux">ORCL-235.</Exclusion>
-
         <!--simple select query for test cases-->
         <SimpleSelectQuery>SELECT Column1 FROM internal_test.VarChar_table WHERE KeyColumn = 'AlphaNumeric1'</SimpleSelectQuery>
         <SimpleSelectQuery1>SELECT Column1 FROM internal_test.VarChar_table WHERE KeyColumn = 'AlphaNumeric2'</SimpleSelectQuery1>
