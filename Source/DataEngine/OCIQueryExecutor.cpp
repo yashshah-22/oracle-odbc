@@ -558,7 +558,7 @@ void OCIQueryExecutor::NotifyAutoCommitChanged(bool in_isAutoCommitEnabled)
 void OCIQueryExecutor::ExecuteQuery(simba_unsigned_native in_numParamSets)
 {
     // Logging the query.
-    m_log->LogInfo(LOG_NAMESPACE, "OCIQueryExecutor", "ExecuteQuery", m_query.c_str());
+    m_log->LogInfo(LOG_NAMESPACE, "OCIQueryExecutor", "ExecuteQuery", "Query statement: %s", m_query.c_str());
 
     switch (m_stmtType)
     {
