@@ -71,13 +71,13 @@ OCI_LIBS = -locci -lclntsh
 COMMON_LDFLAGS = -L$(ICULIB_PATH) $(ICU_LIBS) $(EXPORT_DEF) -L$(OCI_LIB_PATH) $(OCI_LIBS) -lrt
 
 SO_LDFLAGS       = $(COMMON_LDFLAGS) \
-                --no-undefined --no-allow-shlib-undefined \
+               -Wl,--no-undefined \
                -Wl,--whole-archive,$(SEN_LIBS) -Wl,--no-whole-archive \
                 -Wl,$(COMBINED_LIBS) \
                -Wl,--soname=$(notdir $(TARGET_SO_RELEASE))
 
 SO_LDFLAGS_DEBUG = $(COMMON_LDFLAGS) \
-                --no-undefined --no-allow-shlib-undefined \
+               -Wl,--no-undefined \
                -Wl,--whole-archive,$(SEN_LIBS) -Wl,--no-whole-archive \
                 -Wl,$(COMBINED_LIBS) \
                -Wl,--soname=$(notdir $(TARGET_SO_DEBUG))
