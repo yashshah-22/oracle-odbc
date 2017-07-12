@@ -701,8 +701,6 @@
     <TestSet SetFile="API/TestSets/SimpleInputParams.xml">
         <Exclusion StartId="9" EndId="10">Touchstone Bug?</Exclusion>
         <Exclusion StartId="48" EndId="49">Touchstone Bug?</Exclusion>
-        <Exclusion StartId="99" EndId="192">AUTO IPD not supported</Exclusion>
-        <Exclusion StartId="201" EndId="201">AUTO IPD not supported</Exclusion>
 
         <!-- Select queries against tables containing all supported SQL types. The expected results in the test set should be present in the table.  -->
         <CharParamQuery>SELECT Column1 FROM internal_test.Char_table WHERE ? = Column1</CharParamQuery>
@@ -1021,11 +1019,6 @@
   </TestSet>
 
     <TestSet Name="BasicDescriptor" SetFile="API/TestSets/BasicDescriptor.xml">
-        <Exclusion StartId="38" EndId="44">AUTO IPD not supported</Exclusion>
-        <Exclusion StartId="120" EndId="153">AUTO IPD not supported</Exclusion>
-        <Exclusion StartId="190" EndId="190">AUTO IPD not supported</Exclusion>
-        <Exclusion StartId="206" EndId="212">AUTO IPD not supported</Exclusion>
-
       <Exclusion StartId="144" EndId="144">SQL_DESC_ROWVER is not supported.</Exclusion>
       <Exclusion StartId="178" EndId="178">SQL_DESC_ROWVER is not supported.</Exclusion>
 
@@ -1178,10 +1171,9 @@
     </TestSet>
 
     <TestSet SetFile="API/TestSets/StatementAttributes.xml">
-        <Exclusion StartId="10" EndId="13">Auto IPD not supported</Exclusion>
-        <Ignorable StartId="13" EndId="13">Auto IPD population is turned on for now.</Ignorable>
+        <Ignorable StartId="13" EndId="13">Touchstone issue, driver return 1 when Auto IPD is supported</Exclusion>
+        <Ignorable StartId="37" EndId="37">Touchstone issue, driver return 1 when Auto IPD is supported</Exclusion>
         <Ignorable StartId="26" EndId="27" driverManager="unixodbc">DM issue?</Ignorable>
-        <Ignorable StartId="37" EndId="37">Auto IPD population is turned on for now.</Ignorable>
         <Ignorable type="Bug" StartId="31" EndId="31">[ODBC1380]. Maybe a bug</Ignorable>
         <Exclusion StartId="38" EndId="38">Attribute identifier invalid or not supported.</Exclusion>
         <Exclusion StartId="41" EndId="41">Attribute identifier invalid or not supported.</Exclusion>
@@ -1235,7 +1227,6 @@
 
     <TestSet SetFile="API/TestSets/ConnectionAttributes.xml">
         <Ignorable type="Bug" StartId="15" EndId="15" driverManager="iodbc">Maybe a DM issue?</Ignorable>
-        <Exclusion StartId="11" EndId="11">AUTO IPD not supported</Exclusion>
         <Exclusion StartId="2" EndId="4">DM issue?</Exclusion>
         <Exclusion StartId="18" EndId="25">DM issue?</Exclusion>
         <Exclusion StartId="5" EndId="6">Driver doesn't pick up invalid catalogs, Oracle do not support catalog anyway.</Exclusion>
