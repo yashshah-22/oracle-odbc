@@ -196,6 +196,44 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
+//Add for auto IPD support. find the keywords "insert into <table name> values (...)" in order.
+//Then we can match the "?" in bracket with columns in target table and get the metadata by sending
+//a select query.
+#define CHECK_KEYWORD()                                                                 \
+    if (i == keywordStartPos)                                                           \
+    {                                                                                   \
+        keywordStartPos++;                                                              \
+    }                                                                                   \
+    else                                                                                \
+    {                                                                                   \
+        if (!insertFound)                                                               \
+        {                                                                               \
+            if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "insert", 6) == 0)   \
+            {                                                                           \
+                insertFound = true;                                                     \
+            }                                                                           \
+        }                                                                               \
+        else if (!intoFound)                                                            \
+        {                                                                               \
+            if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "into", 4) == 0)     \
+            {                                                                           \
+                intoFound = true;                                                       \
+            }                                                                           \
+        }                                                                               \
+        else if (insertTableName.empty())                                               \
+        {                                                                               \
+            insertTableName = sqlQuery.substr(keywordStartPos, i - keywordStartPos);    \
+        }                                                                               \
+        else if (!valuesFound)                                                          \
+        {                                                                               \
+            if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "values", 6) == 0)   \
+            {                                                                           \
+                valuesFound = true;                                                     \
+            }                                                                           \
+        }                                                                               \
+        keywordStartPos = i + 1;                                                        \
+    }
+
 IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
 {
     ENTRANCE_LOG(GetLog(), LOG_NAMESPACE, "OCIDataEngine", "Prepare");
@@ -228,6 +266,18 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
     simba_size_t len = sqlQuery.length();
     bool inSingleQuotes = false;
     bool inDoubleQuotes = false;
+    simba_size_t keywordStartPos = 0;
+    bool insertFound = false;
+    bool intoFound = false;
+    bool valuesFound = false;
+    bool startColumnCounting = false;
+    bool columnCountDone = false;
+    simba_uint16 bracketDeep = 0;
+    simba_string insertTableName;
+    std::map<simba_uint16,simba_uint16> insertParamColumn;
+    simba_int16 columnCounter = 0;
+    simba_string selectQuery;
+    AutoPtr<DSIResultSetColumns> insertTableColumns;
 
     for (simba_size_t i = 0; i < len; ++i)
     {
@@ -284,6 +334,10 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                 if (!inSingleQuotes && !inDoubleQuotes)
                 {
                     modifiedQuery.append(":" + NumberConverter::ConvertUInt16ToString(++paramCount));
+                    if (startColumnCounting && (1 == bracketDeep))
+                    {
+                        insertParamColumn[paramCount] = columnCounter;
+                    }
                 }
                 else
                 {
@@ -393,9 +447,116 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                 }
                 else
                 {
-                    modifiedQuery.append(1, ':');
+                    modifiedQuery.append(1, curChar);
                 }
 
+                break;
+            }
+
+            case '/':
+            {
+                if (!inSingleQuotes && !inDoubleQuotes && i + 1 < len && '*' == sqlQuery[i + 1])
+                {
+                    CHECK_KEYWORD();
+
+                    //Ingore multiple line comment between /* and */
+                    simba_size_t EndofComment = sqlQuery.find("*/", i + 2);
+                    if (simba_string::npos == EndofComment)
+                    {
+                        i = len;
+                    }
+                    else
+                    {
+                        i = EndofComment + 1;
+                    }
+                }
+                else
+                {
+                    modifiedQuery.append(1, curChar);
+                }
+                break;
+            }
+
+            case '-':
+            {
+                if (!inSingleQuotes && !inDoubleQuotes && i + 1 < len && '-' == sqlQuery[i + 1])
+                {
+                    CHECK_KEYWORD();
+
+                    //Ignore one line comment till the end of current line
+                    simba_size_t EndofComment = sqlQuery.find_first_of("\r\n", i + 2);
+                    if (simba_string::npos == EndofComment)
+                    {
+                        i = len;
+                    }
+                    else
+                    {
+                        i = EndofComment;
+                    }
+                }
+                else
+                {
+                    modifiedQuery.append(1, curChar);
+                }
+                break;
+            }
+
+            case ';':
+            case '\t':
+            case '\f':
+            case '\v':
+            case '\n':
+            case '\r':
+            case ' ':
+            {
+                if (!inSingleQuotes && !inDoubleQuotes)
+                {
+                    CHECK_KEYWORD();
+                }
+                modifiedQuery.append(1, curChar);
+                break;
+            }
+
+            case '(':
+            {
+                if (!inSingleQuotes && !inDoubleQuotes)
+                {
+                    CHECK_KEYWORD();
+
+                    if (valuesFound && !columnCountDone && (0 == bracketDeep))
+                    {
+                        startColumnCounting = true;
+                    }
+                    bracketDeep++;
+                }
+                modifiedQuery.append(1, curChar);
+                break;
+            }
+
+            case ')':
+            {
+                if (!inSingleQuotes && !inDoubleQuotes)
+                {
+                    bracketDeep--;
+                    if (startColumnCounting && !columnCountDone && (0 == bracketDeep))
+                    {
+                        startColumnCounting = false;
+                        columnCountDone = true;
+                    }
+                }
+
+                modifiedQuery.append(1, curChar);
+                break;
+            }
+            
+            case ',':
+            {
+                if (!inSingleQuotes && !inDoubleQuotes && startColumnCounting && (1 == bracketDeep))
+                {
+                    columnCounter++;
+                }
+
+                modifiedQuery.append(1, curChar);
                 break;
             }
 
@@ -451,7 +612,35 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
 
     switch (stmtType)
     {
-        case OCI_STMT_SELECT:
+    case OCI_STMT_INSERT:
+    {
+        //prepare select query to get the metadata of the table
+        selectQuery = "select * from " + insertTableName;
+        sword errCode = OCIStmtPrepare(
+            m_context->m_stmtHandle,
+            m_context->m_errorHandle,
+            reinterpret_cast<const text*>(selectQuery.c_str()),
+            static_cast<ub4>(selectQuery.length()),
+            OCI_NTV_SYNTAX,
+            OCI_DEFAULT);
+        CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+        insertTableColumns = MakeSelectListMDColumns();
+        
+        //prepare the insert query again to continue the process
+        errCode = OCIStmtPrepare(
+            m_context->m_stmtHandle,
+            m_context->m_errorHandle,
+            reinterpret_cast<const text*>(modifiedQuery.c_str()),
+            static_cast<ub4>(modifiedQuery.length()),
+            OCI_NTV_SYNTAX,
+            OCI_DEFAULT);
+        CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+        results->AddResult(new DSISimpleRowCountResult(ROW_COUNT_UNKNOWN));
+        break;
+    }
+    
+    case OCI_STMT_SELECT:
         {
             DSIResultSetColumns* columns = MakeSelectListMDColumns();
             const simba_uint16 columnCount = columns->GetColumnCount();
@@ -527,13 +716,13 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
 
         case OCI_STMT_UPDATE:
         case OCI_STMT_DELETE:
-        case OCI_STMT_INSERT:
         case OCI_STMT_CREATE:
         case OCI_STMT_DROP:
         case OCI_STMT_ALTER:
         case OCI_STMT_BEGIN:
         case OCI_STMT_DECLARE:
         case OCI_STMT_EXPLAINPLAN:
+        case OCI_STMT_UNKNOWN:
         {
             results->AddResult(new DSISimpleRowCountResult(ROW_COUNT_UNKNOWN));
             break;
@@ -566,7 +755,9 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
         results.Detach(), 
         sqlQuery,
         stmtType,
-        paramCount);
+        paramCount,
+        insertParamColumn,
+        insertTableColumns);
 }
 
 // Private =========================================================================================

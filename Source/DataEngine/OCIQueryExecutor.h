@@ -23,6 +23,10 @@
 
 namespace Simba
 {
+namespace DSI
+{
+    class DSIResultSetColumns;
+}
 namespace OracleOCI
 {
     struct OCIContext;
@@ -52,13 +56,17 @@ namespace OracleOCI
         /// @param in_query
         /// @param in_stmtType
         /// @param in_numParams
+        /// @param in_paramColumnMap    The mapping between parameter and table columns.
+        /// @param insertTableColumns   The metadata of table columns.
         OCIQueryExecutor(
             OCIStatement* in_statement, 
             OCIContext* in_context,
             Simba::DSI::IResults* in_results, 
             const simba_string& in_query,
             ub4 in_stmtType,
-            simba_uint16 in_numParams);
+            simba_uint16 in_numParams,
+            std::map<simba_uint16,simba_uint16>& in_paramColumnMap,
+            AutoPtr<DSI::DSIResultSetColumns>& in_insertTableColumns);
 
         /// @brief Destructor.
         ~OCIQueryExecutor();
@@ -362,6 +370,10 @@ namespace OracleOCI
 
         // Critical section to protect parameter cleanup.
         CriticalSection m_paramLock;
+
+        std::map<simba_uint16, simba_uint16> m_paramColumnMap;
+
+        AutoPtr<DSI::DSIResultSetColumns> m_insertTableColumns;
     };
 }
 }

@@ -130,7 +130,9 @@ OCIQueryExecutor::OCIQueryExecutor(
     IResults* in_results, 
     const simba_string& in_query,
     ub4 in_stmtType,
-    simba_uint16 in_numParams):
+    simba_uint16 in_numParams,
+    std::map<simba_uint16,simba_uint16>& in_paramColumnMap,
+    AutoPtr<DSIResultSetColumns>& in_insertTableColumns):
         m_log(in_statement->GetLog()),
         m_statement(in_statement),
         m_context(in_context),
@@ -139,7 +141,9 @@ OCIQueryExecutor::OCIQueryExecutor(
         m_query(in_query),
         m_bindings(in_numParams, NULL),
         m_executeMode(OCI_DEFAULT),
-        m_stmtType(in_stmtType)
+        m_stmtType(in_stmtType),
+        m_paramColumnMap(in_paramColumnMap),
+        m_insertTableColumns(in_insertTableColumns)
 {
     OCIConnection* parentConnection = 
         reinterpret_cast<OCIConnection*> (in_statement->GetParentConnection());
@@ -187,10 +191,34 @@ void OCIQueryExecutor::PopulateParameters(IParameterManager* in_paramManager)
         IParameterSource* paramSource = in_paramManager->RegisterParameter(paramNumber);
         assert(paramSource);
 
-        paramSource->SetSQLType(SQL_VARCHAR);
-        paramSource->SetParameterType(DSI_PARAM_INPUT);
-        paramSource->SetEncoding(simba_wstring::GetAppCharEncoding());
-        paramSource->SetLength(999);
+        std::map<simba_uint16, simba_uint16>::const_iterator itr;
+
+        if (!m_paramColumnMap.empty() && ((itr = m_paramColumnMap.find(paramNumber)) != m_paramColumnMap.end()) 
+            && (itr->second < m_insertTableColumns->GetColumnCount()))
+        {
+            IColumn* column = m_insertTableColumns->GetColumn(itr->second);
+            SqlTypeMetadata* metadata = column->GetMetadata();
+            paramSource->SetSQLType(metadata->GetSqlType());
+            paramSource->SetParameterType(DSI_PARAM_INPUT);
+            paramSource->SetEncoding(metadata->GetEncoding());
+            if (metadata->IsIntervalType())
+            {
+                paramSource->SetIntervalPrecision(metadata->GetLengthOrIntervalPrecision());
+            }
+            paramSource->SetLength(column->GetColumnSize());
+            paramSource->SetPrecision(metadata->GetPrecision());
+            paramSource->SetScale(metadata->GetScale());
+            paramSource->SetUnsigned(metadata->IsUnsigned());
+            paramSource->SetNullable(column->IsNullable());
+            paramSource->SetUnnamed(column->IsUnnamed());
+        }
+        else
+        {
+            paramSource->SetSQLType(SQL_VARCHAR);
+            paramSource->SetParameterType(DSI_PARAM_INPUT);
+            paramSource->SetEncoding(simba_wstring::GetAppCharEncoding());
+            paramSource->SetLength(999);
+        }
     }
 }
 
@@ -598,6 +626,7 @@ void OCIQueryExecutor::ExecuteQuery(simba_unsigned_native in_numParamSets)
         case OCI_STMT_ALTER:
         case OCI_STMT_CALL:
         case OCI_STMT_EXPLAINPLAN:
+        case OCI_STMT_UNKNOWN:
         {
             // Don't need to set the row count here, since it's already set during Prepare.
             //
