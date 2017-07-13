@@ -1171,8 +1171,8 @@
     </TestSet>
 
     <TestSet SetFile="API/TestSets/StatementAttributes.xml">
-        <Ignorable StartId="13" EndId="13">Touchstone issue, driver return 1 when Auto IPD is supported</Exclusion>
-        <Ignorable StartId="37" EndId="37">Touchstone issue, driver return 1 when Auto IPD is supported</Exclusion>
+        <Ignorable StartId="13" EndId="13">Touchstone issue, driver return 1 when Auto IPD is supported</Ignorable>
+        <Ignorable StartId="37" EndId="37">Touchstone issue, driver return 1 when Auto IPD is supported</Ignorable>
         <Ignorable StartId="26" EndId="27" driverManager="unixodbc">DM issue?</Ignorable>
         <Ignorable type="Bug" StartId="31" EndId="31">[ODBC1380]. Maybe a bug</Ignorable>
         <Exclusion StartId="38" EndId="38">Attribute identifier invalid or not supported.</Exclusion>
