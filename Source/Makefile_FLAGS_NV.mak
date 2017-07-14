@@ -71,6 +71,7 @@ OCI_LIBS = -locci -lclntsh
 COMMON_LDFLAGS = -L$(ICULIB_PATH) $(ICU_LIBS) $(EXPORT_DEF) -L$(OCI_LIB_PATH) $(OCI_LIBS) -lrt
 
 SO_LDFLAGS       = $(COMMON_LDFLAGS) \
+               -Wl,-rpath='$$ORIGIN' \
                -Wl,--no-undefined \
                -Wl,--whole-archive,$(SEN_LIBS) -Wl,--no-whole-archive \
                 -Wl,$(COMBINED_LIBS) \
