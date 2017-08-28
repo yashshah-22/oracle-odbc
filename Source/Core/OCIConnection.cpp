@@ -104,18 +104,30 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
     // Extract the user name and password.
     simba_string userName = GetRequiredSetting(UID_KEY, in_connectionSettings).GetStringValue();
     simba_string password = GetRequiredSetting(PWD_KEY, in_connectionSettings).GetStringValue();
-    const Variant* bufferMemorySetting = NULL;
+    const Variant* setting = NULL;
 
-    if (GetOptionalSetting(MEM_LIMIT_KEY, in_connectionSettings, &bufferMemorySetting))
+    if (GetOptionalSetting(MEM_LIMIT_KEY, in_connectionSettings, &setting))
     {
         try
         {
-            m_settings.m_bufferMemoryLimit = bufferMemorySetting->GetInt32Value();
+            m_settings.m_bufferMemoryLimit = setting->GetInt32Value();
         }
         catch (...)
         {
             ; // Just use the default value.
         } 
+    }
+
+    if (GetOptionalSetting(ENABLE_TABLE_TYPE_KEY, in_connectionSettings, &setting))
+    {
+        try
+        {
+            m_settings.m_isTableTypeEnabled = setting->GetBoolValue();
+        }
+        catch (...)
+        {
+            ; // Just use the default value.
+        }
     }
 
     OCIEnv* ociEnv = GetParentOciEnvironment()->GetOciEnvHandle();
@@ -564,6 +576,7 @@ void OCIConnection::UpdateConnectionSettings(
     VerifyRequiredSetting(UID_KEY, in_connectionSettings, out_connectionSettings);
     VerifyRequiredSetting(PWD_KEY, in_connectionSettings, out_connectionSettings);
     VerifyOptionalSetting(MEM_LIMIT_KEY, in_connectionSettings, out_connectionSettings);
+    VerifyOptionalSetting(ENABLE_TABLE_TYPE_KEY, in_connectionSettings, out_connectionSettings);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -22,11 +22,13 @@ namespace OracleOCI
 	public:
         /// @brief Constructor.
         /// 
-        /// @param in_restrictions      Restrictions that may be applied to the metadata table.
-        /// @param in_context           The DataEngineContext. (NOT OWN)
-		OCITablesMetadataSource(
+        /// @param in_restrictions          Restrictions that may be applied to the metadata table.
+        /// @param in_context               The DataEngineContext. (NOT OWN)
+        /// @param in_isTableTypeEnabled    The flag of if extra table types enabled.
+        OCITablesMetadataSource(
 			Simba::DSI::DSIMetadataRestrictions& in_restrictions, 
-            OCIContext* in_context);
+            OCIContext* in_context,
+            bool in_isTableTypeEnabled);
 
         /// @brief Destructor.
 		virtual ~OCITablesMetadataSource();
@@ -55,7 +57,12 @@ namespace OracleOCI
         /// @param in_restrictions      The restrictions to use to create the query.
 		void GenerateQuery(Simba::DSI::DSIMetadataRestrictions& in_restrictions);
 		
-		/// @brief Retrieve metadata about tables and store them in the member data variables (for
+        /// @brief Generate the query based on search keywords with the extra table types enabled.
+        ///
+        /// @param in_restrictions      The restrictions to use to create the query.
+        void GenerateQueryWithTableTypeEnabled(Simba::DSI::DSIMetadataRestrictions& in_restrictions);
+        
+        /// @brief Retrieve metadata about tables and store them in the member data variables (for
 		/// the provided rows limit)
 		void InitializeData();
 

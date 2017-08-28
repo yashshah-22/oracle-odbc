@@ -80,6 +80,10 @@ void OracleODBCUtils::ValidateConnAttr(simba_wstring in_key, simba_wstring in_va
     {
 
     }
+    else if (ENABLE_TABLE_TYPE_KEY.Compare(in_key, in_key.GetLength(), false) == 0)
+    {
+
+    }
     else
     {
         OCITHROWGEN1(L"OCIConnectionUnknownProperty", in_key);
