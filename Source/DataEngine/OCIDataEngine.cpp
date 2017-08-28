@@ -117,7 +117,7 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
     {
         case DSI_TABLES_METADATA:
         {
-            return new OCITablesMetadataSource(in_restrictions, m_context);
+            return new OCITablesMetadataSource(in_restrictions, m_context, m_settings.m_isTableTypeEnabled);
         }
 
         case DSI_CATALOGONLY_METADATA:
@@ -135,6 +135,12 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
             std::vector<simba_wstring> tableTypes;
             tableTypes.push_back(TABLE_TYPE_TABLE);
             tableTypes.push_back(TABLE_TYPE_VIEW);
+            tableTypes.push_back(TABLE_TYPE_SYNONYM);
+            if (m_settings.m_isTableTypeEnabled)
+            {
+                tableTypes.push_back(TABLE_TYPE_SYSTEM);
+                tableTypes.push_back(TABLE_TYPE_TEMP);
+            }
             return new DSITableTypeOnlyMetadataSource(in_restrictions, tableTypes);
         }
 

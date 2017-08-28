@@ -124,6 +124,8 @@ namespace OracleOCI
     // Optional upper limit for the amount of bytes the driver's buffers are to be bound by
     static const simba_wstring MEM_LIMIT_KEY(L"MEMLIM");
 
+    static const simba_wstring ENABLE_TABLE_TYPE_KEY(L"EnableTableTypes");
+
     // Default the maximum memory limit to 100MB.
     #define DEFAULT_MEM_LIMIT 104857600
 
@@ -224,8 +226,12 @@ namespace OracleOCI
         // Optional upper limit for the amount of bytes the driver's buffers are to be bound by.
         simba_uint32 m_bufferMemoryLimit;
 
+        bool m_isTableTypeEnabled;
+
         /// @brief Constructor.
-        OCISettings() : m_bufferMemoryLimit(DEFAULT_MEM_LIMIT) {}
+        OCISettings() : 
+            m_bufferMemoryLimit(DEFAULT_MEM_LIMIT),
+            m_isTableTypeEnabled(false) {}
     };
 }
 }
