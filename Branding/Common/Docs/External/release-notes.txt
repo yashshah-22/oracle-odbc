@@ -3,10 +3,32 @@ Simba Oracle ODBC Driver Release Notes
 ============================================================================= 
 
 The release notes provide details of enhancements, features, and known issues 
-in Simba Oracle ODBC Driver 1.1.4, as well as the version history. 
+in Simba Oracle ODBC Driver 1.1.5, as well as the version history. 
 
 
-1.1.4 ======================================================================= 
+1.1.5 ======================================================================= 
+
+Released 2017-09-01
+
+Enhancements and New Features
+
+ * New Table Types
+ 
+   The driver will now recognize TABLE, SYSTEM TABLE, and GLOBAL TEMPORARY
+   table types. 
+ 
+
+Known Issues
+The following are known issues that you may encounter due to limitations in 
+the data source, the driver, or an application.
+
+ * When converting extremely large values to SQL_FLOAT
+   (9.99999999999999e+125 or greater) the driver might stop responding.
+
+   
+Version History =============================================================
+
+1.1.4 ----------------------------------------------------------------------- 
 
 Released 2017-07-28
 
@@ -31,21 +53,11 @@ Enhancements and New Features
    
 
 Resolved Issues 
-The following issues are resolved in Simba Oracle ODBC Driver 1.1.4. 
+The following issues were resolved in Simba Oracle ODBC Driver 1.1.4. 
 
  * Driver fails to execute queries that use the LIKE operator with a percent
    (%) as the wildcard character.
-
-
-Known Issues
-The following are known issues that you may encounter due to limitations in 
-the data source, the driver, or an application.
-
- * When converting extremely large values to SQL_FLOAT
-   (9.99999999999999e+125 or greater) the driver might stop responding.
-
    
-Version History =============================================================
 
 1.1.3 -----------------------------------------------------------------------
 
