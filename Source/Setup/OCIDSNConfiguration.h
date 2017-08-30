@@ -134,6 +134,11 @@ namespace OracleOCI
         /// @return The use TNS flag.
         bool GetUseTNS() const;
 
+        /// @brief Gets the Enable Table Types flag of the DSN entry.
+        ///
+        /// @return The Enable Table Types flag.
+        bool GetEnableTableTypes() const;
+
         /// @brief Loads the DSN entry specified by the arguments from the registry
         ///
         /// @param in_attributeString       List of attributes in the form of keyword-value pairs.
@@ -229,7 +234,12 @@ namespace OracleOCI
         /// @param in_usetns                  the flag of use TNS
         void SetUseTNS(bool in_usetns);
 
-        // Private =====================================================================================
+        /// @brief Sets the Enable Table Types flag of the DSN entry.
+        ///
+        /// @param in_enableTableTypes        the flag of Enable Table Types.
+        void SetEnableTableTypes(bool in_enableTableTypes);
+
+    // Private =====================================================================================
     private:
         /// @brief Load the logging properties for the driver.
         void LoadLoggingProperties();

@@ -260,6 +260,7 @@ void OCIMainDialog::DoOkAction(HWND in_dialogHandle)
         config->SetUser(GetEditText(in_dialogHandle, IDC_EDIT_UID));
         config->SetPassword(GetEditText(in_dialogHandle, IDC_EDIT_PWD));
         config->SetUseTNS(IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_TNSNAME));
+        config->SetEnableTableTypes(IsDlgButtonChecked(in_dialogHandle, IDC_ENABLE_TABLE_TYPE));
         if (config->GetUseTNS())
         {
             config->SetTNS(GetEditText(in_dialogHandle, IDC_EDIT_TNSNAME));
@@ -401,6 +402,7 @@ void OCIMainDialog::Initialize(HWND in_dialogHandle, LPARAM in_lParam)
     SetEditText(in_dialogHandle, IDC_EDIT_PWD, settings->GetPassword());
     SetEditText(in_dialogHandle, IDC_EDIT_TNSNAME, settings->GetTNS());
     CheckDlgButton(in_dialogHandle, IDC_CHECK_TNSNAME, settings->GetUseTNS() ? BST_CHECKED : BST_UNCHECKED);
+    CheckDlgButton(in_dialogHandle, IDC_ENABLE_TABLE_TYPE, settings->GetEnableTableTypes() ? BST_CHECKED : BST_UNCHECKED);
 
     if (CT_EXISTING_DSN == settings->GetConfigType())
     {
