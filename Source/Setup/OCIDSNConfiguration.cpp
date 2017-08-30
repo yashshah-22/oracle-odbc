@@ -255,6 +255,12 @@ bool OCIDSNConfiguration::GetUseTNS() const
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
+bool OCIDSNConfiguration::GetEnableTableTypes() const
+{
+    GET_VALUE_BOOL(ENABLE_TABLE_TYPE_KEY);
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIDSNConfiguration::Load(const simba_wstring& in_attributeString)
 {
     m_logger->LogFunctionEntrance(LOG_NAMESPACE, "OCIDSNConfiguration", "Load");
@@ -590,6 +596,19 @@ void OCIDSNConfiguration::SetUseTNS(bool in_usetns)
     else
     {
         m_configuration[USE_TNS_KEY] = L"false";
+    }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIDSNConfiguration::SetEnableTableTypes(bool in_enableTableTypes)
+{
+    if (in_enableTableTypes)
+    {
+        m_configuration[ENABLE_TABLE_TYPE_KEY] = L"1";
+    }
+    else
+    {
+        m_configuration[ENABLE_TABLE_TYPE_KEY] = L"0";
     }
 }
 
