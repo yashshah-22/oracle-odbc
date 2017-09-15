@@ -379,7 +379,7 @@ void OCITablesMetadataSource::GenerateQueryWithTableTypeEnabled(DSIMetadataRestr
     {
         if (!itr->second.IsEmpty())
         {
-            whereClause += L"ALL_TABLES.OWNER LIKE '";
+            whereClause += L"AND ALL_TABLES.OWNER LIKE '";
             simba_wstring schema = itr->second;
             schema.Replace("'", "''");
             whereClause += schema;
@@ -393,13 +393,7 @@ void OCITablesMetadataSource::GenerateQueryWithTableTypeEnabled(DSIMetadataRestr
     {
         if (!itr->second.IsEmpty())
         {
-            if (!whereClause.IsEmpty())
-            {
-                // Append an AND to join to the previous condition.
-                whereClause += L" AND ";
-            }
-
-            whereClause += L"ALL_TABLES.TABLE_NAME LIKE '";
+            whereClause += L"AND ALL_TABLES.TABLE_NAME LIKE '";
             simba_wstring table = itr->second;
             table.Replace("'", "''");
             whereClause += table;
