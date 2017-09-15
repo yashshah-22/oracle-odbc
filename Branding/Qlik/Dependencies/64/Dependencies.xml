@@ -12,8 +12,8 @@
 <Source>..\Common\icu\53.1\vs2013\release64mt\lib\sbicuuc53_64.dll</Source>
 <Target>lib\sbicuuc53_64.dll</Target>
 </File>
-<Directory>
-<Source>..\Common\openssl\1.0.2\vs2013\release64mt\lib\libeay32.dll</Source>
+<File>
+<Source>..\Common\openssl\1.0.2\vs2013\release64mt\lib\OpenSSL64.DllA\libeay32.dll</Source>
 <Target>lib\libeay32.dll</Target>
-</Directory>
+</File>
 </Dependencies>
