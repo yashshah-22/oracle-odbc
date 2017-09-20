@@ -20,7 +20,8 @@ using namespace Simba::DriverSupport;
 
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-OCIDriver::OCIDriver() : DSIDriver(), m_driverLog("oracle_driver.log")
+OCIDriver::OCIDriver() : 
+    m_driverLog(GetDriverLogPrefix() + "oracle_driver.log")
 {
     ENTRANCE_LOG(&m_driverLog, LOG_NAMESPACE, "OCIDriver", "OCIDriver");
 
