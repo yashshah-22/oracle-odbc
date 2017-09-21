@@ -3,21 +3,24 @@ Simba Oracle ODBC Driver Release Notes
 ============================================================================= 
 
 The release notes provide details of enhancements, features, and known issues 
-in Simba Oracle ODBC Driver 1.1.5, as well as the version history. 
+in Simba Oracle ODBC Driver 1.1.6, as well as the version history. 
 
 
-1.1.5 ======================================================================= 
+1.1.6 ======================================================================= 
 
-Released 2017-09-01
+Released 2017-09-26
 
-Enhancements and New Features
+Enhancements & New Features 
 
- * New Table Types
+ * Prefixes for log file names
  
-   The driver will now recognize TABLE, SYSTEM TABLE, and GLOBAL TEMPORARY
-   table types. 
- 
+   You can now configure the driver to prefix log file names with the user 
+   name associated with the connection and the process ID of the application 
+   through which the connection is made. To enable this feature, set the 
+   UseLogPrefix connection property to 1. For more information, see the 
+   Installation and Configuration Guide.
 
+   
 Known Issues
 The following are known issues that you may encounter due to limitations in 
 the data source, the driver, or an application.
@@ -28,11 +31,23 @@ the data source, the driver, or an application.
    
 Version History =============================================================
 
+1.1.5 ----------------------------------------------------------------------- 
+
+Released 2017-09-01
+
+Enhancements & New Features
+
+ * New Table Types
+ 
+   The driver will now recognize TABLE, SYSTEM TABLE, and GLOBAL TEMPORARY
+   table types. 
+
+
 1.1.4 ----------------------------------------------------------------------- 
 
 Released 2017-07-28
 
-Enhancements and New Features
+Enhancements & New Features
 
  * Automatic IPD population
  
@@ -63,7 +78,7 @@ The following issues were resolved in Simba Oracle ODBC Driver 1.1.4.
 
 Released 2017-04-28
 
-Enhancements and New Features
+Enhancements & New Features
 
  * Support Synonym type for SQLTables()
  
@@ -71,8 +86,8 @@ Enhancements and New Features
    
  * Driver-specific error message locale settings
 
-    You can now specify the locale for the driver error messages by using the 
-    Locale or DriverLocale configuration options.
+   You can now specify the locale for the driver error messages by using the 
+   Locale or DriverLocale configuration options.
    
 
 Resolved Issues 
@@ -121,7 +136,7 @@ The following issues were resolved in Simba Oracle ODBC Driver 1.1.1.
 
 Released 2016-10-27
 
-Enhancements and New Features
+Enhancements & New Features
 
  * SSL support
    
@@ -174,4 +189,5 @@ The following issues are resolved in Simba Oracle ODBC Driver 1.1.0.
  * When retrieving numeric values with decimals as character types, the driver
    does not properly NULL-terminate the values.
 
+   
 ============================================================================= 
