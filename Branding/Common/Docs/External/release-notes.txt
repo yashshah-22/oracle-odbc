@@ -14,11 +14,11 @@ Enhancements & New Features
 
  * Prefixes for log file names
  
-   You can now configure the driver to prefix log file names with the user 
-   name associated with the connection and the process ID of the application 
-   through which the connection is made. To enable this feature, set the 
-   UseLogPrefix connection property to 1. For more information, see the 
-   Installation and Configuration Guide.
+   You can now configure the driver to add a prefix to log file names. The 
+   prefix includes the user name associated with the connection and the 
+   process ID of the application through which the connection is made. To 
+   enable this feature, set the UseLogPrefix connection property to 1. For 
+   more information, see the Installation and Configuration Guide.
 
    
 Known Issues
