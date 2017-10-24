@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[TABLE_CAT]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TABLE_SCHEM]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TABLE_NAME]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[GRANTOR]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[GRANTEE]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[PRIVILEGE]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="40" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[IS_GRANTABLE]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="3" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions>
+  </RowDescriptions>
+</ResultSet>

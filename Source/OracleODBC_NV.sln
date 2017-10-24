@@ -1,0 +1,46 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 14
+VisualStudioVersion = 14.0.25123.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "OracleODBC", "OracleODBC_NV.vcxproj", "{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		debug_RTU|x64 = debug_RTU|x64
+		debug_RTU|Win32 = debug_RTU|Win32
+		debug|x64 = debug|x64
+		debug|Win32 = debug|Win32
+		Generate CBName Parser|x64 = Generate CBName Parser|x64
+		Generate CBName Parser|Win32 = Generate CBName Parser|Win32
+		release_RTU|x64 = release_RTU|x64
+		release_RTU|Win32 = release_RTU|Win32
+		release|x64 = release|x64
+		release|Win32 = release|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}.debug_RTU|x64.ActiveCfg = debug_RTU|x64
+		{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}.debug_RTU|x64.Build.0 = debug_RTU|x64
+		{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}.debug_RTU|Win32.ActiveCfg = debug_RTU|Win32
+		{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}.debug_RTU|Win32.Build.0 = debug_RTU|Win32
+		{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}.debug|x64.ActiveCfg = debug|x64
+		{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}.debug|x64.Build.0 = debug|x64
+		{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}.debug|Win32.ActiveCfg = debug|Win32
+		{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}.debug|Win32.Build.0 = debug|Win32
+		{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}.Generate CBName Parser|x64.ActiveCfg = Generate CBName Parser|x64
+		{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}.Generate CBName Parser|x64.Build.0 = Generate CBName Parser|x64
+		{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}.Generate CBName Parser|Win32.ActiveCfg = Generate CBName Parser|Win32
+		{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}.Generate CBName Parser|Win32.Build.0 = Generate CBName Parser|Win32
+		{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}.release_RTU|x64.ActiveCfg = release_RTU|x64
+		{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}.release_RTU|x64.Build.0 = release_RTU|x64
+		{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}.release_RTU|Win32.ActiveCfg = release_RTU|Win32
+		{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}.release_RTU|Win32.Build.0 = release_RTU|Win32
+		{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}.release|x64.ActiveCfg = release|x64
+		{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}.release|x64.Build.0 = release|x64
+		{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}.release|Win32.ActiveCfg = release|Win32
+		{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}.release|Win32.Build.0 = release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[TABLE_CAT]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="31" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TABLE_SCHEM]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TABLE_NAME]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN_NAME]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[GRANTOR]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[GRANTEE]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[PRIVILEGE]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="40" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[IS_GRANTABLE]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="3" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="0">
+  </RowDescriptions>
+</ResultSet>

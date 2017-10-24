@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[KEYCOLUMN]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="255" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN1]]></Name>
+      <SQLType Type="SQL_INTERVAL_DAY_TO_SECOND" Precision="18" Scale="6" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="18">
+    <Row RowNumber="1">
+      <Cell><![CDATA[Null]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="2">
+      <Cell><![CDATA[TypicalIntervalDay]]></Cell>
+      <Cell><![CDATA[40 00:00:00.000000]]></Cell>
+    </Row>
+    <Row RowNumber="3">
+      <Cell><![CDATA[TypicalIntervalDay]]></Cell>
+      <Cell><![CDATA[4 00:00:00.000000]]></Cell>
+    </Row>
+    <Row RowNumber="4">
+      <Cell><![CDATA[TypicalIntervalDayHour]]></Cell>
+      <Cell><![CDATA[40 05:00:00.000000]]></Cell>
+    </Row>
+    <Row RowNumber="5">
+      <Cell><![CDATA[TypicalIntervalDayMinute]]></Cell>
+      <Cell><![CDATA[4 05:12:00.000000]]></Cell>
+    </Row>
+    <Row RowNumber="6">
+      <Cell><![CDATA[TypicalIntervalDaySecond]]></Cell>
+      <Cell><![CDATA[4 05:12:10.222333]]></Cell>
+    </Row>
+    <Row RowNumber="7">
+      <Cell><![CDATA[TypicalIntervalHour]]></Cell>
+      <Cell><![CDATA[0 10:00:00.000000]]></Cell>
+    </Row>
+    <Row RowNumber="8">
+      <Cell><![CDATA[TypicalIntervalHour]]></Cell>
+      <Cell><![CDATA[1 01:00:00.000000]]></Cell>
+    </Row>
+    <Row RowNumber="9">
+      <Cell><![CDATA[TypicalIntervalHourMinute]]></Cell>
+      <Cell><![CDATA[0 11:20:00.000000]]></Cell>
+    </Row>
+    <Row RowNumber="10">
+      <Cell><![CDATA[TypicalIntervalHourSecond]]></Cell>
+      <Cell><![CDATA[0 11:12:10.222222]]></Cell>
+    </Row>
+    <Row RowNumber="11">
+      <Cell><![CDATA[TypicalIntervalMinute]]></Cell>
+      <Cell><![CDATA[0 00:40:00.000000]]></Cell>
+    </Row>
+    <Row RowNumber="12">
+      <Cell><![CDATA[TypicalIntervalMinute]]></Cell>
+      <Cell><![CDATA[0 00:10:00.000000]]></Cell>
+    </Row>
+    <Row RowNumber="13">
+      <Cell><![CDATA[TypicalIntervalMinuteSecond]]></Cell>
+      <Cell><![CDATA[0 00:10:22.000000]]></Cell>
+    </Row>
+    <Row RowNumber="14">
+      <Cell><![CDATA[TypicalIntervalSecond2_4]]></Cell>
+      <Cell><![CDATA[0 00:00:30.123500]]></Cell>
+    </Row>
+    <Row RowNumber="15">
+      <Cell><![CDATA[ZeroIntervalDay]]></Cell>
+      <Cell><![CDATA[0 00:00:00.000000]]></Cell>
+    </Row>
+    <Row RowNumber="16">
+      <Cell><![CDATA[ZeroIntervalHour]]></Cell>
+      <Cell><![CDATA[0 00:00:00.000000]]></Cell>
+    </Row>
+    <Row RowNumber="17">
+      <Cell><![CDATA[ZeroIntervalMinute]]></Cell>
+      <Cell><![CDATA[0 00:00:00.000000]]></Cell>
+    </Row>
+    <Row RowNumber="18">
+      <Cell><![CDATA[ZeroIntervalSecond]]></Cell>
+      <Cell><![CDATA[0 00:00:00.000000]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>

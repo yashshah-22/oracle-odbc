@@ -1,0 +1,34 @@
+Release Notes
+
+1.0.8
+	Fix the issue where CLOB data is not retrieved correct when the database character set is W8MSWIN1252.
+	Fix issue where character type column metadata is not reported correctly.
+	Fix the issue where datetime datatypes not reported correctly in ODBC 2x modes.
+	Update Windows driver DSN Setup dialog to include logging options.
+	Corrected decimal digits reported in SELECT metadata for NUMBER type with * for precision and scale > 38.
+	Fixed the issue where num_prec_radix for integer types are not reported correctly.
+	Fixed the issue where interval data types column size is reported incorrectly.
+	Fixed the issue where the driver is not reporting metadata for ROWID correctly for SQLColumns.
+	Fixed the issue where metadata for timestamp columns are not reported correctly.
+	Fixed an issue where the driver crashes when getting unknown types from the server.
+1.0.7
+	ORCL-43 - Driver reports incorrect type names for result set columns. 
+1.0.6
+    Fix issue where Unicode CLOB and NCLOB data is not retrieved correctly.
+1.0.5
+    Fixed issue where Unicode data in VARCHAR/VARCHAR2 columns are not retrieved correctly.
+1.0.4
+    ORCL-39 - Fixed the issue where the driver sometimes return bad_alloc error for SQLExecute when the statement handles are not freed. 
+    ORCL-33 - Fixed the issue where the driver is not handling query with unicode data and metadata with unicode correctly. 
+1.0.3
+    Added connection test in DSN configuration dialog.
+    Changed DSN Setup dialog to display driver version number.
+1.0.2
+    ORCL-29 - Fixed issue where driver returns incorrect metadata for result set columns.
+    ORCL-28 - Fixed issue where driver returns incorrect metadata for SQLColumns API call.
+1.0.1
+    ORCL-25 - Fixed issue where EXPLAIN PLAN query fails.
+    ORCL-26 - Fixed issue where SQLTables API call fails when Table Type restrictions are set.
+    ORCL-27 - Fixed issue where SQLColumns API return list of columns in the alphabetical order.
+    ORCL-30 - Fixed issue where table with LONG column cannot be read.
+    ORCL-31 - Improved performance for parameter array INSERT/UPDATE/DELETE.

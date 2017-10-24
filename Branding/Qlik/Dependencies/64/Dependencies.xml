@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<Dependencies>
+<File>
+<Source>..\Common\icu\53.1\vs2013\release64mt\lib\sbicudt53_64.dll</Source>
+<Target>lib\sbicudt53_64.dll</Target>
+</File>
+<File>
+<Source>..\Common\icu\53.1\vs2013\release64mt\lib\sbicuin53_64.dll</Source>
+<Target>lib\sbicuin53_64.dll</Target>
+</File>
+<File>
+<Source>..\Common\icu\53.1\vs2013\release64mt\lib\sbicuuc53_64.dll</Source>
+<Target>lib\sbicuuc53_64.dll</Target>
+</File>
+<File>
+<Source>..\Common\openssl\1.0.2\vs2013\release64mt\lib\OpenSSL64.DllA\libeay32.dll</Source>
+<Target>lib\libeay32.dll</Target>
+</File>
+</Dependencies>

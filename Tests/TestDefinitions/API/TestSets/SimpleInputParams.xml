@@ -1,0 +1,1022 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestSet Name="SimpleInputParams">
+
+	<!-- Test parameters to be defined in the test suite file: -->
+	
+	<!--CharParamQuery>SELECT Column1 FROM SEN.Char_table WHERE ? = Column1</CharParamQuery>
+	<VarCharParamQuery>SELECT Column1 FROM SEN.VarChar_table WHERE ? = Column1</VarCharParamQuery>
+	<LongVarCharParamQuery>SELECT Column1 FROM SEN.LongVarChar_table WHERE ? = Column1</LongVarCharParamQuery>
+	<WCharParamQuery>SELECT Column1 FROM SEN.WChar_table WHERE ? = Column1</WCharParamQuery>
+	<WVarCharParamQuery>SELECT Column1 FROM SEN.WVarChar_table WHERE ? = Column1</WVarCharParamQuery>
+	<WLongVarCharParamQuery>SELECT Column1 FROM SEN.WLongVarChar_table WHERE ? = Column1</WLongVarCharParamQuery>
+	<DecimalParamQuery>SELECT Column1 FROM SEN.Decimal_table WHERE ? = Column1</DecimalParamQuery>
+	<NumericParamQuery>SELECT Column1 FROM SEN.Numeric_table WHERE ? = Column1</NumericParamQuery>
+	<SignedSmallIntParamQuery>SELECT Column1 FROM SEN.SmallInt_table WHERE ? = Column1</SignedSmallIntParamQuery>
+	<UnsignedSmallIntParamQuery>SELECT Column1 FROM SEN.SmallInt_table WHERE ? = Column1</UnsignedSmallIntParamQuery>
+	<SignedIntegerParamQuery>SELECT Column1 FROM SEN.Integer_table WHERE ? = Column1</SignedIntegerParamQuery>
+	<UnsignedIntegerParamQuery>SELECT Column1 FROM SEN.Integer_table WHERE ? = Column1</UnsignedIntegerParamQuery>
+	<RealParamQuery>SELECT Column1 FROM SEN.Float_table WHERE ? = Column1</RealParamQuery>
+	<FloatParamQuery>SELECT Column1 FROM SEN.Float_table WHERE ? = Column1</FloatParamQuery>
+	<DoubleParamQuery>SELECT Column1 FROM SEN.Double_table WHERE ? = Column1</DoubleParamQuery>
+	<BitParamQuery>SELECT Column1 FROM SEN.Bit_table WHERE ? = Column1</BitParamQuery>
+	<SignedTinyIntParamQuery>SELECT Column1 FROM SEN.TinyInt_table WHERE ? = Column1</SignedTinyIntParamQuery>
+	<UnsignedTinyIntParamQuery>SELECT Column1 FROM SEN.TinyInt_table WHERE ? = Column1</UnsignedTinyIntParamQuery>
+	<SignedBigIntParamQuery>SELECT Column1 FROM SEN.BigInt_table WHERE ? = Column1</SignedBigIntParamQuery>
+	<UnsignedBigIntParamQuery>SELECT Column1 FROM SEN.BigInt_table WHERE ? = Column1</UnsignedBigIntParamQuery>
+	<BinaryParamQuery>SELECT Column1 FROM SEN.Binary_table WHERE ? = Column1</BinaryParamQuery>
+	<VarBinaryParamQuery>SELECT Column1 FROM SEN.VarBinary_table WHERE ? = Column1</VarBinaryParamQuery>
+	<LongVarBinaryParamQuery>SELECT Column1 FROM SEN.LongVarBinary_table WHERE ? = Column1</LongVarBinaryParamQuery>
+	<DateParamQuery>SELECT Column1 FROM SEN.Date_table WHERE ? = Column1</DateParamQuery>
+	<TimeParamQuery>SELECT Column1 FROM SEN.Time_table WHERE ? = Column1</TimeParamQuery>
+	<TimestampParamQuery>SELECT Column1 FROM SEN.Timestamp_table WHERE ? = Column1</TimestampParamQuery>
+	<IntervalMonthParamQuery>SELECT Column1 FROM SEN.Interval_Month_table WHERE ? = Column1</IntervalMonthParamQuery>
+	<IntervalYearParamQuery>SELECT Column1 FROM SEN.Interval_Year_table WHERE ? = Column1</IntervalYearParamQuery>
+	<IntervalYearToMonthParamQuery>SELECT Column1 FROM SEN.Interval_Year_Month_table WHERE ? = Column1</IntervalYearToMonthParamQuery>
+	<IntervalDayParamQuery>SELECT Column1 FROM SEN.Interval_Day_table WHERE ? = Column1</IntervalDayParamQuery>
+	<IntervalHourParamQuery>SELECT Column1 FROM SEN.Interval_Hour_table WHERE ? = Column1</IntervalHourParamQuery>
+	<IntervalMinuteParamQuery>SELECT Column1 FROM SEN.Interval_Minute_table WHERE ? = Column1</IntervalMinuteParamQuery>
+	<IntervalSecondParamQuery>SELECT Column1 FROM SEN.Interval_Second_table WHERE ? = Column1</IntervalSecondParamQuery>
+	<IntervalDayToHourParamQuery>SELECT Column1 FROM SEN.Interval_Day_Hour_table WHERE ? = Column1</IntervalDayToHourParamQuery>
+	<IntervalDayToMinuteParamQuery>SELECT Column1 FROM SEN.Interval_Day_Minute_table WHERE ? = Column1</IntervalDayToMinuteParamQuery>
+	<IntervalDayToSecondParamQuery>SELECT Column1 FROM SEN.Interval_Day_Second_table WHERE ? = Column1</IntervalDayToSecondParamQuery>
+	<IntervalHourToMinuteParamQuery>SELECT Column1 FROM SEN.Interval_Hour_Minute_table WHERE ? = Column1</IntervalHourToMinuteParamQuery>
+	<IntervalHourToSecondParamQuery>SELECT Column1 FROM SEN.Interval_Hour_Second_table WHERE ? = Column1</IntervalHourToSecondParamQuery>
+	<IntervalMinuteToSecondParamQuery>SELECT Column1 FROM SEN.Interval_Minute_Second_table WHERE ? = Column1</IntervalMinuteToSecondParamQuery>
+	<CharInsertParamQuery>INSERT INTO SEN.Char_table(Column1) VALUES(?)</CharInsertParamQuery>
+	<SignedIntegerInsertParamQuery>INSERT INTO SEN.Integer_table(Column1) VALUES(?)</SignedIntegerInsertParamQuery>
+	<UnsignedTinyIntInsertParamQuery>INSERT INTO SEN.TinyInt_table(Column1) VALUES(?)</UnsignedTinyIntInsertParamQuery>
+
+	<BinaryTable>SEN.Binary_table</BinaryTable>
+	<VarBinaryTable>SEN.VarBinary_table</VarBinaryTable-->
+
+
+    <Test Name="T-FULL-API-19.1" ID="1">
+		<CharParam>Hello</CharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.2" ID="2">
+		<VarCharParam>Hello</VarCharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.3" ID="3">
+		<LongVarCharParam>Hello</LongVarCharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.4" ID="4">
+		<WCharParam>Hello</WCharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.5" ID="5">
+		<WVarCharParam>Hello</WVarCharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.6" ID="6">
+		<WLongVarCharParam>Hello</WLongVarCharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.7" ID="7">
+		<DecimalParam>1000</DecimalParam>
+		<ExpectedResult>1000</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.8" ID="8">
+		<NumericParam>1000</NumericParam>
+		<ExpectedResult>1000</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.9" ID="9">
+		<SignedSmallIntParam>127</SignedSmallIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.10" ID="10">
+		<UnsignedSmallIntParam>127</UnsignedSmallIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.11" ID="11">
+		<SignedIntegerParam>127</SignedIntegerParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.12" ID="12">
+		<UnsignedIntegerParam>127</UnsignedIntegerParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.13" ID="13">
+		<RealParam>127</RealParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.14" ID="14">
+		<FloatParam>127</FloatParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.15" ID="15">
+		<DoubleParam>127</DoubleParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.16" ID="16">
+		<BitParam>1</BitParam>
+		<ExpectedResult>1</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.17" ID="17">
+		<SignedTinyIntParam>127</SignedTinyIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.18" ID="18">
+		<UnsignedTinyIntParam>127</UnsignedTinyIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.19" ID="19">
+		<SignedBigIntParam>127</SignedBigIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.20" ID="20">
+		<UnsignedBigIntParam>127</UnsignedBigIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.21" ID="21">
+		<BinaryParam>0xABCD</BinaryParam>
+		<ExpectedResult>0xABCD</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.22" ID="22">
+		<VarBinaryParam>0xABCD</VarBinaryParam>
+		<ExpectedResult>0xABCD</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.23" ID="23">
+		<LongVarBinaryParam>0xABCD</LongVarBinaryParam>
+		<ExpectedResult>0xABCD</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.24" ID="24">
+		<DateParam>1955-10-11</DateParam>
+		<ExpectedResult>1955-10-11</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.25" ID="25">
+		<TimeParam>09:30:12</TimeParam>
+		<ExpectedResult>09:30:12</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.26" ID="26">
+		<TimestampParam>1955-10-11 11:10:33.123456</TimestampParam>
+		<ExpectedResult>1955-10-11 11:10:33.123456</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.27" ID="27">
+		<IntervalMonthParam>326</IntervalMonthParam>
+		<ExpectedResult>326</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.28" ID="28">
+		<IntervalYearParam>326</IntervalYearParam>
+		<ExpectedResult>326</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.29" ID="29">
+		<IntervalYearToMonthParam>163-11</IntervalYearToMonthParam>
+		<ExpectedResult>163-11</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.30" ID="30">
+		<IntervalDayParam>326</IntervalDayParam>
+		<ExpectedResult>326</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.31" ID="31">
+		<IntervalHourParam>1024</IntervalHourParam>
+		<ExpectedResult>1024</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.32" ID="32">
+		<IntervalMinuteParam>1024</IntervalMinuteParam>
+		<ExpectedResult>1024</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.33" ID="33">
+		<IntervalSecondParam>90.5001</IntervalSecondParam>
+		<ExpectedResult>90.5001</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.34" ID="34">
+		<IntervalDayToHourParam>200 05</IntervalDayToHourParam>
+		<ExpectedResult>200 05</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.35" ID="35">
+		<IntervalDayToMinuteParam>326 03:30</IntervalDayToMinuteParam>
+		<ExpectedResult>326 03:30</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.36" ID="36">
+		<IntervalDayToSecondParam>163 12:39:59.163000</IntervalDayToSecondParam>
+		<ExpectedResult>163 12:39:59.163000</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.37" ID="37">
+		<IntervalHourToMinuteParam>1024:15</IntervalHourToMinuteParam>
+		<ExpectedResult>1024:15</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.38" ID="38">
+		<IntervalHourToSecondParam>1024:04:11.101000</IntervalHourToSecondParam>
+		<ExpectedResult>1024:04:11.101000</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.39" ID="39">
+		<IntervalMinuteToSecondParam>100:10.311000</IntervalMinuteToSecondParam>
+		<ExpectedResult>100:10.311000</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.40" ID="40">
+		<CharParam>Hello</CharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.41" ID="41">
+		<VarCharParam>Hello</VarCharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.42" ID="42">
+		<LongVarCharParam>Hello</LongVarCharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.43" ID="43">
+		<WCharParam>Hello</WCharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.44" ID="44">
+		<WVarCharParam>Hello</WVarCharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.45" ID="45">
+		<WLongVarCharParam>Hello</WLongVarCharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.46" ID="46">
+		<DecimalParam>1000</DecimalParam>
+		<ExpectedResult>1000</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.47" ID="47">
+		<NumericParam>1000</NumericParam>
+		<ExpectedResult>1000</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.48" ID="48">
+		<SignedSmallIntParam>127</SignedSmallIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.49" ID="49">
+		<UnsignedSmallIntParam>127</UnsignedSmallIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.50" ID="50">
+		<SignedIntegerParam>127</SignedIntegerParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.51" ID="51">
+		<UnsignedIntegerParam>127</UnsignedIntegerParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.52" ID="52">
+		<RealParam>127</RealParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.53" ID="53">
+		<FloatParam>127</FloatParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.54" ID="54">
+		<DoubleParam>127</DoubleParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.55" ID="55">
+		<BitParam>1</BitParam>
+		<ExpectedResult>1</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.56" ID="56">
+		<SignedTinyIntParam>127</SignedTinyIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.57" ID="57">
+		<UnsignedTinyIntParam>127</UnsignedTinyIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.58" ID="58">
+		<SignedBigIntParam>127</SignedBigIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.59" ID="59">
+		<UnsignedBigIntParam>127</UnsignedBigIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.60" ID="60">
+		<BinaryParam>0xABCD</BinaryParam>
+		<ExpectedResult>0xABCD</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.61" ID="61">
+		<VarBinaryParam>0xABCD</VarBinaryParam>
+		<ExpectedResult>0xABCD</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.62" ID="62">
+		<LongVarBinaryParam>0xABCD</LongVarBinaryParam>
+		<ExpectedResult>0xABCD</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.63" ID="63">
+		<DateParam>1955-10-11</DateParam>
+		<ExpectedResult>1955-10-11</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.64" ID="64">
+		<TimeParam>09:30:12</TimeParam>
+		<ExpectedResult>09:30:12</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.65" ID="65">
+		<TimestampParam>1955-10-11 11:10:33.123456</TimestampParam>
+		<ExpectedResult>1955-10-11 11:10:33.123456</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.66" ID="66">
+		<IntervalMonthParam>326</IntervalMonthParam>
+		<ExpectedResult>326</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.67" ID="67">
+		<IntervalYearParam>326</IntervalYearParam>
+		<ExpectedResult>326</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.68" ID="68">
+		<IntervalYearToMonthParam>163-11</IntervalYearToMonthParam>
+		<ExpectedResult>163-11</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.69" ID="69">
+		<IntervalDayParam>326</IntervalDayParam>
+		<ExpectedResult>326</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.70" ID="70">
+		<IntervalHourParam>1024</IntervalHourParam>
+		<ExpectedResult>1024</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.71" ID="71">
+		<IntervalMinuteParam>1024</IntervalMinuteParam>
+		<ExpectedResult>1024</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.72" ID="72">
+		<IntervalSecondParam>90.5001</IntervalSecondParam>
+		<ExpectedResult>90.5001</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.73" ID="73">
+		<IntervalDayToHourParam>200 05</IntervalDayToHourParam>
+		<ExpectedResult>200 05</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.74" ID="74">
+		<IntervalDayToMinuteParam>326 03:30</IntervalDayToMinuteParam>
+		<ExpectedResult>326 03:30</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.75" ID="75">
+		<IntervalDayToSecondParam>163 12:39:59.163000</IntervalDayToSecondParam>
+		<ExpectedResult>163 12:39:59.163000</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.76" ID="76">
+		<IntervalHourToMinuteParam>1024:15</IntervalHourToMinuteParam>
+		<ExpectedResult>1024:15</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.77" ID="77">
+		<IntervalHourToSecondParam>1024:04:11.101000</IntervalHourToSecondParam>
+		<ExpectedResult>1024:04:11.101000</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.78" ID="78">
+		<IntervalMinuteToSecondParam>100:10.311000</IntervalMinuteToSecondParam>
+		<ExpectedResult>100:10.311000</ExpectedResult>
+	</Test>
+	
+    <Test Name="T-FULL-API-19.79" ID="79">
+		<CharParam>Hello</CharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.80" ID="80">
+		<SignedIntegerParam>127</SignedIntegerParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.81" ID="81">
+		<UnsignedTinyIntParam>127</UnsignedTinyIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.82" ID="82">
+		<CharParam>Hello</CharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.83" ID="83">
+		<SignedIntegerParam>127</SignedIntegerParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.84" ID="84">
+		<UnsignedTinyIntParam>127</UnsignedTinyIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.85" ID="85">
+		<CharParam>Hello</CharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.86" ID="86">
+		<CharParam>1</CharParam>
+		<ExpectedResult>1</ExpectedResult>
+		<CharParam2>One</CharParam2>
+		<ExpectedResult2>One</ExpectedResult2>
+	</Test>
+
+    <Test Name="T-FULL-API-19.87" ID="87">
+		<CharParam>Hello</CharParam>
+	</Test>
+
+    <Test Name="T-FULL-API-19.88" ID="88">
+		<SignedIntegerParam>127</SignedIntegerParam>
+	</Test>
+
+    <Test Name="T-FULL-API-19.89" ID="89">
+		<UnsignedTinyIntParam>127</UnsignedTinyIntParam>
+	</Test>
+
+    <Test Name="T-FULL-API-19.90" ID="90">
+		<CharParam>Hello</CharParam>
+	</Test>
+
+    <Test Name="T-FULL-API-19.91" ID="91">
+		<SignedIntegerParam>127</SignedIntegerParam>
+	</Test>
+
+    <Test Name="T-FULL-API-19.92" ID="92">
+		<UnsignedTinyIntParam>127</UnsignedTinyIntParam>
+	</Test>
+
+    <Test Name="T-FULL-API-19.93" ID="93">
+		<CharParam>Hello</CharParam>
+	</Test>
+
+    <Test Name="T-FULL-API-19.94" ID="94">
+		<CharParam>1</CharParam>
+		<CharParam2>One</CharParam2>
+	</Test>
+
+    <Test Name="T-FULL-API-19.95" ID="95">
+		<SignedIntegerParam>127</SignedIntegerParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.96" ID="96">
+		<SignedIntegerParam>Hello</SignedIntegerParam>
+	</Test>
+
+    <Test Name="T-FULL-API-19.97" ID="97">
+		<SignedIntegerParam>255                                                                                                                                                                                                                                                              </SignedIntegerParam>
+	</Test>
+
+    <Test Name="T-FULL-API-19.98" ID="98">
+		<CharParam>Hello</CharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.99" ID="99">
+		<VarCharParam>Hello</VarCharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.100" ID="100">
+		<LongVarCharParam>Hello</LongVarCharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.101" ID="101">
+		<WCharParam>Hello</WCharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.102" ID="102">
+		<WVarCharParam>Hello</WVarCharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.103" ID="103">
+		<WLongVarCharParam>Hello</WLongVarCharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.104" ID="104">
+		<DecimalParam>1000</DecimalParam>
+		<ExpectedResult>1000</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.105" ID="105">
+		<NumericParam>1000</NumericParam>
+		<ExpectedResult>1000</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.106" ID="106">
+		<SignedSmallIntParam>127</SignedSmallIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.107" ID="107">
+		<UnsignedSmallIntParam>127</UnsignedSmallIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.108" ID="108">
+		<SignedIntegerParam>127</SignedIntegerParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.109" ID="109">
+		<UnsignedIntegerParam>127</UnsignedIntegerParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.110" ID="110">
+		<RealParam>127</RealParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.111" ID="111">
+		<FloatParam>127</FloatParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.112" ID="112">
+		<DoubleParam>127</DoubleParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.113" ID="113">
+		<BitParam>1</BitParam>
+		<ExpectedResult>1</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.114" ID="114">
+		<SignedTinyIntParam>127</SignedTinyIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.115" ID="115">
+		<UnsignedTinyIntParam>127</UnsignedTinyIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.116" ID="116">
+		<SignedBigIntParam>127</SignedBigIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.117" ID="117">
+		<UnsignedBigIntParam>127</UnsignedBigIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.118" ID="118">
+		<BinaryParam>0xABCD</BinaryParam>
+		<ExpectedResult>0xABCD</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.119" ID="119">
+		<VarBinaryParam>0xABCD</VarBinaryParam>
+		<ExpectedResult>0xABCD</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.120" ID="120">
+		<LongVarBinaryParam>0xABCD</LongVarBinaryParam>
+		<ExpectedResult>0xABCD</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.121" ID="121">
+		<DateParam>1955-10-11</DateParam>
+		<ExpectedResult>1955-10-11</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.122" ID="122">
+		<TimeParam>09:30:12</TimeParam>
+		<ExpectedResult>09:30:12</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.123" ID="123">
+		<TimestampParam>1955-10-11 11:10:33.123456</TimestampParam>
+		<ExpectedResult>1955-10-11 11:10:33.123456</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.124" ID="124">
+		<IntervalMonthParam>326</IntervalMonthParam>
+		<ExpectedResult>326</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.125" ID="125">
+		<IntervalYearParam>326</IntervalYearParam>
+		<ExpectedResult>326</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.126" ID="126">
+		<IntervalYearToMonthParam>163-11</IntervalYearToMonthParam>
+		<ExpectedResult>163-11</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.127" ID="127">
+		<IntervalDayParam>326</IntervalDayParam>
+		<ExpectedResult>326</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.128" ID="128">
+		<IntervalHourParam>1024</IntervalHourParam>
+		<ExpectedResult>1024</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.129" ID="129">
+		<IntervalMinuteParam>1024</IntervalMinuteParam>
+		<ExpectedResult>1024</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.130" ID="130">
+		<IntervalSecondParam>90.5001</IntervalSecondParam>
+		<ExpectedResult>90.5001</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.131" ID="131">
+		<IntervalDayToHourParam>200 05</IntervalDayToHourParam>
+		<ExpectedResult>200 05</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.132" ID="132">
+		<IntervalDayToMinuteParam>326 03:30</IntervalDayToMinuteParam>
+		<ExpectedResult>326 03:30</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.133" ID="133">
+		<IntervalDayToSecondParam>163 12:39:59.163000</IntervalDayToSecondParam>
+		<ExpectedResult>163 12:39:59.163000</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.134" ID="134">
+		<IntervalHourToMinuteParam>1024:15</IntervalHourToMinuteParam>
+		<ExpectedResult>1024:15</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.135" ID="135">
+		<IntervalHourToSecondParam>1024:04:11.101000</IntervalHourToSecondParam>
+		<ExpectedResult>1024:04:11.101000</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.136" ID="136">
+		<IntervalMinuteToSecondParam>100:10.311000</IntervalMinuteToSecondParam>
+		<ExpectedResult>100:10.311000</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.137" ID="137">
+		<CharParam>Hello</CharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.138" ID="138">
+		<VarCharParam>Hello</VarCharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.139" ID="139">
+		<LongVarCharParam>Hello</LongVarCharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.140" ID="140">
+		<WCharParam>Hello</WCharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.141" ID="141">
+		<WVarCharParam>Hello</WVarCharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.142" ID="142">
+		<WLongVarCharParam>Hello</WLongVarCharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.143" ID="143">
+		<DecimalParam>1000</DecimalParam>
+		<ExpectedResult>1000</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.144" ID="144">
+		<NumericParam>1000</NumericParam>
+		<ExpectedResult>1000</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.145" ID="145">
+		<SignedSmallIntParam>127</SignedSmallIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.146" ID="146">
+		<UnsignedSmallIntParam>127</UnsignedSmallIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.147" ID="147">
+		<SignedIntegerParam>127</SignedIntegerParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.148" ID="148">
+		<UnsignedIntegerParam>127</UnsignedIntegerParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.149" ID="149">
+		<RealParam>127</RealParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.150" ID="150">
+		<FloatParam>127</FloatParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.151" ID="151">
+		<DoubleParam>127</DoubleParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.152" ID="152">
+		<BitParam>1</BitParam>
+		<ExpectedResult>1</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.153" ID="153">
+		<SignedTinyIntParam>127</SignedTinyIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.154" ID="154">
+		<UnsignedTinyIntParam>127</UnsignedTinyIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.155" ID="155">
+		<SignedBigIntParam>127</SignedBigIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.156" ID="156">
+		<UnsignedBigIntParam>127</UnsignedBigIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.157" ID="157">
+		<BinaryParam>0xABCD</BinaryParam>
+		<ExpectedResult>0xABCD</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.158" ID="158">
+		<VarBinaryParam>0xABCD</VarBinaryParam>
+		<ExpectedResult>0xABCD</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.159" ID="159">
+		<LongVarBinaryParam>0xABCD</LongVarBinaryParam>
+		<ExpectedResult>0xABCD</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.160" ID="160">
+		<DateParam>1955-10-11</DateParam>
+		<ExpectedResult>1955-10-11</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.161" ID="161">
+		<TimeParam>09:30:12</TimeParam>
+		<ExpectedResult>09:30:12</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.162" ID="162">
+		<TimestampParam>1955-10-11 11:10:33.123456</TimestampParam>
+		<ExpectedResult>1955-10-11 11:10:33.123456</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.163" ID="163">
+		<IntervalMonthParam>326</IntervalMonthParam>
+		<ExpectedResult>326</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.164" ID="164">
+		<IntervalYearParam>326</IntervalYearParam>
+		<ExpectedResult>326</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.165" ID="165">
+		<IntervalYearToMonthParam>163-11</IntervalYearToMonthParam>
+		<ExpectedResult>163-11</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.166" ID="166">
+		<IntervalDayParam>326</IntervalDayParam>
+		<ExpectedResult>326</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.167" ID="167">
+		<IntervalHourParam>1024</IntervalHourParam>
+		<ExpectedResult>1024</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.168" ID="168">
+		<IntervalMinuteParam>1024</IntervalMinuteParam>
+		<ExpectedResult>1024</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.169" ID="169">
+		<IntervalSecondParam>90.5001</IntervalSecondParam>
+		<ExpectedResult>90.5001</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.170" ID="170">
+		<IntervalDayToHourParam>200 05</IntervalDayToHourParam>
+		<ExpectedResult>200 05</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.171" ID="171">
+		<IntervalDayToMinuteParam>326 03:30</IntervalDayToMinuteParam>
+		<ExpectedResult>326 03:30</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.172" ID="172">
+		<IntervalDayToSecondParam>163 12:39:59.163000</IntervalDayToSecondParam>
+		<ExpectedResult>163 12:39:59.163000</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.173" ID="173">
+		<IntervalHourToMinuteParam>1024:15</IntervalHourToMinuteParam>
+		<ExpectedResult>1024:15</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.174" ID="174">
+		<IntervalHourToSecondParam>1024:04:11.101000</IntervalHourToSecondParam>
+		<ExpectedResult>1024:04:11.101000</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.175" ID="175">
+		<IntervalMinuteToSecondParam>100:10.311000</IntervalMinuteToSecondParam>
+		<ExpectedResult>100:10.311000</ExpectedResult>
+	</Test>
+	
+    <Test Name="T-FULL-API-19.176" ID="176">
+		<CharParam>Hello</CharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.177" ID="177">
+		<SignedIntegerParam>127</SignedIntegerParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.178" ID="178">
+		<UnsignedTinyIntParam>127</UnsignedTinyIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.179" ID="179">
+		<CharParam>Hello</CharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.180" ID="180">
+		<SignedIntegerParam>127</SignedIntegerParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.181" ID="181">
+		<UnsignedTinyIntParam>127</UnsignedTinyIntParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.182" ID="182">
+		<CharParam>Hello</CharParam>
+		<ExpectedResult>Hello</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.183" ID="183">
+		<CharParam>1</CharParam>
+		<ExpectedResult>1</ExpectedResult>
+		<CharParam2>One</CharParam2>
+		<ExpectedResult2>One</ExpectedResult2>
+	</Test>
+
+    <Test Name="T-FULL-API-19.184" ID="184">
+		<CharParam>Hello</CharParam>
+	</Test>
+
+    <Test Name="T-FULL-API-19.185" ID="185">
+		<SignedIntegerParam>127</SignedIntegerParam>
+	</Test>
+
+    <Test Name="T-FULL-API-19.186" ID="186">
+		<UnsignedTinyIntParam>127</UnsignedTinyIntParam>
+	</Test>
+
+    <Test Name="T-FULL-API-19.187" ID="187">
+		<CharParam>Hello</CharParam>
+	</Test>
+
+    <Test Name="T-FULL-API-19.188" ID="188">
+		<SignedIntegerParam>127</SignedIntegerParam>
+	</Test>
+
+    <Test Name="T-FULL-API-19.189" ID="189">
+		<UnsignedTinyIntParam>127</UnsignedTinyIntParam>
+	</Test>
+
+    <Test Name="T-FULL-API-19.190" ID="190">
+		<CharParam>Hello</CharParam>
+	</Test>
+
+    <Test Name="T-FULL-API-19.191" ID="191">
+		<CharParam>1</CharParam>
+		<CharParam2>One</CharParam2>
+	</Test>
+
+    <Test Name="T-FULL-API-19.192" ID="192">
+		<SignedIntegerParam>127</SignedIntegerParam>
+		<ExpectedResult>127</ExpectedResult>
+	</Test>
+
+    <Test Name="T-FULL-API-19.193" ID="193">
+		<SignedIntegerParam>Hello</SignedIntegerParam>
+	</Test>
+
+    <Test Name="T-FULL-API-19.194" ID="194">
+		<SignedIntegerParam>255                                                                                                                                                                                                                                                              </SignedIntegerParam>
+	</Test>
+	
+    <Test Name="T-FULL-API-19.195" ID="195" />
+	
+    <Test Name="T-FULL-API-19.196" ID="196" />
+	
+    <Test Name="T-FULL-API-19.197" ID="197" />
+	
+    <Test Name="T-FULL-API-19.198" ID="198" />
+	
+    <Test Name="T-FULL-API-19.199" ID="199" />
+	
+    <Test Name="T-FULL-API-19.200" ID="200" />
+	
+    <Test Name="T-FULL-API-19.201" ID="201" />
+</TestSet>

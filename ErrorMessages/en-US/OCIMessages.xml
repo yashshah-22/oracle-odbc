@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE Messages [
+    <!ELEMENT Messages (Package*)>
+
+    <!ELEMENT Package (Error*)>
+    <!ATTLIST Package ID CDATA #REQUIRED>
+    <!ATTLIST Package DefaultComponent CDATA #REQUIRED>
+
+    <!ELEMENT Error (#PCDATA)>
+    <!ATTLIST Error Key ID #REQUIRED>
+    <!ATTLIST Error Component CDATA #IMPLIED>
+    <!ATTLIST Error NativeErrorCode CDATA #REQUIRED>
+    <!ATTLIST Error Params CDATA "0">
+]>
+
+<Messages>
+    <Package ID="101" DefaultComponent="OracleOCI">
+        <!-- Error thrown when memory allocation failed. -->
+        <Error Key="OCIMemAllocErr" NativeErrorCode="1">Memory allocation error.</Error>
+
+        <!-- Error thrown when failed to manage or allocate memory. -->
+        <Error Key="OCIMemMgmtErr" NativeErrorCode="2">Memory management error.</Error>
+
+        <!--Error thrown when a SQL Data Type is not supported. -->
+        <Error Key="OCISQLDataTypeNotSupported" Params="1" NativeErrorCode="14">SQL Data Type is not supported: %1%</Error>
+
+        <!--Error thrown when a requested metadata column cannot be found. -->
+        <Error Key="OCIMetadataColumnNotFound" NativeErrorCode="17">Requested metadata column cannot be found.</Error>
+
+        <!--Error thrown when the SQL statement is not supported by the driver. -->
+        <Error Key="OCISQLStmtNotSupported" Params="1" NativeErrorCode="26">The SQL statement type (%1%) is not supported.</Error>
+
+        <!-- Error thrown when an invalid handle is passed to an OCI function. -->
+        <Error Key="OCIInvalidHandle" NativeErrorCode="31">Invalid OCI handle.</Error>
+
+        <!-- Error thrown when an invalid table type is passed to an OCI function. -->
+        <Error Key="OCIInvalidTableType" Params="1" NativeErrorCode="32">Invalid table type: %1%</Error>
+
+        <!-- Error thrown when unknown exception was catched. -->
+        <Error Key="OCIUnknownError" NativeErrorCode="35">Unknown error.</Error>
+
+        <!-- Error thrown when oci is still executing. -->
+        <Error Key="OCIStillExecuting" NativeErrorCode="36">OCI is still executing.</Error>
+      
+    <!-- Configuration dialog error messages. -->
+        <!-- Error thrown when an unknown error occurs while trying to connect. -->
+        <Error Key="OCIConnectionErrorGen" NativeErrorCode="1000">Unknown error occurred while trying to connect.</Error>
+
+        <!-- Error thrown when an error occurs while trying to connect. -->
+        <Error Key="OCIConnectionError" Params="1" NativeErrorCode="1010">Error occurred while trying to connect: %1%</Error>
+
+        <!-- Error thrown when an error occurs while trying to load a string resource for the dialog. -->
+        <Error Key="OCIStringResourceError" Params="1" NativeErrorCode="1020">String resource %1% not found.</Error>
+
+        <!-- Error thrown when an error occurs while trying to load a cursor resource.. -->
+        <Error Key="OCICursorResourceError" Params="1" NativeErrorCode="1030">An error occurred while attempting to load a cursor: %1%</Error>
+
+    <!-- Connection properties validation error messages. -->
+        <!-- Error thrown when Conflicting properties found in connection string or DSN configuration. -->
+        <Error Key="OCIConnectionConflictProperty" Params="2" NativeErrorCode="2000">Conflicting connection properties: %1%, %2%.</Error>
+
+        <!-- Error thrown when value of property is invalid. -->
+        <Error Key="OCIConnectionInvalidProperty" Params="1" NativeErrorCode="2010">The value of connection property %1% is invalid.</Error>
+
+        <!-- Error thrown when value of property is invalid, including invalid characters. -->
+        <Error Key="OCIConnectionInvalidPropertyWithInvalidChar" Params="1" NativeErrorCode="2020">The value of connection property %1% is invalid, can not contain any of the following characters: %2</Error>
+
+        <!-- Error thrown when value of property is invalid, list up valid characters. -->
+        <Error Key="OCIConnectionInvalidPropertyWithvalidChar" Params="1" NativeErrorCode="2030">The value of connection property %1% is invalid, only the following characters are allowed: %2</Error>
+
+        <!-- Error thrown when value of property is invalid, including multi-byte characters. -->
+        <Error Key="OCIConnectionInvalidPropertyOnlySingleByte" Params="1" NativeErrorCode="2040">The value of connection property %1% is invalid, only single-byte characters are allowed.</Error>
+
+        <!-- Error thrown when connection property is unknown. -->
+        <Error Key="OCIConnectionUnknownProperty" Params="1" NativeErrorCode="2050">Unknow connection property %1%.</Error>
+    </Package>
+</Messages>

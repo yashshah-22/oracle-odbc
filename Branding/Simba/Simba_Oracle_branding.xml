@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<branding>
+  <vendor-name>Simba</vendor-name>
+  <driver-name>Simba Oracle ODBC Driver</driver-name>
+  <product-name>Simba Oracle ODBC Driver</product-name>
+  <licensee-name>Simba Technologies Incorporated</licensee-name>
+  <contract-reference>none</contract-reference>
+  <license-enforcement>weak</license-enforcement>
+  <license-type>term</license-type>
+</branding>
