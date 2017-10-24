@@ -1,0 +1,9 @@
+# To use this INI file, replace [INSTALLDIR] with the 
+# directory the tarball was extracted to.
+
+[ODBC Drivers]
+Simba Oracle ODBC Driver=Installed
+
+[Simba Oracle ODBC Driver]
+Description=Simba Oracle ODBC Driver
+Driver=[INSTALLDIR]/simba/oracleodbc/lib/universal/libsimbaoracleodbc.dylib

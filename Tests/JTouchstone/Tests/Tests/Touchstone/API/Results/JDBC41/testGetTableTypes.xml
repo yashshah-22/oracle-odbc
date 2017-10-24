@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[TABLE_TYPE]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="7" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions>
+    <Row RowNumber="1">
+      <Cell><![CDATA[SYSTEM]]></Cell>
+    </Row>
+    <Row RowNumber="2">
+      <Cell><![CDATA[TABLE]]></Cell>
+    </Row>
+    <Row RowNumber="3">
+      <Cell><![CDATA[VIEW]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>

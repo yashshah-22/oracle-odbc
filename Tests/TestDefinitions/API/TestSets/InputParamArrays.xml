@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestSet Name="InputParamArrays">
+
+	<!-- Test parameters to be defined in the test suite file: -->
+	
+	<!--WorkingTable>SEN.Temp_table</WorkingTable>
+	<KeyParamColumn>KeyColumn</KeyParamColumn>
+	<CharParamColumn>CharColumn</CharParamColumn>
+	<IntegerParamColumn>IntegerColumn</IntegerParamColumn>
+	<VarCharParamColumn>VarCharColumn</VarCharParamColumn>
+	<LongVarCharParamColumn>LongVarCharColumn</LongVarCharParamColumn>
+	<WCharParamColumn>WCharColumn</WCharParamColumn>
+	<WVarCharParamColumn>WVarCharColumn</WVarCharParamColumn-->
+
+    <Test Name="T-FULL-API-20.1" ID="1">
+		<CharInsertVal1>Value1</CharInsertVal1>
+		<CharInsertVal2>Value2</CharInsertVal2>
+	</Test>
+
+    <Test Name="T-FULL-API-20.2" ID="2">
+		<CharInsertVal1>Value1</CharInsertVal1>
+		<CharInsertVal2>Value2</CharInsertVal2>
+	</Test>
+
+    <Test Name="T-FULL-API-20.3" ID="3">
+		<CharInsertVal1>Value1</CharInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<CharInsertVal2>Value2</CharInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+	
+    <Test Name="T-FULL-API-20.4" ID="4">
+		<CharInsertVal1>Value1</CharInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<CharInsertVal2>Value2</CharInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+	
+    <Test Name="T-FULL-API-20.5" ID="5">
+		<IntegerInsertVal1>123</IntegerInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<IntegerInsertVal2>456</IntegerInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+	
+    <Test Name="T-FULL-API-20.6" ID="6">
+		<IntegerInsertVal1>123</IntegerInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<IntegerInsertVal2>456</IntegerInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+	
+    <Test Name="T-FULL-API-20.7" ID="7">
+		<VarCharInsertVal1>Value1</VarCharInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<VarCharInsertVal2>Value2</VarCharInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+	
+    <Test Name="T-FULL-API-20.8" ID="8">
+		<VarCharInsertVal1>Value1</VarCharInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<VarCharInsertVal2>Value2</VarCharInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+	
+    <Test Name="T-FULL-API-20.9" ID="9">
+		<LongVarCharInsertVal1>Value1</LongVarCharInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<LongVarCharInsertVal2>Value2</LongVarCharInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+	
+    <Test Name="T-FULL-API-20.10" ID="10">
+		<LongVarCharInsertVal1>Value1</LongVarCharInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<LongVarCharInsertVal2>Value2</LongVarCharInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+	
+    <Test Name="T-FULL-API-20.11" ID="11">
+		<WCharInsertVal1>Value1</WCharInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<WCharInsertVal2>Value2</WCharInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+	
+    <Test Name="T-FULL-API-20.12" ID="12">
+		<WCharInsertVal1>Value1</WCharInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<WCharInsertVal2>Value2</WCharInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+	
+    <Test Name="T-FULL-API-20.13" ID="13">
+		<WVarCharInsertVal1>Value1</WVarCharInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<WVarCharInsertVal2>Value2</WVarCharInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+	
+    <Test Name="T-FULL-API-20.14" ID="14">
+		<WVarCharInsertVal1>Value1</WVarCharInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<WVarCharInsertVal2>Value2</WVarCharInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+	
+    <Test Name="T-FULL-API-20.15" ID="15">
+		<CharInsertVal1>Value1</CharInsertVal1>
+		<CharInsertVal2>Value2</CharInsertVal2>
+	</Test>
+
+    <Test Name="T-FULL-API-20.16" ID="16">
+		<CharInsertVal1>Value1</CharInsertVal1>
+		<CharInsertVal2>Value2</CharInsertVal2>
+	</Test>
+
+    <Test Name="T-FULL-API-20.17" ID="17">
+		<CharInsertVal1>Value1</CharInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<CharInsertVal2>Value2</CharInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+	
+    <Test Name="T-FULL-API-20.18" ID="18">
+		<CharInsertVal1>Value1</CharInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<CharInsertVal2>Value2</CharInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+	
+    <Test Name="T-FULL-API-20.19" ID="19">
+		<IntegerInsertVal1>123</IntegerInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<IntegerInsertVal2>456</IntegerInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+	
+    <Test Name="T-FULL-API-20.20" ID="20">
+		<IntegerInsertVal1>123</IntegerInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<IntegerInsertVal2>456</IntegerInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+	
+    <Test Name="T-FULL-API-20.21" ID="21">
+		<VarCharInsertVal1>Value1</VarCharInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<VarCharInsertVal2>Value2</VarCharInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+	
+    <Test Name="T-FULL-API-20.22" ID="22">
+		<VarCharInsertVal1>Value1</VarCharInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<VarCharInsertVal2>Value2</VarCharInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+	
+    <Test Name="T-FULL-API-20.23" ID="23">
+		<LongVarCharInsertVal1>Value1</LongVarCharInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<LongVarCharInsertVal2>Value2</LongVarCharInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+	
+    <Test Name="T-FULL-API-20.24" ID="24">
+		<LongVarCharInsertVal1>Value1</LongVarCharInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<LongVarCharInsertVal2>Value2</LongVarCharInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+	
+    <Test Name="T-FULL-API-20.25" ID="25">
+		<WCharInsertVal1>Value1</WCharInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<WCharInsertVal2>Value2</WCharInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+	
+    <Test Name="T-FULL-API-20.26" ID="26">
+		<WCharInsertVal1>Value1</WCharInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<WCharInsertVal2>Value2</WCharInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+	
+    <Test Name="T-FULL-API-20.27" ID="27">
+		<WVarCharInsertVal1>Value1</WVarCharInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<WVarCharInsertVal2>Value2</WVarCharInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+	
+    <Test Name="T-FULL-API-20.28" ID="28">
+		<WVarCharInsertVal1>Value1</WVarCharInsertVal1>
+		<KeyInsertVal1>Test1</KeyInsertVal1>
+		<WVarCharInsertVal2>Value2</WVarCharInsertVal2>
+		<KeyInsertVal2>Test2</KeyInsertVal2>
+	</Test>
+
+    <Test Name="T-FULL-API-20.29" ID="29">
+		<NumRows>3</NumRows>
+		
+		<RealInsertVal1>4.5</RealInsertVal1>
+		<RealInsertVal2>0</RealInsertVal2>
+		<RealInsertVal3>12.6</RealInsertVal3>
+		
+		<RealInsertInd1>-3</RealInsertInd1>
+		<RealInsertInd2>-1</RealInsertInd2>
+		<RealInsertInd3>-3</RealInsertInd3>
+		
+		<IntegerInsertVal1>900</IntegerInsertVal1>
+		<IntegerInsertVal2>0</IntegerInsertVal2>
+		<IntegerInsertVal3>43</IntegerInsertVal3>
+	</Test>
+
+    <Test Name="T-FULL-API-20.30" ID="30">
+		<NumRows>9</NumRows>
+		
+		<RealInsertVal1>4.5</RealInsertVal1>
+		<RealInsertVal2>0</RealInsertVal2>
+		<RealInsertVal3>12.6</RealInsertVal3>
+		<RealInsertVal4>14.5</RealInsertVal4>
+		<RealInsertVal5>0</RealInsertVal5>
+		<RealInsertVal6>112.6</RealInsertVal6>
+		<RealInsertVal7>24.5</RealInsertVal7>
+		<RealInsertVal8>0</RealInsertVal8>
+		<RealInsertVal9>212.6</RealInsertVal9>
+		
+		<RealInsertInd1>-3</RealInsertInd1>
+		<RealInsertInd2>-1</RealInsertInd2>
+		<RealInsertInd3>-3</RealInsertInd3>
+		<RealInsertInd4>-3</RealInsertInd4>
+		<RealInsertInd5>-1</RealInsertInd5>
+		<RealInsertInd6>-3</RealInsertInd6>
+		<RealInsertInd7>-3</RealInsertInd7>
+		<RealInsertInd8>-1</RealInsertInd8>
+		<RealInsertInd9>-3</RealInsertInd9>
+		
+		<IntegerInsertVal1>900</IntegerInsertVal1>
+		<IntegerInsertVal2>0</IntegerInsertVal2>
+		<IntegerInsertVal3>43</IntegerInsertVal3>
+		<IntegerInsertVal4>143</IntegerInsertVal4>
+		<IntegerInsertVal5>1900</IntegerInsertVal5>
+		<IntegerInsertVal6>10</IntegerInsertVal6>
+		<IntegerInsertVal7>243</IntegerInsertVal7>
+		<IntegerInsertVal8>2900</IntegerInsertVal8>
+		<IntegerInsertVal9>20</IntegerInsertVal9>
+	</Test>
+
+    <Test Name="T-FULL-API-20.31" ID="31">
+		<NumRows>9</NumRows>
+		
+		<RealInsertVal1>0.001</RealInsertVal1>
+		<RealInsertVal2>0.00001</RealInsertVal2>
+		<RealInsertVal3>64000</RealInsertVal3>
+		<RealInsertVal4>65000</RealInsertVal4>
+		<RealInsertVal5>0</RealInsertVal5>
+		<RealInsertVal6>1024.1</RealInsertVal6>
+		<RealInsertVal7>1024.01</RealInsertVal7>
+		<RealInsertVal8>1.01</RealInsertVal8>
+		<RealInsertVal9>1.0001</RealInsertVal9>
+		
+		<RealInsertInd1>-3</RealInsertInd1>
+		<RealInsertInd2>-3</RealInsertInd2>
+		<RealInsertInd3>-3</RealInsertInd3>
+		<RealInsertInd4>-3</RealInsertInd4>
+		<RealInsertInd5>-1</RealInsertInd5>
+		<RealInsertInd6>-3</RealInsertInd6>
+		<RealInsertInd7>-3</RealInsertInd7>
+		<RealInsertInd8>-3</RealInsertInd8>
+		<RealInsertInd9>-3</RealInsertInd9>
+		
+		<IntegerInsertVal1>1</IntegerInsertVal1>
+		<IntegerInsertVal2>10</IntegerInsertVal2>
+		<IntegerInsertVal3>128</IntegerInsertVal3>
+		<IntegerInsertVal4>129</IntegerInsertVal4>
+		<IntegerInsertVal5>64000</IntegerInsertVal5>
+		<IntegerInsertVal6>65000</IntegerInsertVal6>
+		<IntegerInsertVal7>0</IntegerInsertVal7>
+		<IntegerInsertVal8>123456</IntegerInsertVal8>
+		<IntegerInsertVal9>123457</IntegerInsertVal9>
+	</Test>
+
+    <Test Name="T-FULL-API-20.32" ID="32">
+		<NumRows>15</NumRows>
+		
+		<RealInsertVal1>0.00001</RealInsertVal1>
+		<RealInsertVal2>-0.00001</RealInsertVal2>
+		<RealInsertVal3>65000</RealInsertVal3>
+		<RealInsertVal4>-65000</RealInsertVal4>
+		<RealInsertVal5>0</RealInsertVal5>
+		<RealInsertVal6>1024.0001</RealInsertVal6>
+		<RealInsertVal7>-1024.0001</RealInsertVal7>
+		<RealInsertVal8>1.00001</RealInsertVal8>
+		<RealInsertVal9>-1.00001</RealInsertVal9>
+		<RealInsertVal10>0</RealInsertVal10>
+		<RealInsertVal11>0.0001</RealInsertVal11>
+		<RealInsertVal12>-0.0001</RealInsertVal12>
+		<RealInsertVal13>64000</RealInsertVal13>
+		<RealInsertVal14>-64000</RealInsertVal14>
+		<RealInsertVal15>0</RealInsertVal15>
+		
+		<RealInsertInd1>-3</RealInsertInd1>
+		<RealInsertInd2>-3</RealInsertInd2>
+		<RealInsertInd3>-3</RealInsertInd3>
+		<RealInsertInd4>-3</RealInsertInd4>
+		<RealInsertInd5>-1</RealInsertInd5>
+		<RealInsertInd6>-3</RealInsertInd6>
+		<RealInsertInd7>-3</RealInsertInd7>
+		<RealInsertInd8>-3</RealInsertInd8>
+		<RealInsertInd9>-3</RealInsertInd9>
+		<RealInsertInd10>-1</RealInsertInd10>
+		<RealInsertInd11>-3</RealInsertInd11>
+		<RealInsertInd12>-3</RealInsertInd12>
+		<RealInsertInd13>-3</RealInsertInd13>
+		<RealInsertInd14>-3</RealInsertInd14>
+		<RealInsertInd15>-1</RealInsertInd15>
+		
+		<IntegerInsertVal1>1</IntegerInsertVal1>
+		<IntegerInsertVal2>10</IntegerInsertVal2>
+		<IntegerInsertVal3>128</IntegerInsertVal3>
+		<IntegerInsertVal4>129</IntegerInsertVal4>
+		<IntegerInsertVal5>64000</IntegerInsertVal5>
+		<IntegerInsertVal6>65000</IntegerInsertVal6>
+		<IntegerInsertVal7>0</IntegerInsertVal7>
+		<IntegerInsertVal8>123456</IntegerInsertVal8>
+		<IntegerInsertVal9>1234560</IntegerInsertVal9>
+		<IntegerInsertVal10>0</IntegerInsertVal10>
+		<IntegerInsertVal11>1</IntegerInsertVal11>
+		<IntegerInsertVal12>127</IntegerInsertVal12>
+		<IntegerInsertVal13>128</IntegerInsertVal13>
+		<IntegerInsertVal14>129</IntegerInsertVal14>
+		<IntegerInsertVal15>65000</IntegerInsertVal15>
+	</Test>
+
+</TestSet>

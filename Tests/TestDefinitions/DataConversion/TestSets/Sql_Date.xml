@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestSet Name="Sql_Date">
+<SQLType>SQL_Date</SQLType>
+
+<Test Name="SQL_TO_C_Bit" ID="1">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="2">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="3">
+	<ConversionKey>NegativeDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Stinyint" ID="4">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Stinyint" ID="5">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Stinyint" ID="6">
+	<ConversionKey>NegativeDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Tinyint" ID="7">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Tinyint" ID="8">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Tinyint" ID="9">
+	<ConversionKey>NegativeDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Utinyint" ID="10">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Utinyint" ID="11">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Utinyint" ID="12">
+	<ConversionKey>NegativeDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sshort" ID="13">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sshort" ID="14">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sshort" ID="15">
+	<ConversionKey>NegativeDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="16">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="17">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="18">
+	<ConversionKey>NegativeDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="19">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="20">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="21">
+	<ConversionKey>NegativeDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="22">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="23">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="24">
+	<ConversionKey>NegativeDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="25">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="26">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="27">
+	<ConversionKey>NegativeDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="28">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="29">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="30">
+	<ConversionKey>NegativeDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="31">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="32">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="33">
+	<ConversionKey>NegativeDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="34">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="35">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="36">
+	<ConversionKey>NegativeDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="37">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="38">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="39">
+	<ConversionKey>NegativeDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="40">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="41">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="42">
+	<ConversionKey>NegativeDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="43">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="44">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="45">
+	<ConversionKey>NegativeDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Time" ID="46">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Time" ID="47">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Time" ID="48">
+	<ConversionKey>NegativeDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Date" ID="49">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Date" ID="50">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<ExpectedResult>1955-10-11</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Date" ID="51">
+	<ConversionKey>NegativeDate</ConversionKey>
+	<ExpectedResult>-1955-10-11</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Timestamp" ID="52">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Timestamp" ID="53">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<ExpectedResult>1955-10-11 00:00:00</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Timestamp" ID="54">
+	<ConversionKey>NegativeDate</ConversionKey>
+	<ExpectedResult>-1955-10-11 00:00:00</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Binary" ID="55">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="56">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="57">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<ExpectedResult>1955-10-11</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="58">
+	<ConversionKey>NegativeDate</ConversionKey>
+	<ExpectedResult>-1955-10-11</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="59">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="60">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<ExpectedResult>1955-10-11</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="61">
+	<ConversionKey>NegativeDate</ConversionKey>
+	<ExpectedResult>-1955-10-11</ExpectedResult>
+</Test>
+
+</TestSet>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestSet Name="SELECT_INTERVAL_YEAR_9_MONTH" JavaClass="com.simba.testframework.testcases.jdbc.resultvalidation.SqlTester" dotNetClass="SqlTester">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="1">
+    <SQL><![CDATA[SELECT * FROM internal_test.interval_year_9_month_table ORDER BY KeyColumn]]></SQL>
+    <ValidateColumns>false</ValidateColumns> <!-- Touchstone bug: Incorrect precision -->
+    <ValidateNumericExactly>false</ValidateNumericExactly>
+  </Test>
+</TestSet>

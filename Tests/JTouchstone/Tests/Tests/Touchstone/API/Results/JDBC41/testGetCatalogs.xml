@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[TABLE_CAT]]></Name>
+      <JDBCType Type="1" TypeName="CHAR" Precision="7" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions>
+  </RowDescriptions>
+</ResultSet>

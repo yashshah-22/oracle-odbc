@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[KEYCOLUMN]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="255" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN1]]></Name>
+      <SQLType Type="SQL_DECIMAL" Precision="38" Scale="127" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="2">
+    <Row RowNumber="1">
+      <Cell><![CDATA[Max_Precision_Scale_1]]></Cell>
+      <Cell><![CDATA[.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000099999999999999999999999999999999999999]]></Cell>
+    </Row>
+    <Row RowNumber="2">
+      <Cell><![CDATA[Max_Precision_Scale_2]]></Cell>
+      <Cell><![CDATA[.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011111111111111111111111111111111111111]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>
