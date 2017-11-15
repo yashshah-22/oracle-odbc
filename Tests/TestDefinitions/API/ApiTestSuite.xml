@@ -367,6 +367,7 @@
     </TestSet>
 
     <TestSet SetFile="API/TestSets/DataRetrieval.xml">
+        <Exclusion StartId="2" EndId="2">SEN 10.1 change in behavoiur returns SQL Success</Exclusion>
         <Exclusion StartId="30"  EndId="30">REAL is represented as FLOAT(63)???</Exclusion>
         <Exclusion StartId="31"  EndId="31">INTEGER is represented as NUMBER(38)???</Exclusion>        
         <Exclusion StartId="32"  EndId="32">SMALLINT is represented as NUMBER(38)???</Exclusion>        
@@ -1371,10 +1372,10 @@
         <ErrorQuery>{call error}</ErrorQuery>
 
         <!-- Error message text when a truncation happens during a SQLGetInfo call -->
-        <GetInfoTruncationMessage>[Simba][ODBC] (10160) String data right truncation: String data is too big for the output data buffer and has been truncated.</GetInfoTruncationMessage>
+        <GetInfoTruncationMessage>[Simba][ODBC] (10160) Output string data right truncation: string data is too big for the output data buffer and has been truncated.</GetInfoTruncationMessage>
 
         <!-- Error message text when a truncation happens during a SQLGetCursorName call -->
-        <GetCursorNameTruncationMessage>[Simba][ODBC] (10160) String data right truncation: String data is too big for the output data buffer and has been truncated.</GetCursorNameTruncationMessage>
+        <GetCursorNameTruncationMessage>[Simba][ODBC] (10160) Output string data right truncation: string data is too big for the output data buffer and has been truncated.</GetCursorNameTruncationMessage>
 
     </TestSet>
 

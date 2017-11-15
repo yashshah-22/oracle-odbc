@@ -12,7 +12,8 @@ using namespace Simba::OracleOCI;
 
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-OCISqlTypeMetadata::OCISqlTypeMetadata() : SqlTypeMetadata()
+OCISqlTypeMetadata::OCISqlTypeMetadata(SqlTypeMetadataFactory* in_parentFactory) :
+    SqlTypeMetadata(in_parentFactory)
 {
     ; // Do nothing.
 }
