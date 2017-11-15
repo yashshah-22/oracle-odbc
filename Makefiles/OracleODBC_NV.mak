@@ -64,7 +64,7 @@ ALL_TARGETS = $(LIBS) $(SHAREDLIBS) $(BINS)
 ##--------------------------------------------------------------------------------------------------
 ## Setting up global platform information.
 ##--------------------------------------------------------------------------------------------------
-include $(SIMBAENGINE_DIR)/Makefiles/Platform_NV.mak
+include $(SIMBAENGINE_DIR)/Makefiles/Platform.mak
 
 
 ##--------------------------------------------------------------------------------------------------
@@ -75,5 +75,5 @@ default: all
 
 all: release
 
-include $(SIMBAENGINE_DIR)/Makefiles/Master_Targets_NV.mak
+include $(SIMBAENGINE_DIR)/Makefiles/Master_Targets.mak
 include $(SIMBAENGINE_DIR)/Makefiles/Master_Eval_Targets.mak
