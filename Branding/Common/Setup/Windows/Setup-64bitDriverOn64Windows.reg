@@ -22,7 +22,7 @@ REGEDIT4
 "Simba Oracle ODBC Driver"="Installed"
 
 [HKEY_LOCAL_MACHINE\SOFTWARE\ODBC\ODBCINST.INI\Simba Oracle ODBC Driver]
-"Description"="Simba Oracle ODBC Driver 1.0"
+"Description"="Simba Oracle ODBC Driver"
 "Driver"="<INSTALLDIR>\\lib\\OracleODBC_sb64.dll"
 "Setup"="<INSTALLDIR>\\lib\\OracleODBC_sb64.dll"
 
