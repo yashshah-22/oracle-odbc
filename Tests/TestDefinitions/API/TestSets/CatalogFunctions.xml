@@ -20,7 +20,7 @@
     <Test Name="T-FULL-API-12.17"   ID="17" />
 
     <Test Name="T-FULL-API-12.18"   ID="18" />
-	
+    
     <Test Name="T-FULL-API-12.19"   ID="19" />
     <Test Name="T-FULL-API-12.20"   ID="20" />
     <Test Name="T-FULL-API-12.21"   ID="21" />
@@ -205,7 +205,7 @@
     <Test Name="T-FULL-API-12.162"   ID="162" />
     <Test Name="T-FULL-API-12.163"   ID="163" />
     <Test Name="T-FULL-API-12.164"   ID="164" />
-	<Test Name="T-FULL-API-12.165"   ID="165" />
+    <Test Name="T-FULL-API-12.165"   ID="165" />
     <Test Name="T-FULL-API-12.166"   ID="166" />
     <Test Name="T-FULL-API-12.167"   ID="167" />
     <Test Name="T-FULL-API-12.168"   ID="168" />
@@ -241,6 +241,12 @@
     <Test Name="T-FULL-API-12.198"   ID="198" />
     <Test Name="T-FULL-API-12.199"   ID="199" />
     <Test Name="T-FULL-API-12.200"   ID="200" />
+    <Test Name="T-FULL-API-12.53"    ID="201" />
+    <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=ssltest;PWD=Sunshine4u;SVC=ORCL;EnableTableTypes=1;</ConnectionString>
+    <ResultSetBaseDir>API/EnableTableTypesResultSets</ResultSetBaseDir>
+    <SchemaName>SYSTEM</SchemaName>
+    <CatalogName></CatalogName>
+    <TableName></TableName>
 </TestSet>
 
 
