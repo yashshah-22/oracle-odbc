@@ -9,13 +9,6 @@ in Simba Oracle ODBC Driver 1.2.0, as well as the version history.
 1.2.0 ======================================================================= 
 
 Released 2017-12-08
-
-Enhancements & New Features 
-
- * Internal driver improvements
-
-   The driver has been updated with minor internal improvements.
-  
   
 Resolved Issues 
 The following issues were resolved in Simba Oracle ODBC Driver 1.2.0.
