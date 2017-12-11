@@ -8,7 +8,7 @@ in Simba Oracle ODBC Driver 1.2.0, as well as the version history.
 
 1.2.0 ======================================================================= 
 
-Released 2017-12-08
+Released 2017-12-12
   
 Resolved Issues 
 The following issues were resolved in Simba Oracle ODBC Driver 1.2.0.
