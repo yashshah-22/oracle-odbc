@@ -79,14 +79,19 @@ bool OCIStatisticsMetadataSource::GetMetadata(
 
         case DSI_INDEX_NAME_COLUMN_TAG:
         {
+            if (STATISTICS_INDEXNAME == m_indexName.GetString())
+            {
+                //TYPE is SQL_TABLE_STAT, set to NULL
+                in_data->SetNull(true);
+                return false;
+            }
+
             return ConvertASCIIToUnicode(m_indexName, in_maxSize, in_data);
         }
 
         case DSI_INDEX_TYPE_COLUMN_TAG:
         {
-            simba_string str(m_indexName.GetString());
-
-            if (STATISTICS_INDEXNAME == str)
+            if (STATISTICS_INDEXNAME == m_indexName.GetString())
             {
                 *reinterpret_cast<simba_int16*>(in_data->GetBuffer()) = SQL_TABLE_STAT;
             }
@@ -111,7 +116,7 @@ bool OCIStatisticsMetadataSource::GetMetadata(
 
         case DSI_INDEX_SORT_SEQUENCE_COLUMN_TAG:
         {
-            return CopyCharData(m_columnName, in_data, in_offset, in_maxSize);
+            return CopyCharData(m_descend, in_data, in_offset, in_maxSize);
         }
 
         case DSI_INDEX_CARDINALITY_COLUMN_TAG:
