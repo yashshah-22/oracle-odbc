@@ -241,12 +241,6 @@
     <Test Name="T-FULL-API-12.198"   ID="198" />
     <Test Name="T-FULL-API-12.199"   ID="199" />
     <Test Name="T-FULL-API-12.200"   ID="200" />
-    <Test Name="T-FULL-API-12.53"    ID="201" />
-    <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=ssltest;PWD=Sunshine4u;SVC=ORCL;EnableTableTypes=1;</ConnectionString>
-    <ResultSetBaseDir>API/EnableTableTypesResultSets</ResultSetBaseDir>
-    <SchemaName>SYSTEM</SchemaName>
-    <CatalogName></CatalogName>
-    <TableName></TableName>
 </TestSet>
 
 
