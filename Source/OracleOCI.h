@@ -112,6 +112,9 @@ namespace OracleOCI
     // Valid password for the given UID.
     static const simba_wstring PWD_KEY(L"PWD");
 
+    // Valid Encrypted password for the given UID.
+    static const simba_wstring PWDE_KEY(L"PWDE");
+
     // The service name (tnsname) of the database.
     static const simba_wstring SERVICE_KEY(L"SVC");
 
