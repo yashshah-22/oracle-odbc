@@ -28,7 +28,6 @@
 #include "SqlDataFactory.h"
 #include "OracleODBCUtils.h"
 #include "Core/DSConnectionUtils.h"
-
 #include <algorithm>
 #include <functional>
 #include <map>
@@ -103,8 +102,33 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
 
     // Extract the user name and password.
     simba_string userName = GetRequiredSetting(UID_KEY, in_connectionSettings).GetStringValue();
-    simba_string password = GetRequiredSetting(PWD_KEY, in_connectionSettings).GetStringValue();
+    simba_string password;
     const Variant* setting = NULL;
+
+    bool isPWDSet = false;
+    bool isPWDESet = false;
+    simba_string clearText;
+
+    if (GetOptionalSetting(PWD_KEY, in_connectionSettings, &setting))
+    {// get clear text password
+                password = setting->GetStringValue();
+    }
+    
+    else if (GetOptionalSetting(PWDE_KEY, in_connectionSettings, &setting))
+    {
+         try {
+             // decrypt encrypted password to clear text
+             DSEncryptionUtils::DecryptPWDFromHex(setting->GetStringValue(), clearText);
+             password = clearText;
+             }
+        catch (...)
+        {
+            password = "";
+             ERROR_LOG_SWALLOW_EXCEPTIONS(m_log, LOG_NAMESPACE, "OCIConnection", "Connect", "Could not read encrypted password");;
+         }
+
+     }
+
 
     if (GetOptionalSetting(MEM_LIMIT_KEY, in_connectionSettings, &setting))
     {
@@ -573,10 +597,20 @@ void OCIConnection::UpdateConnectionSettings(
         VerifyRequiredSetting(PORT_KEY, in_connectionSettings, out_connectionSettings);
         VerifyRequiredSetting(SERVICE_KEY, in_connectionSettings, out_connectionSettings);
     }
+
     VerifyRequiredSetting(UID_KEY, in_connectionSettings, out_connectionSettings);
-    VerifyRequiredSetting(PWD_KEY, in_connectionSettings, out_connectionSettings);
     VerifyOptionalSetting(MEM_LIMIT_KEY, in_connectionSettings, out_connectionSettings);
     VerifyOptionalSetting(ENABLE_TABLE_TYPE_KEY, in_connectionSettings, out_connectionSettings);
+
+    if (GetOptionalSetting(PWDE_KEY, in_connectionSettings, &var))
+    {   // if encrypted password PWDE present, then check value
+        VerifyOptionalSetting(PWD_KEY, in_connectionSettings, out_connectionSettings);
+    }
+    else
+    {   // if clear text PWDE is absent, then PWD mandatory
+        VerifyRequiredSetting(PWD_KEY, in_connectionSettings, out_connectionSettings);
+    }
+
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

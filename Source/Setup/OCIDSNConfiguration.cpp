@@ -17,7 +17,7 @@
 #include "OCISetupException.h"
 #include "OracleODBCUtils.h"
 #include "SimbaSettingReaderConstants.h"
-
+#include "DSEncryptionUtils.h"
 #include <odbcinst.h>
 
 using namespace Simba::OracleOCI;
@@ -344,6 +344,37 @@ void OCIDSNConfiguration::Load(const simba_wstring& in_attributeString)
                 }
 
                 simba_wstring keyName(keyNamePtr);
+
+                //Check for encrypted password
+                if (PWDE_KEY.IsEqual(keyName, false))
+                {
+                    simba_wstring encrypted = simba_wstring(valBuf.Get());
+                    if (!encrypted.IsEmpty())
+                    {
+                        simba_string clearText;
+                        try
+                        {// decrypt and store into PWD key for use throught
+                            DSEncryptionUtils::DecryptPWDFromHex(encrypted.GetAsPlatformString(), clearText);
+                            m_configuration[PWD_KEY] = clearText;
+                        }
+                        catch (...)
+                        {
+                            EXCEPTION_LOG_SWALLOW_EXCEPTIONS(m_logger, LOG_NAMESPACE, "OCIDSNConfiguration", "Load", "Could not Load encrypted password");
+                            m_configuration[PWD_KEY] = "";
+
+                        }
+                        keyNamePtr += keyName.GetLength() + 1;
+                        continue;
+                    }
+                }
+                if (PWD_KEY.IsEqual(keyName, false))
+                {// Donot read PWD value if in registry if it exists;
+                 // This will allow for backwards compatible DSNs;  
+                 // but will force users to re-enter PWD as PWD will appear blank
+                    keyNamePtr += keyName.GetLength() + 1;
+                    continue;
+                }
+
                 m_configuration[keyName] = simba_wstring(valBuf.Get());
                 keyNamePtr += keyName.GetLength() + 1;
             }
@@ -418,6 +449,7 @@ void OCIDSNConfiguration::Save()
              itr != m_configuration.end();
              ++itr)
         {
+
             if (itr->first.IsEqual(SETTING_LOGLEVEL, false) ||
                 itr->first.IsEqual(SETTING_LOGNAMESPACE, false) ||
                 itr->first.IsEqual(SETTING_LOGPATH, false) ||
@@ -429,8 +461,10 @@ void OCIDSNConfiguration::Save()
                 continue;
             }
 
+
             wstring key = itr->first.GetAsPlatformWString();
-            if (key.empty())
+
+            if (key.empty()) 
             {
                 // Remove this value from odbc.ini.
                 SQLWritePrivateProfileStringW(dsn.c_str(), key.c_str(), NULL, L"ODBC.INI");
@@ -439,6 +473,25 @@ void OCIDSNConfiguration::Save()
             }
 
             wstring value = itr->second.GetAsPlatformWString();
+
+            if (PWD_KEY.IsEqual(itr->first, false))
+            {   //At the time of loading PWDE is decrypted and used as PWD throught;
+                //PWD is then either over durin SetPassword() or remains the same;
+                //This PWD then is encrypted and saved as PWDE in registry
+                simba_string encrypted;
+                try {
+                    DSEncryptionUtils::EncryptPWDToHex(itr->second.GetAsPlatformString(), encrypted);
+                    //PWD will never exist in registry, only PWDE will
+                    key = PWDE_KEY.GetAsPlatformWString();
+                    value = simba_wstring(encrypted).GetAsPlatformWString();
+                }
+                catch (...)
+                {
+                    ERROR_LOG(m_logger, LOG_NAMESPACE, "OCIDSNConfiguration", "Save", "Could not set encrypted password");
+                    throw OCISetupException(OCISetupException::CFG_DLG_ERROR_REQUEST_FAILED);
+                }
+            }
+
 
             if (!SQLWritePrivateProfileStringW(
                     dsn.c_str(),
@@ -549,7 +602,7 @@ void OCIDSNConfiguration::SetLogPath(const simba_wstring& in_path)
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIDSNConfiguration::SetPassword(const simba_wstring& in_password)
-{
+{// The new PWD gets encrypted in save as PWDE
     m_configuration[PWD_KEY] = in_password;
 }
 
