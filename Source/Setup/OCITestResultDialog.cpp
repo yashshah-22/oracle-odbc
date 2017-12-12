@@ -169,13 +169,6 @@ void OCITestResultDialog::Initialize(HWND in_dialogHandle, LPARAM in_lParam)
         SetCursorHourglass();
 
         simba_wstring connString = settings->GenerateConnectionString();
-        settings->m_log->LogInfo(
-            LOG_NAMESPACE, 
-            "OCITestResultDialog", 
-            "Initialize",
-            "Test with connection string: '%s'",
-            connString.GetAsPlatformString().c_str());
-
         ODBCConnection connection;
         connection.Connect(connString);
 
