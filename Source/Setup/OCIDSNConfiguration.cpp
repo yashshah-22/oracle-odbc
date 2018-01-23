@@ -464,8 +464,9 @@ void OCIDSNConfiguration::Save()
 
             wstring key = itr->first.GetAsPlatformWString();
 
-            if (key.empty()) 
-            {
+            if (key.empty()|| (key == PWDE_KEY.GetAsPlatformWString()))
+            {   // Never consider PWDE value read from registry
+                // Always encrypt PWD only and set PWD key to PWDE then write to registry 
                 // Remove this value from odbc.ini.
                 SQLWritePrivateProfileStringW(dsn.c_str(), key.c_str(), NULL, L"ODBC.INI");
 
@@ -475,9 +476,9 @@ void OCIDSNConfiguration::Save()
             wstring value = itr->second.GetAsPlatformWString();
 
             if (PWD_KEY.IsEqual(itr->first, false))
-            {   //At the time of loading PWDE is decrypted and used as PWD throught;
-                //PWD is then either over durin SetPassword() or remains the same;
-                //This PWD then is encrypted and saved as PWDE in registry
+            {   //At the time of loading PWDE is decrypted and used as PWD throughout;
+                //PWD is then either over written durin SetPassword() or remains the same;
+                //This PWD is then encrypted and saved as PWDE in registry
                 simba_string encrypted;
                 try {
                     DSEncryptionUtils::EncryptPWDToHex(itr->second.GetAsPlatformString(), encrypted);
