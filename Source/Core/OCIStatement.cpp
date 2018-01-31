@@ -27,20 +27,8 @@ OCIStatement::OCIStatement(OCIConnection* in_connection) :
     ENTRANCE_LOG(GetLog(), LOG_NAMESPACE, "OCIStatement", "OCIStatement");
 
     SetProperty(DSI_STMT_MAX_LENGTH_MAX_LIMIT, AttributeData::MakeNewUIntNativeAttributeData(1024));
-
     OCIEnvironment* ociEnv = in_connection->GetParentOciEnvironment();
-    sword errCode = OCIHandleAlloc(
-        ociEnv->GetOciEnvHandle(), 
-        reinterpret_cast<void**>(&(m_context.m_stmtHandle)), 
-        OCI_HTYPE_STMT, 
-        0, 
-        0);
-    if (OCI_INVALID_HANDLE == errCode)
-    {
-        OCITHROWGEN("OCIMemAllocErr");
-    }
 
-    // Initialize OCIContext.
     m_context.m_svcHandle = in_connection->GetOciServerContextHandle();
     m_context.m_envHandle = ociEnv->GetOciEnvHandle();
     m_context.m_errorHandle = ociEnv->GetOciErrorHandle();
@@ -48,15 +36,20 @@ OCIStatement::OCIStatement(OCIConnection* in_connection) :
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIStatement::~OCIStatement()
-{
-    sword errcode = OCIHandleFree(m_context.m_stmtHandle, OCI_HTYPE_STMT);
-    if (0 != errcode)
+{ //stmtrelease after null check
+    sword errCode;
+    if (m_context.m_stmtHandle!=NULL)
     {
-        GetLog()->LogError(
-            LOG_NAMESPACE, 
-            "OCIStatement", 
-            "~OCIStatement", 
-            ErrorException(DIAG_GENERAL_ERROR, ORACLEOCI_ERROR, L"OCIMemMgmtErr"));
+        errCode = OCIStmtRelease(m_context.m_stmtHandle, m_context.m_errorHandle, NULL, 0, OCI_DEFAULT);
+        if (0 != errCode)
+        {
+            GetLog()->LogError(
+                LOG_NAMESPACE,
+                "OCIStatement",
+                "~OCIStatement",
+                ErrorException(DIAG_GENERAL_ERROR, ORACLEOCI_ERROR, L"OCIMemMgmtErr"));
+        }
+        m_context.m_stmtHandle = NULL;
     }
 }
 

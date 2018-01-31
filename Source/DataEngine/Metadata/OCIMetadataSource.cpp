@@ -13,7 +13,7 @@
 #include "DSIDriverProperties.h"
 #include "DSIDriverSingleton.h"
 #include "IDriver.h"
-
+#include "OCIConnection.h"
 using namespace Simba::OracleOCI;
 using namespace Simba::DSI;
 
@@ -97,14 +97,22 @@ void OCIMetadataSource::ExecDirectQuery()
 {
     // At this point, m_query should have been initialized already.
     assert(m_query.GetLength() > 0);
-
+    sword errCode;
     simba_string query(m_query.GetAsPlatformString());
-    sword errCode = OCIStmtPrepare(
-        m_context->m_stmtHandle, 
-        m_context->m_errorHandle, 
-        reinterpret_cast<const text*>(query.c_str()), 
-        static_cast<ub4>(query.size()), 
-        OCI_NTV_SYNTAX, 
+     if (m_context->m_stmtHandle != NULL)
+    {// should usually never reach here. 
+        errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
+        m_context->m_stmtHandle = NULL;
+    }
+     errCode = OCIStmtPrepare2(
+        m_context->m_svcHandle,
+        &m_context->m_stmtHandle,
+        m_context->m_errorHandle,
+        reinterpret_cast<const text*>(query.c_str()),
+        static_cast<ub4>(query.size()),
+        NULL,
+        0,
+        OCI_NTV_SYNTAX,
         OCI_DEFAULT);
     CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
