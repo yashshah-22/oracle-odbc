@@ -94,9 +94,21 @@ OCIDataEngine::OCIDataEngine(IStatement* in_statement, OCIContext* in_context):
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-OCIDataEngine::~OCIDataEngine()
+OCIDataEngine::~OCIDataEngine() 
 {
-    ; // Do nothing.
+    if (m_context->m_stmtHandle != NULL)
+    {
+        sword errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
+        if (0 != errCode)
+        {
+            GetLog()->LogError(
+                LOG_NAMESPACE,
+                "OCIDataEngine",
+                "~OCIDataEngine",
+                ErrorException(DIAG_GENERAL_ERROR, ORACLEOCI_ERROR, L"OCIMemMgmtErr"));
+        }
+        m_context->m_stmtHandle = NULL;
+    }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -593,16 +605,32 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
             modifiedQuery.erase(lastValidChar + 1);
         }
     }    
-
-    sword errCode = OCIStmtPrepare(
-        m_context->m_stmtHandle, 
-        m_context->m_errorHandle, 
-        reinterpret_cast<const text*>(modifiedQuery.c_str()), 
-        static_cast<ub4>(modifiedQuery.length()), 
-        OCI_NTV_SYNTAX, 
+    sword errCode;
+    if (m_context->m_stmtHandle != NULL)
+    {// check if any m_stmtHandle existis 
+        errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
+        if (0 != errCode)
+        {
+            GetLog()->LogError(
+                LOG_NAMESPACE,
+                "OCIStatement",
+                "~OCIStatement",
+                ErrorException(DIAG_GENERAL_ERROR, ORACLEOCI_ERROR, L"OCIMemMgmtErr"));
+        }
+        m_context->m_stmtHandle = NULL;
+    }
+     errCode = OCIStmtPrepare2(
+        m_context->m_svcHandle,
+        &m_context->m_stmtHandle,
+        m_context->m_errorHandle,
+        reinterpret_cast<const text*>(modifiedQuery.c_str()),
+        static_cast<ub4>(modifiedQuery.length()),
+        NULL,
+        0,
+        OCI_NTV_SYNTAX,
         OCI_DEFAULT);
     CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
-    
+
     // Get statement type to determine the type of result set.
     ub4 stmtType = 0;
     errCode = OCIAttrGet(
@@ -611,33 +639,64 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
         &stmtType,
         0,
         OCI_ATTR_STMT_TYPE,
-        m_context->m_errorHandle); 
+        m_context->m_errorHandle);
     CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
     AutoPtr<DSIResults> results(new DSIResults());
-
+    
     switch (stmtType)
     {
     case OCI_STMT_INSERT:
     {
+        // Release the insert stmt handle
+        errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
+        if (0 != errCode)
+        {
+            GetLog()->LogError(
+                LOG_NAMESPACE,
+                "OCIStatement",
+                "~OCIStatement",
+                ErrorException(DIAG_GENERAL_ERROR, ORACLEOCI_ERROR, L"OCIMemMgmtErr"));
+        }
+        m_context->m_stmtHandle = NULL;
+
         //prepare select query to get the metadata of the table
         selectQuery = "select * from " + insertTableName;
-        sword errCode = OCIStmtPrepare(
-            m_context->m_stmtHandle,
+        sword errCode = OCIStmtPrepare2(
+            m_context->m_svcHandle,
+            &m_context->m_stmtHandle,
             m_context->m_errorHandle,
             reinterpret_cast<const text*>(selectQuery.c_str()),
             static_cast<ub4>(selectQuery.length()),
+            NULL,
+            0,
             OCI_NTV_SYNTAX,
             OCI_DEFAULT);
         CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
         insertTableColumns = MakeSelectListMDColumns();
-        
-        //prepare the insert query again to continue the process
-        errCode = OCIStmtPrepare(
-            m_context->m_stmtHandle,
+
+        // Release the Select stmt handle
+        errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
+        if (0 != errCode)
+        {
+            GetLog()->LogError(
+                LOG_NAMESPACE,
+                "OCIStatement",
+                "~OCIStatement",
+                ErrorException(DIAG_GENERAL_ERROR, ORACLEOCI_ERROR, L"OCIMemMgmtErr"));
+        }
+        m_context->m_stmtHandle = NULL;
+
+        //prepare the insert query again with new stmthandle to continue the process
+        errCode = OCIStmtPrepare2(
+            m_context->m_svcHandle,
+            &m_context->m_stmtHandle,
             m_context->m_errorHandle,
             reinterpret_cast<const text*>(modifiedQuery.c_str()),
             static_cast<ub4>(modifiedQuery.length()),
+            NULL,
+            0,
             OCI_NTV_SYNTAX,
             OCI_DEFAULT);
         CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
@@ -755,6 +814,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
         }
     }
 
+    
     return new OCIQueryExecutor(
         static_cast<OCIStatement*>(m_statement),
         m_context,
@@ -1181,7 +1241,7 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
     // Describe the query.
     sword errCode = OCIStmtExecute(
         m_context->m_svcHandle, 
-        m_context->m_stmtHandle, 
+        m_context->m_stmtHandle,
         m_context->m_errorHandle, 
         0, 
         0, 
