@@ -21,13 +21,14 @@ using namespace Simba::DSI;
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIMetadataSource::OCIMetadataSource(
     DSIMetadataRestrictions& in_restrictions,
-    OCIContext* in_context) :
+    OCIContext* in_context,
+    ILogger* in_logger) :
         DSIMetadataSource(in_restrictions),
         m_context(in_context),
         m_wStringCvt(Platform::GetPlatform()->GetWStringConverter())
 {
     assert(in_context);
-
+    m_stmtRelErrlog = in_logger;
     const AttributeData* dsiWideEncodingAttr = DSIDriverSingleton::GetDSIDriver()->GetProperty(
         DSI_DRIVER_WIDE_STRING_DATA_ENCODING);
 
@@ -102,6 +103,14 @@ void OCIMetadataSource::ExecDirectQuery()
      if (m_context->m_stmtHandle != NULL)
     {// should usually never reach here. 
         errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
+        if (0 != errCode)
+        {
+            m_stmtRelErrlog->LogError(
+                LOG_NAMESPACE,
+                "OCIStatement",
+                "~OCIStatement",
+                ErrorException(DIAG_GENERAL_ERROR, ORACLEOCI_ERROR, L"OCIMemMgmtErr"));
+        }
         m_context->m_stmtHandle = NULL;
     }
      errCode = OCIStmtPrepare2(

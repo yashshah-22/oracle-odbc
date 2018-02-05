@@ -20,8 +20,9 @@ using namespace Simba::DSI;
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIStatisticsMetadataSource::OCIStatisticsMetadataSource(
     DSIMetadataRestrictions& in_restrictions, 
-    OCIContext* in_context) :
-        OCIMetadataSource(in_restrictions, in_context),
+    OCIContext* in_context,
+    ILogger* in_logger) :
+        OCIMetadataSource(in_restrictions, in_context, in_logger),
         m_tableOwner(in_context),
         m_tableName(in_context),
         m_indexName(in_context),

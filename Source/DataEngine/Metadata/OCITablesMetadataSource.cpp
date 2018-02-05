@@ -31,8 +31,9 @@ static const simba_int32 TYPE_COUNT = 5;
 OCITablesMetadataSource::OCITablesMetadataSource(
     DSIMetadataRestrictions& in_restrictions, 
     OCIContext* in_context,
-    bool in_isTableTypeEnabled) :    
-        OCIMetadataSource(in_restrictions, in_context),
+    bool in_isTableTypeEnabled,
+    ILogger* in_logger) :
+        OCIMetadataSource(in_restrictions, in_context, in_logger),
         m_schemaName(in_context),
         m_tableName(in_context)
 {
