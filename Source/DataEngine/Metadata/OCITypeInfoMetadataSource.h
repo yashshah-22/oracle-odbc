@@ -28,7 +28,8 @@ namespace OracleOCI
         /// @param in_context           The OCIContext. (NOT OWN)
         OCITypeInfoMetadataSource(
             Simba::DSI::DSIMetadataRestrictions& in_restrictions,
-            OCIContext* in_context);
+            OCIContext* in_context,
+            ILogger* in_logger);
 
         /// @brief Destructor.
         ~OCITypeInfoMetadataSource();

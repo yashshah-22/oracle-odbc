@@ -20,8 +20,9 @@ using namespace Simba::DSI;
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIColumnPrivilegesMetadataSource::OCIColumnPrivilegesMetadataSource(
     DSIMetadataRestrictions& in_restrictions, 
-    OCIContext* in_context) :
-        OCIMetadataSource(in_restrictions, in_context),
+    OCIContext* in_context,
+    ILogger* in_logger) :
+        OCIMetadataSource(in_restrictions, in_context,in_logger),
         m_columnName(in_context), 
         m_grantable(in_context),
         m_grantee(in_context),

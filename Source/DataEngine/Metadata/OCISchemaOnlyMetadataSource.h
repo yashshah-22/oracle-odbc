@@ -26,7 +26,8 @@ namespace OracleOCI
         /// @param in_context           The data engine context. (NOT OWN)
 		OCISchemaOnlyMetadataSource(
             Simba::DSI::DSIMetadataRestrictions& in_restrictions,
-            OCIContext* in_context);
+            OCIContext* in_context,
+            ILogger* in_logger);
 
         /// @brief Destructor.
 		virtual ~OCISchemaOnlyMetadataSource();

@@ -20,8 +20,9 @@ using namespace Simba::DSI;
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIPrimaryKeysMetadataSource::OCIPrimaryKeysMetadataSource(
     DSIMetadataRestrictions& in_restrictions, 
-    OCIContext* in_context) :
-        OCIMetadataSource(in_restrictions, in_context),
+    OCIContext* in_context,
+    ILogger* in_logger) :
+        OCIMetadataSource(in_restrictions, in_context, in_logger),
         m_pkOwner(in_context),
         m_pkTable(in_context),
         m_pkName(in_context),

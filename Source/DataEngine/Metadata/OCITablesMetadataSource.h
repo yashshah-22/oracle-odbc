@@ -28,7 +28,8 @@ namespace OracleOCI
         OCITablesMetadataSource(
 			Simba::DSI::DSIMetadataRestrictions& in_restrictions, 
             OCIContext* in_context,
-            bool in_isTableTypeEnabled);
+            bool in_isTableTypeEnabled,
+            ILogger* in_logger);
 
         /// @brief Destructor.
 		virtual ~OCITablesMetadataSource();

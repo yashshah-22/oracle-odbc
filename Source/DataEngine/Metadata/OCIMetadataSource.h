@@ -37,6 +37,7 @@ namespace OracleOCI
     // @param in_intCell                    The IntCell.
     //
     // @return True if it has NULL value, false other wise.
+
     static inline bool IsNull(const IntCell& in_intCell)
     {
         return (OCI_IND_NULL == in_intCell.second) || (OCI_MD_RS_NULL_VALUE == in_intCell.first);
@@ -64,6 +65,8 @@ namespace OracleOCI
     /// @brief Base metadata source class for OCI metadata source implementations.
     class OCIMetadataSource : public Simba::DSI::DSIMetadataSource
     {
+    // logger for stmtrelease error state
+    ILogger* m_stmtRelErrlog;
     // Public ======================================================================================
     public:
         /// @brief Constructor.
@@ -72,7 +75,8 @@ namespace OracleOCI
         /// @param in_context           The OCI context. (NOT OWN)
         OCIMetadataSource(
             Simba::DSI::DSIMetadataRestrictions& in_restrictions,
-            OCIContext* in_context);
+            OCIContext* in_context,
+            ILogger* in_logger);
 
         /// @brief Destructor.
         virtual ~OCIMetadataSource();

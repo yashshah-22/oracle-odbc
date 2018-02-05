@@ -28,7 +28,8 @@ namespace OracleOCI
         OCIProcedureColumnsMetadataSource(
             Simba::DSI::DSIMetadataRestrictions& in_restrictions, 
             OCIContext* in_context,
-            bool in_isODBC3x);
+            bool in_isODBC3x,
+            ILogger* in_logger);
 
         /// @brief Destructor.
         virtual ~OCIProcedureColumnsMetadataSource();
