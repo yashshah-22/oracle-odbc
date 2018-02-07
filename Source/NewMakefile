@@ -1,4 +1,4 @@
-include $(or ${RULES}, $(error $$RULES is not set)
+include $(or ${RULES}, $(error $$RULES is not set))
 
 driver          = liboracleodbc_sb${BITS}
 srcdirs         = $.  $./Core  $./CustomDataTypes  $./CustomDataTypes/Converters  $./CustomDataTypes/DataTypes  $./DataEngine  $./DataEngine/Buffers  $./DataEngine/Metadata  $./Resources  $./Setup
