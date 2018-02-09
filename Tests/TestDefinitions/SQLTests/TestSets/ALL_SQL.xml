@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <TestSet Name="ALL_SQL" JavaClass="com.simba.testframework.testcases.jdbc.resultvalidation.SqlTester" dotNetClass="SqlTester">
-    <BaselineDirectory>SQLTests/ResultSets</BaselineDirectory>
-    <ResultSetBaseDir>SQLTests/ResultSets</ResultSetBaseDir>
   <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="1">
     <SQL><![CDATA[SELECT * FROM internal_test.rowid_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
