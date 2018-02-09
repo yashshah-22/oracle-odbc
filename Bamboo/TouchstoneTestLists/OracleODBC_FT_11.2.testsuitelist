@@ -1,3 +1,4 @@
 SQLTests/TestSuite
 DataConversion/BambooTestSuite
 API/ApiTestSuite
+DML/TestSuite
