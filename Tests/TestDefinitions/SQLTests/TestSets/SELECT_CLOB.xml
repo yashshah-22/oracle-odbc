@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<TestSet Name="SELECT_CLOB" JavaClass="com.simba.testframework.testcases.jdbc.resultvalidation.SqlTester" dotNetClass="SqlTester">
-  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="1">
-    <SQL><![CDATA[SELECT * FROM internal_test.clob_table ORDER BY KeyColumn]]></SQL>
-    <ValidateColumns>true</ValidateColumns>
-    <ValidateNumericExactly>false</ValidateNumericExactly>
-  </Test>
-</TestSet>
