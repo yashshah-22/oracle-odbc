@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestSet Name="Update_DML">
+<Test Name="DML_TEST" ID="1">
+    <SourceTable>internal_test.Insert_Update_Delete_Table</SourceTable>
+    <WorkingTable>internal_test.Insert_Update_Delete_Table_w</WorkingTable>
+    <SQL><![CDATA[UPDATE internal_test.Insert_Update_Delete_Table_w SET Name='Updated_DML         ',Phone=5041234567,Province='Columbia British',Country='India',GDP= 99.99, AvgAge=91,YearToMonth= INTERVAL '8-11' YEAR TO MONTH,DayToSeconds=INTERVAL '4 5:12:11.222' DAY TO SECOND,Timestmp=TIMESTAMP '1995-01-31 09:26:50.124' where Name='Updated_DML         ';]]></SQL>
+    <SQLRowCount>1</SQLRowCount>
+    <ValidateColumns>false</ValidateColumns>
+  </Test>
+</TestSet>
