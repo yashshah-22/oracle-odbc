@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestSet Name="Create_Table" JavaClass="com.simba.testframework.testcases.jdbc.resultvalidation.SqlTester" dotNetClass="SqlTester">
+  <Test Name="T-DDL-CREATETABLESUCCESSTESTCASE" ID="1">
+    <TableSchema>INTERNAL_TEST</TableSchema>
+    <TableName>CREATE_TEST_TABLE</TableName>
+    <TableMetadata>
+      <ColumnCount>10</ColumnCount>
+      <Column ID="1">
+        <ColumnName>Name</ColumnName>
+        <SQLType>CHAR</SQLType>
+      </Column>
+      <Column ID="2">
+        <ColumnName>Phone</ColumnName>
+        <SQLType>NUMBER</SQLType>     
+      </Column>
+      <Column ID="3">
+        <ColumnName>Country</ColumnName>
+        <SQLType> VARCHAR2</SQLType>
+      </Column>
+      <Column ID="4">
+        <ColumnName>Province</ColumnName>
+        <SQLType>VARCHAR</SQLType>
+      </Column>
+      <Column ID="5">
+        <ColumnName>GDP</ColumnName>
+        <SQLType>DOUBLE PRECISION</SQLType>
+      </Column>
+      <Column ID="6">
+        <ColumnName>AvgAge</ColumnName>
+        <SQLType>REAL</SQLType>
+      </Column>
+      <Column ID="7">
+        <ColumnName>YearToMonth</ColumnName>
+        <SQLType>INTERVAL YEAR TO MONTH</SQLType>
+      </Column>
+      <Column ID="8">
+        <ColumnName>DayToSeconds</ColumnName>
+        <SQLType>INTERVAL DAY TO SECOND</SQLType>
+      </Column>
+      <Column ID="9">
+        <ColumnName>Timestmp</ColumnName>
+        <SQLType>TIMESTAMP</SQLType>
+      </Column>
+      <Column ID="10">
+        <ColumnName>TimezoneStamp</ColumnName>
+        <SQLType>TIMESTAMP WITH TIME ZONE</SQLType>
+      </Column>
+    </TableMetadata>
+    <DropTableQuery><![CDATA[DROP TABLE internal_test.Create_Test_Table;]]></DropTableQuery>
+    <SelectStarQuery><![CDATA[Select * from internal_test.Create_Test_Table;]]></SelectStarQuery>
+    <CreateTableQuery><![CDATA[CREATE TABLE internal_test.Create_Test_Table ( Name CHAR(20), Phone NUMBER, Province VARCHAR(255), Country VARCHAR2(255), GDP DOUBLE PRECISION, AvgAge REAL, YearToMonth INTERVAL YEAR TO MONTH, DayToSeconds INTERVAL DAY TO SECOND, Timestmp TIMESTAMP, TimezoneStamp TIMESTAMP WITH TIME ZONE );]]></CreateTableQuery>
+    <SelectQueryOfCreateTable>Select Name,Phone,Province,Country,GDP,AvgAge,YearToMonth,DayToSeconds,Timestmp,TimezoneStamp from internal_test.Create_Test_Table</SelectQueryOfCreateTable>
+  </Test>
+</TestSet>
