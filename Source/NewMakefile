@@ -1,39 +1,17 @@
+PROPS_FILE          = ${PWD}/driver.props
 include $(or ${RULES}, $(error $$RULES is not set))
+#XXX Note that driver.props has DRVTHIRDPARTY_REQUESTED 
+#			but no "DRVTHIRDPARTY_DIR=$P4_ROOT/Drivers/OracleODBC/ThirdParty"
 
-driver          = liboracleodbc_sb${BITS}
-vpath.cpp         = $.  $./Core  $./CustomDataTypes  $./CustomDataTypes/Converters  $./CustomDataTypes/DataTypes  $./DataEngine  $./DataEngine/Buffers  $./DataEngine/Metadata  $./Resources  $./Setup
+#---- SPECIFIC
+driver              = ${S_NIX_SONAME_PREFIX}${BITS}.${SO}
+vpath.cpp           += $./Core  $./CustomDataTypes  $./CustomDataTypes/Converters  $./CustomDataTypes/DataTypes  $./DataEngine  $./DataEngine/Buffers  $./DataEngine/Metadata  $./Setup
+CPPFLAGS            += -I$./Resources 
+${driver}           : OCIAbstractColumnMetadataSource.o  OCIBLOBBuffer.o  OCICLOBBuffer.o  OCIColumnPrivilegesMetadataSource.o  OCIColumnsMetadataSource.o  OCIConnection.o  OCICustomNumeric.o  OCICustomTimestamp.o  OCIDataEngine.o  OCIDataTypes.o  OCIDriver.o  OCIEnvironment.o  OCIFetchThread.o  OCIForeignKeysMetadataSource.o  OCIMetadataSource.o  OCINonArraySimpleResultSet.o  OCINumericBuffer.o  OCIPrimaryKeysMetadataSource.o  OCIProcedureColumnsMetadataSource.o  OCIProceduresMetadataSource.o  OCIQueryExecutor.o  OCISchemaOnlyMetadataSource.o  OCISimpleResultSet.o  OCISpecialColumnsMetadataSource.o  OCISqlConverterFactory.o  OCISqlDataFactory.o  OCISqlTypeMetadataFactory.o  OCISqlTypeMetadata.o  OCIStatement.o  OCIStatisticsMetadataSource.o  OCISTCCharToBinaryCvt.o  OCISTCDaySecondIntervalToBinaryCvt.o  OCISTCNumericToBinaryCvt.o  OCISTCNumericToCharCvt.o  OCISTCRealToBinaryCvt.o  OCISTCTimestampToBinaryCvt.o  OCISTCTimestampTZToCharCvt.o  OCISTCYearMonthIntervalToBinaryCvt.o  OCIStringColumn.o  OCITablePrivilegesMetadataSource.o  OCITablesMetadataSource.o  OCITimestampBuffer.o  OCITypeInfoMetadataSource.o  OCIUtilityFactory.o  OCIVarLengthBuffer.o  OCIWVarCharColumn.cpp OracleODBCUtils.o
 
-${driver}.a     : OCIAbstractColumnMetadataSource.o  OCIBLOBBuffer.o  OCICLOBBuffer.o  OCIColumnPrivilegesMetadataSource.o  OCIColumnsMetadataSource.o  OCIConnection.o  OCICustomNumeric.o  OCICustomTimestamp.o  OCIDataEngine.o  OCIDataTypes.o  OCIDriver.o  OCIEnvironment.o  OCIFetchThread.o  OCIForeignKeysMetadataSource.o  OCIMetadataSource.o  OCINonArraySimpleResultSet.o  OCINumericBuffer.o  OCIPrimaryKeysMetadataSource.o  OCIProcedureColumnsMetadataSource.o  OCIProceduresMetadataSource.o  OCIQueryExecutor.o  OCISchemaOnlyMetadataSource.o  OCISimpleResultSet.o  OCISpecialColumnsMetadataSource.o  OCISqlConverterFactory.o  OCISqlDataFactory.o  OCISqlTypeMetadataFactory.o  OCISqlTypeMetadata.o  OCIStatement.o  OCIStatisticsMetadataSource.o  OCISTCCharToBinaryCvt.o  OCISTCDaySecondIntervalToBinaryCvt.o  OCISTCNumericToBinaryCvt.o  OCISTCNumericToCharCvt.o  OCISTCRealToBinaryCvt.o  OCISTCTimestampToBinaryCvt.o  OCISTCTimestampTZToCharCvt.o  OCISTCYearMonthIntervalToBinaryCvt.o  OCIStringColumn.o  OCITablePrivilegesMetadataSource.o  OCITablesMetadataSource.o  OCITimestampBuffer.o  OCITypeInfoMetadataSource.o  OCIUtilityFactory.o  OCIVarLengthBuffer.o  OCIWVarCharColumn.cpp OracleODBCUtils.o
-
-#---- IMPORTS
-#XXX move this to rules.mk?
-OCI_DIR         = ${P4_ROOT}/Drivers/OracleODBC/ThirdParty/OracleOCI/${S_OCI_V}/${VARCONFIG}
-OCI_FLAGS       = -I${OCI_DIR}/include
-OCI_LIBS        = -L${OCI_DIR}/lib -locci -lclntsh
-
-#---- >GMAKE
-all  install    : ${driver}.${SO}
-DESTDIR.lib     = $./../Bin/${PLATFORM}$(if ${RTU},_rtu)
-
-CPPFLAGS        += ${vpath.cpp:%=-I%}
-CPPFLAGS        += ${OCI_FLAGS}  ${DRVSUPP_FLAGS}  ${ICU_FLAGS}  ${OPENSSL_FLAGS}
-
-vpath %.cpp     ${vpath.cpp}
-
-#XXX Use *.props instead of rules.mk DRVSUPP_* etc
-#
-# NV props equivalent:
-#   driver      = ${S_NIX_SONAME_PREFIX}${BITS}
-#   PROJ_LIST   += ${DRV_NIX_SOURCE_BUILD_LIBS} # this is a list of extern deps to build.
-#   CPPFLAGS    += $(addprefix -I$./, $(filter-out /%, ${DRV_INCLUDE_LIST}))    # local
-#   CPPFLAGS    += $(addprefix -I,    $(filter     /%, ${DRV_INCLUDE_LIST}))    # imports
-#
-#XXX server     = oracleodbc_server${_mode}
-#   DESTDIR.bin = ${DESTDIR.lib}
-#   CPPFLAGS    += ${SERVERSDK_FLAGS}
-#   LDLIBS      += ${SERVERSDK_DIRS}  ${SEN_LIBS}  
-#   LDLIBS      += ${OCI_LIBS}  ${DRVSUPP_LIBS}  ${ICU_LIBS}  ${OPENSSL_LIBS}  -lrt
-#                                   ^^^ DRVSUPP includes RTU?LICENSING
-#       or from props:
-#   LDLIBS      += $(addprefix ${SIMBAENGINE_DIR}/Lib/${CONFIG}, ${DRV_NIX_SEN_LIBRARY_LIST})
-#   LDLIBS      += ${DRV_NIX_LIBRARY_LIST}  $(if ${RTU},${DRV_NIX_LICENSE_LIBRARY})
+#---- GENERIC
+all  install        : ${driver}
+DESTDIR.lib         = $./../Bin/${PLATFORM}$(if ${RTU},_rtu)
+CPPFLAGS            += ${PROPS_FLAGS}  ${SDK_FLAGS}  ${vpath.cpp:%=-I%}
+LDLIBS              += ${PROPS_LIBS}   ${SDK_LIBS}
+vpath %.cpp         ${vpath.cpp}
