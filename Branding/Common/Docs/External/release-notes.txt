@@ -3,10 +3,24 @@ Simba Oracle ODBC Driver Release Notes
 ============================================================================= 
 
 The release notes provide details of enhancements, features, and known issues 
-in Simba Oracle ODBC Driver 1.2.1, as well as the version history. 
+in Simba Oracle ODBC Driver 1.2.2, as well as the version history. 
+
+1.2.2 =======================================================================
+
+Released 2018-02-28
+
+Enhancements & New Features
+
+ * Support for basic light package of Oracle Instant Client
+
+   You can now use the basic light package of Oracle Instant Client. This 
+   light package requires lesser disk space compared to the basic package 
+   of Oracle Instant Client.
 
 
-1.2.1 ========================================================================
+Version History =============================================================
+
+1.2.1 -----------------------------------------------------------------------
 
 Released 2018-02-09
 
@@ -30,8 +44,6 @@ the data source, the driver, or an application.
  * When converting extremely large values to SQL_FLOAT
    (9.99999999999999e+125 or greater) the driver might stop responding.
 
-
-Version History =============================================================
 
 1.2.0 ----------------------------------------------------------------------- 
 
