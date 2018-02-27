@@ -5,17 +5,27 @@ Simba Oracle ODBC Driver Release Notes
 The release notes provide details of enhancements, features, and known issues 
 in Simba Oracle ODBC Driver 1.2.2, as well as the version history. 
 
+
 1.2.2 =======================================================================
 
 Released 2018-02-28
 
 Enhancements & New Features
 
- * Support for basic light package of Oracle Instant Client
+ * Support for the Basic Light Oracle Instant Client
 
-   You can now use the basic light package of Oracle Instant Client. This 
-   light package requires lesser disk space compared to the basic package 
-   of Oracle Instant Client.
+   You can now use the Basic Light version of the Oracle Instant Client 
+   package. This Basic Light package requires less disk space compared 
+   to the Basic Package.
+
+
+Known Issues
+
+The following are known issues that you may encounter due to limitations in 
+the data source, the driver, or an application.
+
+ * When converting extremely large values to SQL_FLOAT
+   (9.99999999999999e+125 or greater) the driver might stop responding.
 
 
 Version History =============================================================
@@ -35,14 +45,6 @@ The following issues were resolved in Simba Oracle ODBC Driver 1.2.1.
  * When you link data to your data source in Microsoft Access, an error may 
    occur, displaying an error message such as "Reserved error (-7745); there 
    is no message for this error." 
-
-
-Known Issues
-The following are known issues that you may encounter due to limitations in 
-the data source, the driver, or an application.
-
- * When converting extremely large values to SQL_FLOAT
-   (9.99999999999999e+125 or greater) the driver might stop responding.
 
 
 1.2.0 ----------------------------------------------------------------------- 
