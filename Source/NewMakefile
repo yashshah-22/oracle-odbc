@@ -1,5 +1,5 @@
 PROPS_FILE          = ${PWD}/driver.props
-include $(or ${RULES}, $(error $$RULES is not set))
+include $(word 1, ${RULES}  $$RULES)
 #XXX Note that driver.props has DRVTHIRDPARTY_REQUESTED 
 #			but no "DRVTHIRDPARTY_DIR=$P4_ROOT/Drivers/OracleODBC/ThirdParty"
 
