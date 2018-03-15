@@ -1,5 +1,5 @@
-PROPSFILE           = ${PWD}/driver.props
-include $(or ${RULES}, $(error $$RULES is not set))
+PROPS_FILE           = ${PWD}/driver.props
+include $(word 1, ${RULES}  $$RULES)
 
 #---- SPECIFIC
 driver              = ${S_NIX_SONAME_PREFIX}${BITS}.${SO}
