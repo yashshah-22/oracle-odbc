@@ -3,15 +3,15 @@ include $(word 1, ${RULES}  $$RULES)
 #XXX Note that driver.props has DRVTHIRDPARTY_REQUESTED 
 #			but no "DRVTHIRDPARTY_DIR=$P4_ROOT/Drivers/OracleODBC/ThirdParty"
 
-#---- SPECIFIC
 driver              = ${S_NIX_SONAME_PREFIX}${BITS}.${SO}
+all  install        : ${driver}
+
 vpath.cpp           += $./Core  $./CustomDataTypes  $./CustomDataTypes/Converters  $./CustomDataTypes/DataTypes  $./DataEngine  $./DataEngine/Buffers  $./DataEngine/Metadata  $./Setup
-CPPFLAGS            += -I$./Resources 
 ${driver}           : OCIAbstractColumnMetadataSource.o  OCIBLOBBuffer.o  OCICLOBBuffer.o  OCIColumnPrivilegesMetadataSource.o  OCIColumnsMetadataSource.o  OCIConnection.o  OCICustomNumeric.o  OCICustomTimestamp.o  OCIDataEngine.o  OCIDataTypes.o  OCIDriver.o  OCIEnvironment.o  OCIFetchThread.o  OCIForeignKeysMetadataSource.o  OCIMetadataSource.o  OCINonArraySimpleResultSet.o  OCINumericBuffer.o  OCIPrimaryKeysMetadataSource.o  OCIProcedureColumnsMetadataSource.o  OCIProceduresMetadataSource.o  OCIQueryExecutor.o  OCISchemaOnlyMetadataSource.o  OCISimpleResultSet.o  OCISpecialColumnsMetadataSource.o  OCISqlConverterFactory.o  OCISqlDataFactory.o  OCISqlTypeMetadataFactory.o  OCISqlTypeMetadata.o  OCIStatement.o  OCIStatisticsMetadataSource.o  OCISTCCharToBinaryCvt.o  OCISTCDaySecondIntervalToBinaryCvt.o  OCISTCNumericToBinaryCvt.o  OCISTCNumericToCharCvt.o  OCISTCRealToBinaryCvt.o  OCISTCTimestampToBinaryCvt.o  OCISTCTimestampTZToCharCvt.o  OCISTCYearMonthIntervalToBinaryCvt.o  OCIStringColumn.o  OCITablePrivilegesMetadataSource.o  OCITablesMetadataSource.o  OCITimestampBuffer.o  OCITypeInfoMetadataSource.o  OCIUtilityFactory.o  OCIVarLengthBuffer.o  OCIWVarCharColumn.cpp OracleODBCUtils.o
 
-#---- GENERIC
-all  install        : ${driver}
-DESTDIR.lib         = $./../Bin/${PLATFORM}$(if ${RTU},_rtu)
+CPPFLAGS            += -I$./Resources 
 CPPFLAGS            += ${PROPS_FLAGS}  ${SDK_FLAGS}  ${vpath.cpp:%=-I%}
+
 LDLIBS              += ${PROPS_LIBS}   ${SDK_LIBS}
+DESTDIR.lib         = $./../Bin/${PLATFORM}$(if ${RTU},_rtu)
 vpath %.cpp         ${vpath.cpp}
