@@ -3,20 +3,26 @@ Simba Oracle ODBC Driver Release Notes
 ============================================================================= 
 
 The release notes provide details of enhancements, features, and known issues 
-in Simba Oracle ODBC Driver 1.2.2, as well as the version history. 
+in Simba Oracle ODBC Driver 1.2.3, as well as the version history. 
 
 
-1.2.2 =======================================================================
+1.2.3 =======================================================================
 
-Released 2018-02-28
+Released 2018-04-20
 
 Enhancements & New Features
 
- * Support for the Basic Light Oracle Instant Client
+ * Driver supports statement caching
 
-   You can now use the Basic Light version of the Oracle Instant Client 
-   package. This Basic Light package requires less disk space compared 
-   to the Basic Package.
+   You can now cache statements using the driver. Use this feature if you 
+   want to parse the same statement multiple times in the same connection. 
+   Make sure that you enable statement caching only when required because 
+   statement caching requires more memory. For more information, see the 
+   installation and configuration guide.
+
+ * Upgrade to OpenSSL 1.1.0h
+
+   The driver now uses OpenSSL 1.1.0h for encryption of data.
 
 
 Known Issues
@@ -29,6 +35,19 @@ the data source, the driver, or an application.
 
 
 Version History =============================================================
+
+1.2.2 -----------------------------------------------------------------------
+
+Released 2018-02-28
+
+Enhancements & New Features
+
+ * Support for the Basic Light Oracle Instant Client
+
+   You can now use the Basic Light version of the Oracle Instant Client 
+   package. This Basic Light package requires less disk space compared 
+   to the Basic Package.
+
 
 1.2.1 -----------------------------------------------------------------------
 
