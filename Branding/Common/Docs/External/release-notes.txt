@@ -15,15 +15,22 @@ Enhancements & New Features
  * Driver supports statement caching
 
    You can now cache statements using the driver. Use this feature if you 
-   want to parse the same statement multiple times in the same connection. 
-   Make sure that you enable statement caching only when required because 
-   statement caching requires more memory. For more information, see the 
-   installation and configuration guide.
+   want to improve driver performance for parsing the same statement multiple 
+   times in the same connection. Make sure that you enable statement caching 
+   only when required because statement caching requires more memory. For more 
+   information, see the Installation and Configuration Guide.
 
  * Upgrade to OpenSSL 1.1.0h
 
    The driver now uses OpenSSL 1.1.0h for encryption of data.
 
+ * MEMLIM option available through the user interface
+
+   The MEMLIM configuration option, which was available only as a key name, is 
+   now accessible via the Windows user interface for the driver. Use the Fetch
+   Buffer Size field to configure MEMLIM through the user interface. For more
+   information, see the Installation and Configuration Guide.
+   
 
 Known Issues
 
