@@ -8,7 +8,7 @@ in Simba Oracle ODBC Driver 1.2.3, as well as the version history.
 
 1.2.3 =======================================================================
 
-Released 2018-04-20
+Released 2018-04-23
 
 Enhancements & New Features
 
