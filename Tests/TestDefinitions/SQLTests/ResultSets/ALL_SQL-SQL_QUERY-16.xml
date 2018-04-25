@@ -13,11 +13,11 @@
   <RowDescriptions RowCount="11">
     <Row RowNumber="1">
       <Cell><![CDATA[MaxTStamp]]></Cell>
-      <Cell><![CDATA[9999-12-31 11:10:33.123456]]></Cell>
+      <Cell><![CDATA[9999-12-31 10:40:33.123456]]></Cell>
     </Row>
     <Row RowNumber="2">
       <Cell><![CDATA[MaxTimestampTimezone]]></Cell>
-      <Cell><![CDATA[9999-12-31 22:59:59.999999]]></Cell>
+      <Cell><![CDATA[9999-12-31 10:29:59.999999]]></Cell>
     </Row>
     <Row RowNumber="3">
       <Cell><![CDATA[MaxTimestampTimezonePDT]]></Cell>
@@ -25,7 +25,7 @@
     </Row>
     <Row RowNumber="4">
       <Cell><![CDATA[MinTimestampTimezone]]></Cell>
-      <Cell><![CDATA[-4712-01-01 03:00:00]]></Cell>
+      <Cell><![CDATA[-4712-01-01 02:30:00]]></Cell>
     </Row>
     <Row RowNumber="5">
       <Cell><![CDATA[MinTimestampTimezonePDT]]></Cell>
