@@ -752,21 +752,6 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
             }
             const simba_uint32 rowSize = GetRowSize(columns);
 
-            // only for debugging , must be removed
-            if ((rowSize * statement->GetArrayFetchRows()) > singleBufferSize)
-                GetLog()->LogDebug(
-                    LOG_NAMESPACE,
-                    "OCIDataEngine",
-                    "Prepare",
-                    "(rowSize * statement->GetArrayFetchRows()) > singleBufferSize");
-            else
-                GetLog()->LogDebug(
-                    LOG_NAMESPACE,
-                    "OCIDataEngine",
-                    "Prepare",
-                    "(rowSize * statement->GetArrayFetchRows()) < singleBufferSize");
-            // only for debugging , must be removed
-
             simba_uint16 tempArrayFetchRows = singleBufferSize / rowSize;
             if (0 == tempArrayFetchRows)
             {// if 1 row bigger than entire buffer
@@ -781,7 +766,6 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                 singleBufferSize,
                 rowSize,
                 tempArrayFetchRows);
-
 
             GetLog()->LogDebug(
                 LOG_NAMESPACE,
