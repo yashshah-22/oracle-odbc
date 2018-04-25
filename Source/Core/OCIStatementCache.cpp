@@ -74,7 +74,7 @@ void OCIStatementCache::CacheLookupPrepare(OCIContext* io_context, const simba_s
             OCI_DEFAULT);
         CHK_OCI_SUCCESS(io_context->m_errorHandle, errCode);
 
-        logString.append(" is not in cahce");
+        logString.append(" is not in cache");
 
         m_log->LogTrace(
             LOG_NAMESPACE,
@@ -85,12 +85,12 @@ void OCIStatementCache::CacheLookupPrepare(OCIContext* io_context, const simba_s
     else
     {// only go here to log cache hit
 
-        logString.append("is in cahce");
+        logString.append("is in cache");
         m_log->LogTrace(
             LOG_NAMESPACE,
             "OCIStatementCache",
             "CacheLookupPrepare",
-            "Creating a new DSN.");
+            logString.c_str());
     }
 }
 
