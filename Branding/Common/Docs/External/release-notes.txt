@@ -37,7 +37,7 @@ Known Issues
 The following are known issues that you may encounter due to limitations in 
 the data source, the driver, or an application.
 
- * TIMESTAMP WITH TIME ZONE data types are not supported.   
+ * The TIMESTAMP WITH TIME ZONE data type is not supported.   
 
  * When converting extremely large values to SQL_FLOAT
    (9.99999999999999e+125 or greater) the driver might stop responding.
