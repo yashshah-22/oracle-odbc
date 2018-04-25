@@ -218,6 +218,12 @@
     <ClCompile Include="Setup\ODBCConnection.cpp">
       <Filter>Setup</Filter>
     </ClCompile>
+    <ClCompile Include="Core\OCIStatementCache.cpp">
+      <Filter>Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Setup\OCIAdvancedDialog.cpp">
+      <Filter>Setup</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DataEngine\OCIDataEngine.h">
@@ -416,6 +422,12 @@
     </ClInclude>
     <ClInclude Include="DataEngine\Buffers\OCIBLOBBuffer.h">
       <Filter>DataEngine\Buffers\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\OCIStatementCache.h">
+      <Filter>Core\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="Setup\OCIAdvancedDialog.h">
+      <Filter>Setup\Include</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -13,8 +13,10 @@ REGEDIT4
 "SVC"="your_oracle_service_name"
 "USETNS"="true_or_false"
 "TNS"="your_oracle_TNS_for_ssl"
-"RowsFetchedPerBlock"="1000"
 "UseNativeQuery"="0"
+ENABLESTMTCACHE="true_or_false"
+STMTCACHESIZE="20"
+MEMLIM="104857600"
 
 [HKEY_LOCAL_MACHINE\SOFTWARE\ODBC\ODBCINST.INI]
 

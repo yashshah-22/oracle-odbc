@@ -11,22 +11,23 @@
 
 #include "OracleOCI.h"
 #include "Core/DSLockableConnection.h"
-
+#include "OCIStatementCache.h"
 #include "AutoPtr.h"
+#include "OCIContext.h"
+namespace Simba
+{
+    namespace OracleOCI
+    {
+        class IAutoCommitChangedListener;
+        class OCIEnvironment;
+    }
+}
 
 namespace Simba
 {
 namespace OracleOCI
 {
-    class IAutoCommitChangedListener;
-    class OCIEnvironment;
-}
-}
-
-namespace Simba
-{
-namespace OracleOCI
-{
+    
     /// Typedef for the name of a component along with its ID.
     typedef std::pair<simba_wstring, simba_int32> NameIdPair;
 
@@ -126,6 +127,14 @@ namespace OracleOCI
         {
             return m_settings;
         }
+  
+        /// @brief access mothod to OCIStatementCache::CacheCheckLookUp() .
+        ///
+        /// @return true/false depending on if statement cahce is enabled.
+        void SetToCache(OCIContext *m_context, simba_string & modifiedQuerry);
+
+        /// @brief access mothod to OCIStatementCache::CacheStmtRelease() .
+        void UpdateCacheAndRelease(OCIContext *m_context);
 
         /// @brief Fetch and initialize the database character set.
         void InitializeDBCharset();
@@ -301,6 +310,12 @@ namespace OracleOCI
 
         // Connection settings struct
         OCISettings m_settings;
+
+        // Create object of Statement caching
+        OCIStatementCache* m_cache;
+        
+        // Holds the mode for the logon2 
+        int m_stmtCacheMode;
     };
 }
 }

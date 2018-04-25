@@ -144,7 +144,7 @@ namespace OracleOCI
         std::vector<ub2> m_cellLengths;
 
         // Holds the number of rows to be fetched into this buffer.
-        simba_int16 m_numRows;
+        simba_uint16  m_numRows;
 
     // Private =====================================================================================
     private:

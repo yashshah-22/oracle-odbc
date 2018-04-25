@@ -15,6 +15,7 @@ Core/OCIDataTypes.cpp \
 Core/OCIDriver.cpp \
 Core/OCIEnvironment.cpp \
 Core/OCIStatement.cpp \
+Core/OCIStatementCache.cpp \
 CustomDataTypes/OCISqlConverterFactory.cpp \
 CustomDataTypes/OCISqlDataFactory.cpp \
 CustomDataTypes/OCISqlTypeMetadata.cpp \

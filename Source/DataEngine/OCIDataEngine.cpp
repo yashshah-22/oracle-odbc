@@ -3,7 +3,7 @@
 ///
 ///  Implementation of the class OCIDataEngine.
 ///
-///  Copyright (C) 2008-2014 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2018 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCIDataEngine.h"
@@ -41,7 +41,6 @@
 #include "SqlData.h"
 #include "SqlTypeMetadataFactory.h"
 #include "TypeDefines.h"
-
 #include <algorithm>
 
 using namespace Simba::OracleOCI;
@@ -90,23 +89,24 @@ OCIDataEngine::OCIDataEngine(IStatement* in_statement, OCIContext* in_context):
     m_context(in_context),
     m_settings(reinterpret_cast<OCIConnection*>(in_statement->GetParentConnection())->GetSettings())
 {
+    m_connection = reinterpret_cast<OCIConnection*>(in_statement->GetParentConnection());
+  //  m_cache = reinterpret_cast<OCIConnection>(in_statement)->m_cache;
+
    ENTRANCE_LOG(GetLog(), LOG_NAMESPACE, "OCIDataEngine", "OCIDataEngine");
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIDataEngine::~OCIDataEngine() 
-{
-    if (m_context->m_stmtHandle != NULL)
+{   // This section of code is not called during disconnect.
+    // Results in criver cache object holding value but
+    // OCI cache doesn't hold statemnt 
+    if (m_settings.m_isStmtCacheEnabled) {
+        m_connection->UpdateCacheAndRelease(m_context);
+    }
+    else
     {
-        sword errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
-        if (0 != errCode)
-        {
-            GetLog()->LogError(
-                LOG_NAMESPACE,
-                "OCIDataEngine",
-                "~OCIDataEngine",
-                ErrorException(DIAG_GENERAL_ERROR, ORACLEOCI_ERROR, L"OCIMemMgmtErr"));
-        }
+        sword errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL,0, OCI_DEFAULT);
+        CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
         m_context->m_stmtHandle = NULL;
     }
 }
@@ -296,12 +296,13 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
     simba_int16 columnCounter = 0;
     simba_string selectQuery;
     AutoPtr<DSIResultSetColumns> insertTableColumns;
-
-    for (simba_size_t i = 0; i < len; ++i)
-    {
-        simba_char curChar = sqlQuery[i];
-        switch (curChar)
+    ub4 stmtType = 0;
+    sword errCode;
+        for (simba_size_t i = 0; i < len; ++i)
         {
+            simba_char curChar = sqlQuery[i];
+            switch (curChar)
+            {
             case '\'':
             {
                 if (!inDoubleQuotes)
@@ -378,7 +379,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
 
                     // If the next character is an equal sign, this is a value assignment in Oracle
                     // PL/SQL (The syntax is ":="). This is not a parameter, so ignore.
-                    if ('=' == sqlQuery.c_str()[i+1])
+                    if ('=' == sqlQuery.c_str()[i + 1])
                     {
                         modifiedQuery.append(1, ':');
                         continue;
@@ -390,8 +391,8 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                     simba_string originalParamName;
 
                     // Otherwise, extract the parameter name and map it if necessary.
-                    const simba_char* sqlQueryPtr = &(sqlQuery.c_str()[i+1]);
-                    while(IsAlphaNumeric(*sqlQueryPtr))
+                    const simba_char* sqlQueryPtr = &(sqlQuery.c_str()[i + 1]);
+                    while (IsAlphaNumeric(*sqlQueryPtr))
                     {
                         originalParamName.append(1, *sqlQueryPtr);
                         ++i;
@@ -407,7 +408,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                     }
 
                     // Check if this named parameter has been mapped already.
-                    std::map<simba_string, simba_string>::iterator namedParamMapIter = 
+                    std::map<simba_string, simba_string>::iterator namedParamMapIter =
                         namedParamMap.find(originalParamName);
 
                     if (namedParamMapIter != namedParamMap.end())
@@ -424,7 +425,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
 
                         ++paramCount;
                         modifiedQuery.append(mappedParamName);
-                        
+
                     }
                 }
                 else
@@ -437,15 +438,15 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
 
             case '{':
             {
-                if (!inSingleQuotes && !inDoubleQuotes && i+1 < len)
+                if (!inSingleQuotes && !inDoubleQuotes && i + 1 < len)
                 {
                     // Handle ODBC escape sequences. No other way the '{' character can be used outside of quotes.
-                    simba_size_t startOfSequence = sqlQuery.find_first_not_of(' ', i+1);
+                    simba_size_t startOfSequence = sqlQuery.find_first_not_of(' ', i + 1);
                     if (simba_string::npos == startOfSequence)
                     {
                         break;
                     }
-                    
+
                     simba_size_t startOfData = sqlQuery.find(' ', startOfSequence);
                     if (simba_string::npos == startOfData)
                     {
@@ -566,7 +567,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                 modifiedQuery.append(1, curChar);
                 break;
             }
-            
+
             case ',':
             {
                 if (!inSingleQuotes && !inDoubleQuotes && startColumnCounting && (1 == bracketDeep))
@@ -583,56 +584,48 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                 modifiedQuery.append(1, curChar);
                 break;
             }
+            }
         }
-    }
 
-    // Remove trailing semi-colons for non-DECLARE and non-BEGIN statements. Note that the query should already
-    // have been left-trimmed by ToNativeSQL.
-    // (Does this apply to other statements?)
-    bool isNotBeginOrDeclare = (simba_strnicmp(modifiedQuery.c_str(), "BEGIN", 5) != 0) && 
-                               (simba_strnicmp(modifiedQuery.c_str(), "DECLARE", 7) != 0);
-    if (isNotBeginOrDeclare)
-    {
-        // This is invalid syntax for OCIStmtExecute() 
-        // (returns ORA-00911: invalid character). Erase trailing white space as well.
-        size_t lastValidChar = modifiedQuery.find_last_not_of("; \t\f\v\n\r");
-        if (simba_string::npos == lastValidChar)
+        // Remove trailing semi-colons for non-DECLARE and non-BEGIN statements. Note that the query should already
+        // have been left-trimmed by ToNativeSQL.
+        // (Does this apply to other statements?)
+        bool isNotBeginOrDeclare = (simba_strnicmp(modifiedQuery.c_str(), "BEGIN", 5) != 0) &&
+            (simba_strnicmp(modifiedQuery.c_str(), "DECLARE", 7) != 0);
+        if (isNotBeginOrDeclare)
         {
-            modifiedQuery.clear();
+            // This is invalid syntax for OCIStmtExecute() 
+            // (returns ORA-00911: invalid character). Erase trailing white space as well.
+            size_t lastValidChar = modifiedQuery.find_last_not_of("; \t\f\v\n\r");
+            if (simba_string::npos == lastValidChar)
+            {
+                modifiedQuery.clear();
+            }
+            else
+            {
+                modifiedQuery.erase(lastValidChar + 1);
+            }
         }
-        else
+
+        if (m_settings.m_isStmtCacheEnabled)
         {
-            modifiedQuery.erase(lastValidChar + 1);
+            m_connection->SetToCache(m_context, modifiedQuery);
         }
-    }    
-    sword errCode;
-    if (m_context->m_stmtHandle != NULL)
-    {// check if any m_stmtHandle existis 
-        errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
-        if (0 != errCode)
-        {
-            GetLog()->LogError(
-                LOG_NAMESPACE,
-                "OCIStatement",
-                "~OCIStatement",
-                ErrorException(DIAG_GENERAL_ERROR, ORACLEOCI_ERROR, L"OCIMemMgmtErr"));
+        else {
+            errCode = OCIStmtPrepare2(
+                m_context->m_svcHandle,
+                &m_context->m_stmtHandle,
+                m_context->m_errorHandle,
+                reinterpret_cast<const text*>(modifiedQuery.c_str()),
+                static_cast<ub4>(modifiedQuery.length()),
+                NULL,
+                0,
+                OCI_NTV_SYNTAX,
+                OCI_DEFAULT);
+            CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
         }
-        m_context->m_stmtHandle = NULL;
-    }
-     errCode = OCIStmtPrepare2(
-        m_context->m_svcHandle,
-        &m_context->m_stmtHandle,
-        m_context->m_errorHandle,
-        reinterpret_cast<const text*>(modifiedQuery.c_str()),
-        static_cast<ub4>(modifiedQuery.length()),
-        NULL,
-        0,
-        OCI_NTV_SYNTAX,
-        OCI_DEFAULT);
-    CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
     // Get statement type to determine the type of result set.
-    ub4 stmtType = 0;
     errCode = OCIAttrGet(
         m_context->m_stmtHandle,
         OCI_HTYPE_STMT,
@@ -643,142 +636,176 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
     CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
     AutoPtr<DSIResults> results(new DSIResults());
-    
     switch (stmtType)
     {
     case OCI_STMT_INSERT:
     {
-        // Release the insert stmt handle
-        errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
-        if (0 != errCode)
+        if (m_settings.m_isStmtCacheEnabled)
         {
-            GetLog()->LogError(
-                LOG_NAMESPACE,
-                "OCIStatement",
-                "~OCIStatement",
-                ErrorException(DIAG_GENERAL_ERROR, ORACLEOCI_ERROR, L"OCIMemMgmtErr"));
+            m_connection->UpdateCacheAndRelease(m_context);
+
+            //prepare select query to get the metadata of the table
+            selectQuery = "select * from " + insertTableName;
+            sword errCode = OCIStmtPrepare2(
+                m_context->m_svcHandle,
+                &m_context->m_stmtHandle,
+                m_context->m_errorHandle,
+                reinterpret_cast<const text*>(selectQuery.c_str()),
+                static_cast<ub4>(selectQuery.length()),
+                NULL,
+                0,
+                OCI_NTV_SYNTAX,
+                OCI_DEFAULT);
+            CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+            insertTableColumns = MakeSelectListMDColumns();
+
+            // Release the Select stmt handle
+            errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
+            CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+            m_context->m_stmtHandle = NULL;
+
+            //prepare the insert query again with new stmthandle to continue the process
+            m_connection->SetToCache(m_context, modifiedQuery);
+
+            results->AddResult(new DSISimpleRowCountResult(ROW_COUNT_UNKNOWN));
         }
-        m_context->m_stmtHandle = NULL;
-
-        //prepare select query to get the metadata of the table
-        selectQuery = "select * from " + insertTableName;
-        sword errCode = OCIStmtPrepare2(
-            m_context->m_svcHandle,
-            &m_context->m_stmtHandle,
-            m_context->m_errorHandle,
-            reinterpret_cast<const text*>(selectQuery.c_str()),
-            static_cast<ub4>(selectQuery.length()),
-            NULL,
-            0,
-            OCI_NTV_SYNTAX,
-            OCI_DEFAULT);
-        CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
-
-        insertTableColumns = MakeSelectListMDColumns();
-
-        // Release the Select stmt handle
-        errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
-        if (0 != errCode)
+        else
         {
-            GetLog()->LogError(
-                LOG_NAMESPACE,
-                "OCIStatement",
-                "~OCIStatement",
-                ErrorException(DIAG_GENERAL_ERROR, ORACLEOCI_ERROR, L"OCIMemMgmtErr"));
+            errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle,NULL,0, OCI_DEFAULT);
+            CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+            m_context->m_stmtHandle = NULL;
+
+            //prepare select query to get the metadata of the table
+            selectQuery = "select * from " + insertTableName;
+            sword errCode = OCIStmtPrepare2(
+                m_context->m_svcHandle,
+                &m_context->m_stmtHandle,
+                m_context->m_errorHandle,
+                reinterpret_cast<const text*>(selectQuery.c_str()),
+                static_cast<ub4>(selectQuery.length()),
+                NULL,
+                0,
+                OCI_NTV_SYNTAX,
+                OCI_DEFAULT);
+            CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+            insertTableColumns = MakeSelectListMDColumns();
+
+            // Release the Select stmt handle
+            errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
+            CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+            m_context->m_stmtHandle = NULL;
+
+            //prepare the insert query again with new stmthandle to continue the process
+            errCode = OCIStmtPrepare2(
+                m_context->m_svcHandle,
+                &m_context->m_stmtHandle,
+                m_context->m_errorHandle,
+                reinterpret_cast<const text*>(modifiedQuery.c_str()),
+                static_cast<ub4>(modifiedQuery.length()),
+                NULL,
+                0,
+                OCI_NTV_SYNTAX,
+                OCI_DEFAULT);
+            CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+            results->AddResult(new DSISimpleRowCountResult(ROW_COUNT_UNKNOWN));
         }
-        m_context->m_stmtHandle = NULL;
 
-        //prepare the insert query again with new stmthandle to continue the process
-        errCode = OCIStmtPrepare2(
-            m_context->m_svcHandle,
-            &m_context->m_stmtHandle,
-            m_context->m_errorHandle,
-            reinterpret_cast<const text*>(modifiedQuery.c_str()),
-            static_cast<ub4>(modifiedQuery.length()),
-            NULL,
-            0,
-            OCI_NTV_SYNTAX,
-            OCI_DEFAULT);
-        CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
-
-        results->AddResult(new DSISimpleRowCountResult(ROW_COUNT_UNKNOWN));
+        
         break;
+
     }
     
     case OCI_STMT_SELECT:
+    {
+        DSIResultSetColumns* columns = MakeSelectListMDColumns();
+        const simba_uint16 columnCount = columns->GetColumnCount();
+        bool arrayFetchOn = true;
+
+        for (simba_uint16 i = 0; i < columnCount; ++i)
         {
-            DSIResultSetColumns* columns = MakeSelectListMDColumns();
-            const simba_uint16 columnCount = columns->GetColumnCount();
-            bool arrayFetchOn = true;
-           
-            for (simba_uint16 i = 0; i < columnCount; ++i)
-            {
-                SqlTypeMetadata* metadata = columns->GetColumn(i)->GetMetadata();
+            SqlTypeMetadata* metadata = columns->GetColumn(i)->GetMetadata();
 
-                if (metadata->IsLOBType())
-                {
-                    arrayFetchOn = false;
-                    break;
-                }
+            if (metadata->IsLOBType())
+            {
+                arrayFetchOn = false;
+                break;
             }
+        }
+        OCIStatement* statement = reinterpret_cast<OCIStatement*>(m_statement);
 
-            OCIStatement* statement = reinterpret_cast<OCIStatement*>(m_statement);
-
-            // Create a new result set object depending on whether or not array fetching is enabled.
-            if (arrayFetchOn) 
+        // Create a new result set object depending on whether or not array fetching is enabled.
+        if (arrayFetchOn)
+        {
+            simba_uint32 singleBufferSize;
+            // There are two buffers allocated for double-buffering, so split the memory
+            // between them.
+            if (0 != m_settings.m_bufferMemoryLimit)
             {
-                if (0 != m_settings.m_bufferMemoryLimit)
-                {
-                    // There are two buffers allocated for double-buffering, so split the memory
-                    // between them.
-                    const simba_uint32 singleBufferSize = m_settings.m_bufferMemoryLimit / 2;
-                    const simba_uint32 rowSize = GetRowSize(columns);
-
-                    if ((rowSize * statement->GetArrayFetchRows()) > singleBufferSize) 
-                    {
-                        simba_uint16 tempArrayFetchRows = singleBufferSize / rowSize;
-                        if (0 == tempArrayFetchRows)
-                        {
-                            tempArrayFetchRows = 1;
-                        }
-
-                        statement->SetArrayFetchRows(tempArrayFetchRows);
-                        GetLog()->LogDebug(
-                            LOG_NAMESPACE, 
-                            "OCIDataEngine", 
-                            "Prepare",
-                            "Recalculating rows: buffer memory limit: %u divided by row size: %u equals array fetch row value of: %u",  
-                            singleBufferSize, 
-                            rowSize, 
-                            tempArrayFetchRows);
-                    }
-                }
-                
-                GetLog()->LogDebug(
-                    LOG_NAMESPACE, 
-                    "OCIDataEngine", 
-                    "Prepare",
-                    "Array Fetch Rows are set to %u",  
-                    statement->GetArrayFetchRows());
-                results->AddResult(new OCISimpleResultSet(
-                    GetLog(), 
-                    columns, 
-                    m_context,
-                    statement->GetArrayFetchRows(),
-                    statement));
+                singleBufferSize = m_settings.m_bufferMemoryLimit / 2;
             }
             else
             {
-                results->AddResult(new OCINonArraySimpleResultSet(
-                    GetLog(), 
-                    columns, 
-                    m_context,
-                    statement));
+                singleBufferSize = DEFAULT_MEM_LIMIT / 2;
             }
+            const simba_uint32 rowSize = GetRowSize(columns);
 
-            break;
+            // only for debugging , must be removed
+            if ((rowSize * statement->GetArrayFetchRows()) > singleBufferSize)
+                GetLog()->LogDebug(
+                    LOG_NAMESPACE,
+                    "OCIDataEngine",
+                    "Prepare",
+                    "(rowSize * statement->GetArrayFetchRows()) > singleBufferSize");
+            else
+                GetLog()->LogDebug(
+                    LOG_NAMESPACE,
+                    "OCIDataEngine",
+                    "Prepare",
+                    "(rowSize * statement->GetArrayFetchRows()) < singleBufferSize");
+            // only for debugging , must be removed
+
+            simba_uint16 tempArrayFetchRows = singleBufferSize / rowSize;
+            if (0 == tempArrayFetchRows)
+            {// if 1 row bigger than entire buffer
+                tempArrayFetchRows = 1;
+            }
+            statement->SetArrayFetchRows(tempArrayFetchRows);
+            GetLog()->LogDebug(
+                LOG_NAMESPACE,
+                "OCIDataEngine",
+                "Prepare",
+                "Recalculating rows: buffer memory limit: %u divided by row size: %u equals array fetch row value of: %u",
+                singleBufferSize,
+                rowSize,
+                tempArrayFetchRows);
+
+
+            GetLog()->LogDebug(
+                LOG_NAMESPACE,
+                "OCIDataEngine",
+                "Prepare",
+                "Array Fetch Rows are set to %u",
+                statement->GetArrayFetchRows());
+            results->AddResult(new OCISimpleResultSet(
+                GetLog(),
+                columns,
+                m_context,
+                statement->GetArrayFetchRows(),
+                statement));
         }
-
+        else
+        {
+            results->AddResult(new OCINonArraySimpleResultSet(
+                GetLog(),
+                columns,
+                m_context,
+                statement));
+        }
+        break;
+    }
         case OCI_STMT_UPDATE:
         case OCI_STMT_DELETE:
         case OCI_STMT_CREATE:
@@ -1078,6 +1105,10 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, OCIParam* 
         case OCI_T_TIMESTAMP_TZ: /* Timestamp with time zone */
         {
             // ToDo: review type here
+            throw ErrorException(
+                Simba::Support::DIAG_OPTL_FEAT_NOT_IMPLD,
+                ORACLEOCI_ERROR,
+                L"OCITimestampTimeZoneNotSupported"); // HYC00
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                 OCI_T_TIMESTAMP_TZ);
         }

@@ -18,7 +18,7 @@
 #include "OracleODBCProductVersion.h"
 #include "DSProductHelper.h"
 #include "resource.h"
-
+#include "OCIAdvancedDialog.h"
 #include <shlobj.h>
 
 using namespace Simba::OracleOCI;
@@ -73,7 +73,8 @@ INT_PTR OCIMainDialog::ActionProc(
             }
 
             case WM_COMMAND:
-            {
+            {   
+
                 if ((HIWORD(wParam) == BN_CLICKED) && (IDC_CHECK_TNSNAME == LOWORD(wParam)))
                 {
                     // Enable/Disable edit fields when switch between using TNS or not
@@ -82,7 +83,7 @@ INT_PTR OCIMainDialog::ActionProc(
                     CheckEnableButtons(hwndDlg);
                     break;
                 }
-                // The user has done some action on the dialog box.
+
                 switch (LOWORD(wParam))
                 {
                     case IDOK:
@@ -105,6 +106,11 @@ INT_PTR OCIMainDialog::ActionProc(
                         break;
                     }
 
+                    case IDC_BUTTON_ADVANCED:
+                    {
+                        DoAdvancedDialogAction(hwndDlg);
+                        break;
+                    }
                     case IDC_BUTTON_TEST:
                     {
                         DoTestAction(hwndDlg);
@@ -169,7 +175,7 @@ INT_PTR OCIMainDialog::ActionProc(
             "OCIMainDialog",
             "ActionProc",
             "%s",
-            errMsg.c_str());
+            errMsg.c_str());// COPY AND USE THIS FOR VALIDATION 
         ShowErrorDialog(hwndDlg, wErrMsg);
     }
     catch (ErrorException& e)
@@ -243,6 +249,18 @@ void OCIMainDialog::DoLoggingDialogAction(HWND in_dialogHandle)
 
     OCILoggingDialog loggingDialog;
     loggingDialog.Show(in_dialogHandle, *config);
+}
+////////////////////////////////////////////////////////////////////////////////////////////////////
+
+void OCIMainDialog::DoAdvancedDialogAction(HWND in_dialogHandle)
+{
+    OCIDSNConfiguration* config = GET_CONFIG(in_dialogHandle, OCIDSNConfiguration);
+    assert(config);
+
+    config->GetLog()->LogFunctionEntrance(LOG_NAMESPACE, "OCIMainDialog", "DoAdvancedDialogAction");
+
+    OCIAdvancedDialog advancedDialog;
+    advancedDialog.Show(in_dialogHandle, *config);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -352,7 +370,8 @@ TestSettings OCIMainDialog::GetSettings(HWND in_dialogHandle)
     settings.m_serviceName = GetEditText(in_dialogHandle, IDC_EDIT_SVCNAME);
     settings.m_tnsName = GetEditText(in_dialogHandle, IDC_EDIT_TNSNAME);
     settings.m_useTNS = IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_TNSNAME);
-
+    settings.m_enableStatementCaching = config->GetEnableStmtCache();
+    settings.m_statementCacheSize = config->GetStmtCacheSize();
     return settings;
 }
 
@@ -369,11 +388,11 @@ void OCIMainDialog::Initialize(HWND in_dialogHandle, LPARAM in_lParam)
     settings->GetLog()->LogFunctionEntrance(LOG_NAMESPACE, "OCIMainDialog", "Initialize");
 
     OCIBaseDialog::CenterDialog(in_dialogHandle);
-	if (DSProductHelper::GetVendorName().IsEqual("Simba"))
-	{
-		// Only set the icon to the Simba one if the Vendor is Simba.
-		OCIBaseDialog::SetIcon(in_dialogHandle, IDI_ICON1);
-	}
+    if (DSProductHelper::GetVendorName().IsEqual("Simba"))
+    {
+        // Only set the icon to the Simba one if the Vendor is Simba.
+        OCIBaseDialog::SetIcon(in_dialogHandle, IDI_ICON1);
+    }
     InitializeText(in_dialogHandle, (CT_CONNECTION == settings->GetConfigType()));
 
     // Restrict the length of the DSN edit box.
@@ -392,7 +411,7 @@ void OCIMainDialog::Initialize(HWND in_dialogHandle, LPARAM in_lParam)
         OCIDialogConsts::MaxDescLength,
         0);
 
-    // Set the text boxes.
+    // Set the text and check boxes.
     SetEditText(in_dialogHandle, IDC_EDIT_DSN, settings->GetDSN());
     SetEditText(in_dialogHandle, IDC_EDIT_DESC, settings->GetDescription());
     SetEditText(in_dialogHandle, IDC_EDIT_HOST, settings->GetHost());
@@ -467,7 +486,7 @@ void OCIMainDialog::InitializeText(HWND in_dialogHandle, bool in_isConnDialog)
     {
         OCIResourceHelper::LoadStringResource(IDS_MAIN_TITLE, string);
     }
-	string = CString((DSProductHelper::GetDriverName() + " ").GetAsPlatformString().c_str()) + string;
+    string = CString((DSProductHelper::GetDriverName() + " ").GetAsPlatformString().c_str()) + string;
     SetWindowText(in_dialogHandle, string);
 
     OCIResourceHelper::LoadStringResource(IDS_STATIC_DSN, string);
@@ -492,7 +511,10 @@ void OCIMainDialog::InitializeText(HWND in_dialogHandle, bool in_isConnDialog)
     SetDlgItemText(in_dialogHandle, IDC_STATIC_UID, string);
 
     OCIResourceHelper::LoadStringResource(IDS_STATIC_PWD, string);
-    SetDlgItemText(in_dialogHandle, IDC_STATIC_PWD, string);
+    SetDlgItemText(in_dialogHandle, IDC_STATIC_PWD, string); 
+
+    OCIResourceHelper::LoadStringResource(IDC_STATIC_STMT_CACHE_SIZE, string);
+    SetDlgItemText(in_dialogHandle, IDC_STATIC_STMT_CACHE_SIZE, string);
 
     CString version("v");
     version += VER_PRODUCTVERSION_STR;

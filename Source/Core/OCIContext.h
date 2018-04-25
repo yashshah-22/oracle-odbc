@@ -29,6 +29,9 @@ namespace OracleOCI
         // The OCI Statement handle. (NOT OWN)
         OCIStmt* m_stmtHandle;
 
+        // The OCI Statement Tag.
+        simba_string  m_stmtTag;
+
         // @brief Constructor.
         OCIContext() : 
             m_svcHandle(NULL), 

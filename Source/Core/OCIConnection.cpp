@@ -3,7 +3,7 @@
 ///
 ///  OCIConnection implementation.
 ///
-///  Copyright (C) 2008-2017 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2018 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCIConnection.h"
@@ -54,13 +54,14 @@ OCIConnection::OCIConnection(OCIEnvironment* in_environment) :
     m_ociTxn(NULL),
     m_transactionMode(OCI_TRANS_READWRITE),
     m_charSet(0),
-    m_isAutoCommitEnabled(false)
+    m_isAutoCommitEnabled(false),
+    m_cache(NULL),
+    m_stmtCacheMode(OCI_DEFAULT)
 {
     ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "OCIConnection");
 
     // Set log's locale to this connection's locale.
     m_log->SetLocale(GetLocale());
-
     SetConnectionPropertyValues();     
 }
 
@@ -124,23 +125,15 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
         catch (...)
         {
             password = "";
-             ERROR_LOG_SWALLOW_EXCEPTIONS(m_log, LOG_NAMESPACE, "OCIConnection", "Connect", "Could not read encrypted password");;
+             ERROR_LOG_SWALLOW_EXCEPTIONS(
+                 m_log, 
+                 LOG_NAMESPACE,
+                 "OCIConnection",
+                 "Connect", 
+                 "Could not read encrypted password");
          }
 
      }
-
-
-    if (GetOptionalSetting(MEM_LIMIT_KEY, in_connectionSettings, &setting))
-    {
-        try
-        {
-            m_settings.m_bufferMemoryLimit = setting->GetInt32Value();
-        }
-        catch (...)
-        {
-            ; // Just use the default value.
-        } 
-    }
 
     if (GetOptionalSetting(ENABLE_TABLE_TYPE_KEY, in_connectionSettings, &setting))
     {
@@ -157,6 +150,7 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
     OCIEnv* ociEnv = GetParentOciEnvironment()->GetOciEnvHandle();
     OCIError* ociError = GetParentOciEnvironment()->GetOciErrorHandle();
     sword errorCode;
+
 
     if (m_useTNS) 
     {
@@ -242,27 +236,40 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
             &found,
             OCI_SESSGET_SPOOL);
         CHK_OCI_SUCCESS(ociError, errorCode);
+        // Session pooled connections can also be enabled by setting the chace size to a value > 0 
     }
 
     else
     {
         //Do not use TNS name, use OCILogon() to create the connection
-        // Create the connection string.
+        //Create the connection string.
         simba_string connectionString = CreateConnectionString(in_connectionSettings);
-
         // Create a simple logon session, initialize the service context handle (m_ociService).
-        errorCode = OCILogon(
-            ociEnv, 
-            ociError, 
-            &m_ociService, 
-            reinterpret_cast<const text*>(userName.c_str()), 
-            static_cast<sb4>(userName.length()), 
-            reinterpret_cast<const text*>(password.c_str()), 
-            static_cast<sb4>(password.length()), 
-            reinterpret_cast<const text*>(connectionString.c_str()), 
-            static_cast<sb4>(connectionString.length()));
-        CHK_OCI_SUCCESS(ociError, errorCode);
+        errorCode = OCILogon2(
+            ociEnv,
+            ociError,
+            &m_ociService,
+            reinterpret_cast<const text*>(userName.c_str()),
+            static_cast<sb4>(userName.length()),
+            reinterpret_cast<const text*>(password.c_str()),
+            static_cast<sb4>(password.length()),
+            reinterpret_cast<const text*>(connectionString.c_str()),
+            static_cast<sb4>(connectionString.length()),
+            m_stmtCacheMode);
+        CHK_OCI_SUCCESS(ociError, errorCode);                
+
     }
+
+    // set OCI's statment cahing limit
+    // by default m_stmtCacheSize is set to 0
+    errorCode = OCIAttrSet(
+        m_ociService,
+        OCI_HTYPE_SVCCTX,
+        (dvoid *)&m_settings.m_stmtCacheSize,
+        static_cast<ub4>(sizeof(m_settings.m_stmtCacheSize)),
+        OCI_ATTR_STMTCACHESIZE,
+        ociError);
+    CHK_OCI_SUCCESS(ociError, errorCode);
 
     // Create and register a transaction handle.
     OCITrans* trans;
@@ -306,6 +313,18 @@ IStatement* OCIConnection::CreateStatement()
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIConnection::SetToCache(OCIContext *in_context, simba_string & in_modifiedQuerry)
+{
+     m_cache->CacheLookupPrepare(in_context, in_modifiedQuerry);
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIConnection::UpdateCacheAndRelease(OCIContext *in_context)
+{
+    m_cache->CacheUpdate(in_context);
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIConnection::Disconnect()
 {
     ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "Disconnect");
@@ -314,6 +333,11 @@ void OCIConnection::Disconnect()
     {
         OCIError* ociError = GetParentOciEnvironment()->GetOciErrorHandle();
         sword errcode;
+
+        if (m_settings.m_isStmtCacheEnabled)
+        {
+            delete(m_cache);
+        }
 
         if (m_useTNS)
         {
@@ -598,9 +622,13 @@ void OCIConnection::UpdateConnectionSettings(
         VerifyRequiredSetting(SERVICE_KEY, in_connectionSettings, out_connectionSettings);
     }
 
+
     VerifyRequiredSetting(UID_KEY, in_connectionSettings, out_connectionSettings);
     VerifyOptionalSetting(MEM_LIMIT_KEY, in_connectionSettings, out_connectionSettings);
-    VerifyOptionalSetting(ENABLE_TABLE_TYPE_KEY, in_connectionSettings, out_connectionSettings);
+
+    VerifyOptionalSetting(ENABLE_STMT_CACHE_KEY, in_connectionSettings, out_connectionSettings);
+    VerifyOptionalSetting(STMT_CACHE_SIZE_KEY, in_connectionSettings, out_connectionSettings);
+
 
     if (GetOptionalSetting(PWDE_KEY, in_connectionSettings, &var))
     {   // if encrypted password PWDE present, then check value
@@ -611,6 +639,52 @@ void OCIConnection::UpdateConnectionSettings(
         VerifyRequiredSetting(PWD_KEY, in_connectionSettings, out_connectionSettings);
     }
 
+    VerifyOptionalSetting(ENABLE_TABLE_TYPE_KEY, in_connectionSettings, out_connectionSettings);
+    if (GetOptionalSetting(MEM_LIMIT_KEY, in_connectionSettings, &var))
+    {
+        simba_uint32 val;
+        val = var->GetUInt32Value();
+        if (val >= MIN_FETCH_BUFFER_SIZE && val <= MAX_FETCH_BUFFER_SIZE)
+        {
+            m_settings.m_bufferMemoryLimit = val;
+        }
+        else
+        {
+            OCITHROWGEN2(
+                "OCIInvalidFetchBufferSize",
+                NumberConverter::ConvertInt32ToWString(MIN_FETCH_BUFFER_SIZE),
+                NumberConverter::ConvertUInt32ToWString(MAX_FETCH_BUFFER_SIZE));
+        }
+    }
+
+    if (GetOptionalSetting(ENABLE_STMT_CACHE_KEY, in_connectionSettings, &var))
+    {
+        m_settings.m_isStmtCacheEnabled = var->GetBoolValue();
+        if (m_settings.m_isStmtCacheEnabled)
+        {
+            if (GetOptionalSetting(STMT_CACHE_SIZE_KEY, in_connectionSettings, &var))
+            {// Set the size of the cache 
+                ub4 val = var->GetUInt64Value();
+                if (val > 0)
+                {
+                    m_settings.m_stmtCacheSize = val;
+                }
+                else
+                {
+                    OCITHROWGEN1("OCIInvalidStatementCacheSize", NumberConverter::ConvertUInt32ToWString(1));
+                }
+            }
+            // if user does not set statement cache size but simply turns on statement chaching
+            // then set default statement cahce size
+            else
+            {
+                m_settings.m_stmtCacheSize = DEFAULT_STATEMENT_CACHE_SIZE;
+            }
+
+            m_cache = new OCIStatementCache(m_log, 0);
+            m_stmtCacheMode = OCI_LOGON2_STMTCACHE;
+        }
+    }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -11,7 +11,7 @@
 
 #include "OracleOCI.h"
 #include "DSIDataEngine.h"
-
+//#include "OCIStatementCache.h"
 namespace Simba
 {
 namespace DSI
@@ -26,6 +26,14 @@ namespace OracleOCI
 {
     struct OCIContext;
 }
+}
+namespace Simba
+{
+    namespace OracleOCI
+    {
+        class OCIConnection;
+     //   class OCIStatementCache;
+    }
 }
 
 namespace Simba
@@ -119,8 +127,13 @@ namespace OracleOCI
         // The OCI context. (NOT OWN)
         OCIContext* m_context;
 
+        OCIConnection* m_connection;
+
         // Connection settings.
         const OCISettings& m_settings;
+
+        //// Create object of Statement caching
+        //OCIStatementCache* m_cache;
     };
 }
 }

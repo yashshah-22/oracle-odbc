@@ -261,6 +261,24 @@ bool OCIDSNConfiguration::GetEnableTableTypes() const
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
+bool OCIDSNConfiguration::GetEnableStmtCache() const
+{
+    GET_VALUE_BOOL(ENABLE_STMT_CACHE_KEY);
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+const simba_wstring& OCIDSNConfiguration::GetStmtCacheSize() const
+{
+    GET_VALUE(STMT_CACHE_SIZE_KEY);
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+const simba_wstring& OCIDSNConfiguration::GetMemlim() const
+{
+    GET_VALUE(MEM_LIMIT_KEY);
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIDSNConfiguration::Load(const simba_wstring& in_attributeString)
 {
     m_logger->LogFunctionEntrance(LOG_NAMESPACE, "OCIDSNConfiguration", "Load");
@@ -652,7 +670,22 @@ void OCIDSNConfiguration::SetUseTNS(bool in_usetns)
         m_configuration[USE_TNS_KEY] = L"false";
     }
 }
-
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIDSNConfiguration::SetEnableStmtCaching(bool in_enableStmtCaching)
+{
+    if (in_enableStmtCaching)
+    {
+        m_configuration[ENABLE_STMT_CACHE_KEY] = L"true";
+    }
+    else
+    {
+        m_configuration[ENABLE_STMT_CACHE_KEY] = L"false";
+    }
+}////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIDSNConfiguration::SetStmtCacheSize(simba_wstring& in_stmtCacheSize)
+{
+        m_configuration[STMT_CACHE_SIZE_KEY] = in_stmtCacheSize;// cast this to ub4
+}
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIDSNConfiguration::SetEnableTableTypes(bool in_enableTableTypes)
 {
@@ -665,7 +698,11 @@ void OCIDSNConfiguration::SetEnableTableTypes(bool in_enableTableTypes)
         m_configuration[ENABLE_TABLE_TYPE_KEY] = L"0";
     }
 }
-
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIDSNConfiguration::SetMemlim(simba_wstring& in_memlim)
+{
+    m_configuration[MEM_LIMIT_KEY] = in_memlim;
+}
 // Private =========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIDSNConfiguration::LoadLoggingProperties()

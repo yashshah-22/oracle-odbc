@@ -74,7 +74,7 @@ namespace OracleOCI
         void ConvertFromTimestamp(const TDWTimestamp& in_timestamp);
 
         /// @brief Moves the current row position pointer forward in the buffer.
-        void MoveToNextRow();
+      //  void MoveToNextRow();
 
         /// @brief Convert from an ORACLE_DATE to a TDW Timestamp.
         ///
