@@ -47,6 +47,12 @@ namespace OracleOCI
         // The TNS name to test.
         simba_wstring m_tnsName;
 
+        // The statement cache size.
+        simba_wstring m_statementCacheSize;
+
+        // The enable statement caching flag. 
+        bool m_enableStatementCaching;
+
         // The using TNS flag to test.
         bool m_useTNS;
 
@@ -72,7 +78,16 @@ namespace OracleOCI
                 connStr += PORT_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_port) + SEMICOLON;
                 connStr += SERVICE_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_serviceName) + SEMICOLON;
             }
-
+            if (m_enableStatementCaching)
+            {
+                connStr += STMT_CACHE_SIZE_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_statementCacheSize) + SEMICOLON;
+                connStr += ENABLE_STMT_CACHE_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces("true") + SEMICOLON;
+            }
+            else
+            {
+                connStr += ENABLE_STMT_CACHE_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces("false") + SEMICOLON;
+            }
+            
             return connStr;
         }
     } TestSettings;

@@ -36,21 +36,13 @@ OCIStatement::OCIStatement(OCIConnection* in_connection) :
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIStatement::~OCIStatement()
-{ //stmtrelease after null check
-    sword errCode;
-    if (m_context.m_stmtHandle!=NULL)
-    {
-        errCode = OCIStmtRelease(m_context.m_stmtHandle, m_context.m_errorHandle, NULL, 0, OCI_DEFAULT);
-        if (0 != errCode)
-        {
-            GetLog()->LogError(
-                LOG_NAMESPACE,
-                "OCIStatement",
-                "~OCIStatement",
-                ErrorException(DIAG_GENERAL_ERROR, ORACLEOCI_ERROR, L"OCIMemMgmtErr"));
-        }
-        m_context.m_stmtHandle = NULL;
-    }
+{
+     if (m_context.m_stmtHandle != NULL)
+     {
+         sword errCode = OCIStmtRelease(m_context.m_stmtHandle, m_context.m_errorHandle, NULL, 0, OCI_DEFAULT);
+         CHK_OCI_SUCCESS(m_context.m_errorHandle, errCode);
+         m_context.m_stmtHandle = NULL;
+     }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

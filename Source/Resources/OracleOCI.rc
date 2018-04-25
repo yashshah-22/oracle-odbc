@@ -49,11 +49,12 @@ BEGIN
     LTEXT           "Password:",IDC_STATIC_PWD,15,169,69,8
     EDITTEXT        IDC_EDIT_PWD,86,167,126,14,ES_PASSWORD | ES_AUTOHSCROLL
     CONTROL         "Enable Table Types",IDC_ENABLE_TABLE_TYPE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,11,193,82,10
-    PUSHBUTTON      "Logging Options...",IDC_BUTTON_LOGGING,57,212,79,14
-    PUSHBUTTON      "Test...",IDC_BUTTON_TEST,140,212,79,14
-    DEFPUSHBUTTON   "OK",IDOK,115,231,50,14
-    PUSHBUTTON      "Cancel",IDCANCEL,169,231,50,14
-    LTEXT           "v.xxxx (xx-bit)",IDC_STATIC_VERSION,7,234,91,8
+    PUSHBUTTON      "Logging Options...",IDC_BUTTON_LOGGING,57,210,79,14
+    PUSHBUTTON      "Test...",IDC_BUTTON_TEST,140,210,79,14
+    DEFPUSHBUTTON   "OK",IDOK,115,229,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,169,229,50,14
+    LTEXT           "v.xxxx (xx-bit)",IDC_STATIC_VERSION,7,237,91,8
+    PUSHBUTTON      "Advanced Options...",IDC_BUTTON_ADVANCED,140,192,79,14
 END
 
 
@@ -74,6 +75,17 @@ BEGIN
     END
 END
 #endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// AFX_DIALOG_LAYOUT
+//
+
+IDD_DIALOG_DSN_CONFIG AFX_DIALOG_LAYOUT
+BEGIN
+    0
+END
 
 #endif    // English (United States) resources
 /////////////////////////////////////////////////////////////////////////////
@@ -120,6 +132,22 @@ BEGIN
     EDITTEXT        IDC_EDIT_TESTRESULT_1,7,7,275,53,ES_MULTILINE | ES_READONLY | WS_VSCROLL
 END
 
+IDD_DIALOG_ADVANCED_1 DIALOGEX 0, 0, 209, 117
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Advanced Options"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,94,92,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,151,92,50,14
+    CONTROL         "Enable Statement Caching",IDC_ENABLE_STMT_CACHING,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,8,20,120,10
+    EDITTEXT        IDC_EDIT_STMT_CACHE_SIZE,87,37,108,14,ES_AUTOHSCROLL
+    LTEXT           "Statement Cache Size:",IDC_STATIC_STMT_CACHE_SIZE,9,39,76,8
+    EDITTEXT        IDC_EDIT_MEMLIM,87,68,108,14,ES_AUTOHSCROLL
+    LTEXT           "Fetch Buffer Size(B):",IDC_STATIC_FETCH_BUFFER_SIZE,9,70,68,8
+    GROUPBOX        "Statement Caching",IDC_STATIC_STATEMENT_CACHING,4,4,197,55
+END
+
 
 /////////////////////////////////////////////////////////////////////////////
 //
@@ -129,12 +157,23 @@ END
 #ifdef APSTUDIO_INVOKED
 GUIDELINES DESIGNINFO
 BEGIN
-    "IDD_DIALOG_LOGGING_1", DIALOG
+    IDD_DIALOG_LOGGING_1, DIALOG
     BEGIN
     END
 
-    "IDD_DIALOG_TESTRESULT_1", DIALOG
+    IDD_DIALOG_TESTRESULT_1, DIALOG
     BEGIN
+    END
+
+    IDD_DIALOG_ADVANCED_1, DIALOG
+    BEGIN
+        RIGHTMARGIN, 208
+        VERTGUIDE, 87
+        VERTGUIDE, 195
+        VERTGUIDE, 201
+        BOTTOMMARGIN, 114
+        HORZGUIDE, 92
+        HORZGUIDE, 105
     END
 END
 #endif    // APSTUDIO_INVOKED
@@ -165,42 +204,35 @@ END
 
 #endif    // APSTUDIO_INVOKED
 
+
 /////////////////////////////////////////////////////////////////////////////
 //
 // Version
 //
 
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION VER_FILEVERSION
-PRODUCTVERSION VER_PRODUCTVERSION
-FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
-
+ FILEVERSION 1,0,0,1000
+ PRODUCTVERSION 1,0,0,1000
+ FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
-FILEFLAGS VS_FF_DEBUG
+ FILEFLAGS 0x1L
 #else
-FILEFLAGS 0x0L
-#endif //_DEBUG
-
-#ifdef _WIN32
-FILEOS VOS__WINDOWS32
-#else
-FILEOS VOS_UNKNOWN // There are no definitions for Windows 64-bit
-#endif //_WIN32
-
-FILETYPE VFT_APP
-FILESUBTYPE VFT2_UNKNOWN //Not VFT_WINDOWS_DRV
-
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
 BEGIN
     BLOCK "StringFileInfo"
     BEGIN
-        BLOCK USENGLISH_UNICODE
+        BLOCK "100904b0"
         BEGIN
-            VALUE "CompanyName", VER_COMPANYNAME_STR
-            VALUE "FileDescription", VER_FILEDESC_STR
-            VALUE "FileVersion", VER_FILEVERSION_STR
-            VALUE "LegalCopyright", VER_LEGALCOPYRIGHT_STR
-            VALUE "ProductName", VER_PRODUCTNAME_STR
-            VALUE "ProductVersion", VER_PRODUCTVERSION_STR
+            VALUE "CompanyName", "Simba Technologies Incorporated"
+            VALUE "FileDescription", "Simba Oracle ODBC Driver"
+            VALUE "FileVersion", "1.0.0.1000"
+            VALUE "LegalCopyright", "Copyright (c) 2012-2016 Simba Technologies Incorporated"
+            VALUE "ProductName", "Simba Oracle ODBC Driver"
+            VALUE "ProductVersion", "1.0.0.1000"
         END
     END
     BLOCK "VarFileInfo"
@@ -209,48 +241,50 @@ BEGIN
     END
 END
 
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// AFX_DIALOG_LAYOUT
+//
+
+IDD_DIALOG_ADVANCED_1 AFX_DIALOG_LAYOUT
+BEGIN
+    0
+END
+
+IDD_DIALOG_LOGGING_1 AFX_DIALOG_LAYOUT
+BEGIN
+    0
+END
+
+
 /////////////////////////////////////////////////////////////////////////////
 //
 // String Table
 //
+
 STRINGTABLE
 BEGIN
-    IDS_ERROR_INVALID_HWND_1  "Invalid window handle."
+    IDS_ERROR_INVALID_HWND_1 "Invalid window handle."
     IDS_ERROR_INVALID_KEYWORD_VALUE_1 "Invalid keyword-value pairs."
-    IDS_ERROR_INVALID_NAME_1  "Invalid driver or translator name."
+    IDS_ERROR_INVALID_NAME_1 "Invalid driver or translator name."
     IDS_ERROR_INVALID_REQUEST_TYPE_1 "Invalid type of request."
     IDS_ERROR_REQUEST_FAILED_1 "Request failed."
     IDS_ERROR_DRIVER_SPECIFIC_1 "Driver- or translator-specific error."
     IDS_ERROR_SETUP_DSN_EMPTY_DSN_1 "Data Source Name value cannot be empty."
-    IDS_CONFIG_ERROR_TITLE_1  "DSN Configuration Error"
-	
-	IDS_ERROR_SETUP_DSN_INVALID_DSN_1 
-                            "Data Source Name value cannot contain any of the following characters: []{}(),;?*=!@\\"
-    IDS_ERROR_REGISTRY_WRITE_1 
-                            "Error writing changes to registry, ensure proper permissions have been granted."
-	IDS_BUTTON_OK_1           "OK"
-    IDS_BUTTON_CANCEL_1       "Cancel"
-	IDS_LOGGING_TITLE_1       "Logging Options"
-    IDS_STATIC_LOGLEVEL_1     "Log Level:"
-    IDS_STATIC_LOGPATH_1      "Log Path:"
-	
-	IDS_TEST_RESULT_TITLE_1   "Test Results"
-    IDS_TEST_FAILURE_1        "FAILED!\r\n\r\n"
-    IDS_TEST_SUCCESS_1        "SUCCESS! \r\n\r\nSuccessfully connected to data source!"
-	
-	IDS_STATIC_LOGNUM_1       "Max Number Files:"
-    IDS_STATIC_LOGSIZE_1      "Max File Size (MB):"
-    IDS_STATIC_ROTATION_1     "Log Rotation"
-    IDS_ERROR_INVALID_MAX_LOG_NUM_1 
-                            "Invalid value for the maximum number of log files to use in rotation, valid values are [0, 4294967295]."
-    IDS_ERROR_INVALID_MAX_LOG_SIZE_1 
-                            "Invalid value for the maximum size of each log file in MB, valid values are [0, 4096]."
+    IDS_CONFIG_ERROR_TITLE_1 "DSN Configuration Error"
 END
-    
+
 STRINGTABLE
 BEGIN
+    IDS_ERROR_SETUP_DSN_INVALID_DSN_1 
+                            "Data Source Name value cannot contain any of the following characters: []{}(),;?*=!@\\"
     IDS_ERROR_SETUP_DSN_INVALID_DSN_TITLE "Invalid Data Source Name"
-	IDS_BUTTON_TEST         "Test..."
+    IDS_ERROR_REGISTRY_WRITE_1 
+                            "Error writing changes to registry, ensure proper permissions have been granted."
+    IDS_BUTTON_OK_1         "OK"
+    IDS_BUTTON_CANCEL_1     "Cancel"
+    IDS_BUTTON_TEST         "Test..."
     IDS_BUTTON_LOGGING      "Logging Options..."
     IDS_BROWSE_TITLE        "Select Data Directory"
     IDS_STATIC_VERSION_32   " (32 bit)"
@@ -258,12 +292,18 @@ BEGIN
     IDS_MAIN_TITLE          "DSN Setup"
     IDS_STATIC_DSN          "Data Source Name:"
     IDS_STATIC_DESC         "Description:"
+    IDS_LOGGING_TITLE_1     "Logging Options"
+    IDS_STATIC_LOGLEVEL_1   "Log Level:"
+    IDS_STATIC_LOGPATH_1    "Log Path:"
 END
 
 STRINGTABLE
 BEGIN
     IDS_STATIC_LOGNAMESPACE_1 "Log Namespace:"
     IDS_ERROR_INVALID_PORT  "Invalid port specified."
+    IDS_TEST_RESULT_TITLE_1 "Test Results"
+    IDS_TEST_FAILURE_1      "FAILED!\r\n\r\n"
+    IDS_TEST_SUCCESS_1      "SUCCESS! \r\n\r\nSuccessfully connected to data source!"
     IDS_STATIC_HOST         "Host:"
     IDS_STATIC_PORT         "Port:"
     IDS_STATIC_UID          "User:"
@@ -271,6 +311,24 @@ BEGIN
     IDS_STATIC_PWD          "Password:"
     IDS_STATIC_CREDENTIALS  "Credentials"
     IDS_STATIC_SVCNAME      "Service Name:"
+    IDS_STATIC_LOGNUM_1     "Max Number Files:"
+    IDS_STATIC_LOGSIZE_1    "Max File Size (MB):"
+    IDS_STATIC_ROTATION_1   "Log Rotation"
+    IDS_ERROR_INVALID_MAX_LOG_NUM_1 
+                            "Invalid value for the maximum number of log files to use in rotation, valid values are [0, 4294967295]."
+END
+
+STRINGTABLE
+BEGIN
+    IDS_ERROR_INVALID_MAX_LOG_SIZE_1 
+                            "Invalid value for the maximum size of each log file in MB, valid values are [0, 4096]."
+END
+
+STRINGTABLE
+BEGIN
+    IDC_STATIC_STMT_CACHE_SIZE "Statement Cache Size:"
+    IDC_STATIC_FETCH_BUFFER_SIZE "Fetch Buffer Size:"
+    IDC_STATIC_STATEMENT_CACHING "Statement Caching"
 END
 
 #endif    // English (Canada) resources

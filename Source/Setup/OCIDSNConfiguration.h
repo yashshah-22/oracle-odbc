@@ -138,6 +138,18 @@ namespace OracleOCI
         ///
         /// @return The Enable Table Types flag.
         bool GetEnableTableTypes() const;
+        /// @brief Gets the EnableStmtCache Types flag of the DSN entry.
+        ///
+        /// @return The Enable Table Types flag.
+        bool GetEnableStmtCache() const;
+        /// @brief Gets the Statement cache size from the DSN entry.
+        ///
+        /// @return The Enable Table Types flag.
+        const simba_wstring& GetStmtCacheSize() const;
+        /// @brief Gets the Fetch Buffer size (MEMLIM)size from the DSN entry.
+        ///
+        /// @return the Fetch Buffer size.
+        const simba_wstring& GetMemlim() const;
 
         /// @brief Loads the DSN entry specified by the arguments from the registry
         ///
@@ -238,6 +250,21 @@ namespace OracleOCI
         ///
         /// @param in_enableTableTypes        the flag of Enable Table Types.
         void SetEnableTableTypes(bool in_enableTableTypes);
+
+        /// @brief Sets the EnableStmtCaching flag of the DSN entry.
+        ///
+        /// @param in_EnableStmtCaching        the flag of Enable Table Types.
+        void SetEnableStmtCaching(bool in_EnableStmtCaching);
+
+        /// @brief Sets the size of the statement cache from the DSN entry.
+        ///
+        /// @param in_stmtCacheSize        the size of the statement cache.
+        void SetStmtCacheSize(simba_wstring& in_stmtCacheSize);
+
+        /// @brief Sets the size of the Fetch Buffer (MEMLIM) from the DSN entry.
+        ///
+        /// @param in_memlim        the max size of the fetch buffer.
+        void SetMemlim(simba_wstring& in_memlim);
 
     // Private =====================================================================================
     private:

@@ -102,6 +102,10 @@ namespace OracleOCI
         ///
         /// @param in_dialogHandle      The handle to the dialog that created in_dialog.
         static void DoLoggingDialogAction(HWND in_dialogHandle);
+        /// @brief Show the Advanced configurations dialog.
+        ///
+        /// @param in_dialogHandle      The handle to the dialog that created in_dialog.
+        static void DoAdvancedDialogAction(HWND in_dialogHandle);
 
         /// @brief Action taken when users click on the ok button.
         ///
