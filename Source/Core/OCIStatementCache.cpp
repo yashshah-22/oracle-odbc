@@ -47,6 +47,7 @@ void OCIStatementCache::CacheLookupPrepare(OCIContext* io_context, const simba_s
     if (io_context->m_stmtHandle != NULL)
     {// check if any m_stmtHandle existis
         errCode = OCIStmtRelease(io_context->m_stmtHandle, io_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
+        CHK_OCI_SUCCESS(io_context->m_errorHandle, errCode);
         io_context->m_stmtHandle = NULL;
     }
     errCode = OCIStmtPrepare2(
