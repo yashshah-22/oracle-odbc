@@ -18,6 +18,7 @@
 #include "OracleODBCUtils.h"
 #include "SimbaSettingReaderConstants.h"
 #include "DSEncryptionUtils.h"
+#include "DSSetupException.h"
 #include <odbcinst.h>
 
 using namespace Simba::OracleOCI;
@@ -552,7 +553,7 @@ void OCIDSNConfiguration::SetDSN(const simba_wstring& in_dsn)
     }
     else
     {
-        throw OCISetupException(OCISetupException::CFG_DLG_ERROR_REQUEST_FAILED);
+        throw DSSetupException(DSSetupException::CFG_DLG_ERROR_SETUP_DSN_INVALID_DSN);
     }
 }
 

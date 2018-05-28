@@ -17,6 +17,7 @@
 #include "OCISetupException.h"
 #include "OracleODBCProductVersion.h"
 #include "DSProductHelper.h"
+#include "DSSetupException.h"
 #include "resource.h"
 #include "OCIAdvancedDialog.h"
 #include <shlobj.h>
@@ -300,6 +301,19 @@ void OCIMainDialog::DoOkAction(HWND in_dialogHandle)
         config->GetLog()->LogError(
             LOG_NAMESPACE, 
             "OCIMainDialog", 
+            "DoOkAction",
+            "%s",
+            errMsg.c_str());
+        ShowErrorDialog(in_dialogHandle, wErrMsg);
+    }
+    catch (DSSetupException& e)
+    {
+        const simba_wstring wErrMsg = e.GetErrorMsg();
+        const simba_string errMsg = wErrMsg.GetAsUTF8();
+
+        config->GetLog()->LogError(
+            LOG_NAMESPACE,
+            "OCIMainDialog",
             "DoOkAction",
             "%s",
             errMsg.c_str());
