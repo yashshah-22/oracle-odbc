@@ -468,11 +468,19 @@ void OCIConnection::ToNativeSQL(const simba_wstring& in_string, simba_wstring& o
     // The ODBC syntax "{call procedure}" would need to be mapped to "begin procedure(); end;".
     // The ODBC syntax "{? = call procedure(5)}" would need to be mapped to "begin ? := retval(5); end;".
 
+    if (in_string.IsNull() || in_string.IsEmpty())
+    {
+        throw ErrorException(
+            DIAG_INVALID_STR_OR_BUFFER_LENGTH,
+            ORACLEOCI_ERROR,
+            L"OCIInvalidStrOrBuffLen"
+        );
+    }
     out_string = in_string;
     out_string.LTrim();
-
     // Either this is an ODBC stored procedure escape sequence, or this is invalid SQL.
     // There is no other way a query can begin with the '{' character.
+
     if ((out_string.CharAt(0) == L'{') &&
         (out_string.GetLength() > 1))
     {
@@ -527,7 +535,7 @@ void OCIConnection::ToNativeSQL(const simba_wstring& in_string, simba_wstring& o
             }
 
             // Now that we've confirmed CALL is there, strip off CALL and the trailing brace.
-            out_string = out_string.Substr(startOfCall + 4, out_string.GetLength()-startOfCall-5);
+            out_string = out_string.Substr(startOfCall + 4, out_string.GetLength() - startOfCall - 5);
 
             // Now we have to surround out_string with the BEGIN and END statements.
             // If we had a return value, we have to assign it as well.
@@ -543,6 +551,8 @@ void OCIConnection::ToNativeSQL(const simba_wstring& in_string, simba_wstring& o
 
         // TODO: Throw a syntax error/access violation error (42000) like the InstantClient does.
     }
+    
+
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
