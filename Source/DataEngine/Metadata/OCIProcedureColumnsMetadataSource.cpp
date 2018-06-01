@@ -395,50 +395,43 @@ bool OCIProcedureColumnsMetadataSource::GetMetadata(
 void OCIProcedureColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restrictions)
 {
     simba_wstring whereClause(L"");
-    
-    for (DSIMetadataRestrictions::iterator iter = in_restrictions.begin(); 
-         iter != in_restrictions.end(); 
-         ++iter)
+
+    for (DSIMetadataRestrictions::iterator iter = in_restrictions.begin();
+        iter != in_restrictions.end();
+        ++iter)
     {
         if (0 != iter->second.GetLength())
         {
             switch (iter->first)
             {
-                case DSI_SCHEMA_NAME_COLUMN_TAG: 
-                {
-                    whereClause += L" AND OWNER LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"\'";
-                    
-                    break;
-                }
-                
-                case DSI_PROCEDURE_NAME_COLUMN_TAG: 
-                {
-                    whereClause += L" (PROCEDURE_NAME LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"' ESCAPE '\\'";
-                    
-                    whereClause += L" OR OBJECT_NAME LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"' ESCAPE '\\')";
-                    
-                    break;
-                }
-                
-                case DSI_COLUMN_NAME_COLUMN_TAG: 
-                {
-                    whereClause += L" AND ARGUMENT_NAME LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"' ESCAPE '\\'";
-                    
-                    break;
-                }
-                
-                default:
-                {
-                    break;
-                }
+            case DSI_SCHEMA_NAME_COLUMN_TAG:
+            {
+                whereClause += L" AND OWNER LIKE ";
+                whereClause += Restriction(iter->second, SQLT_STR);
+
+                break;
+            }
+
+            case DSI_PROCEDURE_NAME_COLUMN_TAG:
+            {
+                whereClause += L"AND OBJECT_NAME LIKE ";
+                whereClause += Restriction(iter->second, SQLT_STR);
+
+                break;
+            }
+
+            case DSI_COLUMN_NAME_COLUMN_TAG:
+            {
+                whereClause += L" AND ARGUMENT_NAME LIKE ";
+                whereClause += Restriction(iter->second, SQLT_STR);
+
+                break;
+            }
+
+            default:
+            {
+                break;
+            }
             }
         }
     }
@@ -451,15 +444,17 @@ void OCIProcedureColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& i
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIProcedureColumnsMetadataSource::InitializeData()
 {
-    ExecDirectQuery();
+    PrepareAndBind();
 
-    m_schemaName.Set(1);
-    m_procedureName.Set(2);
     BindIntColumn(m_position, 3);
-    m_dataTypeCell.Set(4);
     BindIntColumn(m_inOut, 5);
-    m_argumentName.Set(6);
     BindIntColumn(m_dataLength, 7);
     BindIntColumn(m_dataPrecision, 8);
     BindIntColumn(m_dataScale, 9);
+    m_schemaName.Set(1);
+    m_procedureName.Set(2);
+    m_dataTypeCell.Set(4);
+    m_argumentName.Set(6);
+
+    ExecQuery();
 }

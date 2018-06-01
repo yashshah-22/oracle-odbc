@@ -40,17 +40,17 @@ OCIPrimaryKeysMetadataSource::~OCIPrimaryKeysMetadataSource()
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 bool OCIPrimaryKeysMetadataSource::GetMetadata(
-	DSIOutputMetadataColumnTag in_columnTag, 
-	SqlData* in_data, 
-	simba_signed_native in_offset, 
-	simba_signed_native in_maxSize)
+    DSIOutputMetadataColumnTag in_columnTag, 
+    SqlData* in_data, 
+    simba_signed_native in_offset, 
+    simba_signed_native in_maxSize)
 {
     switch (in_columnTag)
     {
         case DSI_PRIMARY_KEY_CATALOG_NAME_COLUMN_TAG:
         {
             // Catalog name is not supported in Oracle.
-            in_data->SetNull(true);
+            in_data->SetNull(true); 
             return false;
         }
 
@@ -103,20 +103,18 @@ void OCIPrimaryKeysMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_res
             {
                 case DSI_PRIMARY_KEY_SCHEMA_NAME_COLUMN_TAG: 
                 {
-					whereClause += L" AND";
-                    whereClause += L" A.OWNER='";
-                    whereClause += iter->second;
-                    whereClause += L"'";
+                    whereClause += L" AND";
+                    whereClause += L" A.OWNER=";
+                    whereClause += Restriction(iter->second, SQLT_STR);
                     
                     break;
                 }
                 
                 case DSI_PRIMARY_KEY_TABLE_NAME_COLUMN_TAG: 
                 {
-					whereClause += L" AND";
-                    whereClause += L" A.TABLE_NAME='";
-                    whereClause += iter->second;
-                    whereClause += L"'";
+                    whereClause += L" AND";
+                    whereClause += L" A.TABLE_NAME=";
+                    whereClause += Restriction(iter->second, SQLT_STR);
                     
                     break;
                 }
@@ -137,11 +135,13 @@ void OCIPrimaryKeysMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_res
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIPrimaryKeysMetadataSource::InitializeData()
 {
-    ExecDirectQuery();
-
+    PrepareAndBind();
+     
+    BindIntColumn(m_position, 5);
     m_pkOwner.Set(1);
     m_pkName.Set(2);
     m_pkTable.Set(3);
     m_pkColName.Set(4);
-    BindIntColumn(m_position, 5);
+    ExecQuery();
+
 }

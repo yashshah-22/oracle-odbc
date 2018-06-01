@@ -168,13 +168,11 @@ void OCIStatisticsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_rest
                         key1 += L" AND ";
                     }
             
-                    key1 += L" OWNER='";
-                    key1 += iter->second;
-                    key1 += L"'";
+                    key1 += L" OWNER=";
+                    key1 += Restriction(iter->second, SQLT_STR);
                     
-                    key2 += L" AND A.TABLE_OWNER='";
-                    key2 += iter->second;
-                    key2 += L"'";
+                    key2 += L" AND A.TABLE_OWNER=";
+                    key2 += Restriction(iter->second, SQLT_STR);
                     
                     break;
                 }
@@ -186,13 +184,11 @@ void OCIStatisticsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_rest
                         key1 += L" AND ";
                     }
                     
-                    key1 += L" TABLE_NAME='";
-                    key1 += iter->second;
-                    key1 += L"'";
+                    key1 += L" TABLE_NAME=";
+                    key1 += Restriction(iter->second, SQLT_STR);
                     
-                    key2 += L" AND A.TABLE_NAME='";
-                    key2 += iter->second;
-                    key2 += L"'";
+                    key2 += L" AND A.TABLE_NAME=";
+                    key2 += Restriction(iter->second, SQLT_STR);
                     
                     break;
                 }
@@ -231,15 +227,22 @@ void OCIStatisticsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_rest
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIStatisticsMetadataSource::InitializeData()
 {
-    ExecDirectQuery();
+
+    PrepareAndBind();
+
+    BindIntColumn(m_uniqueness, 3);
+    BindIntColumn(m_numPages, 5);
+    BindIntColumn(m_position, 7);
+    BindIntColumn(m_distinctKeys, 9);
+    ExecQuery();
 
     m_tableOwner.Set(1);
     m_tableName.Set(2);
-    BindIntColumn(m_uniqueness, 3);
+
     m_indexName.Set(4);
-    BindIntColumn(m_numPages, 5);
+
     m_columnName.Set(6);
-    BindIntColumn(m_position, 7);
+
     m_descend.Set(8);
-    BindIntColumn(m_distinctKeys, 9);
+
 }

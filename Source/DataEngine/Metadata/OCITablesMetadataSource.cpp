@@ -218,11 +218,8 @@ void OCITablesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restrict
     {
         if (!itr->second.IsEmpty())
         {
-            whereClause += L"AND ALL_TABLES.OWNER LIKE '";
-            simba_wstring schema = itr->second;
-            schema.Replace("'", "''");
-            whereClause += schema;
-            whereClause += "'";
+            whereClause += L"AND ALL_TABLES.OWNER LIKE ";
+            whereClause += Restriction(itr->second, SQLT_STR);
         }
     }
 
@@ -232,11 +229,8 @@ void OCITablesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restrict
     {
         if (!itr->second.IsEmpty())
         {
-            whereClause += L"AND ALL_TABLES.TABLE_NAME LIKE '";
-            simba_wstring table = itr->second;
-            table.Replace("'", "''");
-            whereClause += table;
-            whereClause += "'";
+            whereClause += L"AND ALL_TABLES.TABLE_NAME LIKE ";
+            whereClause += Restriction(itr->second, SQLT_STR);
         }
     }
 
@@ -380,11 +374,8 @@ void OCITablesMetadataSource::GenerateQueryWithTableTypeEnabled(DSIMetadataRestr
     {
         if (!itr->second.IsEmpty())
         {
-            whereClause += L"AND ALL_TABLES.OWNER LIKE '";
-            simba_wstring schema = itr->second;
-            schema.Replace("'", "''");
-            whereClause += schema;
-            whereClause += "'";
+            whereClause += L"AND ALL_TABLES.OWNER LIKE ";
+            whereClause += Restriction(itr->second, SQLT_STR);
         }
     }
 
@@ -394,11 +385,8 @@ void OCITablesMetadataSource::GenerateQueryWithTableTypeEnabled(DSIMetadataRestr
     {
         if (!itr->second.IsEmpty())
         {
-            whereClause += L"AND ALL_TABLES.TABLE_NAME LIKE '";
-            simba_wstring table = itr->second;
-            table.Replace("'", "''");
-            whereClause += table;
-            whereClause += "'";
+            whereClause += L"AND ALL_TABLES.TABLE_NAME LIKE ";
+            whereClause += Restriction(itr->second, SQLT_STR);
         }
     }
 
@@ -502,9 +490,11 @@ void OCITablesMetadataSource::GenerateQueryWithTableTypeEnabled(DSIMetadataRestr
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCITablesMetadataSource::InitializeData()
 {
-    ExecDirectQuery();
+    PrepareAndBind();
 
+    BindIntColumn(m_tableType, 3);
     m_schemaName.Set(1);
     m_tableName.Set(2);
-    BindIntColumn(m_tableType, 3);
+
+    ExecQuery();
 }

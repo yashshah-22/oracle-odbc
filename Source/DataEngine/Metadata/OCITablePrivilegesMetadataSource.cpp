@@ -42,10 +42,10 @@ OCITablePrivilegesMetadataSource::~OCITablePrivilegesMetadataSource()
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 bool OCITablePrivilegesMetadataSource::GetMetadata(
-	DSIOutputMetadataColumnTag in_columnTag, 
-	SqlData* in_data, 
-	simba_signed_native in_offset, 
-	simba_signed_native in_maxSize)
+    DSIOutputMetadataColumnTag in_columnTag, 
+    SqlData* in_data, 
+    simba_signed_native in_offset, 
+    simba_signed_native in_maxSize)
 {
     switch (in_columnTag)
     {
@@ -114,18 +114,16 @@ void OCITablePrivilegesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in
             {
                 case DSI_SCHEMA_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L" TABLE_SCHEMA LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"' ESCAPE '\\'";
+                    whereClause += L" TABLE_SCHEMA LIKE ";
+                    whereClause += Restriction(iter->second, SQLT_STR);
                     
                     break;
                 }
                 
                 case DSI_TABLE_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L" TABLE_NAME LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"' ESCAPE '\\'";
+                    whereClause += L" TABLE_NAME LIKE ";
+                    whereClause += Restriction(iter->second, SQLT_STR);
                     
                     break;
                 }
@@ -153,7 +151,7 @@ void OCITablePrivilegesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCITablePrivilegesMetadataSource::InitializeData()
 {
-    ExecDirectQuery();
+    PrepareAndBind();
 
     m_grantor.Set(1);
     m_grantee.Set(2);
@@ -161,4 +159,6 @@ void OCITablePrivilegesMetadataSource::InitializeData()
     m_tableName.Set(4);
     m_privilege.Set(5);
     m_grantable.Set(6);
+
+    ExecQuery();
 }
