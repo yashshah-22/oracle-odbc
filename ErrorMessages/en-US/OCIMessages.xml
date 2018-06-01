@@ -82,5 +82,9 @@
 
         <!-- Error thrown when Timestamp Time Zone data type is used-->
         <Error Key="OCITimestampTimeZoneNotSupported" NativeErrorCode="2080">TIMESTAMP_TZ data type currently not supported</Error>
+
+        <!-- Error thrown buffer len is null or 0 or invalid for that use case -->
+        <Error Key="OCIInvalidStrOrBuffLen" NativeErrorCode="2090">Invalid string or buffer length.</Error>
+
     </Package>
 </Messages>

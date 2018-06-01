@@ -176,7 +176,7 @@ namespace OracleOCI
         std::vector<ub2> m_cellLengths;
 
         // Holds the SqlDatas for each cell for a given row. The SqlData*s are OWNed.
-        std::vector<OCIInternalBuffer*> m_rowData;
+        AutoVector<OCIInternalBuffer> m_rowData;
 
         // Cached user data types for use during data retrieval.
         std::vector<simba_uint16> m_userDataTypes;

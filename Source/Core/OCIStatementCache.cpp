@@ -40,6 +40,15 @@ void OCIStatementCache::CacheLookupPrepare(OCIContext* io_context, const simba_s
 {
     ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIStatementCache", "CacheCheckLookUp");
     sword errCode;
+
+    if (in_parsedQuery.empty())
+    {
+        throw ErrorException(
+            DIAG_INVALID_STR_OR_BUFFER_LENGTH,
+            ORACLEOCI_ERROR,
+            L"OCIInvalidStrOrBuffLen"
+        );
+    }
     simba_string logString = in_parsedQuery.c_str();
 
     io_context->m_stmtTag = Hash((unsigned char*)in_parsedQuery.c_str(), in_parsedQuery.length());
@@ -77,20 +86,24 @@ void OCIStatementCache::CacheLookupPrepare(OCIContext* io_context, const simba_s
 
         logString.append(" is not in cache");
 
-        m_log->LogTrace(
-            LOG_NAMESPACE,
-            "OCIStatementCache",
-            "CacheLookupPrepare",
+        TRACE_LOG(
+            m_log,
+            "Simba::ODBC",
+            "StatementState",
+            "InternalPrepare",
+            "Preparing query: %s",
             logString.c_str());
     }
     else
     {// only go here to log cache hit
 
         logString.append("is in cache");
-        m_log->LogTrace(
-            LOG_NAMESPACE,
-            "OCIStatementCache",
-            "CacheLookupPrepare",
+        TRACE_LOG(
+            m_log,
+            "Simba::ODBC",
+            "StatementState",
+            "InternalPrepare",
+            "Preparing query: %s",
             logString.c_str());
     }
 }
@@ -101,13 +114,15 @@ void OCIStatementCache::CacheUpdate(OCIContext* in_context)
     ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIStatementCache", "CacheRef");
     sword errCode;
     // push statement into oci cache and realease 
-    errCode = OCIStmtRelease(in_context->m_stmtHandle,
-        in_context->m_errorHandle,
-        reinterpret_cast<const text*>(in_context->m_stmtTag.c_str()),
-        static_cast<sb4>(in_context->m_stmtTag.length()),
-        OCI_DEFAULT);
-    CHK_OCI_SUCCESS(in_context->m_errorHandle, errCode);
-    in_context->m_stmtHandle = NULL;
+    if (in_context->m_stmtHandle != NULL) {
+        errCode = OCIStmtRelease(in_context->m_stmtHandle,
+            in_context->m_errorHandle,
+            reinterpret_cast<const text*>(in_context->m_stmtTag.c_str()),
+            static_cast<sb4>(in_context->m_stmtTag.length()),
+            OCI_DEFAULT);
+        CHK_OCI_SUCCESS(in_context->m_errorHandle, errCode);
+        in_context->m_stmtHandle = NULL;
+    }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

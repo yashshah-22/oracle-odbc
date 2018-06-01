@@ -295,6 +295,8 @@ void OCINonArraySimpleResultSet::DoCloseCursor()
         0, 
         OCI_DEFAULT);
     CHK_OCI_SUCCESS(m_context->m_errorHandle, err);
+
+    m_rowData.DeleteClear();
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -321,7 +323,6 @@ void OCINonArraySimpleResultSet::BindColumnsForOCI()
         // Cell buffer hasn't been created yet, so create it.
         OCIInternalBuffer* data = CreateOCIDataBuffer(m_context, metadata, column->GetColumnSize(), (simba_int16) 1);
         m_rowData.push_back(data);
-
         OCIDefine* def = NULL;
 
         sword err = OCIDefineByPos(
@@ -364,3 +365,4 @@ void OCINonArraySimpleResultSet::BindColumnsForOCI()
         }
     }
 }
+

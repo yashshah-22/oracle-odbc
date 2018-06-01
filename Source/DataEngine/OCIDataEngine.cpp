@@ -105,9 +105,11 @@ OCIDataEngine::~OCIDataEngine()
     }
     else
     {
-        sword errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL,0, OCI_DEFAULT);
-        CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
-        m_context->m_stmtHandle = NULL;
+        if (m_context->m_stmtHandle != NULL) {
+            sword errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
+            CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+            m_context->m_stmtHandle = NULL;
+        }
     }
 }
 

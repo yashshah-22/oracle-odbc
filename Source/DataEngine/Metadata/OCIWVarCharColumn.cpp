@@ -106,4 +106,9 @@ void OCIWVarCharColumn::Set(ub4 in_colNumber)
 
     // Get it as unicode.
     BindOCIColumnAsUnicode(def, m_context);
+
+    // Free the column parameter.
+    errCode = OCIDescriptorFree(columnHandle, OCI_DTYPE_PARAM);
+    CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
 }
