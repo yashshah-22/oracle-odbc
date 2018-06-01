@@ -226,18 +226,16 @@ void OCISpecialColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_
             {
                 case DSI_SCHEMA_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L" AND OWNER='";
-                    whereClause += iter->second;
-                    whereClause += L"'";
+                    whereClause += L" AND OWNER=";
+                    whereClause += Restriction(iter->second, SQLT_STR);
                     
                     break;
                 }
                 
                 case DSI_TABLE_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L" AND TABLE_NAME='";
-                    whereClause += iter->second;
-                    whereClause += L"'";
+                    whereClause += L" AND TABLE_NAME=";
+                    whereClause += Restriction(iter->second, SQLT_STR);
                     
                     break;
                 }
@@ -258,13 +256,15 @@ void OCISpecialColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCISpecialColumnsMetadataSource::InitializeData()
 {
-    ExecDirectQuery();
+    PrepareAndBind();
 
+    BindIntColumn(m_dataLength, 5);
+    BindIntColumn(m_dataPrecision, 6);
+    BindIntColumn(m_dataScale, 7);
     m_schemaName.Set(1);
     m_tableName.Set(2);
     m_columnName.Set(3);
     m_dataTypeCell.Set(4);
-    BindIntColumn(m_dataLength, 5);
-    BindIntColumn(m_dataPrecision, 6);
-    BindIntColumn(m_dataScale, 7);
+
+    ExecQuery();
 }

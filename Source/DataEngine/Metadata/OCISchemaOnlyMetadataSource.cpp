@@ -36,10 +36,10 @@ OCISchemaOnlyMetadataSource::~OCISchemaOnlyMetadataSource()
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 bool OCISchemaOnlyMetadataSource::GetMetadata(
-	DSIOutputMetadataColumnTag in_columnTag, 
-	SqlData* in_data, 
-	simba_signed_native in_offset, 
-	simba_signed_native in_maxSize)
+    DSIOutputMetadataColumnTag in_columnTag, 
+    SqlData* in_data, 
+    simba_signed_native in_offset, 
+    simba_signed_native in_maxSize)
 {
     switch (in_columnTag)
     {
@@ -60,7 +60,9 @@ bool OCISchemaOnlyMetadataSource::GetMetadata(
 void OCISchemaOnlyMetadataSource::InitializeData()
 {
     // Describe the schemas in the database.
-    ExecDirectQuery();
+    PrepareAndBind();
 
     m_schemaName.Set(1);
+
+    ExecQuery();
 }

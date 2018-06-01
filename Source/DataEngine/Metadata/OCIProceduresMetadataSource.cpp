@@ -38,10 +38,10 @@ OCIProceduresMetadataSource::~OCIProceduresMetadataSource()
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 bool OCIProceduresMetadataSource::GetMetadata(
-	DSIOutputMetadataColumnTag in_columnTag, 
-	SqlData* in_data, 
-	simba_signed_native in_offset, 
-	simba_signed_native in_maxSize)
+    DSIOutputMetadataColumnTag in_columnTag, 
+    SqlData* in_data, 
+    simba_signed_native in_offset, 
+    simba_signed_native in_maxSize)
 {
     switch (in_columnTag)
     {
@@ -124,21 +124,19 @@ void OCIProceduresMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_rest
             {
                 case DSI_SCHEMA_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L" OWNER LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"'";
+                    whereClause += L" OWNER LIKE ";
+                    whereClause += Restriction(iter->second, SQLT_STR);
                     
                     break;
                 }
                 
                 case DSI_PROCEDURE_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L" (PROCEDURE_NAME LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"' OR OBJECT_NAME LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"')";
-                    
+                    whereClause += L" (PROCEDURE_NAME LIKE ";
+                    whereClause += Restriction(iter->second, SQLT_STR);
+                    whereClause += L" OR OBJECT_NAME LIKE ";
+                    whereClause += Restriction(iter->second, SQLT_STR);
+                    whereClause += L" )";
                     break;
                 }
                 
@@ -164,9 +162,12 @@ void OCIProceduresMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_rest
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIProceduresMetadataSource::InitializeData()
 {
-    ExecDirectQuery();
+    PrepareAndBind();
 
+    BindIntColumn(m_procedureType, 3);
     m_schemaName.Set(1);
     m_procedureName.Set(2);
-    BindIntColumn(m_procedureType, 3);
+
+    ExecQuery();
+
 }

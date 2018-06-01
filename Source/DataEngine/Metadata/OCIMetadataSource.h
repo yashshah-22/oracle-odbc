@@ -21,6 +21,9 @@
 #include "OCIWVarCharColumn.h"
 #include "SqlData.h"
 
+#include <vector>
+
+
 namespace Simba
 {
 namespace OracleOCI
@@ -220,7 +223,9 @@ namespace OracleOCI
         /// @brief Helper function which prepares and executes m_query.
         /// 
         /// This function should be called from the subclass after m_query is generated.
-        void ExecDirectQuery();
+        void ExecQuery();
+
+        void PrepareAndBind();
 
         /// @brief Inline helper function to copy character (wide or non-wide) from the given
         /// source buffer to the given destination buffer.
@@ -260,6 +265,16 @@ namespace OracleOCI
             return isTruncated;
         }
 
+
+        /// @brief Inline helper function to copy character (wide or non-wide) from the given
+        /// source buffer to the given destination buffer.
+        /// 
+        /// @param in_value    The variable value given by user to be bound to the query.
+        /// @param in_sqlType  The OCI data type.
+        /// 
+        /// @return The simba_wstring of the place holder.
+        simba_wstring Restriction(simba_wstring in_value, ub4 in_sqlType);
+
         // The data engine context. (NOT OWN)
         OCIContext* m_context;
 
@@ -275,6 +290,11 @@ namespace OracleOCI
         // The target code unit size.
         simba_uint8 m_targetCodeUnitSize;
 
+        // Total number of actual restrictions given by the user
+        UINT16 m_restrictionCount;
+
+        // Store the restrictions and its SQL type
+        std::vector<std::pair<simba_string, ub4>> m_restrictionsMap;
     };
 }
 }

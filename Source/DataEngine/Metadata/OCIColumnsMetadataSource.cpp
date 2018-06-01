@@ -416,27 +416,24 @@ void OCIColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restric
             {
                 case DSI_SCHEMA_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L"OWNER LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"' ESCAPE '\\'";
+                    whereClause += L"OWNER LIKE ";
+                    whereClause += Restriction(iter->second, SQLT_STR);
                     
                     break;
                 }
                 
                 case DSI_TABLE_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L"TABLE_NAME LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"' ESCAPE '\\'";
+                    whereClause += L"TABLE_NAME LIKE ";
+                    whereClause += Restriction(iter->second, SQLT_STR);
                     
                     break;
                 }
                 
                 case DSI_COLUMN_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L"COLUMN_NAME LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"' ESCAPE '\\'";
+                    whereClause += L"COLUMN_NAME LIKE ";
+                    whereClause += Restriction(iter->second, SQLT_STR);
                     
                     break;
                 }
@@ -445,6 +442,7 @@ void OCIColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restric
                 {
                     break;
                 }
+
             }
         }
     }
@@ -463,7 +461,7 @@ void OCIColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restric
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIColumnsMetadataSource::InitializeData()
 {
-    ExecDirectQuery();
+    PrepareAndBind();
 
     // Result set is:
     // OWNER: VARCHAR2(30)
@@ -478,15 +476,18 @@ void OCIColumnsMetadataSource::InitializeData()
     // COLUMN_ID: NUMBER
     // CHAR_LENGTH: NUMBER
 
-    m_schemaName.Set(1);
-    m_tableName.Set(2);
-    m_columnName.Set(3);
-    m_dataTypeCell.Set(4);
-    BindIntColumn(m_charLength, 5);
+    BindIntColumn(m_charLength, 5);// make column number hash define
     BindIntColumn(m_dataLength, 6);
     BindIntColumn(m_dataPrecision, 7);
     BindIntColumn(m_dataScale, 8);
     BindIntColumn(m_nullable, 9);
-    m_isNullable.Set(10);
     BindIntColumn(m_columnID, 11);
+    m_schemaName.Set(1);
+    m_tableName.Set(2);
+    m_columnName.Set(3);
+    m_dataTypeCell.Set(4);
+    m_isNullable.Set(10);
+
+    ExecQuery();
+
 }

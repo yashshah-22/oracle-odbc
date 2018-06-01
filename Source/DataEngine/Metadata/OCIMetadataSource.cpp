@@ -23,9 +23,11 @@ OCIMetadataSource::OCIMetadataSource(
     DSIMetadataRestrictions& in_restrictions,
     OCIContext* in_context,
     ILogger* in_logger) :
-        DSIMetadataSource(in_restrictions),
-        m_context(in_context),
-        m_wStringCvt(Platform::GetPlatform()->GetWStringConverter())
+    DSIMetadataSource(in_restrictions),
+    m_context(in_context),
+    m_restrictionCount(0),
+    m_restrictionsMap(NULL),
+    m_wStringCvt(Platform::GetPlatform()->GetWStringConverter())
 {
     assert(in_context);
     m_stmtRelErrlog = in_logger;
@@ -39,13 +41,20 @@ OCIMetadataSource::OCIMetadataSource(
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIMetadataSource::~OCIMetadataSource()
 {
-    ; // Do nothing.
+    ;// do nothing 
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIMetadataSource::CloseCursor()
 {
-    ; // TODO: Implement.
+    sword err = OCIStmtFetch2(
+        m_context->m_stmtHandle,
+        m_context->m_errorHandle,
+        0,
+        OCI_FETCH_NEXT,
+        0,
+        OCI_DEFAULT);
+    CHK_OCI_SUCCESS(m_context->m_errorHandle, err);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -55,19 +64,28 @@ bool OCIMetadataSource::Move(DSIDirection in_direction, simba_signed_native in_o
     assert(DSI_DIR_NEXT == in_direction);
 
     // Fetch the next row.
-    sword errCode = OCIStmtFetch2(
+    sword errCode;
+
+    simba_uint32 fetched;
+    errCode = OCIAttrGet(m_context->m_stmtHandle, OCI_HTYPE_STMT, (void*)&fetched, NULL, OCI_ATTR_ROWS_FETCHED, m_context->m_errorHandle);
+    CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+    if (fetched == 0)
+        {
+            return false;
+        }
+
+     errCode = OCIStmtFetch2(
         m_context->m_stmtHandle, 
         m_context->m_errorHandle, 
         1, 
-        OCI_FETCH_NEXT, 
+        OCI_FETCH_NEXT,
         0, 
         OCI_DEFAULT);
-
     if (OCI_NO_DATA == errCode)
-    {
-        return false;
-    }
-    
+        {
+            return false;
+        }
+
     CheckStmtExecute(m_context->m_errorHandle, errCode);
 
     return true;
@@ -92,21 +110,35 @@ void OCIMetadataSource::BindIntColumn(IntCell& in_number, ub4 in_colNumber)
         OCI_DEFAULT);
     CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 }
+////////////////////////////////////////////////////////////////////////////////////////////////////
+simba_wstring OCIMetadataSource::Restriction(simba_wstring value, ub4 sqlType)
+{
+    std::pair<simba_string, ub4> restrictionInfo;
+    restrictionInfo.first = value.GetAsUTF8().c_str();
+    restrictionInfo.second = sqlType;
+    m_restrictionsMap.push_back(restrictionInfo);
+
+    m_restrictionCount++;
+    return L":" + NumberConverter::ConvertUInt16ToWString(m_restrictionCount)+L" ";
+}
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIMetadataSource::ExecDirectQuery()
+void OCIMetadataSource::PrepareAndBind()
 {
     // At this point, m_query should have been initialized already.
     assert(m_query.GetLength() > 0);
     sword errCode;
     simba_string query(m_query.GetAsPlatformString());
-     if (m_context->m_stmtHandle != NULL)
+    OCIBind* bindHandle = (OCIBind  *)NULL;
+
+    if (m_context->m_stmtHandle != NULL)
     {// should usually never reach here. 
         errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
         CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
         m_context->m_stmtHandle = NULL;
     }
-     errCode = OCIStmtPrepare2(
+
+    errCode = OCIStmtPrepare2(
         m_context->m_svcHandle,
         &m_context->m_stmtHandle,
         m_context->m_errorHandle,
@@ -141,15 +173,58 @@ void OCIMetadataSource::ExecDirectQuery()
         m_context->m_errorHandle);
     CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
+    ub4 pos = 1;
+    std::vector<std::pair<simba_string, ub4>>::iterator restrictionEnd = m_restrictionsMap.end();
+
+    for (std::vector<std::pair<simba_string, ub4>>::iterator iter = m_restrictionsMap.begin();
+        (iter != restrictionEnd && pos<= m_restrictionCount);
+        iter++,pos++)
+        {
+            errCode = OCIBindByPos(
+                m_context->m_stmtHandle,
+                &bindHandle,
+                m_context->m_errorHandle,
+                (ub4)pos,
+                (dvoid *)iter->first.c_str(),
+                (iter->first.length() + 1),
+                iter->second,
+                (dvoid *)0,
+                (ub2 *)0,
+                (ub2 *)0,
+                (ub4)0,
+                (ub4 *)0,
+                OCI_DEFAULT);
+            CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+        }
+
+    // describe the statement.
+    errCode = OCIStmtExecute(
+        m_context->m_svcHandle,
+        m_context->m_stmtHandle,
+        m_context->m_errorHandle,
+        1,
+        0,
+        NULL,
+        NULL,
+        OCI_DESCRIBE_ONLY);
+    CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+ }
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIMetadataSource::ExecQuery()
+{
+    sword errCode;
     // Execute the query.
     errCode = OCIStmtExecute(
-        m_context->m_svcHandle, 
-        m_context->m_stmtHandle, 
-        m_context->m_errorHandle, 
-        0, 
-        0, 
-        0, 
-        0, 
+        m_context->m_svcHandle,
+        m_context->m_stmtHandle,
+        m_context->m_errorHandle,
+        1,
+        0,
+        NULL,
+        NULL,
         OCI_DEFAULT);
-    CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
 }
