@@ -281,30 +281,6 @@ bool OCIProcedureColumnsMetadataSource::GetMetadata(
             return false;
         }
 
-        case DSI_NULLABLE_COLUMN_TAG:
-        {
-            // Not Supported.
-            in_data->SetNull(true);
-
-            return false;
-        }
-
-        case DSI_REMARKS_COLUMN_TAG:
-        {
-            // Not Supported.
-            in_data->SetNull(true);
-
-            return false;
-        }
-
-        case DSI_COLUMN_DEF_COLUMN_TAG:
-        {
-            // Not Supported.
-            in_data->SetNull(true);
-
-            return false;
-        }
-
         case DSI_SQL_DATA_TYPE_COLUMN_TAG:
         {
             *reinterpret_cast<simba_int16*>(in_data->GetBuffer()) = 
@@ -376,6 +352,45 @@ bool OCIProcedureColumnsMetadataSource::GetMetadata(
         }
 
         case DSI_IS_NULLABLE_COLUMN_TAG:
+        {
+            // Not Supported.
+            in_data->SetNull(true);
+
+            return false;
+        }
+
+        case DSI_IS_RESULT_SET_COLUMN_TAG:
+        {
+            // Not Supported.
+            in_data->SetNull(true);
+
+            return false;
+        }
+        case DSI_USER_DATA_TYPE_COLUMN_TAG:
+        {
+            // Not Supported.
+            in_data->SetNull(true);
+
+            return false;
+        }
+
+        case DSI_NULLABLE_COLUMN_TAG:
+        {
+            // Not Supported.
+            in_data->SetNull(true);
+
+            return false;
+        }
+
+        case DSI_REMARKS_COLUMN_TAG:
+        {
+            // Not Supported.
+            in_data->SetNull(true);
+
+            return false;
+        }
+
+        case DSI_COLUMN_DEF_COLUMN_TAG:
         {
             // Not Supported.
             in_data->SetNull(true);
