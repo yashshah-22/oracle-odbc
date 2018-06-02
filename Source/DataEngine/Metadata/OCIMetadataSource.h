@@ -291,7 +291,7 @@ namespace OracleOCI
         simba_uint8 m_targetCodeUnitSize;
 
         // Total number of actual restrictions given by the user
-        UINT16 m_restrictionCount;
+        ub4 m_restrictionCount;
 
         // Store the restrictions and its SQL type
         std::vector<std::pair<simba_string, ub4>> m_restrictionsMap;
