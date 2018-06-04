@@ -21,6 +21,8 @@
 #include "OCIWVarCharColumn.h"
 #include "SqlData.h"
 
+#include <map>
+#include <utility>
 #include <vector>
 
 
@@ -294,7 +296,7 @@ namespace OracleOCI
         ub4 m_restrictionCount;
 
         // Store the restrictions and its SQL type
-        std::vector<std::pair<simba_string, ub4>> m_restrictionsMap;
+        std::vector<std::pair<simba_string, ub4> > m_restrictionsMap;
     };
 }
 }
