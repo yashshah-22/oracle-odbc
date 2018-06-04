@@ -18,8 +18,9 @@ Enhancements & New Features
    
 
 Resolved Issues
+The following issues were resolved in Simba Oracle ODBC Driver 1.2.4.
 
- * [ORCL-366] The driver displays an incorrect alert for data source name 
+ * [ORCL-366] Driver displays an incorrect alert for data source name 
    validation
 
    This issue has been resolved. When adding a DSN through the ODBC 
@@ -27,6 +28,12 @@ Resolved Issues
    field, the driver now displays an alert with the correct message and 
    prevents you from using invalid characters.
 
+ * [ORCL-362] Driver incorrectly handles SQL queries having arguments 
+   of zero length
+
+   This issue has been resolved. When an SQL query whose argument is equal to 
+   zero is run, the driver now responds with the correct error message 
+   such as "Invalid string or buffer length".
 
 Known Issues
 
