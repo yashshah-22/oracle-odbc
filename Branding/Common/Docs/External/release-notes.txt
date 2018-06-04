@@ -19,12 +19,13 @@ Enhancements & New Features
 
 Resolved Issues
 
- * [ORCL-366] The driver accepts invalid characters in the data source name
+ * [ORCL-366] The driver displays an incorrect alert for data source name 
+   validation
 
-   This issue has been resolved. When configuring a DSN through the ODBC 
+   This issue has been resolved. When adding a DSN through the ODBC 
    Administrator, if you enter invalid characters in the Data Source Name 
-   field, the driver now displays an alert and prevents you from using 
-   invalid characters.
+   field, the driver now displays an alert with the correct message and 
+   prevents you from using invalid characters.
 
 
 Known Issues
