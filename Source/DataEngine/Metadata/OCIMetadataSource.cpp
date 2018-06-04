@@ -174,9 +174,9 @@ void OCIMetadataSource::PrepareAndBind()
     CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
     ub4 pos = 1;
-    std::vector<std::pair<simba_string, ub4>>::iterator restrictionEnd = m_restrictionsMap.end();
+    std::vector<std::pair<simba_string, ub4> >::iterator restrictionEnd = m_restrictionsMap.end();
 
-    for (std::vector<std::pair<simba_string, ub4>>::iterator iter = m_restrictionsMap.begin();
+    for (std::vector<std::pair<simba_string, ub4> >::iterator iter = m_restrictionsMap.begin(); 
         (iter != restrictionEnd && pos<= m_restrictionCount);
         iter++,pos++)
         {
