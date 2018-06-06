@@ -12,12 +12,12 @@ Released 2018-06-05
 
 Enhancements & New Features
 
-* [ORCL-375] Updated log file name
+ * [ORCL-375] Updated log file name
 
    The log file that the driver generates when logging is enabled has been 
    renamed from oracle_driver.log to simbaoracleodbcdriver.log.
 
-* [ORCL-353] Internal Driver Improvements
+ * [ORCL-353] Internal Driver Improvements
 
    The driver has been updated with internal security improvements.
    
@@ -26,7 +26,7 @@ Resolved Issues
 The following issues were resolved in Simba Oracle ODBC Driver 1.2.4.
 
  * [ORCL-366] Driver displays an incorrect alert for data source name 
-   validation
+   validation.
 
    This issue has been resolved. When adding a DSN through the ODBC 
    Administrator, if you enter invalid characters in the Data Source Name 
@@ -34,14 +34,14 @@ The following issues were resolved in Simba Oracle ODBC Driver 1.2.4.
    prevents you from using invalid characters.
 
  * [ORCL-362] Driver incorrectly handles SQL queries having argument
-   of zero length
+   of zero length.
 
    This issue has been resolved. When a SQL query with an argument length 
    equal to zero is run, the driver now responds with the correct error 
    message such as "Invalid string or buffer length".
 
-Known Issues
 
+Known Issues
 The following are known issues that you may encounter due to limitations in 
 the data source, the driver, or an application.
 
