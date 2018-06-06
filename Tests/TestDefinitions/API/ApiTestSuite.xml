@@ -221,6 +221,18 @@
     <GenerateResults>false</GenerateResults>
     <GenerateMode>false</GenerateMode>
 
+
+     <TestSet SetFile="API/TestSets/CatalogFunctionsSQLInjection.xml">
+            <BaselineDirectory>API/ResultSets/CatalogFunctionsSQLInjection</BaselineDirectory>
+            <ResultSetBaseDir>API/ResultSets/CatalogFunctionsSQLInjection</ResultSetBaseDir>
+            <!-- Tests excluded or modified because Oracle does not support catalog -->
+            <Exclusion StartId="1" EndId="1">Error Expected Catalog name not supported</Exclusion>
+            <Exclusion StartId="20" EndId="24">Error due to touchstone always invoking catalog functions</Exclusion>
+            <Exclusion StartId="12" EndId="12">Error Expected Resulting From SEN Filtering out invalid escape sequence for single backslashes terminating the argument</Exclusion>
+            <Exclusion StartId="51" EndId="51">Error Expected Resulting From SEN Filtering out invalid escape sequence for single backslashes terminating the argument</Exclusion>
+     </TestSet>
+
+
     <TestSet Name="ConnectionReuse" SetFile="API/TestSets/ConnectionReuse.xml">
         <Ignorable type="Bug" StartId="1" EndId="1" platform="WINDOWS">Return SQL_ERROR instead of SQL_NEED_DATA. Can not reproduce locally. Environment issue?</Ignorable>
         <Exclusion StartId="6"  EndId="6">CatalogName not supported</Exclusion>
