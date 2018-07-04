@@ -138,7 +138,8 @@ void OCIColumnPrivilegesMetadataSource::GenerateQuery(DSIMetadataRestrictions& i
                 {
                     whereClause += L"COLUMN_NAME LIKE ";
                     whereClause += Restriction(iter->second, SQLT_STR);
-                    
+                    whereClause += ESCAPE_CLAUSE;
+
                     break;
                 }
                 

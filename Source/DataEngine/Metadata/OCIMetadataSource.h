@@ -25,6 +25,7 @@
 #include <utility>
 #include <vector>
 
+#define ESCAPE_CLAUSE L" ESCAPE '\\' "
 
 namespace Simba
 {

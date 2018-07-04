@@ -116,7 +116,8 @@ void OCITablePrivilegesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in
                 {
                     whereClause += L" TABLE_SCHEMA LIKE ";
                     whereClause += Restriction(iter->second, SQLT_STR);
-                    
+                    whereClause += ESCAPE_CLAUSE;
+
                     break;
                 }
                 
@@ -124,7 +125,8 @@ void OCITablePrivilegesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in
                 {
                     whereClause += L" TABLE_NAME LIKE ";
                     whereClause += Restriction(iter->second, SQLT_STR);
-                    
+                    whereClause += ESCAPE_CLAUSE;
+
                     break;
                 }
                 

@@ -248,4 +248,43 @@
     <TableFilter></TableFilter>
     <SchemaFilter></SchemaFilter>
     </Test>
+    <!-- Custom SQLTables for Escaped Wildcards -->
+    <Test Name="T-FULL-API-12.204"    ID="202">
+        <ResultFileName>T-FULL-API-12.204(EscapedWildcards)-202</ResultFileName>
+        <SchemaFilter>INTERNAL\_TEST</SchemaFilter>
+        <TableFilter>METADATA\_ESCAPE\_WILDCARDS</TableFilter>
+    </Test>
+    <!-- Custom SQLColumns for Escaped Wildcards -->
+    <Test Name="T-FULL-API-12.205"    ID="203">
+        <ResultFileName>T-FULL-API-12.205(EscapedWildcards)-203</ResultFileName>
+        <SchemaFilter>INTERNAL\_TEST</SchemaFilter>
+        <TableFilter>METADATA\_ESCAPE\_WILDCARDS</TableFilter>
+        <ColumnFilter>COLUMN\_ESCAPE\_WILDCARDS</ColumnFilter>
+    </Test>
+    <!-- Custom SQLTablePriviledges for Escaped Wildcards -->
+    <Test Name="T-FULL-API-12.208"    ID="204">
+        <ResultFileName>T-FULL-API-12.208(EscapedWildcards)-204</ResultFileName>
+        <SchemaFilter>INTERNAL\_TEST</SchemaFilter>
+        <TableFilter>METADATA\_ESCAPE\_WILDCARDS</TableFilter>
+    </Test>
+    <!-- Custom SQLColumnsPriviledges for Escaped Wildcards -->
+    <Test Name="T-FULL-API-12.207"    ID="205">
+        <ResultFileName>T-FULL-API-12.207(EscapedWildcards)-205</ResultFileName>
+        <SchemaFilter>INTERNAL\_TEST</SchemaFilter>
+        <TableFilter>METADATA\_ESCAPE\_WILDCARDS</TableFilter>
+        <ColumnFilter>COLUMN\_ESCAPE\_WILDCARDS</ColumnFilter>
+    </Test>
+   <!-- Custom SQLProcedures for Escaped Wildcards -->
+   <Test Name="T-FULL-API-12.211"    ID="206">
+        <ResultFileName>T-FULL-API-12.211(EscapedWildcards)-206</ResultFileName>
+        <SchemaFilter>INTERNAL\_TEST</SchemaFilter>
+        <ProcFilter>TIMEOUT\_SLEEP</ProcFilter>
+    </Test>
+    <!-- Custom SQLProcedureColumns for Escaped Wildcards -->
+   <Test Name="T-FULL-API-12.212"    ID="207">
+        <ResultFileName>T-FULL-API-12.212(EscapedWildcards)-207</ResultFileName>
+        <SchemaFilter>INTERNAL\_TEST</SchemaFilter>
+        <ProcFilter>TIMEOUT\_SLEEP</ProcFilter>
+        <ProcColFilter>TIME\_</ProcColFilter>
+    </Test>
 </TestSet>
