@@ -50,6 +50,9 @@ namespace OracleOCI
         // The statement cache size.
         simba_wstring m_statementCacheSize;
 
+        // The statement cache size.
+        simba_wstring m_memlim;
+
         // The enable statement caching flag. 
         bool m_enableStatementCaching;
 
@@ -81,6 +84,7 @@ namespace OracleOCI
             if (m_enableStatementCaching)
             {
                 connStr += STMT_CACHE_SIZE_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_statementCacheSize) + SEMICOLON;
+                connStr += MEM_LIMIT_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_memlim) + SEMICOLON;
                 connStr += ENABLE_STMT_CACHE_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces("true") + SEMICOLON;
             }
             else

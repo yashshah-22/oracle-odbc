@@ -126,7 +126,8 @@ void OCIProceduresMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_rest
                 {
                     whereClause += L" OWNER LIKE ";
                     whereClause += Restriction(iter->second, SQLT_STR);
-                    
+                    whereClause += ESCAPE_CLAUSE;
+
                     break;
                 }
                 
@@ -134,8 +135,10 @@ void OCIProceduresMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_rest
                 {
                     whereClause += L" (PROCEDURE_NAME LIKE ";
                     whereClause += Restriction(iter->second, SQLT_STR);
+                    whereClause += ESCAPE_CLAUSE;
                     whereClause += L" OR OBJECT_NAME LIKE ";
                     whereClause += Restriction(iter->second, SQLT_STR);
+                    whereClause += ESCAPE_CLAUSE;
                     whereClause += L" )";
                     break;
                 }

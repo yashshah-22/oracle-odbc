@@ -311,7 +311,8 @@
         <Exclusion StartId="59"  EndId="63">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
         <Exclusion StartId="151" EndId="151">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
         <Exclusion StartId="160" EndId="160">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
-         <Exclusion StartId="162" EndId="164">No keys set in data set</Exclusion>
+        <Exclusion StartId="162" EndId="164">No keys set in data set</Exclusion>
+        <Exclusion StartId="204" EndId="204">No  Catalog Support for Oracle</Exclusion>
 
         <QueryReturningEmptyResultSet>SELECT * FROM internal_test.varchar_table WHERE KeyColumn != KeyColumn </QueryReturningEmptyResultSet>
         <!-- The value of DATA_TYPE column in SqlGetTypeInfo result set when called with SQL_TYPE_DATE -->

@@ -220,6 +220,7 @@ void OCITablesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restrict
         {
             whereClause += L"AND ALL_TABLES.OWNER LIKE ";
             whereClause += Restriction(itr->second, SQLT_STR);
+            whereClause += ESCAPE_CLAUSE;
         }
     }
 
@@ -231,6 +232,7 @@ void OCITablesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restrict
         {
             whereClause += L"AND ALL_TABLES.TABLE_NAME LIKE ";
             whereClause += Restriction(itr->second, SQLT_STR);
+            whereClause += ESCAPE_CLAUSE;
         }
     }
 

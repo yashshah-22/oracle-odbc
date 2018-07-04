@@ -418,7 +418,8 @@ void OCIColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restric
                 {
                     whereClause += L"OWNER LIKE ";
                     whereClause += Restriction(iter->second, SQLT_STR);
-                    
+                    whereClause += ESCAPE_CLAUSE;
+
                     break;
                 }
                 
@@ -426,7 +427,8 @@ void OCIColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restric
                 {
                     whereClause += L"TABLE_NAME LIKE ";
                     whereClause += Restriction(iter->second, SQLT_STR);
-                    
+                    whereClause += ESCAPE_CLAUSE;
+
                     break;
                 }
                 
@@ -434,7 +436,8 @@ void OCIColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restric
                 {
                     whereClause += L"COLUMN_NAME LIKE ";
                     whereClause += Restriction(iter->second, SQLT_STR);
-                    
+                    whereClause += ESCAPE_CLAUSE;
+
                     break;
                 }
                 

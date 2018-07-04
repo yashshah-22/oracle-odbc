@@ -66,14 +66,6 @@ bool OCIMetadataSource::Move(DSIDirection in_direction, simba_signed_native in_o
     // Fetch the next row.
     sword errCode;
 
-    simba_uint32 fetched;
-    errCode = OCIAttrGet(m_context->m_stmtHandle, OCI_HTYPE_STMT, (void*)&fetched, NULL, OCI_ATTR_ROWS_FETCHED, m_context->m_errorHandle);
-    CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
-    if (fetched == 0)
-        {
-            return false;
-        }
-
      errCode = OCIStmtFetch2(
         m_context->m_stmtHandle, 
         m_context->m_errorHandle, 
@@ -203,7 +195,7 @@ void OCIMetadataSource::PrepareAndBind()
         m_context->m_svcHandle,
         m_context->m_stmtHandle,
         m_context->m_errorHandle,
-        1,
+        0,
         0,
         NULL,
         NULL,
@@ -220,7 +212,7 @@ void OCIMetadataSource::ExecQuery()
         m_context->m_svcHandle,
         m_context->m_stmtHandle,
         m_context->m_errorHandle,
-        1,
+        0,
         0,
         NULL,
         NULL,
