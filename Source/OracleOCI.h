@@ -53,6 +53,14 @@ namespace OracleOCI
             return GetBufferOf<CollectionT, ElementT>(in_collection, 0);
         }
 
+        /// @brief Password encryption method.
+        enum EncryptionMethod
+        {
+            ENCRYPT_NONE,               // No encryption.
+            ENCRYPT_DPAPI_CURRENTUSER,  // DPAPI encryption.
+            ENCRYPT_DPAPI_LOCALMACHINE, // DPAPI encryption with LOCAL_MACHINE flag set.
+        };
+
         const simba_int32 ORACLEOCI_ERROR = 101;
 
         // The error messages file to use.
