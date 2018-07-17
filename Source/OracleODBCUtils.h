@@ -20,6 +20,8 @@ namespace Simba
 {
 namespace OracleOCI
 {
+#define DPAPI_CURRENTUSER_STR  "DPAPI_USER"
+#define DPAPI_LOCALMACHINE_STR "DPAPI_SYSTEM"
     /// @brief Common utility functions.
     class OracleODBCUtils
     {
@@ -40,6 +42,35 @@ namespace OracleOCI
         ///
         /// @Throw exception when validation failed.
         static void ValidateConnAttr(simba_wstring in_key, simba_wstring in_val);
+
+        /// @brief Encrypts a property value. If the encryption method is not NONE, then the
+        ///        encrypted value is encoded with Base64 for registry storage.
+        ///
+        /// @param in_value         The property value.
+        /// @param in_method        The encryption method.
+        /// @param out_encryptedProperty        The encryption property.
+        static void EncryptProperty(
+            const simba_string& in_value,
+            EncryptionMethod in_method,
+            simba_string& out_encryptedProperty);
+
+        /// @brief Decrypts a property value. If the encryption method is not NONE, then the
+        ///        encrypted value is first decoded with Base64.
+        ///
+        /// @param in_encryptedValue         The property value.
+        /// @param in_method        The encryption method.
+        /// @param out_decryptedProperty        The decrypted property.
+        static void DecryptProperty(
+            const simba_string& in_encryptedValue,
+            EncryptionMethod in_method,
+            simba_string& out_decryptedProperty);
+
+        #if defined(WIN32) || defined(_WIN64)
+        /// @brief Used to check if User DSN or System DSN
+        ///
+        /// @return true if user DSN else false.
+        static bool IsUserDSN();
+        #endif
 
     // Private =====================================================================================
     private:
@@ -67,6 +98,28 @@ namespace OracleOCI
         ///
         /// @Throw exception when validation failed.
         static void ValidateTnsName(simba_wstring in_tnsName);
+
+        /// @brief Encrypts the given byte string with the given encryption method. This is the
+        ///        inverse of EncryptBytes.
+        ///
+        /// @param in_encrypted     The byte string to encrypt.
+        /// @param in_method        The encryption method.
+        /// @param out_encryptedProperty        The encryption property.
+        static void EncryptBytesUsingDPAPI(
+            const simba_string& in_plainText,
+            EncryptionMethod in_method,
+            simba_string& out_encryptedProperty);
+
+        /// @brief Decrypts the given byte string with the given encryption method. This is the
+        ///        inverse of DecryptBytes.
+        ///
+        /// @param in_plainText     The plaintext byte string.
+        /// @param in_method        The encryption method.
+        /// @param out_decryptedProperty        The decrypted property.
+        static void DecryptBytesUsingDPAPI(
+            const simba_string& in_encrypted,
+            EncryptionMethod in_method,
+            simba_string& out_decryptedProperty);
     };
 }
 }

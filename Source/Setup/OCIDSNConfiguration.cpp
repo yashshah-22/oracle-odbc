@@ -372,8 +372,15 @@ void OCIDSNConfiguration::Load(const simba_wstring& in_attributeString)
                     {
                         simba_string clearText;
                         try
-                        {// decrypt and store into PWD key for use throught
+                        {
+                            // decrypt and store into PWD key for use throught
+                            #if defined(WIN32) || defined(_WIN64)
+                            OracleODBCUtils::DecryptProperty(encrypted.GetAsPlatformString(),
+                                (OracleODBCUtils::IsUserDSN() ? ENCRYPT_DPAPI_CURRENTUSER : ENCRYPT_DPAPI_LOCALMACHINE),
+                                clearText);
+                            #else
                             DSEncryptionUtils::DecryptPWDFromHex(encrypted.GetAsPlatformString(), clearText);
+                            #endif
                             m_configuration[PWD_KEY] = clearText;
                         }
                         catch (...)
@@ -500,7 +507,14 @@ void OCIDSNConfiguration::Save()
                 //This PWD is then encrypted and saved as PWDE in registry
                 simba_string encrypted;
                 try {
+                    #if defined(WIN32) || defined(_WIN64)
+                    OracleODBCUtils::EncryptProperty(
+                        itr->second.GetAsPlatformString(),
+                        (OracleODBCUtils::IsUserDSN() ? ENCRYPT_DPAPI_CURRENTUSER : ENCRYPT_DPAPI_LOCALMACHINE),
+                        encrypted);
+                    #else
                     DSEncryptionUtils::EncryptPWDToHex(itr->second.GetAsPlatformString(), encrypted);
+                    #endif
                     //PWD will never exist in registry, only PWDE will
                     key = PWDE_KEY.GetAsPlatformWString();
                     value = simba_wstring(encrypted).GetAsPlatformWString();

@@ -193,32 +193,47 @@ void OCIAdvancedDialog::DoOkAction(HWND in_dialogHandle)
     config->SetEnableStmtCaching(IsDlgButtonChecked(in_dialogHandle, IDC_ENABLE_STMT_CACHING));
     if (config->GetEnableStmtCache())
     {
-        str = GetEditText(in_dialogHandle, IDC_EDIT_STMT_CACHE_SIZE);
-        if (str.IsEmpty()) {
-            OCITHROWGEN1("OCIInvalidStatementCacheSize", NumberConverter::ConvertUInt32ToWString(1));
-        }
-        UINT32 val = NumberConverter::ConvertStringToUInt32(str.GetAsUTF8());
+        try {
+            str = GetEditText(in_dialogHandle, IDC_EDIT_STMT_CACHE_SIZE);
+            if (str.IsEmpty()) {
+                OCITHROWGEN1("OCIInvalidStatementCacheSize", NumberConverter::ConvertUInt32ToWString(1));
+            }
+            UINT32 val = NumberConverter::ConvertStringToUInt32(str.GetAsUTF8());
 
-        if ((val < 1))
+            if ((val < 1))
+            {
+                OCITHROWGEN1("OCIInvalidStatementCacheSize", NumberConverter::ConvertUInt32ToWString(1));
+            }
+            else
+                config->SetStmtCacheSize(GetEditText(in_dialogHandle, IDC_EDIT_STMT_CACHE_SIZE));
+        }
+        catch (...)
         {
             OCITHROWGEN1("OCIInvalidStatementCacheSize", NumberConverter::ConvertUInt32ToWString(1));
         }
+    }
+
+    try {
+
+        str = GetEditText(in_dialogHandle, IDC_EDIT_MEMLIM);
+        if (str.IsEmpty()) {
+            OCITHROWGEN2("OCIInvalidFetchBufferSize", NumberConverter::ConvertUInt32ToWString(MIN_FETCH_BUFFER_SIZE), NumberConverter::ConvertUInt32ToWString(MAX_FETCH_BUFFER_SIZE));
+        }
+
+        UINT64 val = NumberConverter::ConvertStringToUInt32(str.GetAsUTF8());
+
+        if ((val < MIN_FETCH_BUFFER_SIZE || val > MAX_FETCH_BUFFER_SIZE))
+        {
+            OCITHROWGEN2("OCIInvalidFetchBufferSize", NumberConverter::ConvertUInt32ToWString(MIN_FETCH_BUFFER_SIZE), NumberConverter::ConvertUInt32ToWString(MAX_FETCH_BUFFER_SIZE));
+        }
         else
-            config->SetStmtCacheSize(GetEditText(in_dialogHandle, IDC_EDIT_STMT_CACHE_SIZE));
-    }
+            config->SetMemlim(GetEditText(in_dialogHandle, IDC_EDIT_MEMLIM));
+        }
 
-     str = GetEditText(in_dialogHandle, IDC_EDIT_MEMLIM);
-    if (str.IsEmpty()) {
-        OCITHROWGEN2("OCIInvalidFetchBufferSize", NumberConverter::ConvertUInt32ToWString(MIN_FETCH_BUFFER_SIZE), NumberConverter::ConvertUInt32ToWString(MAX_FETCH_BUFFER_SIZE));
-    }
-    UINT64 val = NumberConverter::ConvertStringToUInt32(str.GetAsUTF8());
-
-    if ((val < MIN_FETCH_BUFFER_SIZE || val > MAX_FETCH_BUFFER_SIZE))
+    catch (...)
     {
         OCITHROWGEN2("OCIInvalidFetchBufferSize", NumberConverter::ConvertUInt32ToWString(MIN_FETCH_BUFFER_SIZE), NumberConverter::ConvertUInt32ToWString(MAX_FETCH_BUFFER_SIZE));
     }
-    else
-        config->SetMemlim(GetEditText(in_dialogHandle, IDC_EDIT_MEMLIM));
 
     EndDialog(in_dialogHandle, true);
 }

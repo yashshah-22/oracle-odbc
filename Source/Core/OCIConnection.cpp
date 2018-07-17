@@ -119,8 +119,14 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
     {
          try {
              // decrypt encrypted password to clear text
+            #if defined(WIN32) || defined(_WIN64)
+             OracleODBCUtils::DecryptProperty(setting->GetStringValue(),
+                 (OracleODBCUtils::IsUserDSN() ? ENCRYPT_DPAPI_CURRENTUSER : ENCRYPT_DPAPI_LOCALMACHINE),
+                 password);
+            #else
              DSEncryptionUtils::DecryptPWDFromHex(setting->GetStringValue(), clearText);
              password = clearText;
+            #endif
              }
         catch (...)
         {

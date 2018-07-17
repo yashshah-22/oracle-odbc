@@ -86,5 +86,17 @@
         <!-- Error thrown buffer len is null or 0 or invalid for that use case -->
         <Error Key="OCIInvalidStrOrBuffLen" NativeErrorCode="2090">Invalid string or buffer length.</Error>
 
+      <!-- Error thrown when encryption method is not supported-->
+      <Error Key="OCIUnsupportedEncryptionMethod" Params="1" NativeErrorCode="2100">Encryption method is not supported: %1%</Error>
+
+      <!-- Error thrown when encryption method is not supported (suberror of OCIUnsupportedEncryptionMethod) -->
+      <Error Key="OCIUnsupportedEncryptionMethodDPAPIIsWindowsOnly" Params="1" NativeErrorCode="2110">Encryption method is not supported: %1%. DPAPI Encryption is only supported on Windows.</Error>
+
+      <!-- Error thrown when an error occurs while trying to encrypt data. -->
+      <Error Key="OCIEncryptError" Params="1" NativeErrorCode="2120">An error occurred while attempting to encrypt data: %1%</Error>
+
+      <!-- Error thrown when an error occurs while trying to decrypt data. -->
+      <Error Key="OCIDecryptError" Params="1" NativeErrorCode="2130">Failed to decrypt data: %1%</Error>
+
     </Package>
 </Messages>
