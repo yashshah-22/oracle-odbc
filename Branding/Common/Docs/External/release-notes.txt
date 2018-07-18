@@ -27,7 +27,7 @@ Enhancements & New Features
    by all users on the same machine (for System DSNs). The encrypted password 
    will now be available only for the user or users on that computer. The 
    registry contents cannot be used to create the same user DSN or system DSN 
-   on another computer. Also, the user DSN regsistry contents cannot be used 
+   on another computer. Also, the user DSN registry contents cannot be used 
    to create a system DSN on the same computer. 
    
 
