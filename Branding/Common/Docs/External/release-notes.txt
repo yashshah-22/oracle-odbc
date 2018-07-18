@@ -3,10 +3,47 @@ Simba Oracle ODBC Driver Release Notes
 ============================================================================= 
 
 The release notes provide details of enhancements, features, and known issues 
-in Simba Oracle ODBC Driver 1.2.4, as well as the version history. 
+in Simba Oracle ODBC Driver 1.2.5, as well as the version history. 
 
 
-1.2.4 =======================================================================
+1.2.5 =======================================================================
+
+Released 2018-07-18
+
+Enhancements & New Features
+
+ * [ORCL-381] Error messages enhanced
+
+   When you enter an invalid character or a value outside the acceptable 
+   range for "Statement Cache Size" or "Fetch Buffer Size" in the DSN setup,
+
+   the driver now displays an error message that includes more information 
+   about the values that you entered.
+
+ * [ORCL-348] Updated encryption method for driver on Windows
+
+   The driver now uses the DPAPI encryption method to make sure that the 
+   credentials can only be used by the current user (for User DSNs) or used 
+   by all users on the same machine (for System DSNs). The encrypted password 
+   will now be available only for the user or users on that computer. The 
+   registry contents cannot be used to create the same user DSN or system DSN 
+   on another computer. Also, the user DSN regsistry contents cannot be used 
+   to create a system DSN on the same computer. 
+   
+
+Known Issues
+The following are known issues that you may encounter due to limitations in 
+the data source, the driver, or an application.
+
+ * The TIMESTAMP WITH TIME ZONE data type is not supported.   
+
+ * When converting extremely large values to SQL_FLOAT
+   (9.99999999999999e+125 or greater) the driver might stop responding.
+
+
+Version History =============================================================
+
+1.2.4 -----------------------------------------------------------------------
 
 Released 2018-06-05
 
@@ -40,18 +77,6 @@ The following issues were resolved in Simba Oracle ODBC Driver 1.2.4.
    equal to zero is run, the driver now responds with the correct error 
    message such as "Invalid string or buffer length".
 
-
-Known Issues
-The following are known issues that you may encounter due to limitations in 
-the data source, the driver, or an application.
-
- * The TIMESTAMP WITH TIME ZONE data type is not supported.   
-
- * When converting extremely large values to SQL_FLOAT
-   (9.99999999999999e+125 or greater) the driver might stop responding.
-
-
-Version History =============================================================
 
 1.2.3 -----------------------------------------------------------------------
 
