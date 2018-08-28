@@ -302,12 +302,14 @@ namespace OracleOCI
     throw Simba::Support::ErrorException(Simba::Support::DIAG_GENERAL_ERROR, ORACLEOCI_ERROR, id, msgParams);\
 }
 
+
 /// @brief Defines a macro for validating that the previous OCI function call is ok, and
 /// throwing an exception if not ok.
 /// 
 /// @param in_errorHandle       The OCI error handle.
 /// @param in_errorCode         The return code from the OCI function call.
-#define CHK_OCI_SUCCESS(in_errorHandle, in_errorCode)                                          \
+/// @param id                   The input 
+#define CHK_OCI_SUCCESS1(in_errorHandle, in_errorCode,id)                                          \
     {                                                                                              \
         switch (in_errorCode)                                                                      \
         {                                                                                          \
@@ -325,11 +327,61 @@ namespace OracleOCI
                     static_cast<ub4>(MAX_ERROR_BUFFER_LENGTH),                                     \
                     OCI_HTYPE_ERROR);                                                              \
                                                                                                    \
-                throw ErrorException(                                                              \
-                    true,                                                                          \
-                    DIAG_GENERAL_ERROR,                                                            \
-                    errorCode,                                                                     \
-                    simba_wstring(reinterpret_cast<simba_char*>(errorMsgBuffer)));                 \
+                std::vector<simba_wstring> msgParams;                                              \
+                msgParams.push_back(simba_wstring(reinterpret_cast<simba_char*>(errorMsgBuffer))); \
+                                                                                                   \
+                throw Simba::Support::ErrorException(                                              \
+                    Simba::Support::DIAG_GENERAL_ERROR,                                            \
+                    ORACLEOCI_ERROR,                                                               \
+                    id,                                                                            \
+                    msgParams);                                                                    \
+             }                                                                                     \
+            case OCI_INVALID_HANDLE:                                                               \
+            {                                                                                      \
+                OCITHROWGEN("OCIInvalidHandle");                                                   \
+            }                                                                                      \
+                                                                                                   \
+            case OCI_STILL_EXECUTING:                                                              \
+            {                                                                                      \
+                OCITHROWGEN("OCIStillExecuting");                                                  \
+            }                                                                                      \
+                                                                                                   \
+            default: {;}                                                                           \
+        }                                                                                          \
+}
+
+
+/// @brief Defines a macro for validating that the previous OCI function call is ok, and
+/// throwing an exception if not ok.
+/// 
+/// @param in_errorHandle       The OCI error handle.
+/// @param in_errorCode         The return code from the OCI function call.
+#define CHK_OCI_SUCCESS(in_errorHandle, in_errorCode)                                              \
+    {                                                                                              \
+        switch (in_errorCode)                                                                      \
+        {                                                                                          \
+            case OCI_SUCCESS_WITH_INFO:                                                            \
+            case OCI_ERROR:                                                                        \
+            {                                                                                      \
+                sb4 errorCode = 0;                                                                 \
+                text errorMsgBuffer[MAX_ERROR_BUFFER_LENGTH];                                      \
+                OCIErrorGet(                                                                       \
+                    reinterpret_cast<void*> (in_errorHandle),                                      \
+                    1,                                                                             \
+                    NULL,                                                                          \
+                    &errorCode,                                                                    \
+                    errorMsgBuffer,                                                                \
+                    static_cast<ub4>(MAX_ERROR_BUFFER_LENGTH),                                     \
+                    OCI_HTYPE_ERROR);                                                              \
+                                                                                                   \
+                std::vector<simba_wstring> msgParams;                                              \
+                msgParams.push_back(simba_wstring(reinterpret_cast<simba_char*>(errorMsgBuffer))); \
+                                                                                                   \
+                throw Simba::Support::ErrorException(                                              \
+                    Simba::Support::DIAG_GENERAL_ERROR,                                            \
+                    ORACLEOCI_ERROR,                                                               \
+                    "OCIGeneralError",                                                             \
+                    msgParams);                                                                    \
             }                                                                                      \
                                                                                                    \
             case OCI_INVALID_HANDLE:                                                               \
@@ -345,6 +397,7 @@ namespace OracleOCI
             default: {;}                                                                           \
         }                                                                                          \
 }
+
 
 // Helpers =========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
