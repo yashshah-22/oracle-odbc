@@ -105,7 +105,12 @@ void ThrowError(SQLHDBC in_handle, SQLSMALLINT in_handleType)
     simba_wstring message;
     converter->ConvertSQLCHARCharsToWString(errorMsg, errorMsgLen, false, message);
 
-    OCITHROWGEN1(L"OCIConnectionError", message);
+    throw ErrorException(
+        true, 
+        DIAG_GENERAL_ERROR, 
+        0, 
+        message);                 
+
 #endif
 }
 
