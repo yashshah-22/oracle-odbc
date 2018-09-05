@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?> 
 <TestSuite Name="SQL Tests">
-    <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=ssltest;PWD=Sunshine4u;SVC=ORCL</ConnectionString>
+    <ConnectionString>DSN=Bamboo DSN;HOST=192.168.202.68;PORT=$(PORT);UID=ssltest;PWD=Sunshine4u;SVC=orcl.simba.ad</ConnectionString>
     <BaselineDirectory>SQLTests/ResultSets</BaselineDirectory>
   <TestSet SetFile="SQLTests/TestSets/ALL_SQL.xml">
         <ValidateColumns>true</ValidateColumns>
+        <Ignorable type="Bug" StartId="16" EndId="16">SQL timestap timezone beffuer error</Ignorable>
   </TestSet>
 </TestSuite>
