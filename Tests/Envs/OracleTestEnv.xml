@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <TestEnvironment>
-	<ConnectionString>DSN=Bamboo DSN;HOST=52.205.183.184;PORT=1521;UID=ssltest;PWD=Sunshine4u;SVC=ORCL</ConnectionString>
+	<ConnectionString>DSN=Bamboo DSN;HOST=192.168.202.68;PORT=1521;UID=ssltest;PWD=Sunshine4u;SVC=orcl.simba.ad</ConnectionString>
 	<GenerateResults>false</GenerateResults>
     <SqlWcharEncoding>UTF-16</SqlWcharEncoding>	
 </TestEnvironment>

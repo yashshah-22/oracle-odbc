@@ -242,7 +242,7 @@
     <Test Name="T-FULL-API-12.199"   ID="199" />
     <Test Name="T-FULL-API-12.200"   ID="200" />
     <Test Name="T-FULL-API-12.204"   ID="201" >
-    <ConnectionString>DSN=Bamboo DSN;HOST=ora-11-ssl.c8uf5nto7odw.us-east-1.rds.amazonaws.com;PORT=1521;UID=ssltest;PWD=Sunshine4u;SVC=ORCL;EnableTableTypes=1;</ConnectionString>
+    <ConnectionString>DSN=Bamboo DSN;HOST=192.168.202.58;PORT=1521;UID=ssltest;PWD=Sunshine4u;SVC=ORCL.simba.ad;EnableTableTypes=1;</ConnectionString>
     <TableTypeFilter>SYSTEM TABLE</TableTypeFilter>
     <CatalogFilter></CatalogFilter>
     <TableFilter></TableFilter>
