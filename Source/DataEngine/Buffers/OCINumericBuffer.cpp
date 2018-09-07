@@ -16,7 +16,7 @@ using namespace Simba::OracleOCI;
 
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-OCINumericBuffer::OCINumericBuffer(SqlTypeMetadata* in_metadata, simba_uint16 in_rowSize) : 
+OCINumericBuffer::OCINumericBuffer(SqlTypeMetadata* in_metadata, simba_uint32 in_rowSize) : 
     OCIInternalBuffer()
 {
     m_length = in_metadata->GetPrecision() + 50;

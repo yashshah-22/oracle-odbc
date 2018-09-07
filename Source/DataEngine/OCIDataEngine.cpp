@@ -754,7 +754,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
             }
             const simba_uint32 rowSize = GetRowSize(columns);
 
-            simba_uint16 tempArrayFetchRows = singleBufferSize / rowSize;
+            simba_uint32 tempArrayFetchRows = singleBufferSize / rowSize;
             if (0 == tempArrayFetchRows)
             {// if 1 row bigger than entire buffer
                 tempArrayFetchRows = 1;
@@ -902,6 +902,9 @@ simba_int16 OCIDataEngine::GetVarLengthBufferCellSize(
         case SQL_CHAR:
         case SQL_VARCHAR:
         case SQL_LONGVARCHAR:
+		{
+			return (in_columnSize + 1);
+		}
         case SQL_WCHAR:
         case SQL_WVARCHAR:
         case SQL_WLONGVARCHAR:

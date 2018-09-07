@@ -48,7 +48,7 @@ namespace OracleOCI
             ILogger* in_log,
             Simba::DSI::DSIResultSetColumns* in_columns, 
             OCIContext* in_context,
-            simba_uint16 in_arrayFetchRows,
+            simba_uint32 in_arrayFetchRows,
             OCIStatement* in_statement);
 
         /// @brief Destructor.
@@ -200,7 +200,7 @@ namespace OracleOCI
         std::vector<TDWType> m_tdwTypes;
 
         // Number of rows in the buffer to allocate for array fetching.
-        simba_uint16 m_ociArrayFetchRows;
+        simba_uint32 m_ociArrayFetchRows;
     };
 }
 }

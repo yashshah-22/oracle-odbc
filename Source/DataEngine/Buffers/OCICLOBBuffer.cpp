@@ -154,7 +154,7 @@ inline bool ConvertFromCLOB(
 
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-OCICLOBBuffer::OCICLOBBuffer(OCIContext* in_context, simba_uint16 in_rowSize) : 
+OCICLOBBuffer::OCICLOBBuffer(OCIContext* in_context, simba_uint32 in_rowSize) : 
     OCIInternalBuffer(), 
     m_context(in_context),
     m_totalNumCharsAvailable(0),

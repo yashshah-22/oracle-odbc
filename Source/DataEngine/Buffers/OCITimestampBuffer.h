@@ -57,7 +57,7 @@ namespace OracleOCI
         OCITimestampBuffer(
             OCIContext* in_context,
             TimestampType in_type = TS_NORMAL,
-            simba_uint16 in_rowSize = 1);
+            simba_uint32 in_rowSize = 1);
 
         /// @brief Override Constructor for array-fetching.
         ///

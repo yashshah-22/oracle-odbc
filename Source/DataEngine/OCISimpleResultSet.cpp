@@ -29,7 +29,7 @@ OCISimpleResultSet::OCISimpleResultSet(
     ILogger* in_log,
     DSIResultSetColumns* in_columns, 
     OCIContext* in_context,
-    simba_uint16 in_arrayFetchRows,
+    simba_uint32 in_arrayFetchRows,
     OCIStatement* in_statement) :
         DSISimpleResultSet(),
         m_currentRowContext(OCICurrentRowContext()),

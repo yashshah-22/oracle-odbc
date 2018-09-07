@@ -46,10 +46,10 @@ namespace OracleOCI
         std::vector<OCIInternalBuffer*> m_rowSetBuffer;
 
         // The current row number in the buffer.
-        simba_size_t m_currentRowNumber;
+        simba_uint32 m_currentRowNumber;
 
         // The number of rows in the buffer.
-        simba_size_t m_numRows;
+        simba_uint32 m_numRows;
 
         // Indicate whether there are more rows waiting to be fetched from the Oracle database.
         bool m_serverHasMoreRows;
@@ -79,7 +79,7 @@ namespace OracleOCI
         OCIRowSetBuffer* m_currentBuffer;
 
         /// The index of the current row in the chunk of result set data.
-        simba_unsigned_native m_currentRowInBuffer;
+        simba_uint32 m_currentRowInBuffer;
     };
 }
 }

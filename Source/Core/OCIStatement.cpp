@@ -57,13 +57,13 @@ IDataEngine* OCIStatement::CreateDataEngine()
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-simba_uint16 OCIStatement::GetArrayFetchRows()
+simba_uint32 OCIStatement::GetArrayFetchRows()
 {
     return m_ociArrayFetchRows;
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIStatement::SetArrayFetchRows(simba_uint16 in_arrayFetchRows)
+void OCIStatement::SetArrayFetchRows(simba_uint32 in_arrayFetchRows)
 {
     m_ociArrayFetchRows = in_arrayFetchRows;
 }
