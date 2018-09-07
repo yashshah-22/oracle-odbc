@@ -130,7 +130,7 @@ inline bool ConvertFromBLOB(
 OCIBLOBBuffer::OCIBLOBBuffer(
     SqlTypeMetadata* in_metadata, 
     OCIContext* in_context, 
-    simba_uint16 in_rowSize) : 
+    simba_uint32 in_rowSize) : 
         OCIInternalBuffer(), 
         m_context(in_context)
 {

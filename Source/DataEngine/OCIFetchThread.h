@@ -40,6 +40,7 @@ namespace OracleOCI
         /// @param in_rowIndicator                             Holds the indicator variables for each cell for a given row.
         /// @param in_cellLengths                              Holds the array of lengths for each cell for a given row.
         /// @param in_columns                                  The columns in this result. (NOT OWN)
+		/// @param in_arrayFetchRows						   The number of rows in the fetch buffer.
         /// @param in_logger                                   The Logger. (NOT OWN)
         OCIFetchThread(
             OCIContext* in_context, 
@@ -47,7 +48,7 @@ namespace OracleOCI
             OCIRowSetBuffer* in_rowBuffer, 
             OCIRowSetBuffer* in_emptyBuffer, 
             Simba::DSI::DSIResultSetColumns* in_columns, 
-            simba_uint16 in_arrayFetchRows, 
+            simba_uint32 in_arrayFetchRows, 
             ILogger* in_logger);
     
         /// @brief Desctructor.
@@ -111,7 +112,7 @@ namespace OracleOCI
             simba_uint16 m_columnCount;
 
             // Number of rows in the buffer to allocate for array fetching.
-            simba_uint16 m_ociArrayFetchRows;
+            simba_uint32 m_ociArrayFetchRows;
     };
 }
 }

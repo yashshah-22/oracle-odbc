@@ -22,7 +22,7 @@ OCIFetchThread::OCIFetchThread(
     OCIRowSetBuffer* in_rowBuffer, 
     OCIRowSetBuffer* in_emptyBuffer, 
     Simba::DSI::DSIResultSetColumns* in_columns, 
-    simba_uint16 in_arrayFetchRows, 
+    simba_uint32 in_arrayFetchRows, 
     ILogger* in_logger) :
         Thread(),
         m_context(in_context),

@@ -41,7 +41,7 @@ namespace OracleOCI
         OCIBLOBBuffer(
             SqlTypeMetadata* in_metadata, 
             OCIContext* in_context, 
-            simba_uint16 in_rowSize = 1);
+            simba_uint32 in_rowSize = 1);
 
         /// @brief Destructor.
         virtual ~OCIBLOBBuffer();

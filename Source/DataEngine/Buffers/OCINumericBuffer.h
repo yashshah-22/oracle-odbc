@@ -39,7 +39,7 @@ namespace OracleOCI
         /// @param in_rowSize       The number of rows to be stored in the buffer per fetch.
         OCINumericBuffer(
             SqlTypeMetadata* in_metadata, 
-            simba_uint16 in_rowSize = 1);
+            simba_uint32 in_rowSize = 1);
 
         /// @brief Destructor.
         virtual ~OCINumericBuffer();

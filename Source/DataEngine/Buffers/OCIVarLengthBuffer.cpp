@@ -23,7 +23,7 @@ namespace
 OCIVarLengthBuffer::OCIVarLengthBuffer(
     SqlTypeMetadata* in_sqlMeta, 
     simba_uint32 in_columnSize, 
-    simba_uint16 in_rowSize) : 
+    simba_uint32 in_rowSize) : 
         OCIInternalBuffer()
 {
     switch (in_sqlMeta->GetSqlType())
@@ -32,7 +32,7 @@ OCIVarLengthBuffer::OCIVarLengthBuffer(
         case SQL_VARCHAR:
         case SQL_LONGVARCHAR:
         {
-            m_length = (in_columnSize + 1) * OCI_MAX_NUM_BYTES_PER_CHAR;
+            m_length = (in_columnSize + 1) ;
             m_ociDataType = SQLT_STR;
             break;
         }

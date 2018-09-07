@@ -36,7 +36,7 @@ namespace OracleOCI
         ///
         /// @param in_context       The OCI Context to create the LOB on. (NOT OWN)
         /// @param in_rowSize       The number of rows to be fetched from the Oracle database. Default value is 1.
-        OCICLOBBuffer(OCIContext* in_context, simba_uint16 in_rowSize = 1);
+        OCICLOBBuffer(OCIContext* in_context, simba_uint32 in_rowSize = 1);
 
         /// @brief Destructor.
         virtual ~OCICLOBBuffer();

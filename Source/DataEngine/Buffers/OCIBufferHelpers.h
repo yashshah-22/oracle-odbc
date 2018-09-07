@@ -82,7 +82,7 @@ namespace OracleOCI
         OCIContext* in_context, 
         SqlTypeMetadata* in_metadata, 
         simba_uint32 in_columnSize,
-        simba_uint16 in_rowSize)
+        simba_uint32 in_rowSize)
     {
         switch (in_metadata->GetUserDataType())
         {

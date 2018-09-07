@@ -56,10 +56,10 @@ namespace OracleOCI
         /// @brief Get the number of rows to fetch for array fetching
         ///
         /// @return The number of rows for array fetching
-        simba_uint16 GetArrayFetchRows();
+        simba_uint32 GetArrayFetchRows();
 
         /// @brief Set the number of rows to fetch for array fetching
-        void SetArrayFetchRows(simba_uint16 in_arrayFetchRows);
+        void SetArrayFetchRows(simba_uint32 in_arrayFetchRows);
 
         /// @brief Notify that a cancel of the current operation was requested by the application.
         /// 
@@ -77,7 +77,7 @@ namespace OracleOCI
         OCIContext m_context;
 
         // Number of rows to fetch at a time from Oracle database when array fetching.
-        simba_uint16 m_ociArrayFetchRows;
+        simba_uint32 m_ociArrayFetchRows;
     };
 }
 }
