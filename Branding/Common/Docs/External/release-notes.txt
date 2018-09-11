@@ -3,10 +3,37 @@ Simba Oracle ODBC Driver Release Notes
 ============================================================================= 
 
 The release notes provide details of enhancements, features, and known issues 
-in Simba Oracle ODBC Driver 1.2.5, as well as the version history. 
+in Simba Oracle ODBC Driver 1.2.6, as well as the version history. 
 
 
-1.2.5 =======================================================================
+1.2.6 =======================================================================
+
+Released 2018-09-12
+
+Resolved Issues
+The following issues have been resolved in Simba Oracle ODBC Driver 1.2.6.
+
+ * [ORCL-259] Error messages produced by the driver are not formatted
+   correctly.
+   
+ * [ORCL-427] In some cases the driver returns NULL values when reading large
+   amounts of rows.
+   
+
+Known Issues
+The following are known issues that you may encounter due to limitations in 
+the data source, the driver, or an application.
+
+ * The TIMESTAMP WITH TIME ZONE data type is not supported.   
+
+ * When converting extremely large values to SQL_FLOAT
+   (9.99999999999999e+125 or greater) the driver might stop responding.
+
+
+Version History =============================================================
+
+
+1.2.5 -----------------------------------------------------------------------
 
 Released 2018-07-18
 
@@ -28,19 +55,7 @@ Enhancements & New Features
    cannot be used to create the same user DSN or system DSN on another 
    computer. Also, the user DSN registry contents cannot be used to create 
    a system DSN on the same computer. 
-   
-
-Known Issues
-The following are known issues that you may encounter due to limitations in 
-the data source, the driver, or an application.
-
- * The TIMESTAMP WITH TIME ZONE data type is not supported.   
-
- * When converting extremely large values to SQL_FLOAT
-   (9.99999999999999e+125 or greater) the driver might stop responding.
-
-
-Version History =============================================================
+ 
 
 1.2.4 -----------------------------------------------------------------------
 
