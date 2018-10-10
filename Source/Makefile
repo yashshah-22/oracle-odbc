@@ -41,8 +41,18 @@ include ./Makefile_FLAGS_NV.mak
 ## Platform-dependent and global Makefile rules includes
 ##--------------------------------------------------------------------------------------------------
 include $(SIMBAENGINE_DIR)/Makefiles/Rules/Rules.mak
+ifeq ($(ARCH),universal)
+BASIC_CFLAGS           = -Wall -arch x86_64 -DSIMBA -D_REENTRANT
+BASIC_CFLAGS           += -DPLATFORM_DARWIN -DCLUNIX $(FLAG_NO_DM) $(FLAG_SHORT_WCHAR)
+BASIC_CFLAGS           += $(FLAG_PLIST) $(FLAG_ERROR_STRS) $(FLAG_RESOURCE_BUNDLE) -fPIC
+BASIC_CFLAGS           += -pthread -fdata-sections -ffunction-sections $(STDLIB)
 
+BASIC_LDFLAGS          = -Wall $(UNDEF_TREAT) -arch x86_64 -DSIMBA -D_REENTRANT
+BASIC_LDFLAGS          += -fPIC $(THREAD_FLAG) -Wl,-dead_strip $(STDLIB)
 
+GLOBAL_CFLAGS           = $(BASIC_CFLAGS) $(CC_OPT_FLAGS) $(CC_OPT_DEBUG_FLAGS) $(S_$(C_COMPILER)_OPT)
+GLOBAL_LDFLAGS          = $(BASIC_LDFLAGS) $(CC_OPT_FLAGS) $(S_$(C_COMPILER)_OPT)
+endif
 ##--------------------------------------------------------------------------------------------------
 ## Makedepend include
 ##--------------------------------------------------------------------------------------------------
