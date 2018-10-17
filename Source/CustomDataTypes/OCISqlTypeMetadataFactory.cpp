@@ -47,6 +47,7 @@ SqlTypeMetadata* OCISqlTypeMetadataFactory::CreateNewCustomSqlTypeMetadata(
     case OCI_T_RDD:
     case OCI_T_TIMESTAMP:
     case OCI_T_TIMESTAMP_TZ:
+    case OCI_T_TIMESTAMP_LTZ:
     case OCI_T_INTERVAL_DS:
     case OCI_T_INTERVAL_YM:
     case OCI_T_LNG:
@@ -80,6 +81,7 @@ bool OCISqlTypeMetadataFactory::SetCustomTypeDefaults(
     {
     case SQLT_TIMESTAMP:
     case SQLT_TIMESTAMP_TZ:
+    case SQLT_TIMESTAMP_LTZ:
     case SQLT_DATE:
     {
         this->SetupCustomMetadata(
@@ -239,6 +241,17 @@ void OCISqlTypeMetadataFactory::SetupCustomMetadata(
         const simba_uint32 size = TIMESTAMP_WITH_FRAC_PREC_DISPLAY_SIZE + TIMESTAMP_PRECISION + 7;
         io_typeMetadata.SetDisplaySize(size);
         io_typeMetadata.SetLengthOrIntervalPrecision(size);
+
+        break;
+    }
+
+    case OCI_T_TIMESTAMP_LTZ:
+    {
+        SetupStandardMetadata(io_typeMetadata, SQL_TYPE_TIMESTAMP, false, in_bufferOwnership);
+
+        io_typeMetadata.SetPrecision(TIMESTAMP_PRECISION);
+        io_typeMetadata.SetTypeName(OCI_TN_TIMESTAMP_WLTZ);
+        io_typeMetadata.SetLocalTypeName(OCI_TN_TIMESTAMP_WLTZ);
 
         break;
     }

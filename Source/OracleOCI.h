@@ -165,7 +165,7 @@ namespace OracleOCI
         static const simba_string OCI_TN_DATE("DATE");
         static const simba_string OCI_TN_FLOAT("FLOAT");
         static const simba_string OCI_TN_LONG("LONG");
-        static const simba_string OCI_TN_LONGRAW("LONG RAW");
+        static const simba_string OCI_TN_LONGRAW("LONG_RAW");
         static const simba_string OCI_TN_NCHAR("NCHAR");
         static const simba_string OCI_TN_NCLOB("NCLOB");
         static const simba_string OCI_TN_NUMBER("NUMBER");
@@ -173,9 +173,10 @@ namespace OracleOCI
         static const simba_string OCI_TN_RAW("RAW");
         static const simba_string OCI_TN_VARCHAR2("VARCHAR2");
         static const simba_string OCI_TN_TIMESTAMP("TIMESTAMP");
-        static const simba_string OCI_TN_TIMESTAMP_WTZ("TIMESTAMP_WTZ");
-        static const simba_string OCI_TN_INTERVALDAY("INTERVAL DAY");
-        static const simba_string OCI_TN_INTERVALYEAR("INTERVAL YEAR");
+        static const simba_string OCI_TN_TIMESTAMP_WTZ("TIMESTAMP_WITH_TIME_ZONE");
+        static const simba_string OCI_TN_TIMESTAMP_WLTZ("TIMESTAMP_WITH_LOCAL_TIME_ZONE");
+        static const simba_string OCI_TN_INTERVALDAY("INTERVAL_DAY_TO_SECOND");
+        static const simba_string OCI_TN_INTERVALYEAR("INTERVAL_YEAR_TO_MONTH");
         static const simba_string OCI_TN_XMLTYPE("XMLTYPE");
         static const simba_string OCI_TN_ROWID("ROWID");
         static const simba_string OCI_TN_UROWID("UROWID");

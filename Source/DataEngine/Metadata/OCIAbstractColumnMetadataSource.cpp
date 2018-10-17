@@ -59,6 +59,10 @@ bool OCIAbstractColumnMetadataSource::Move(
             {
                 m_dataTypeName = OCI_TN_TIMESTAMP_WTZ;
             }
+            else if (simba_string::npos != m_dataTypeName.find("WITH LOCAL TIME ZONE"))
+            {
+                m_dataTypeName = OCI_TN_TIMESTAMP_WLTZ;
+            }
             else
             {
                 m_dataTypeName = OCI_TN_TIMESTAMP;
