@@ -91,6 +91,11 @@ namespace OracleOCI
                 return new OCINumericBuffer(in_metadata, in_rowSize);
             }
 
+            case SQLT_TIMESTAMP_LTZ:
+            {
+                return new OCITimestampBuffer(in_context, TS_LOCALTIMEZONE, in_rowSize);
+            }
+
             case SQLT_TIMESTAMP_TZ:
             {
                 return new OCITimestampBuffer(in_context, TS_TIMEZONE, in_rowSize);

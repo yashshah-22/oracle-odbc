@@ -12,6 +12,10 @@
 #include "OracleOCI.h"
 #include "DSIDataEngine.h"
 //#include "OCIStatementCache.h"
+
+#define OCI_DESCRIPTOR_ALLOCATOR 6
+#define OCI_MAX_DESCRIPTOR_32_BIT 1000000
+
 namespace Simba
 {
 namespace DSI
@@ -100,7 +104,14 @@ namespace OracleOCI
 
     // Private =====================================================================================
     private:
-        simba_uint32 GetRowSize(Simba::DSI::DSIResultSetColumns* in_columns) const;
+
+        /// @brief Function to return the size of a row for a set of columns
+        ///
+        /// @param in_columnSize     The size of the data column.
+        /// @param out_timestampFlag The flag to determine if the column is of type timestamp
+        ///
+        /// @return the size of rows for a column.
+        simba_uint32 GetRowSize(Simba::DSI::DSIResultSetColumns* in_columns,bool &out_timestampFlag) const;
 
         /// @brief Function to return the cell size of a valength buffer relative to sqlType.
         ///

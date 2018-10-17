@@ -752,23 +752,27 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
             {
                 singleBufferSize = DEFAULT_MEM_LIMIT / 2;
             }
-            const simba_uint32 rowSize = GetRowSize(columns);
+            bool timestampFlag;
+            const simba_uint32 rowSize = GetRowSize(columns, timestampFlag);
 
             simba_uint32 tempArrayFetchRows = singleBufferSize / rowSize;
+            
             if (0 == tempArrayFetchRows)
             {// if 1 row bigger than entire buffer
                 tempArrayFetchRows = 1;
             }
+// OCI 12.2 32bit is not able to deallocate over 1.1 million descriptors 
+#if (0 == PLATFORM_IS_64_BIT)
+            if (timestampFlag == true)
+            {
+                if (tempArrayFetchRows > OCI_MAX_DESCRIPTOR_32_BIT)
+                {
+                    tempArrayFetchRows = OCI_MAX_DESCRIPTOR_32_BIT;
+                }
+            }
+#endif
             statement->SetArrayFetchRows(tempArrayFetchRows);
-            GetLog()->LogDebug(
-                LOG_NAMESPACE,
-                "OCIDataEngine",
-                "Prepare",
-                "Recalculating rows: buffer memory limit: %u divided by row size: %u equals array fetch row value of: %u",
-                singleBufferSize,
-                rowSize,
-                tempArrayFetchRows);
-
+            
             GetLog()->LogDebug(
                 LOG_NAMESPACE,
                 "OCIDataEngine",
@@ -841,15 +845,16 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
 
 // Private =========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-simba_uint32 OCIDataEngine::GetRowSize(DSIResultSetColumns* in_columns) const
+simba_uint32 OCIDataEngine::GetRowSize(DSIResultSetColumns* in_columns, bool &out_timestampFlag) const
 {
     const simba_uint16 columnCount = in_columns->GetColumnCount();
     simba_uint32 rowSize = 0;
-    
+
     for (simba_uint16 i = 0; i < columnCount; ++i)
     {
         IColumn* column = in_columns->GetColumn(i);
         SqlTypeMetadata* metadata = column->GetMetadata();
+        out_timestampFlag = false;
 
         switch (metadata->GetUserDataType())
         {
@@ -858,17 +863,15 @@ simba_uint32 OCIDataEngine::GetRowSize(DSIResultSetColumns* in_columns) const
                 rowSize += (metadata->GetPrecision() + 50);
                 break;
             }
-
-            case SQLT_TIMESTAMP_TZ:
-            {
-                rowSize += sizeof(OCIDateTime**);
-                break;
-            }
-
             case SQLT_TIMESTAMP:
             case SQLT_DATE:
+            case SQLT_TIMESTAMP_TZ:
+            case SQLT_TIMESTAMP_LTZ:
             {
-                rowSize += sizeof(OCIDateTime**);
+                //Multiplier is used inorder to accomodate the 
+                //descriptors which are used to store the data
+                rowSize += sizeof(OCIDateTime**) * OCI_DESCRIPTOR_ALLOCATOR;
+                out_timestampFlag = true;
                 break;
             }
 
@@ -1084,21 +1087,23 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, OCIParam* 
         case OCI_T_TIME:         /* Time */
         case OCI_T_TIME_TZ:      /* Time with time zone */
         case OCI_T_TIMESTAMP:    /* Timestamp */
-        case OCI_T_TIMESTAMP_LTZ:/* Timestamp with local time zone */
         {
             // ToDo: review type here
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                 OCI_T_TIMESTAMP);
         }
 
+        case OCI_T_TIMESTAMP_LTZ:/* Timestamp with local time zone */
+        {
+            // ToDo: review type here
+            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                OCI_T_TIMESTAMP_LTZ);
+        }
+
         case OCI_T_TIMESTAMP_TZ: /* Timestamp with time zone */
         {
             // ToDo: review type here
-            throw ErrorException(
-                Simba::Support::DIAG_OPTL_FEAT_NOT_IMPLD,
-                ORACLEOCI_ERROR,
-                L"OCITimestampTimeZoneNotSupported"); // HYC00
-            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+           return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                 OCI_T_TIMESTAMP_TZ);
         }
 

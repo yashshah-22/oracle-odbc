@@ -64,7 +64,7 @@ ConversionResult* OCISTCTimestampTZToCharCvt<simba_char*>::Convert(
         length = TIMESTAMP_WITH_FRAC_PREC_DISPLAY_SIZE + precision + 8;
     }
 
-    OCIDateTime* srcBuffer = *reinterpret_cast<OCIDateTime**>(timestamp->m_dataBuffer);
+    OCIDateTime* srcBuffer = *reinterpret_cast<OCIDateTime**>(timestamp->m_bufferAtRow);
 
     // Fetch the date section of the timestamp.
     sb2 year;
@@ -248,7 +248,7 @@ ConversionResult* OCISTCTimestampTZToCharCvt<wchar_t*>::Convert(
         length = TIMESTAMP_WITH_FRAC_PREC_DISPLAY_SIZE + precision + 8;
     }
 
-    OCIDateTime* srcBuffer = *reinterpret_cast<OCIDateTime**>(timestamp->m_dataBuffer);
+    OCIDateTime* srcBuffer = *reinterpret_cast<OCIDateTime**>(timestamp->m_bufferAtRow);
 
     // Fetch the date section of the timestamp.
     sb2 year;

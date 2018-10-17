@@ -44,6 +44,7 @@ SqlData* OCISqlDataFactory::CreateNewCustomSqlData(SqlTypeMetadata* in_metadata)
         case SQLT_DATE:
         case SQLT_TIMESTAMP:
         case SQLT_TIMESTAMP_TZ:
+        case SQLT_TIMESTAMP_LTZ:
         {
             return new OCICustomTimestamp(in_metadata);
         }

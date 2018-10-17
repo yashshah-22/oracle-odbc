@@ -64,7 +64,7 @@ OCITimestampBuffer::OCITimestampBuffer(
             sword err = OCIArrayDescriptorAlloc(
                 in_context->m_envHandle,
                 reinterpret_cast<void**>(m_dataBuffer),
-                SQLT_TIMESTAMP_LTZ,
+                OCI_DTYPE_TIMESTAMP_LTZ,
                 m_numRows,
                 0,
                 0);

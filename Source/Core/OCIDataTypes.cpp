@@ -191,6 +191,26 @@ OCIDataTypes::OCIDataTypes()
     dataType->m_literalSuffix = "'}";
     dataType->m_userDataType = SQLT_DATE;
 
+    // TIMESTAMP WITH TIMEZONE
+    dataType = &m_dataTypes[OCI_TN_TIMESTAMP_WTZ];
+    dataType->m_typeName = OCI_TN_TIMESTAMP_WTZ;
+    dataType->m_localizedTypeName = OCI_TN_TIMESTAMP_WTZ;
+    dataType->m_sqlType = SQL_TYPE_TIMESTAMP;
+    dataType->m_columnSize = TIMESTAMP_WITH_FRAC_PREC_DISPLAY_SIZE + 9;
+    dataType->m_literalPrefix = "{ts '";
+    dataType->m_literalSuffix = "'}";
+    dataType->m_userDataType = SQLT_DATE;
+
+    // TIMESTAMP WITH LOCAL TIMEZONE
+    dataType = &m_dataTypes[OCI_TN_TIMESTAMP_WLTZ];
+    dataType->m_typeName = OCI_TN_TIMESTAMP_WLTZ;
+    dataType->m_localizedTypeName = OCI_TN_TIMESTAMP_WLTZ;
+    dataType->m_sqlType = SQL_TYPE_TIMESTAMP;
+    dataType->m_columnSize = TIMESTAMP_WITH_FRAC_PREC_DISPLAY_SIZE + 9;
+    dataType->m_literalPrefix = "{ts '";
+    dataType->m_literalSuffix = "'}";
+    dataType->m_userDataType = SQLT_DATE;
+
     // VARCHAR2
     dataType = &m_dataTypes[OCI_TN_VARCHAR2];
     dataType->m_typeName = OCI_TN_VARCHAR2;
