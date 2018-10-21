@@ -113,6 +113,9 @@ namespace OracleOCI
         // Default the memory limit to 100MB.
 #define DEFAULT_MEM_LIMIT 104857600
 
+        // Default the stable buffer limit for 32bit windows. 
+#define MAX_WIN32_MEM_LIMIT 500000000
+
         // Defines the maximum buffer length for OCI error messages.
         const simba_int16 MAX_ERROR_BUFFER_LENGTH = 512;
 

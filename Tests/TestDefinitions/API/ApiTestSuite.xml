@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?> <!--debug-->
 <TestSuite Name="API Tests">
-    <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=ssltest;PWD=Sunshine4u;SVC=orcl.simba.ad</ConnectionString>
+    <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=ssltest;PWD=Sunshine4u;SVC=ORCL;MEMLIM=1000000</ConnectionString>
     <ResultSetBaseDir>API/ResultSets</ResultSetBaseDir>
     <BaselineDirectory>API/ResultSets</BaselineDirectory>
     <LengthForCharCol>255</LengthForCharCol>
