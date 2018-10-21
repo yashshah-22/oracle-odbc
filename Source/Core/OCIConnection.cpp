@@ -658,18 +658,44 @@ void OCIConnection::UpdateConnectionSettings(
     VerifyOptionalSetting(ENABLE_TABLE_TYPE_KEY, in_connectionSettings, out_connectionSettings);
     if (GetOptionalSetting(MEM_LIMIT_KEY, in_connectionSettings, &var))
     {
-        simba_uint32 val;
-        val = var->GetUInt32Value();
-        if (val >= MIN_FETCH_BUFFER_SIZE && val <= MAX_FETCH_BUFFER_SIZE)
-        {
-            m_settings.m_bufferMemoryLimit = val;
+        try {
+            simba_uint32 val;
+            val = var->GetUInt32Value();
+            if (val >= MIN_FETCH_BUFFER_SIZE && val <= MAX_FETCH_BUFFER_SIZE)
+            {
+                m_settings.m_bufferMemoryLimit = val;
+            }
+            else
+            {
+                OCITHROWGEN2(
+                    "OCIInvalidFetchBufferSize",
+                    NumberConverter::ConvertInt32ToWString(MIN_FETCH_BUFFER_SIZE),
+                    NumberConverter::ConvertUInt32ToWString(MAX_FETCH_BUFFER_SIZE));
+            }
+#if defined(WIN32)
+            if (m_settings.m_bufferMemoryLimit > MAX_WIN32_MEM_LIMIT)
+            {
+                m_settings.m_bufferMemoryLimit = MAX_WIN32_MEM_LIMIT;
+
+                GetLog()->LogDebug(
+                    LOG_NAMESPACE,
+                    "OCIDataEngine",
+                    "UpdateConnectionSettings",
+                    "Limiting buffer size for Win-32bit application to: %u bytes",
+                    MAX_WIN32_MEM_LIMIT);
+
+            }
+#endif
         }
-        else
+        catch (...)
         {
-            OCITHROWGEN2(
-                "OCIInvalidFetchBufferSize",
-                NumberConverter::ConvertInt32ToWString(MIN_FETCH_BUFFER_SIZE),
-                NumberConverter::ConvertUInt32ToWString(MAX_FETCH_BUFFER_SIZE));
+            m_settings.m_bufferMemoryLimit = DEFAULT_MEM_LIMIT;
+            GetLog()->LogDebug(
+                LOG_NAMESPACE,
+                "OCIDataEngine",
+                "UpdateConnectionSettings",
+                "Setting MEMLIM to default value: %u bytes",
+                MAX_WIN32_MEM_LIMIT);
         }
     }
 
