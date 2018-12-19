@@ -478,17 +478,17 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
             {
                 if (!inSingleQuotes && !inDoubleQuotes && i + 1 < len && '*' == sqlQuery[i + 1])
                 {
-                    CHECK_KEYWORD();
-
                     //Ingore multiple line comment between /* and */
                     simba_size_t EndofComment = sqlQuery.find("*/", i + 2);
                     if (simba_string::npos == EndofComment)
                     {
-                        i = len;
+                        modifiedQuery.append(sqlQuery, i, len - i);
+                        i = len;                        
                     }
                     else
                     {
-                        i = EndofComment + 1;
+                        modifiedQuery.append(sqlQuery, i, EndofComment + 2 - i);
+                        i = EndofComment + 1;                        
                     }
                 }
                 else
@@ -502,17 +502,17 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
             {
                 if (!inSingleQuotes && !inDoubleQuotes && i + 1 < len && '-' == sqlQuery[i + 1])
                 {
-                    CHECK_KEYWORD();
-
                     //Ignore one line comment till the end of current line
                     simba_size_t EndofComment = sqlQuery.find_first_of("\r\n", i + 2);
                     if (simba_string::npos == EndofComment)
                     {
-                        i = len;
+                        modifiedQuery.append(sqlQuery, i, len - i);
+                        i = len;                        
                     }
                     else
                     {
-                        i = EndofComment;
+                        modifiedQuery.append(sqlQuery, i,EndofComment + 2 - i);
+                        i = EndofComment + 1;                        
                     }
                 }
                 else
