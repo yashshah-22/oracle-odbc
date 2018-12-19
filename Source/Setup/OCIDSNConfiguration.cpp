@@ -280,6 +280,18 @@ const simba_wstring& OCIDSNConfiguration::GetMemlim() const
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
+bool OCIDSNConfiguration::GetUseExternalCredentials() const
+{
+    GET_VALUE_BOOL(USE_EXTERNAL_CREDENTIALS_KEY);
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+bool OCIDSNConfiguration::GetUseTcps() const
+{
+    GET_VALUE_BOOL(USE_TCPS_KEY);
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIDSNConfiguration::Load(const simba_wstring& in_attributeString)
 {
     m_logger->LogFunctionEntrance(LOG_NAMESPACE, "OCIDSNConfiguration", "Load");
@@ -669,7 +681,7 @@ void OCIDSNConfiguration::SetUser(const simba_wstring& in_user)
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIDSNConfiguration::SetTNS(const simba_wstring& in_tns)
 {
-    OracleODBCUtils::ValidateConnAttr(TNS_KEY, in_tns);
+    OracleODBCUtils::ValidateTnsName( in_tns);
     m_configuration[TNS_KEY] = in_tns;
 }
 
@@ -717,6 +729,30 @@ void OCIDSNConfiguration::SetEnableTableTypes(bool in_enableTableTypes)
 void OCIDSNConfiguration::SetMemlim(simba_wstring& in_memlim)
 {
     m_configuration[MEM_LIMIT_KEY] = in_memlim;
+}
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIDSNConfiguration::SetUseExternalCredentials(bool in_useExternalCredentials)
+{
+    if (in_useExternalCredentials)
+    {
+        m_configuration[USE_EXTERNAL_CREDENTIALS_KEY] = L"true";
+    }
+    else
+    {
+        m_configuration[USE_EXTERNAL_CREDENTIALS_KEY] = L"false";
+    }
+}
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIDSNConfiguration::SetUseTcps(bool in_tcps)
+{
+    if (in_tcps)
+    {
+        m_configuration[USE_TCPS_KEY] = L"true";
+    }
+    else
+    {
+        m_configuration[USE_TCPS_KEY] = L"false";
+    }
 }
 // Private =========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////

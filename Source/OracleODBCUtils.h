@@ -35,13 +35,12 @@ namespace OracleOCI
         /// @return The driver config branding.
         static simba_wstring GetConfigBranding();
 
-        /// @brief Validate Connection properties.
+        /// @brief Validate TNS name.
         ///
-        /// @param in_key   key name of the property.
-        /// @param in_val   value to validate.
+        /// @param in_tnsName   TNS name to validate.
         ///
         /// @Throw exception when validation failed.
-        static void ValidateConnAttr(simba_wstring in_key, simba_wstring in_val);
+        static void ValidateTnsName(simba_wstring in_tnsName);
 
         /// @brief Encrypts a property value. If the encryption method is not NONE, then the
         ///        encrypted value is encoded with Base64 for registry storage.
@@ -91,13 +90,6 @@ namespace OracleOCI
 
         /// @brief Destructor made private to prevent from being used.
         ~OracleODBCUtils();
-
-        /// @brief Validate TNS name.
-        ///
-        /// @param in_tnsName   TNS name to validate.
-        ///
-        /// @Throw exception when validation failed.
-        static void ValidateTnsName(simba_wstring in_tnsName);
 
         /// @brief Encrypts the given byte string with the given encryption method. This is the
         ///        inverse of EncryptBytes.

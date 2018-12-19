@@ -156,6 +156,13 @@ namespace OracleOCI
         // Optional upper limit for the amount of bytes the driver's buffers are to be bound by
         static const simba_wstring MEM_LIMIT_KEY(L"MEMLIM");
 
+        // The flag to determine if external credentials are to be used for authentication
+        static const simba_wstring USE_EXTERNAL_CREDENTIALS_KEY("USEEXTERNALCREDENTIALS");
+
+        // The flag to determine if connection protocol is TCP or TCPS
+        static const simba_wstring USE_TCPS_KEY("USETCPS");
+
+        // Enable or diable extra system table types 
         static const simba_wstring ENABLE_TABLE_TYPE_KEY(L"EnableTableTypes");
 
         // Custom data types - Type Name values.

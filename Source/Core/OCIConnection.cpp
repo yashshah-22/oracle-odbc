@@ -51,12 +51,16 @@ OCIConnection::OCIConnection(OCIEnvironment* in_environment) :
     m_ociService(NULL),
     m_ociSPool(NULL),
     m_useTNS(false),
+    m_useExternalCredentials(false),
     m_ociTxn(NULL),
     m_transactionMode(OCI_TRANS_READWRITE),
     m_charSet(0),
     m_isAutoCommitEnabled(false),
     m_cache(NULL),
-    m_stmtCacheMode(OCI_DEFAULT)
+    m_stmtCacheMode(OCI_DEFAULT),
+    m_ociSession(NULL),
+    errorCode(0),
+    m_ociServer(NULL)
 {
     ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "OCIConnection");
 
@@ -100,171 +104,26 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
 
     // Store the connection settings in case they are needed later.
     m_connectionSettingsMap = in_connectionSettings;
+            
+    // environment handle (NOT OWN)
+    m_ociEnv = GetParentOciEnvironment()->GetOciEnvHandle();
 
-    // Extract the user name and password.
-    simba_string userName = GetRequiredSetting(UID_KEY, in_connectionSettings).GetStringValue();
-    simba_string password;
-    const Variant* setting = NULL;
+    //error handle (NOT OWN)
+    m_ociError = GetParentOciEnvironment()->GetOciErrorHandle();
 
-    bool isPWDSet = false;
-    bool isPWDESet = false;
-    simba_string clearText;
 
-    if (GetOptionalSetting(PWD_KEY, in_connectionSettings, &setting))
-    {// get clear text password
-                password = setting->GetStringValue();
-    }
-    
-    else if (GetOptionalSetting(PWDE_KEY, in_connectionSettings, &setting))
-    {
-         try {
-             // decrypt encrypted password to clear text
-            #if defined(WIN32) || defined(_WIN64)
-             OracleODBCUtils::DecryptProperty(setting->GetStringValue(),
-                 (OracleODBCUtils::IsUserDSN() ? ENCRYPT_DPAPI_CURRENTUSER : ENCRYPT_DPAPI_LOCALMACHINE),
-                 password);
-            #else
-             DSEncryptionUtils::DecryptPWDFromHex(setting->GetStringValue(), clearText);
-             password = clearText;
-            #endif
-             }
-        catch (...)
-        {
-            password = "";
-             ERROR_LOG_SWALLOW_EXCEPTIONS(
-                 m_log, 
-                 LOG_NAMESPACE,
-                 "OCIConnection",
-                 "Connect", 
-                 "Could not read encrypted password");
-         }
+  //  m_useExternalCredentials = TRUE;
 
-     }
-
-    if (GetOptionalSetting(ENABLE_TABLE_TYPE_KEY, in_connectionSettings, &setting))
-    {
-        try
-        {
-            m_settings.m_isTableTypeEnabled = setting->GetBoolValue();
-        }
-        catch (...)
-        {
-            ; // Just use the default value.
-        }
+    if (m_useExternalCredentials)
+    {// use external credentials with no UID and PWD 
+        ExternalCredentialLogin(in_connectionSettings);
     }
 
-    OCIEnv* ociEnv = GetParentOciEnvironment()->GetOciEnvHandle();
-    OCIError* ociError = GetParentOciEnvironment()->GetOciErrorHandle();
-    sword errorCode;
-
-
-    if (m_useTNS) 
-    {
-        /*To use TNS name to create the connection, use OCISessionPoolCreate() and OCISessionGet()
-          to replace OCILogon()
-        */
-        simba_string tnsname = GetRequiredSetting(TNS_KEY, in_connectionSettings).GetStringValue();
-        OraText *poolname;
-        ub4 poolnamelen;
-
-        //alloc handle of session pool
-        sword errorCode = OCIHandleAlloc(
-            ociEnv, 
-            reinterpret_cast<void**>(&m_ociSPool), 
-            OCI_HTYPE_SPOOL, 
-            0, 
-            NULL);
-        CHK_OCI_SUCCESS(ociError, errorCode);
-
-        //create session pool
-        errorCode = OCISessionPoolCreate(
-            ociEnv,     
-            ociError,   
-            m_ociSPool, 
-            &poolname,  //output pool name, used for OCISessionGet() call
-            &poolnamelen,
-            reinterpret_cast<const text*>(tnsname.c_str()),
-            static_cast<sb4>(tnsname.length()),
-            0,          //ssesMin
-            1,          //ssesMax, set to 1 because only want to have the same effect of OCILogon()
-            1,          //ssessIncr
-            NULL,       //userid
-            0,          
-            NULL,       //password, do not set user and password, they will be set in OCISessionGet() call 
-            0, 
-            OCI_DEFAULT);
-        CHK_OCI_SUCCESS(ociError, errorCode);
-
-        //set user and password before call OCISessionGet()
-        //alloc handle of authinfo
-        OCIAuthInfo *authinfo;
-        errorCode = OCIHandleAlloc(
-            ociEnv, 
-            reinterpret_cast<void**>(&authinfo), 
-            OCI_HTYPE_AUTHINFO, 
-            0, 
-            NULL);
-        CHK_OCI_SUCCESS(ociError, errorCode);
-        //set user name
-        errorCode = OCIAttrSet(
-            authinfo,
-            OCI_HTYPE_AUTHINFO,
-            (dvoid *)userName.c_str(),
-            static_cast<sb4>(userName.length()),
-            OCI_ATTR_USERNAME,
-            ociError);
-        CHK_OCI_SUCCESS(ociError, errorCode);
-        //set password
-        errorCode = OCIAttrSet(
-            authinfo,
-            OCI_HTYPE_AUTHINFO,
-            (dvoid *)password.c_str(),
-            static_cast<sb4>(password.length()),
-            OCI_ATTR_PASSWORD,
-            ociError);
-        CHK_OCI_SUCCESS(ociError, errorCode);
-
-        //create connection
-        OraText *taginfo;
-        ub4 taginfolen;
-        int found = 0;
-        errorCode = OCISessionGet(
-            ociEnv, 
-            ociError,
-            &m_ociService, 
-            authinfo,
-            poolname,
-            poolnamelen,
-            NULL,
-            0,
-            &taginfo,
-            &taginfolen,
-            &found,
-            OCI_SESSGET_SPOOL);
-        CHK_OCI_SUCCESS(ociError, errorCode);
-        // Session pooled connections can also be enabled by setting the chace size to a value > 0 
+    else 
+    {// use regular user credentials with  UID and PWD 
+        UserCredentialLogin(in_connectionSettings);
     }
 
-    else
-    {
-        //Do not use TNS name, use OCILogon() to create the connection
-        //Create the connection string.
-        simba_string connectionString = CreateConnectionString(in_connectionSettings);
-        // Create a simple logon session, initialize the service context handle (m_ociService).
-        errorCode = OCILogon2(
-            ociEnv,
-            ociError,
-            &m_ociService,
-            reinterpret_cast<const text*>(userName.c_str()),
-            static_cast<sb4>(userName.length()),
-            reinterpret_cast<const text*>(password.c_str()),
-            static_cast<sb4>(password.length()),
-            reinterpret_cast<const text*>(connectionString.c_str()),
-            static_cast<sb4>(connectionString.length()),
-            m_stmtCacheMode);
-        CHK_OCI_SUCCESS(ociError, errorCode);                
-
-    }
 
     // set OCI's statment cahing limit
     // by default m_stmtCacheSize is set to 0
@@ -274,27 +133,27 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
         (dvoid *)&m_settings.m_stmtCacheSize,
         static_cast<ub4>(sizeof(m_settings.m_stmtCacheSize)),
         OCI_ATTR_STMTCACHESIZE,
-        ociError);
-    CHK_OCI_SUCCESS(ociError, errorCode);
+        m_ociError);
+    CHK_OCI_SUCCESS(m_ociError, errorCode);
 
     // Create and register a transaction handle.
-    OCITrans* trans;
+    
     errorCode = OCIHandleAlloc(
-        ociEnv, 
-        reinterpret_cast<void**>(&trans), 
+        m_ociEnv, 
+        reinterpret_cast<void**>(&m_trans), 
         OCI_HTYPE_TRANS, 
         0, 
         NULL);
-    CHK_OCI_SUCCESS(ociError, errorCode);
+    CHK_OCI_SUCCESS(m_ociError, errorCode);
 
     errorCode = OCIAttrSet(
         m_ociService,
         OCI_HTYPE_SVCCTX,
-        trans,
+        m_trans,
         0,
         OCI_ATTR_TRANS,
-        ociError);
-    CHK_OCI_SUCCESS(ociError, errorCode);
+        m_ociError);
+    CHK_OCI_SUCCESS(m_ociError, errorCode);
 
     // Set any properties that depend on the connection.
     SetConnectedPropertyValues(in_connectionSettings);
@@ -309,6 +168,248 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
         GetProperty(DSI_CONN_ACCESS_MODE)->GetUInt32Value() == DSI_PROP_MODE_READ_ONLY ?
             OCI_TRANS_READONLY :
             OCI_TRANS_READWRITE;
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIConnection::ExternalCredentialLogin(const DSIConnSettingRequestMap& in_connectionSettings)
+{
+    ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "ExternalCredentialLogin");
+
+    errorCode = OCIHandleAlloc(
+        m_ociEnv,
+        (void **)(&m_ociServer),
+        OCI_HTYPE_SERVER,
+        0,
+        NULL);
+    CHK_OCI_SUCCESS(m_ociError, errorCode);
+
+    errorCode = OCIHandleAlloc(
+        m_ociEnv,
+        (void **)(&m_ociService),
+        OCI_HTYPE_SVCCTX,
+        0,
+        NULL);
+    CHK_OCI_SUCCESS(m_ociError, errorCode);
+
+
+    if (m_useTNS)
+    {
+        m_connectionString = GetRequiredSetting(TNS_KEY, in_connectionSettings).GetStringValue();
+    }
+    else
+    {
+        m_connectionString = CreateConnectionString(in_connectionSettings);
+    }
+
+    errorCode = OCIServerAttach(
+        m_ociServer,
+        m_ociError,
+        (text *)m_connectionString.c_str(),
+        (sb4)m_connectionString.length(),
+        (ub4)OCI_DEFAULT);
+    CHK_OCI_SUCCESS(m_ociError, errorCode);
+
+    errorCode = OCIAttrSet(
+        m_ociService,
+        OCI_HTYPE_SVCCTX,
+        (dvoid *)m_ociServer,
+        (ub4)0,
+        (ub4)OCI_ATTR_SERVER,
+        m_ociError);
+    CHK_OCI_SUCCESS(m_ociError, errorCode);
+
+    errorCode = OCIHandleAlloc(
+        m_ociEnv,
+        reinterpret_cast<void**>(&m_ociSession),
+        OCI_HTYPE_AUTHINFO,
+        0,
+        NULL);
+    CHK_OCI_SUCCESS(m_ociError, errorCode);
+
+    errorCode = OCISessionBegin(
+        m_ociService,
+        m_ociError,
+        m_ociSession,
+        (ub4)OCI_CRED_EXT,
+        (ub4)OCI_DEFAULT);
+    CHK_OCI_SUCCESS(m_ociError, errorCode);
+
+    /* set the session attribute in the service context */
+    errorCode = OCIAttrSet(
+        (dvoid *)m_ociService,
+        (ub4)OCI_HTYPE_SVCCTX,
+        (dvoid *)m_ociSession,
+        (ub4)0,
+        (ub4)OCI_ATTR_SESSION,
+        m_ociError);
+    CHK_OCI_SUCCESS(m_ociError, errorCode);
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIConnection::UserCredentialLogin(const DSIConnSettingRequestMap& in_connectionSettings)
+{
+    ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "UserCredentialLogin");
+
+
+    // Extract the user name and password.
+    simba_string userName = GetRequiredSetting(UID_KEY, in_connectionSettings).GetStringValue();
+    simba_string password;
+    const Variant* setting = NULL;
+
+    bool isPWDSet = false;
+    bool isPWDESet = false;
+    simba_string clearText;
+
+    if (GetOptionalSetting(PWD_KEY, in_connectionSettings, &setting))
+    {// get clear text password
+        password = setting->GetStringValue();
+    }
+
+    else if (GetOptionalSetting(PWDE_KEY, in_connectionSettings, &setting))
+    {
+        try {
+            // decrypt encrypted password to clear text
+#if defined(WIN32) || defined(_WIN64)
+            OracleODBCUtils::DecryptProperty(setting->GetStringValue(),
+                (OracleODBCUtils::IsUserDSN() ? ENCRYPT_DPAPI_CURRENTUSER : ENCRYPT_DPAPI_LOCALMACHINE),
+                password);
+#else
+            DSEncryptionUtils::DecryptPWDFromHex(setting->GetStringValue(), clearText);
+            password = clearText;
+#endif
+        }
+        catch (...)
+        {
+            password = "";
+            ERROR_LOG_SWALLOW_EXCEPTIONS(
+                m_log,
+                LOG_NAMESPACE,
+                "OCIConnection",
+                "Connect",
+                "Could not read encrypted password");
+        }
+
+    }
+
+    if (GetOptionalSetting(ENABLE_TABLE_TYPE_KEY, in_connectionSettings, &setting))
+    {
+        try
+        {
+            m_settings.m_isTableTypeEnabled = setting->GetBoolValue();
+        }
+        catch (...)
+        {
+            ; // Just use the default value.
+        }
+    }
+
+
+    if (m_useTNS)
+    {
+        /*To use TNS name to create the connection, use OCISessionPoolCreate() and OCISessionGet()
+        to replace OCILogon()
+        */
+        simba_string tnsname = GetRequiredSetting(TNS_KEY, in_connectionSettings).GetStringValue();
+        OraText *poolname;
+        ub4 poolnamelen;
+
+        //alloc handle of session pool
+        errorCode = OCIHandleAlloc(
+            m_ociEnv,
+            reinterpret_cast<void**>(&m_ociSPool),
+            OCI_HTYPE_SPOOL,
+            0,
+            NULL);
+        CHK_OCI_SUCCESS(m_ociError, errorCode);
+
+        //create session pool
+        errorCode = OCISessionPoolCreate(
+            m_ociEnv,
+            m_ociError,
+            m_ociSPool,
+            &poolname,  //output pool name, used for OCISessionGet() call
+            &poolnamelen,
+            reinterpret_cast<const text*>(tnsname.c_str()),
+            static_cast<sb4>(tnsname.length()),
+            0,          //ssesMin
+            1,          //ssesMax, set to 1 because only want to have the same effect of OCILogon()
+            1,          //ssessIncr
+            NULL,       //userid
+            0,
+            NULL,       //password, do not set user and password, they will be set in OCISessionGet() call 
+            0,
+            OCI_DEFAULT);
+        CHK_OCI_SUCCESS(m_ociError, errorCode);
+
+        //set user and password before call OCISessionGet()
+        //alloc handle of authinfo
+        OCIAuthInfo *authinfo;
+        errorCode = OCIHandleAlloc(
+            m_ociEnv,
+            reinterpret_cast<void**>(&authinfo),
+            OCI_HTYPE_AUTHINFO,
+            0,
+            NULL);
+        CHK_OCI_SUCCESS(m_ociError, errorCode);
+        //set user name
+        errorCode = OCIAttrSet(
+            authinfo,
+            OCI_HTYPE_AUTHINFO,
+            (dvoid *)userName.c_str(),
+            static_cast<sb4>(userName.length()),
+            OCI_ATTR_USERNAME,
+            m_ociError);
+        CHK_OCI_SUCCESS(m_ociError, errorCode);
+        //set password
+        errorCode = OCIAttrSet(
+            authinfo,
+            OCI_HTYPE_AUTHINFO,
+            (dvoid *)password.c_str(),
+            static_cast<sb4>(password.length()),
+            OCI_ATTR_PASSWORD,
+            m_ociError);
+        CHK_OCI_SUCCESS(m_ociError, errorCode);
+
+        //create connection
+        OraText *taginfo;
+        ub4 taginfolen;
+        int found = 0;
+        errorCode = OCISessionGet(
+            m_ociEnv,
+            m_ociError,
+            &m_ociService,
+            authinfo,
+            poolname,
+            poolnamelen,
+            NULL,
+            0,
+            &taginfo,
+            &taginfolen,
+            &found,
+            OCI_SESSGET_SPOOL);
+        CHK_OCI_SUCCESS(m_ociError, errorCode);
+        // Session pooled connections can also be enabled by setting the chace size to a value > 0 
+    }
+
+    else
+    {
+        //Do not use TNS name, use OCILogon() to create the connection
+        //Create the connection string.
+        simba_string connectionString = CreateConnectionString(in_connectionSettings);
+        // Create a simple logon session, initialize the service context handle (m_ociService).
+        errorCode = OCILogon2(
+            m_ociEnv,
+            m_ociError,
+            &m_ociService,
+            reinterpret_cast<const text*>(userName.c_str()),
+            static_cast<sb4>(userName.length()),
+            reinterpret_cast<const text*>(password.c_str()),
+            static_cast<sb4>(password.length()),
+            reinterpret_cast<const text*>(connectionString.c_str()),
+            static_cast<sb4>(connectionString.length()),
+            m_stmtCacheMode);
+        CHK_OCI_SUCCESS(m_ociError, errorCode);
+    }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -338,30 +439,55 @@ void OCIConnection::Disconnect()
     if (NULL != m_ociService)
     {
         OCIError* ociError = GetParentOciEnvironment()->GetOciErrorHandle();
-        sword errcode;
+
+
+        if (NULL != m_trans)
+        {
+            errorCode = OCIHandleFree(m_ociServer, OCI_HTYPE_SERVER);
+        }
 
         if (m_settings.m_isStmtCacheEnabled)
         {
             delete(m_cache);
         }
 
-        if (m_useTNS)
+        if (m_useExternalCredentials)
         {
-            // m_ociService is deallocated by OCISessionRelease()
-            errcode = OCISessionRelease(m_ociService, ociError, NULL, 0, OCI_DEFAULT);
-            CHK_OCI_SUCCESS(ociError, errcode);
-            m_ociService = NULL;
-            // m_ociSPool is deallocated by OCISessionPoolDestroy()
-            errcode = OCISessionPoolDestroy(m_ociSPool, ociError, OCI_DEFAULT);
-            CHK_OCI_SUCCESS(ociError, errcode);
-            m_ociSPool = NULL;
+            errorCode = OCISessionEnd(
+                m_ociService,
+                ociError,
+                m_ociSession,
+                (ub4)OCI_DEFAULT);
+            CHK_OCI_SUCCESS(ociError, errorCode);
+
+            errorCode = OCIServerDetach(
+                m_ociServer,
+                ociError,
+                OCI_DEFAULT);
+            CHK_OCI_SUCCESS(ociError, errorCode);
+            errorCode = OCIHandleFree(m_ociSession, OCI_HTYPE_SESSION);
+            errorCode = OCIHandleFree(m_ociServer, OCI_HTYPE_SERVER);
         }
-        else
-        {
-            // m_ociService is deallocated by OCILogoff()
-            errcode = OCILogoff(m_ociService, ociError);
-            CHK_OCI_SUCCESS(ociError, errcode);
-            m_ociService = NULL;
+        else {
+
+            if (m_useTNS)
+            {
+                // m_ociService is deallocated by OCISessionRelease()
+                errorCode = OCISessionRelease(m_ociService, ociError, NULL, 0, OCI_DEFAULT);
+                CHK_OCI_SUCCESS(ociError, errorCode);
+                m_ociService = NULL;
+                // m_ociSPool is deallocated by OCISessionPoolDestroy()
+                errorCode = OCISessionPoolDestroy(m_ociSPool, ociError, OCI_DEFAULT);
+                CHK_OCI_SUCCESS(ociError, errorCode);
+                m_ociSPool = NULL;
+            }
+            else
+            {
+                // m_ociService is deallocated by OCILogoff()
+                errorCode = OCILogoff(m_ociService, ociError);
+                CHK_OCI_SUCCESS(ociError, errorCode);
+                m_ociService = NULL;
+            }
         }
     }
 
@@ -568,13 +694,15 @@ void OCIConnection::UpdateConnectionSettings(
 {
     ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "UpdateConnectionSettings");
     const Variant * var = NULL;
-    bool checkConfilct = true;
+
 
     //Check the connection settings, if it contains LOCALE, update the connection locale and set isLocaleSet to true
     if (DSConnectionUtils::UpdateConnectionLocale(in_connectionSettings, GetWarningListener(), *m_log, m_locale))
     {
         m_isLocaleSet = true;
     }
+
+
 
 #ifdef _MSC_VER
     // On windows, both TNS and Host setting exist in registry.
@@ -583,33 +711,16 @@ void OCIConnection::UpdateConnectionSettings(
     if (GetOptionalSetting(USE_TNS_KEY, in_connectionSettings, &var))
     {
         m_useTNS = var->GetBoolValue();
-        checkConfilct = false;
+
     }
 #endif
-    if (checkConfilct && (GetOptionalSetting(TNS_KEY, in_connectionSettings, &var)))
+
+    //give first priority to use TNS over Host
+    if ( GetOptionalSetting(TNS_KEY, in_connectionSettings, &var))
     {
         simba_wstring tnsname = var->GetWStringValue();
         
-        //check conflicting properties
-        simba_wstring conflictKey("");
-        if (GetOptionalSetting(HOST_KEY, in_connectionSettings, &var))
-        {
-            conflictKey = HOST_KEY;
-        }
-        else if (GetOptionalSetting(PORT_KEY, in_connectionSettings, &var))
-        {
-            conflictKey = PORT_KEY;
-        }
-        else if (GetOptionalSetting(SERVICE_KEY, in_connectionSettings, &var))
-        {
-            conflictKey = SERVICE_KEY;
-        }
-        if (!conflictKey.IsEmpty())
-        {
-            OCITHROWGEN2(L"OCIConnectionConflictProperty", TNS_KEY, conflictKey);
-        }
-
-        OracleODBCUtils::ValidateConnAttr(TNS_KEY, tnsname);
+        OracleODBCUtils::ValidateTnsName(tnsname);
 
         m_useTNS = true;
         DEBUG_LOG(m_log,
@@ -619,13 +730,16 @@ void OCIConnection::UpdateConnectionSettings(
             "TNS name set to %s",
             tnsname.GetAsUTF8().c_str());
     }
+    else
+    {
+        DEBUG_LOG(m_log,
+            LOG_NAMESPACE,
+            "OCIConnection",
+            "UpdateConnectionSettings",
+            "m_useTNS set to %d",
+            m_useTNS);
+    }
 
-    DEBUG_LOG(m_log,
-        LOG_NAMESPACE,
-        "OCIConnection",
-        "UpdateConnectionSettings",
-        "m_useTNS set to %d",
-        m_useTNS);
 
     if (m_useTNS)
     {
@@ -639,23 +753,42 @@ void OCIConnection::UpdateConnectionSettings(
     }
 
 
-    VerifyRequiredSetting(UID_KEY, in_connectionSettings, out_connectionSettings);
+
     VerifyOptionalSetting(MEM_LIMIT_KEY, in_connectionSettings, out_connectionSettings);
 
     VerifyOptionalSetting(ENABLE_STMT_CACHE_KEY, in_connectionSettings, out_connectionSettings);
+
     VerifyOptionalSetting(STMT_CACHE_SIZE_KEY, in_connectionSettings, out_connectionSettings);
 
+    VerifyOptionalSetting(USE_TCPS_KEY, in_connectionSettings, out_connectionSettings);
 
-    if (GetOptionalSetting(PWDE_KEY, in_connectionSettings, &var))
-    {   // if encrypted password PWDE present, then check value
-        VerifyOptionalSetting(PWD_KEY, in_connectionSettings, out_connectionSettings);
+    if (GetOptionalSetting(USE_EXTERNAL_CREDENTIALS_KEY, in_connectionSettings, &var))
+    {
+        m_useExternalCredentials = var->GetBoolValue();
+
+        DEBUG_LOG(m_log,
+            LOG_NAMESPACE,
+            "OCIConnection",
+            "UpdateConnectionSettings",
+            "m_useExternalCredentials set to %d, no UID, PWD verification",
+            m_useExternalCredentials);
     }
-    else
-    {   // if clear text PWDE is absent, then PWD mandatory
-        VerifyRequiredSetting(PWD_KEY, in_connectionSettings, out_connectionSettings);
+    else 
+    {
+        VerifyRequiredSetting(UID_KEY, in_connectionSettings, out_connectionSettings);
+
+        if (GetOptionalSetting(PWDE_KEY, in_connectionSettings, &var))
+        {   // if encrypted password PWDE present, then check value of PWD as optional
+            VerifyOptionalSetting(PWD_KEY, in_connectionSettings, out_connectionSettings);
+        }
+        else
+        {   // if clear text PWDE is absent, then PWD mandatory
+            VerifyRequiredSetting(PWD_KEY, in_connectionSettings, out_connectionSettings);
+        }
     }
 
     VerifyOptionalSetting(ENABLE_TABLE_TYPE_KEY, in_connectionSettings, out_connectionSettings);
+
     if (GetOptionalSetting(MEM_LIMIT_KEY, in_connectionSettings, &var))
     {
         try {
@@ -772,10 +905,23 @@ simba_string OCIConnection::CreateConnectionString(
     const DSIConnSettingRequestMap& in_connectionSettings)
 {
     simba_string connString;
+    const Variant * var = NULL;
     connString.reserve(256);
 
     // Build the connection string.
-    connString.append("(DESCRIPTION = (ADDRESS = (PROTOCOL = TCP)(HOST = ");
+
+    connString.append("(DESCRIPTION = (ADDRESS = (PROTOCOL = ");
+
+    if (GetOptionalSettingOrDefault(USE_TCPS_KEY, in_connectionSettings, FALSE).GetBoolValue())
+    {
+        connString.append("TCPS)(HOST = ");
+    }
+
+    else
+    {
+        connString.append("TCP)(HOST = ");
+    }
+
     connString.append(GetRequiredSetting(HOST_KEY, in_connectionSettings).GetStringValue());
     connString.append(")(PORT = ");
     connString.append(GetRequiredSetting(PORT_KEY, in_connectionSettings).GetStringValue());
@@ -792,10 +938,14 @@ void OCIConnection::SetConnectedPropertyValues(
 {
     using namespace std;
 
-    SetProperty(
-        DSI_CONN_USER_NAME,
-        AttributeData::MakeNewWStringAttributeData(
-            GetRequiredSetting(UID_KEY, in_connectionSettings).GetWStringValue()));
+    if (!m_useExternalCredentials)
+    {
+        SetProperty(
+            DSI_CONN_USER_NAME,
+            AttributeData::MakeNewWStringAttributeData(
+                GetRequiredSetting(UID_KEY, in_connectionSettings).GetWStringValue()));
+    }
+    
     if (m_useTNS)
     {
         SetProperty(
