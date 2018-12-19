@@ -394,7 +394,7 @@ void OCIQueryExecutor::Execute(
             while (in_inputParamSetIter->Next())
             {
                 in_paramSetStatusSet->SetStatus(
-                    TO_ZERO_BASED_IDX(in_inputParamSetIter->GetParameterSetIndex()),
+                    (in_inputParamSetIter->GetParameterSetIndex()),
                     DSI_PARAMSET_SUCCESS);
                 ExecuteQuery(numParamSets);
             }
@@ -1060,7 +1060,9 @@ void OCIQueryExecutor::SetupParamArray(
 
     OCIParamArray*& paramArray = m_paramSets[in_zeroBasedParamNum];
 
-    if (NULL == paramArray)
+    // CheckOciSqlTypeMismatch() fuction is called to check if there is Mismatch in the
+    // OCI SQL Type with the bound OCI SQL Type
+    if (NULL == paramArray || paramArray -> CheckOciSqlTypeMismatch(GetOciSqlType(in_paramSrc)))
     {
         paramArray = new OCIParamArray(GetOciSqlType(in_paramSrc), in_numParamSets, maxValueSize);
     }
@@ -1068,6 +1070,7 @@ void OCIQueryExecutor::SetupParamArray(
     {
         paramArray->Reset(in_numParamSets, maxValueSize);
     }
+
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
