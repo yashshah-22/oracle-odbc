@@ -79,11 +79,21 @@ INT_PTR OCIMainDialog::ActionProc(
                 if ((HIWORD(wParam) == BN_CLICKED) && (IDC_CHECK_TNSNAME == LOWORD(wParam)))
                 {
                     // Enable/Disable edit fields when switch between using TNS or not
-                    CheckEnableFields(hwndDlg);
+                    CheckEnableFieldsTns(hwndDlg);
                     // Enable/Disable the OK button if required fields are filled/empty.
                     CheckEnableButtons(hwndDlg);
                     break;
                 }
+
+                if ((HIWORD(wParam) == BN_CLICKED) && (IDC_CHECK_USEEXTERNALCREDENTIALS == LOWORD(wParam)))
+                {
+                    // Enable/Disable edit for PWD and UID
+                    CheckExternalCredentials(hwndDlg);
+                    // Enable/Disable the OK button if required fields are filled/empty.
+                    CheckEnableButtons(hwndDlg);
+                    break;
+                }
+                
 
                 switch (LOWORD(wParam))
                 {
@@ -201,8 +211,13 @@ void OCIMainDialog::CheckEnableButtons(HWND in_dialogHandle)
     assert(config);
 
     bool enableOK = !IsEditEmpty(in_dialogHandle, IDC_EDIT_DSN);
-    enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_UID);
-    enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_PWD);
+
+    if (!IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_USEEXTERNALCREDENTIALS))
+    {
+        enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_UID);
+        enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_PWD);
+    }
+
     if (IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_TNSNAME))
     {
         enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_TNSNAME);
@@ -219,14 +234,25 @@ void OCIMainDialog::CheckEnableButtons(HWND in_dialogHandle)
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIMainDialog::CheckEnableFields(HWND in_dialogHandle)
+void OCIMainDialog::CheckEnableFieldsTns(HWND in_dialogHandle)
 {
     bool usetns = IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_TNSNAME);
 
     EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_HOST), !usetns);
     EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_PORT), !usetns);
     EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_SVCNAME), !usetns);
+    EnableWindow(GetDlgItem(in_dialogHandle, IDC_CHECK_USETCPS), !usetns);
     EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_TNSNAME), usetns);
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIMainDialog::CheckExternalCredentials(HWND in_dialogHandle)
+{
+    bool useExternalCredentials = IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_USEEXTERNALCREDENTIALS);
+
+    EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_PWD), !useExternalCredentials);
+    EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_UID), !useExternalCredentials);
+
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -276,10 +302,16 @@ void OCIMainDialog::DoOkAction(HWND in_dialogHandle)
     {
         config->SetDSN(GetEditText(in_dialogHandle, IDC_EDIT_DSN));
         config->SetDescription(GetEditText(in_dialogHandle, IDC_EDIT_DESC));
-        config->SetUser(GetEditText(in_dialogHandle, IDC_EDIT_UID));
-        config->SetPassword(GetEditText(in_dialogHandle, IDC_EDIT_PWD));
         config->SetUseTNS(IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_TNSNAME));
         config->SetEnableTableTypes(IsDlgButtonChecked(in_dialogHandle, IDC_ENABLE_TABLE_TYPE));
+        config->SetUseExternalCredentials(IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_USEEXTERNALCREDENTIALS));
+
+        if (!config->GetUseExternalCredentials())
+        { // if External Credentials are not used,then Set the UID and PWD 
+            config->SetUser(GetEditText(in_dialogHandle, IDC_EDIT_UID));
+            config->SetPassword(GetEditText(in_dialogHandle, IDC_EDIT_PWD));
+        }
+
         if (config->GetUseTNS())
         {
             config->SetTNS(GetEditText(in_dialogHandle, IDC_EDIT_TNSNAME));
@@ -289,6 +321,7 @@ void OCIMainDialog::DoOkAction(HWND in_dialogHandle)
             config->SetPort(GetEditText(in_dialogHandle, IDC_EDIT_PORT));
             config->SetHost(GetEditText(in_dialogHandle, IDC_EDIT_HOST));
             config->SetServiceName(GetEditText(in_dialogHandle, IDC_EDIT_SVCNAME));
+            config->SetUseTcps(IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_USETCPS));
         }
 
         EndDialog(in_dialogHandle, true);
@@ -386,7 +419,10 @@ TestSettings OCIMainDialog::GetSettings(HWND in_dialogHandle)
     settings.m_useTNS = IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_TNSNAME);
     settings.m_enableStatementCaching = config->GetEnableStmtCache();
     settings.m_statementCacheSize = config->GetStmtCacheSize();
-    settings.m_memlim = config->GetMemlim();
+    settings.m_memlim = config->GetMemlim(); 
+    settings.m_useExternalCredentials = IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_USEEXTERNALCREDENTIALS);
+    settings.m_useTcps = IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_USETCPS);
+
     return settings;
 }
 
@@ -437,6 +473,8 @@ void OCIMainDialog::Initialize(HWND in_dialogHandle, LPARAM in_lParam)
     SetEditText(in_dialogHandle, IDC_EDIT_TNSNAME, settings->GetTNS());
     CheckDlgButton(in_dialogHandle, IDC_CHECK_TNSNAME, settings->GetUseTNS() ? BST_CHECKED : BST_UNCHECKED);
     CheckDlgButton(in_dialogHandle, IDC_ENABLE_TABLE_TYPE, settings->GetEnableTableTypes() ? BST_CHECKED : BST_UNCHECKED);
+    CheckDlgButton(in_dialogHandle, IDC_CHECK_USEEXTERNALCREDENTIALS, settings->GetUseExternalCredentials() ? BST_CHECKED : BST_UNCHECKED);
+    CheckDlgButton(in_dialogHandle, IDC_CHECK_USETCPS, settings->GetUseTcps() ? BST_CHECKED : BST_UNCHECKED);
 
     if (CT_EXISTING_DSN == settings->GetConfigType())
     {
@@ -483,7 +521,11 @@ void OCIMainDialog::Initialize(HWND in_dialogHandle, LPARAM in_lParam)
     }
 
     // Enable/Disable edit fields according to using TNS or not
-    CheckEnableFields(in_dialogHandle);
+    CheckEnableFieldsTns(in_dialogHandle);
+
+    // Enable/Disable edit fields according to using TNS or not
+    CheckExternalCredentials(in_dialogHandle);
+
     // Check to make sure that the required fields are filled.
     CheckEnableButtons(in_dialogHandle);
 }

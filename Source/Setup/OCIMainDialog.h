@@ -91,7 +91,12 @@ namespace OracleOCI
         /// @brief Enable or disable the edit fields based on the use TNS or not.
         ///
         /// @param in_dialogHandle      The handle to the dialog that created in_dialog.
-        static void CheckEnableFields(HWND in_dialogHandle);
+        static void CheckEnableFieldsTns(HWND in_dialogHandle);
+
+        /// @brief Enable or disable the PWD and UID fields based on the use External Credentails or not.
+        ///
+        /// @param in_dialogHandle      The handle to the dialog that created in_dialog.
+        static void CheckExternalCredentials(HWND in_dialogHandle);
 
         /// @brief Action taken when users click on the cancel button.
         ///

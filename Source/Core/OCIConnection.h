@@ -253,6 +253,8 @@ namespace OracleOCI
         /// A DSII can override it if it is able to handle a cancel.
         virtual void OnCancel();
 
+
+
     // Private =====================================================================================
     private:
         /// @brief Helper function to build the Oracle connection string.
@@ -275,6 +277,12 @@ namespace OracleOCI
         void SetConnectedPropertyValues(
             const Simba::DSI::DSIConnSettingRequestMap& in_connectionSettings);
 
+        /// @brief Sets the service context for the connection without PWD and UID.
+        void ExternalCredentialLogin(const Simba::DSI::DSIConnSettingRequestMap& in_connectionSettings);
+
+        /// @brief Sets the service context for the connection without PWD and UID.
+        void UserCredentialLogin(const Simba::DSI::DSIConnSettingRequestMap& in_connectionSettings);
+
         /// @brief Set the connection's default property values.
         void SetConnectionPropertyValues();
 
@@ -286,6 +294,15 @@ namespace OracleOCI
 
         // OCI session pool handle for using TNS name to create connection. (OWN)
         OCISPool * m_ociSPool;
+
+        // Authenticate using external credentials. No username or password is provided. (OWN)
+        bool m_useExternalCredentials;
+
+        // Use TCPS for protocol type (OWN)
+        bool m_useTcps;
+
+        // transaction handle (NOT OWN)
+        OCITrans* m_trans;
 
         // Flag of using TNS name or not
         bool m_useTNS;
@@ -316,6 +333,24 @@ namespace OracleOCI
         
         // Holds the mode for the logon2 
         int m_stmtCacheMode;
+
+        // environment handle (NOT OWN)
+        OCIEnv* m_ociEnv;
+
+        //error handle (NOT OWN)
+        OCIError* m_ociError;
+
+        //server handle. (NOT OWN)
+        OCIServer *m_ociServer;
+
+        // connection string (OWN)
+        simba_string m_connectionString;
+
+        // return code of oci functions (OWN)
+        sword errorCode;
+
+        //session handle. (NOT OWN)
+        OCISession *m_ociSession;
     };
 }
 }

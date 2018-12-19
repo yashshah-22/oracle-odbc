@@ -59,6 +59,12 @@ namespace OracleOCI
         // The using TNS flag to test.
         bool m_useTNS;
 
+        // The using ExternalCredentials flag to test.
+        bool m_useExternalCredentials;
+
+        // The using useTcps flag to test.
+        bool m_useTcps;
+
         /// @brief Generate a connection string from the settings.
         ///
         /// @return The generated connection string.
@@ -68,9 +74,20 @@ namespace OracleOCI
             static const simba_wstring SEMICOLON(";");
 
             simba_wstring connStr = "DRIVER=";
+
             connStr += OCIBaseDialog::EscapeRBraceAndWrapInBraces(Simba::DriverSupport::DSProductHelper::GetDriverName()) + SEMICOLON;
-            connStr += UID_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_user) + SEMICOLON;
-            connStr += PWD_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_password) + SEMICOLON;
+
+            if (m_useExternalCredentials)
+            {
+                connStr += USE_EXTERNAL_CREDENTIALS_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces("true") + SEMICOLON;
+            }
+            else
+            {
+                connStr += UID_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_user) + SEMICOLON;
+                connStr += PWD_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_password) + SEMICOLON;
+                connStr += USE_EXTERNAL_CREDENTIALS_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces("false") + SEMICOLON;
+            }
+
             if (m_useTNS)
             {
                 connStr += TNS_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_tnsName) + SEMICOLON;
@@ -80,7 +97,14 @@ namespace OracleOCI
                 connStr += HOST_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_host) + SEMICOLON;
                 connStr += PORT_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_port) + SEMICOLON;
                 connStr += SERVICE_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_serviceName) + SEMICOLON;
+
             }
+
+            if (m_useTcps)
+            {
+                connStr += USE_TCPS_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces("true") + SEMICOLON;
+            }
+
             if (m_enableStatementCaching)
             {
                 connStr += STMT_CACHE_SIZE_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_statementCacheSize) + SEMICOLON;

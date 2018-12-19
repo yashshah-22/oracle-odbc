@@ -1,6 +1,5 @@
 // Microsoft Visual C++ generated resource script.
 //
-#include "OracleODBCProductVersion.h"
 #include "resource.h"
 
 #define APSTUDIO_READONLY_SYMBOLS
@@ -25,7 +24,7 @@ LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
 // Dialog
 //
 
-IDD_DIALOG_DSN_CONFIG DIALOGEX 0, 0, 227, 252
+IDD_DIALOG_DSN_CONFIG DIALOGEX 0, 0, 227, 275
 STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Simba Oracle ODBC DSN Configuration"
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
@@ -40,21 +39,24 @@ BEGIN
     EDITTEXT        IDC_EDIT_PORT,86,61,133,14,ES_AUTOHSCROLL
     LTEXT           "Service Name:",IDC_STATIC_SVCNAME,11,81,69,8
     EDITTEXT        IDC_EDIT_SVCNAME,86,79,133,14,ES_AUTOHSCROLL
-    CONTROL         "Use TNS Service name",IDC_CHECK_TNSNAME,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,11,99,87,10
-    LTEXT           "TNS Name:",IDC_STATIC_TNSNAME,11,117,69,8
+    CONTROL         "Use TNS Service Name",IDC_CHECK_TNSNAME,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,11,99,88,10
+    LTEXT           "TNS Name:",IDC_STATIC_TNSNAME,11,116,69,8
     EDITTEXT        IDC_EDIT_TNSNAME,86,114,133,14,ES_AUTOHSCROLL
-    GROUPBOX        "Credentials",IDC_STATIC_CREDENTIALS,7,133,212,54
-    LTEXT           "User:",IDC_STATIC_UID,15,150,69,8
-    EDITTEXT        IDC_EDIT_UID,86,148,126,14,ES_AUTOHSCROLL
-    LTEXT           "Password:",IDC_STATIC_PWD,15,169,69,8
-    EDITTEXT        IDC_EDIT_PWD,86,167,126,14,ES_PASSWORD | ES_AUTOHSCROLL
-    CONTROL         "Enable Table Types",IDC_ENABLE_TABLE_TYPE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,11,193,82,10
-    PUSHBUTTON      "Logging Options...",IDC_BUTTON_LOGGING,57,210,79,14
-    PUSHBUTTON      "Test...",IDC_BUTTON_TEST,140,210,79,14
-    DEFPUSHBUTTON   "OK",IDOK,115,229,50,14
-    PUSHBUTTON      "Cancel",IDCANCEL,169,229,50,14
-    LTEXT           "v.xxxx (xx-bit)",IDC_STATIC_VERSION,7,237,91,8
-    PUSHBUTTON      "Advanced Options...",IDC_BUTTON_ADVANCED,140,192,79,14
+    GROUPBOX        "Credentials",IDC_STATIC_CREDENTIALS,7,150,212,54
+    LTEXT           "User:",IDC_STATIC_UID,15,167,69,8
+    EDITTEXT        IDC_EDIT_UID,86,165,126,14,ES_AUTOHSCROLL
+    LTEXT           "Password:",IDC_STATIC_PWD,15,186,69,8
+    EDITTEXT        IDC_EDIT_PWD,86,184,126,14,ES_PASSWORD | ES_AUTOHSCROLL
+    CONTROL         "Enable Table Types",IDC_ENABLE_TABLE_TYPE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,11,208,82,10
+    PUSHBUTTON      "Logging Options...",IDC_BUTTON_LOGGING,57,232,79,14
+    PUSHBUTTON      "Test...",IDC_BUTTON_TEST,140,232,79,14
+    DEFPUSHBUTTON   "OK",IDOK,115,251,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,169,251,50,14
+    LTEXT           "v.xxxx (xx-bit)",IDC_STATIC_VERSION,7,260,91,8
+    PUSHBUTTON      "Advanced Options...",IDC_BUTTON_ADVANCED,140,214,79,14
+    CONTROL         "Use TCPS",IDC_CHECK_USETCPS,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,11,221,66,11
+    CONTROL         "Use External Credentials",IDC_CHECK_USEEXTERNALCREDENTIALS,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,11,133,141,15
 END
 
 
@@ -70,8 +72,10 @@ BEGIN
     BEGIN
         LEFTMARGIN, 7
         RIGHTMARGIN, 220
+        VERTGUIDE, 11
         TOPMARGIN, 7
-        BOTTOMMARGIN, 245
+        BOTTOMMARGIN, 268
+        HORZGUIDE, 125
     END
 END
 #endif    // APSTUDIO_INVOKED
@@ -179,6 +183,22 @@ END
 #endif    // APSTUDIO_INVOKED
 
 
+/////////////////////////////////////////////////////////////////////////////
+//
+// AFX_DIALOG_LAYOUT
+//
+
+IDD_DIALOG_ADVANCED_1 AFX_DIALOG_LAYOUT
+BEGIN
+    0
+END
+
+IDD_DIALOG_LOGGING_1 AFX_DIALOG_LAYOUT
+BEGIN
+    0
+END
+
+
 #ifdef APSTUDIO_INVOKED
 /////////////////////////////////////////////////////////////////////////////
 //
@@ -239,22 +259,6 @@ BEGIN
     BEGIN
         VALUE "Translation", 0x1009, 1200
     END
-END
-
-
-/////////////////////////////////////////////////////////////////////////////
-//
-// AFX_DIALOG_LAYOUT
-//
-
-IDD_DIALOG_ADVANCED_1 AFX_DIALOG_LAYOUT
-BEGIN
-    0
-END
-
-IDD_DIALOG_LOGGING_1 AFX_DIALOG_LAYOUT
-BEGIN
-    0
 END
 
 

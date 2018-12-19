@@ -138,18 +138,31 @@ namespace OracleOCI
         ///
         /// @return The Enable Table Types flag.
         bool GetEnableTableTypes() const;
+
         /// @brief Gets the EnableStmtCache Types flag of the DSN entry.
         ///
         /// @return The Enable Table Types flag.
         bool GetEnableStmtCache() const;
+
         /// @brief Gets the Statement cache size from the DSN entry.
         ///
         /// @return The Enable Table Types flag.
         const simba_wstring& GetStmtCacheSize() const;
+
         /// @brief Gets the Fetch Buffer size (MEMLIM)size from the DSN entry.
         ///
         /// @return the Fetch Buffer size.
         const simba_wstring& GetMemlim() const;
+
+        /// @brief Gets the UseExternalCredentials flag of the DSN enrty.
+        ///
+        /// @return the UseExternalCredentials flag.
+        bool GetUseExternalCredentials() const;
+
+        /// @brief Gets the UseTcps flag of the DSN enrty.
+        ///
+        /// @return the UseTcps flag.
+        bool GetUseTcps() const;
 
         /// @brief Loads the DSN entry specified by the arguments from the registry
         ///
@@ -266,6 +279,16 @@ namespace OracleOCI
         /// @param in_memlim        the max size of the fetch buffer.
         void SetMemlim(simba_wstring& in_memlim);
 
+        /// @brief Sets the UseExternalCredentials flag of the DSN entry.
+        ///
+        /// @param in_useExternalCredentials        The flag of to determine if ExternalCredentials
+        ///                                         are to be used for authentication
+        void SetUseExternalCredentials(bool in_useExternalCredentials);
+
+        /// @brief Sets the EnableStmtCaching flag of the DSN entry.
+        ///
+        /// @param in_EnableStmtCaching        the used to set the protocol to TCP/TCPS.
+        void SetUseTcps(bool in_tcps);
     // Private =====================================================================================
     private:
         /// @brief Load the logging properties for the driver.

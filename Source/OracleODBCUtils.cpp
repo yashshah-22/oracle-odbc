@@ -59,47 +59,6 @@ simba_wstring OracleODBCUtils::GetConfigBranding()
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-void OracleODBCUtils::ValidateConnAttr(simba_wstring in_key, simba_wstring in_val)
-{
-    if (TNS_KEY.Compare(in_key, in_key.GetLength(), false) == 0)
-    {
-        ValidateTnsName(in_val);
-    }
-    else if (HOST_KEY.Compare(in_key, in_key.GetLength(), false) == 0)
-    {
-
-    }
-    else if (PORT_KEY.Compare(in_key, in_key.GetLength(), false) == 0)
-    {
-
-    }
-    else if (SERVICE_KEY.Compare(in_key, in_key.GetLength(), false) == 0)
-    {
-
-    }
-    else if (UID_KEY.Compare(in_key, in_key.GetLength(), false) == 0)
-    {
-
-    }
-    else if (PWD_KEY.Compare(in_key, in_key.GetLength(), false) == 0)
-    {
-
-    }
-    else if (MEM_LIMIT_KEY.Compare(in_key, in_key.GetLength(), false) == 0)
-    {
-
-    }
-    else if (ENABLE_TABLE_TYPE_KEY.Compare(in_key, in_key.GetLength(), false) == 0)
-    {
-
-    }
-    else
-    {
-        OCITHROWGEN1(L"OCIConnectionUnknownProperty", in_key);
-    }
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
 void OracleODBCUtils::ValidateTnsName(simba_wstring in_tnsName)
 {
     //There are conflicts between the syntax rules from Oracle's document and the actual test result
