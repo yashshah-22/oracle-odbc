@@ -239,6 +239,15 @@ namespace OracleOCI
             m_valueLens[in_zeroBasedParamSetNum] = in_len;
         }
 
+        /// @brief Compares the current OCI SQL Type with the bound OCI SQL Type.
+        ///
+        /// @param in_currentOciSqlType The bound OCI SQL Type
+        /// @return True if they are not equal, False if they are.
+        bool CheckOciSqlTypeMismatch(ub2 in_currentOciSqlType)
+        {
+            return m_ociSqlType != in_currentOciSqlType;
+        }
+
     // Private =====================================================================================
     private:
         // @brief Default constructor made private to prevent from being used.
