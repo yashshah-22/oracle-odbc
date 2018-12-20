@@ -3,37 +3,37 @@ Simba Oracle ODBC Driver Release Notes
 ============================================================================= 
 
 The release notes provide details of enhancements, features, and known issues 
-in Simba Oracle ODBC Driver 1.2.7, as well as the version history. 
+in Simba Oracle ODBC Driver 1.2.8, as well as the version history. 
 
 
-1.2.7 =======================================================================
+1.2.8 =======================================================================
 
-Released 2018-10-12
+Released 2018-12-21
 
 Enhancements & New Features
 
- * [ORCL-308] Upgrade to Oracle Instant Client 12.2
+ * [ORCL-413] Kerberos authentication
  
-   The driver now uses version 12.2 of the Oracle Instant Client as a
-   dependency. Previously, the driver used version 12.1.
+   You can now authenticate your connection using the Kerberos protocol. To do
+   this, enable the new Use External Credentials (or UseExternalCredentials) 
+   property. The driver then authenticates the connection using the Kerberos 
+   settings configured in your sqlnet.ora configuration file. For more 
+   information, see the Installation and Configuration Guide.
 
-   IMPORTANT:
-   - Due to platform support differences in the Oracle Instant Client, the 
-     macOS version of the driver no longer supports 32-bit applications.
-   - If you installed Oracle Instant Client and the driver through separate
-     installation processes, then make sure to manually upgrade Oracle Instant
-     Client to version 12.2. For instructions, see the Installation and
-     Configuration Guide.
-
-
-Resolved Issues
-The following issue has been resolved in Simba Oracle ODBC Driver 1.2.7.
-
- * [ORCL-433] The TIMESTAMP WITH TIME ZONE data type is not supported.
+ * [ORCL-416] TCPS protocol
  
-   This issue has been resolved. The driver is now able to work with the
-   TIMESTAMP WITH TIME ZONE data type from Oracle databases, mapping it to
-   the SQL_TYPE_TIMESTAMP data type.
+   You can now configure the driver to use the TCPS protocol, which enables 
+   you to encrypt your connections using SSL/TLS when connecting over TCP/IP. 
+   To do this, enable the new Use TCPS (or UseTCPS) property. The driver then
+   encrypts the connection using the SSL settings configured in your 
+   sqlnet.ora configuration file. For more information, see the Installation 
+   and Configuration Guide.
+   
+ * [ORCL-435] Updated workflow for TNS connections
+ 
+   When you connect using a connection string or from a non-Windows machine,
+   the TNS Name (or TNS) property now takes precedence over the Host, Port,
+   and Service Name properties (Host, Port, and SVC, respectively).
 
 
 Known Issues
@@ -71,12 +71,42 @@ The following changes may disrupt workflows from earlier versions.
 
 Version History ==============================================================
 
+1.2.7 ------------------------------------------------------------------------
+
+Released 2018-10-12
+
+Enhancements & New Features
+
+ * [ORCL-308] Upgrade to Oracle Instant Client 12.2
+ 
+   The driver now uses version 12.2 of the Oracle Instant Client as a
+   dependency. Previously, the driver used version 12.1.
+
+   IMPORTANT:
+   - Due to platform support differences in the Oracle Instant Client, the 
+     macOS version of the driver no longer supports 32-bit applications.
+   - If you installed Oracle Instant Client and the driver through separate
+     installation processes, then make sure to manually upgrade Oracle Instant
+     Client to version 12.2. For instructions, see the Installation and
+     Configuration Guide.
+
+
+Resolved Issues
+The following issue was resolved in Simba Oracle ODBC Driver 1.2.7.
+
+ * [ORCL-433] The TIMESTAMP WITH TIME ZONE data type is not supported.
+ 
+   This issue has been resolved. The driver is now able to work with the
+   TIMESTAMP WITH TIME ZONE data type from Oracle databases, mapping it to
+   the SQL_TYPE_TIMESTAMP data type.
+
+
 1.2.6 ------------------------------------------------------------------------
 
 Released 2018-09-12
 
 Resolved Issues
-The following issues have been resolved in Simba Oracle ODBC Driver 1.2.6.
+The following issues were resolved in Simba Oracle ODBC Driver 1.2.6.
 
  * [ORCL-259] Error messages produced by the driver are not formatted
    correctly.
