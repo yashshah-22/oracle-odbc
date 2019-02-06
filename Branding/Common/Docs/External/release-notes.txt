@@ -15,15 +15,15 @@ Enhancements & New Features
  * [ORCL-464] Disable automatic IPD population
  
    You can now stop the driver from automatically populating the fields of 
-   the IPD. To do this, enable the new Disable Default Auto IPD (or the 
-   DisableDefaultAutoIPD) property. For more information, see the 
-   Installation and Configuration Guide.
+   the Implementation Parameter Descriptor (IPD). To do this, enable the new 
+   Disable Default Auto IPD (or DisableDefaultAutoIPD) property. For more 
+   information, see the Installation and Configuration Guide.
 
 
 Resolved Issues
 The following issue has been resolved in Simba Oracle ODBC Driver 1.2.9.
 
- * [ORCL-438] The drive cannot insert more than 1056 rows into an Oracle 
+ * [ORCL-438] The driver cannot insert more than 1056 rows into an Oracle 
    data store.
 
 
