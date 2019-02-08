@@ -262,6 +262,12 @@ bool OCIDSNConfiguration::GetEnableTableTypes() const
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
+bool OCIDSNConfiguration::GetDisableDefaultAutoIPD() const
+{
+    GET_VALUE_BOOL(DISABLE_DEFAULT_AUTO_IPD);
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
 bool OCIDSNConfiguration::GetEnableStmtCache() const
 {
     GET_VALUE_BOOL(ENABLE_STMT_CACHE_KEY);
@@ -723,6 +729,18 @@ void OCIDSNConfiguration::SetEnableTableTypes(bool in_enableTableTypes)
     else
     {
         m_configuration[ENABLE_TABLE_TYPE_KEY] = L"0";
+    }
+}
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIDSNConfiguration::SetDisableDefaultAutoIPD(const bool in_disableDefaultAutoIPD)
+{
+    if (in_disableDefaultAutoIPD)
+    {
+        m_configuration[DISABLE_DEFAULT_AUTO_IPD] = L"1";
+    }
+    else
+    {
+        m_configuration[DISABLE_DEFAULT_AUTO_IPD] = L"0";
     }
 }
 ////////////////////////////////////////////////////////////////////////////////////////////////////
