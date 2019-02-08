@@ -94,7 +94,13 @@ namespace OracleOCI
                 (m_maxValueSize != in_maxValueSize);
 
             m_numParamSets = in_numParamSets;
-            m_maxValueSize = in_maxValueSize;
+
+            //If there is change in the max Value size then the Parameter needs to be rebound.
+            if (m_maxValueSize != in_maxValueSize)
+            {
+                m_isBound = false;
+                m_maxValueSize = in_maxValueSize;
+            }
 
             // Update the param value offsets if necessary.
             if (isUpdateValueBuffOffsets)
