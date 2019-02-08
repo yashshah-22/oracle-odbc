@@ -139,6 +139,11 @@ namespace OracleOCI
         /// @return The Enable Table Types flag.
         bool GetEnableTableTypes() const;
 
+        /// @brief Gets the Disable Default Auto IPD flag of the DSN entry.
+        ///
+        /// @return The Disable Default Auto IPD flag.
+        bool GetDisableDefaultAutoIPD() const;
+
         /// @brief Gets the EnableStmtCache Types flag of the DSN entry.
         ///
         /// @return The Enable Table Types flag.
@@ -263,6 +268,11 @@ namespace OracleOCI
         ///
         /// @param in_enableTableTypes        the flag of Enable Table Types.
         void SetEnableTableTypes(bool in_enableTableTypes);
+
+        /// @brief Sets the Disable Default Auto IPD flag of the DSN entry.
+        ///
+        /// @param in_disableDefaultAutoIPD        the flag of Disable Default Auto IPD.
+        void SetDisableDefaultAutoIPD(const bool in_disableDefaultAutoIPD);
 
         /// @brief Sets the EnableStmtCaching flag of the DSN entry.
         ///

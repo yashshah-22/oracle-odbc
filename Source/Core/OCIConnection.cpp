@@ -762,6 +762,16 @@ void OCIConnection::UpdateConnectionSettings(
 
     VerifyOptionalSetting(USE_TCPS_KEY, in_connectionSettings, out_connectionSettings);
 
+    if (GetOptionalSetting(DISABLE_DEFAULT_AUTO_IPD, in_connectionSettings, &var))
+    {
+        if (var->GetBoolValue() == TRUE)
+        {
+            SetProperty(
+                DSI_CONN_AUTO_IPD,
+                AttributeData::MakeNewUInt32AttributeData(SQL_FALSE));
+        }
+    }
+
     if (GetOptionalSetting(USE_EXTERNAL_CREDENTIALS_KEY, in_connectionSettings, &var))
     {
         m_useExternalCredentials = var->GetBoolValue();

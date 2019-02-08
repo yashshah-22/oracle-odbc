@@ -94,6 +94,7 @@
 #define IDC_CHECK2                      1051
 #define IDC_CHECK_USETCPS               1051
 #define IDC_CHECK3                      1053
+#define IDC_DISABLE_DEFAULT_AUTO_IPD    1054
 
 // Next default values for new objects
 // 
@@ -101,7 +102,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        148
 #define _APS_NEXT_COMMAND_VALUE         40001
-#define _APS_NEXT_CONTROL_VALUE         1054
+#define _APS_NEXT_CONTROL_VALUE         1055
 #define _APS_NEXT_SYMED_VALUE           101
 #endif
 #endif

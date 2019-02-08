@@ -162,8 +162,11 @@ namespace OracleOCI
         // The flag to determine if connection protocol is TCP or TCPS
         static const simba_wstring USE_TCPS_KEY("USETCPS");
 
-        // Enable or diable extra system table types 
+        // Enable or disable extra system table types 
         static const simba_wstring ENABLE_TABLE_TYPE_KEY(L"EnableTableTypes");
+
+        // The flag is used to determine if AUTO_IPD should be switched on or off by default
+        static const simba_wstring DISABLE_DEFAULT_AUTO_IPD(L"DISABLEDEFAULTAUTOIPD");
 
         // Custom data types - Type Name values.
         static const simba_string OCI_TN_BINARYDOUBLE("BINARY_DOUBLE");
