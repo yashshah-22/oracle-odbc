@@ -11,7 +11,7 @@
 
 #include "OracleOCI.h"
 
-#include "DSIDriver.h"
+#include "DSCommonDriver.h"
 #include "DSIFileLogger.h"
 
 namespace Simba
@@ -19,7 +19,7 @@ namespace Simba
 namespace OracleOCI
 {
     /// @brief OCIDriver implementation class.
-    class OCIDriver : public Simba::DSI::DSIDriver
+    class OCIDriver : public Simba::DriverSupport::DSCommonDriver
     {
     // Public ======================================================================================
     public:

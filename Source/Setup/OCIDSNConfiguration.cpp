@@ -86,9 +86,7 @@ simba_wstring GetDriverRegistryValue(
     path += L"\\Driver";
 
     // Load the driver registry value via the Configuration reader.
-    ConfigurationReader reader;
-    SectionConfigMap configMap;
-    reader.LoadConfiguration(configMap, L"HKEY_LOCAL_MACHINE", path);
+    SectionConfigMap configMap = DSProductHelper::GetDriverConfigurations();
 
     SectionConfigMap::iterator itr = configMap.find(in_key);
     if (configMap.end() == itr)

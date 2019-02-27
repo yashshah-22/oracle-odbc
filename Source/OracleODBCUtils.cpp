@@ -54,7 +54,7 @@ simba_wstring OracleODBCUtils::GetConfigBranding()
 #if defined(WIN32) || defined(_WIN64)
     return DSProductHelper::GetVendorName() + DS_PATH_SEPARATOR + DSProductHelper::GetDriverName();
 #else
-    return (DSProductHelper::GetVendorName() + L".oracleodbc.ini").ToLower();
+    return (DSProductHelper::GetVendorName() + L".oracleodbc.ini").ToLower(simba_wstring::LOCALE_US);
 #endif
 }
 
