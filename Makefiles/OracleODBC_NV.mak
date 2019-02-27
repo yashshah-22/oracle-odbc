@@ -38,7 +38,14 @@ $(foreach x,$(shell sed -n '/<PropertyGroup Label="UserMacros">/,/<\/PropertyGro
 ## Build options
 ##--------------------------------------------------------------------------------------------------
 
+OS_ICU_COUSTOM = $(shell uname)
+
+ifeq ($(OS_ICU_COUSTOM),Linux)
+USE_STATIC_ICU_LIBS = 0
+else
 USE_STATIC_ICU_LIBS = 1
+endif
+
 
 
 ##--------------------------------------------------------------------------------------------------
