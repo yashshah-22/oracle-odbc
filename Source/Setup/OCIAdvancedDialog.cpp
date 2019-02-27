@@ -199,7 +199,7 @@ void OCIAdvancedDialog::DoOkAction(HWND in_dialogHandle)
             if (str.IsEmpty()) {
                 OCITHROWGEN1("OCIInvalidStatementCacheSize", NumberConverter::ConvertUInt32ToWString(1));
             }
-            UINT32 val = NumberConverter::ConvertStringToUInt32(str.GetAsUTF8());
+            UINT16 val = NumberConverter::ConvertStringToUInt16(str.GetAsUTF8());
 
             if ((val < 1))
             {
@@ -210,7 +210,7 @@ void OCIAdvancedDialog::DoOkAction(HWND in_dialogHandle)
         }
         catch (...)
         {
-            OCITHROWGEN1("OCIInvalidStatementCacheSize", NumberConverter::ConvertUInt32ToWString(1));
+            OCITHROWGEN2("OCIInvalidStatementCacheSize", NumberConverter::ConvertUInt32ToWString(1), NumberConverter::ConvertUInt32ToWString(MAX_STATEMENT_CACHE_SIZE));
         }
     }
 

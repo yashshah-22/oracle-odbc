@@ -75,7 +75,7 @@
         <Error Key="OCIConnectionUnknownProperty" Params="1" NativeErrorCode="2050">Unknow connection property %1%.</Error>
 
         <!-- Error thrown when Statement cache size is invalid. -->
-        <Error Key="OCIInvalidStatementCacheSize" Params="1" NativeErrorCode="2060">Invalid or out of bounds statement cache size. Value must be greater than %1%</Error>
+        <Error Key="OCIInvalidStatementCacheSize" Params="2" NativeErrorCode="2060">Invalid or out of bounds statement cache size. Range: %1% to %2%.</Error>
 
         <!-- Error thrown when Fetch Buffer cache size is invalid. -->
         <Error Key="OCIInvalidFetchBufferSize" Params="2" NativeErrorCode="2070">Invalid or out of bounds fetch buffer size. Range: %1% to %2%.</Error>
