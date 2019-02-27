@@ -43,7 +43,9 @@ void OracleODBCUtils::SetProductInfo()
             "SimbaOracleODBCDriver.lic",
             "Simba Oracle ODBC Driver",
             VER_PRODUCTVERSION_WSTR,
-            "Simba Oracle ODBC Driver");
+            VER_PRODUCTNAME_STR,
+            L"_oracle_odbc_ini",
+            L".oracleodbc.ini");
         s_isProductInfoInitialized = true;
     }
 }
