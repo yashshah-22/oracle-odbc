@@ -3,7 +3,7 @@
 ///
 ///  OCIDriver implementation.
 ///
-///  Copyright (C) 2008-2017 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2019 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCIDriver.h"
@@ -20,7 +20,8 @@ using namespace Simba::DriverSupport;
 
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-OCIDriver::OCIDriver() : 
+OCIDriver::OCIDriver() :
+    DSCommonDriver(),
     m_driverLog(GetDriverLogPrefix() + DSProductHelper::GetStandardizedDriverLogFileName())
 {
     ENTRANCE_LOG(&m_driverLog, LOG_NAMESPACE, "OCIDriver", "OCIDriver");

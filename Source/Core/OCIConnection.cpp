@@ -805,7 +805,7 @@ void OCIConnection::ToNativeSQL(const simba_wstring& in_string, simba_wstring& o
             }
 
             // Verify that the word call is there. If not, just pass through the original string.
-            simba_wstring firstFourLetters = out_string.Substr(startOfCall, 4).ToUpper();
+            simba_wstring firstFourLetters = out_string.Substr(startOfCall, 4).ToUpper(simba_wstring::LOCALE_US);
             if (firstFourLetters != L"CALL")
             {
                 out_string = in_string;
