@@ -95,7 +95,7 @@ namespace OracleOCI
             else
             {
                 connStr += HOST_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_host) + SEMICOLON;
-                connStr += PORT_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_port) + SEMICOLON;
+                connStr += DS_PORT_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_port) + SEMICOLON;
                 connStr += SERVICE_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_serviceName) + SEMICOLON;
 
             }

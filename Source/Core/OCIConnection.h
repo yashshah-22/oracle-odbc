@@ -295,17 +295,8 @@ namespace OracleOCI
         // OCI session pool handle for using TNS name to create connection. (OWN)
         OCISPool * m_ociSPool;
 
-        // Authenticate using external credentials. No username or password is provided. (OWN)
-        bool m_useExternalCredentials;
-
-        // Use TCPS for protocol type (OWN)
-        bool m_useTcps;
-
         // transaction handle (NOT OWN)
         OCITrans* m_trans;
-
-        // Flag of using TNS name or not
-        bool m_useTNS;
 
         // List of objects to notify if the auto-commit mode of this connection has changed.
         // (NOT OWN).

@@ -101,8 +101,14 @@ namespace OracleOCI
         // Maximum precision allowed for Oracle INTERVAL_YEAR_MONTH and INTERVAL_DAY_SECOND
 #define OCI_MAX_INTERVAL_PRECISION 9
 
-        // Default statement cahce size
+        // Default statement cache size
 #define DEFAULT_STATEMENT_CACHE_SIZE 20
+
+        // Minimum lower bound for statement cache size
+#define MIN_STATMENT_CACHE_SIZE 1
+
+        // Maximum upper bound for statement cache size i.e range of uint16
+#define MAX_STATEMENT_CACHE_SIZE 65535
 
         // Minimum lower bound for fetch buffer size
 #define MIN_FETCH_BUFFER_SIZE 32000
@@ -125,9 +131,6 @@ namespace OracleOCI
 
         // Host is the host name or IP address of the Oracle server.
         static const simba_wstring HOST_KEY(L"HOST");
-
-        // Port is the port on which the Oracle server is listening on.
-        static const simba_wstring PORT_KEY(L"PORT");
 
         // Valid user id for the target Oracle database.
         static const simba_wstring UID_KEY(L"UID");
@@ -272,13 +275,43 @@ namespace OracleOCI
             bool m_isStmtCacheEnabled;
 
             // Statement cahche size.
-            ub4 m_stmtCacheSize;
+            simba_uint16 m_stmtCacheSize;
 
+            // Authenticate using external credentials. No username or password is provided. (OWN)
+            bool m_useExternalCredentials;
+
+            // Use TCPS for protocol type (OWN)
+            bool m_useTcps;
+
+            // Flag of using TNS name or not
+            bool m_useTNS;
+
+            // TNS Name (OWN)
+            simba_string m_TNS;
+
+            // User Name (OWN)
+            simba_string m_uid;
+            
+            // Password (OWN)
+            simba_string m_password;
+
+            // Service Name (OWN)
+            simba_string m_svc;
+
+            // Host Name (OWN)
+            simba_string m_host;
+
+            // Port (OWN)
+            simba_uint16 m_port;
+            
             /// @brief Constructor.
             OCISettings() :
                 m_bufferMemoryLimit(DEFAULT_MEM_LIMIT),
                 m_isTableTypeEnabled(false),
-                m_isStmtCacheEnabled(false)
+                m_isStmtCacheEnabled(false),
+                m_useExternalCredentials(false),
+                m_useTcps(false),
+                m_useTNS(false)
             {
                 m_stmtCacheSize = 0;
             }

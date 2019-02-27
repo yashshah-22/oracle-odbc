@@ -228,7 +228,7 @@ const simba_wstring& OCIDSNConfiguration::GetPassword() const
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 const simba_wstring& OCIDSNConfiguration::GetPort() const
 {
-    GET_VALUE(PORT_KEY);
+    GET_VALUE(DS_PORT_KEY);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -664,7 +664,7 @@ void OCIDSNConfiguration::SetPort(const simba_wstring& in_port)
     try
     {
         NumberConverter::ConvertWStringToUInt16(in_port, true);
-        m_configuration[PORT_KEY] = in_port;
+        m_configuration[DS_PORT_KEY] = in_port;
     }
     catch (ErrorException&)
     {

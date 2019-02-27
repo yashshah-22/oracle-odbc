@@ -50,8 +50,6 @@ OCIConnection::OCIConnection(OCIEnvironment* in_environment) :
     m_log(in_environment->GetLog()), 
     m_ociService(NULL),
     m_ociSPool(NULL),
-    m_useTNS(false),
-    m_useExternalCredentials(false),
     m_ociTxn(NULL),
     m_transactionMode(OCI_TRANS_READWRITE),
     m_charSet(0),
@@ -111,10 +109,178 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
     //error handle (NOT OWN)
     m_ociError = GetParentOciEnvironment()->GetOciErrorHandle();
 
+#ifdef _MSC_VER
+    // On windows platform, if Use Tns is set to true we need to read the TNS settings
+    // for the registry.
+    // On non-windows platforms, the TNS setting is read during verification in
+    // UpdateConnectionSettings function.
+    if (m_settings.m_useTNS)
+    {
+        DSConnectionUtils::ReadUTF8StringSetting(
+            TNS_KEY,
+            in_connectionSettings,
+            m_settings.m_TNS,
+            DS_REQUIRED_SETTING,
+            *m_log);
+    }
+#endif
 
-  //  m_useExternalCredentials = TRUE;
+    if (m_settings.m_useTNS)
+    {
+        OracleODBCUtils::ValidateTnsName(m_settings.m_TNS);
+        DEBUG_LOG(m_log,
+            LOG_NAMESPACE,
+            "OCIConnection",
+            "Connect",
+            "TNS name set to %s",
+            m_settings.m_TNS);
+    }
+    else
+    {
 
-    if (m_useExternalCredentials)
+        DEBUG_LOG(m_log,
+            LOG_NAMESPACE,
+            "OCIConnection",
+            "Connect",
+            "m_useTNS set to %d",
+            m_settings.m_useTNS);
+
+        DSConnectionUtils::ReadUTF8StringSetting(
+            HOST_KEY,
+            in_connectionSettings,
+            m_settings.m_host,
+            DS_REQUIRED_SETTING,
+            *m_log);
+
+        DSConnectionUtils::ReadPort(
+            in_connectionSettings,
+            m_settings.m_port,
+            DS_REQUIRED_SETTING,
+            *m_log);
+
+        DSConnectionUtils::ReadUTF8StringSetting(
+            SERVICE_KEY,
+            in_connectionSettings,
+            m_settings.m_svc,
+            DS_REQUIRED_SETTING,
+            *m_log);
+    }
+    DSConnectionUtils::ReadBooleanSetting(
+        ENABLE_TABLE_TYPE_KEY,
+        in_connectionSettings,
+        m_settings.m_isTableTypeEnabled,
+        DS_OPTIONAL_SETTING,
+        *m_log);
+
+    DSConnectionUtils::ReadBooleanSetting(
+        USE_TCPS_KEY,
+        in_connectionSettings,
+        m_settings.m_useTcps,
+        DS_OPTIONAL_SETTING,
+        *m_log);
+
+    if (DSConnectionUtils::ReadUInt32Setting(
+        MEM_LIMIT_KEY,
+        in_connectionSettings,
+        m_settings.m_bufferMemoryLimit,
+        DS_OPTIONAL_SETTING,
+        *m_log))
+    {
+        try
+        {
+            if (m_settings.m_bufferMemoryLimit < MIN_FETCH_BUFFER_SIZE || m_settings.m_bufferMemoryLimit > MAX_FETCH_BUFFER_SIZE)
+            {
+                OCITHROWGEN2(
+                    "OCIInvalidFetchBufferSize",
+                    NumberConverter::ConvertInt32ToWString(MIN_FETCH_BUFFER_SIZE),
+                    NumberConverter::ConvertUInt32ToWString(MAX_FETCH_BUFFER_SIZE));
+            }
+#if defined(WIN32)
+            if (m_settings.m_bufferMemoryLimit > MAX_WIN32_MEM_LIMIT)
+            {
+                m_settings.m_bufferMemoryLimit = MAX_WIN32_MEM_LIMIT;
+
+                GetLog()->LogDebug(
+                    LOG_NAMESPACE,
+                    "OCIDataEngine",
+                    "Connect",
+                    "Limiting buffer size for Win-32bit application to: %u bytes",
+                    MAX_WIN32_MEM_LIMIT);
+
+            }
+#endif
+        }
+        catch (...)
+        {
+            m_settings.m_bufferMemoryLimit = DEFAULT_MEM_LIMIT;
+            GetLog()->LogDebug(
+                LOG_NAMESPACE,
+                "OCIDataEngine",
+                "Connect",
+                "Setting MEMLIM to default value: %u bytes",
+                DEFAULT_MEM_LIMIT);
+        }
+    }
+    else
+    {
+        GetLog()->LogDebug(
+            LOG_NAMESPACE,
+            "OCIDataEngine",
+            "Connect",
+            "Setting MEMLIM to default value: %u bytes",
+            DEFAULT_MEM_LIMIT);
+    }
+
+    if (DSConnectionUtils::ReadBooleanSetting(
+        ENABLE_STMT_CACHE_KEY,
+        in_connectionSettings,
+        m_settings.m_isStmtCacheEnabled,
+        DS_OPTIONAL_SETTING,
+        *m_log) && m_settings.m_isStmtCacheEnabled)
+    {
+        simba_int32 cacheSize;
+        if (DSConnectionUtils::ReadInt32Setting(
+            STMT_CACHE_SIZE_KEY,
+            in_connectionSettings,
+            cacheSize,
+            DS_OPTIONAL_SETTING,
+            *m_log))
+        {
+            if (cacheSize < MIN_STATMENT_CACHE_SIZE || cacheSize > MAX_STATEMENT_CACHE_SIZE)
+            {
+                OCITHROWGEN2("OCIInvalidStatementCacheSize", NumberConverter::ConvertUInt32ToWString(MIN_STATMENT_CACHE_SIZE), NumberConverter::ConvertUInt32ToWString(MAX_STATEMENT_CACHE_SIZE));
+            }
+            else
+            {
+                m_settings.m_stmtCacheSize = cacheSize;
+            }
+        }
+        else
+        {
+            m_settings.m_stmtCacheSize = DEFAULT_STATEMENT_CACHE_SIZE;
+        }
+        m_cache = new OCIStatementCache(m_log, 0);
+        m_stmtCacheMode = OCI_LOGON2_STMTCACHE;
+    }
+
+    bool disableDefaultAutoIPD;
+    if (DSConnectionUtils::ReadBooleanSetting(
+        DISABLE_DEFAULT_AUTO_IPD,
+        in_connectionSettings,
+        disableDefaultAutoIPD,
+        DS_OPTIONAL_SETTING,
+        *m_log))
+    {
+        if (disableDefaultAutoIPD)
+        {
+            SetProperty(
+                DSI_CONN_AUTO_IPD,
+                AttributeData::MakeNewUInt32AttributeData(SQL_FALSE));
+        }
+    }
+
+    // m_useExternalCredentials = TRUE;
+    if (m_settings.m_useExternalCredentials)
     {// use external credentials with no UID and PWD 
         ExternalCredentialLogin(in_connectionSettings);
     }
@@ -192,9 +358,9 @@ void OCIConnection::ExternalCredentialLogin(const DSIConnSettingRequestMap& in_c
     CHK_OCI_SUCCESS(m_ociError, errorCode);
 
 
-    if (m_useTNS)
+    if (m_settings.m_useTNS)
     {
-        m_connectionString = GetRequiredSetting(TNS_KEY, in_connectionSettings).GetStringValue();
+        m_connectionString = m_settings.m_TNS;
     }
     else
     {
@@ -250,32 +416,26 @@ void OCIConnection::UserCredentialLogin(const DSIConnSettingRequestMap& in_conne
 {
     ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "UserCredentialLogin");
 
-
     // Extract the user name and password.
-    simba_string userName = GetRequiredSetting(UID_KEY, in_connectionSettings).GetStringValue();
-    simba_string password;
-    const Variant* setting = NULL;
+    DSConnectionUtils::ReadUTF8StringSetting(
+        UID_KEY,
+        in_connectionSettings,
+        m_settings.m_uid,
+        DS_REQUIRED_SETTING,
+        *m_log);
 
-    bool isPWDSet = false;
-    bool isPWDESet = false;
-    simba_string clearText;
-
-    if (GetOptionalSetting(PWD_KEY, in_connectionSettings, &setting))
-    {// get clear text password
-        password = setting->GetStringValue();
-    }
-
-    else if (GetOptionalSetting(PWDE_KEY, in_connectionSettings, &setting))
+    if (!(DSConnectionUtils::ReadUTF8StringSetting(PWD_KEY, in_connectionSettings, m_settings.m_password, DS_OPTIONAL_SETTING, *m_log)))
     {
+        simba_string password;
+        DSConnectionUtils::ReadUTF8StringSetting(PWDE_KEY, in_connectionSettings, password, DS_REQUIRED_SETTING, *m_log);
         try {
             // decrypt encrypted password to clear text
 #if defined(WIN32) || defined(_WIN64)
-            OracleODBCUtils::DecryptProperty(setting->GetStringValue(),
+            OracleODBCUtils::DecryptProperty(password,
                 (OracleODBCUtils::IsUserDSN() ? ENCRYPT_DPAPI_CURRENTUSER : ENCRYPT_DPAPI_LOCALMACHINE),
-                password);
+                m_settings.m_password);
 #else
-            DSEncryptionUtils::DecryptPWDFromHex(setting->GetStringValue(), clearText);
-            password = clearText;
+            DSEncryptionUtils::DecryptPWDFromHex(password, m_settings.m_password)
 #endif
         }
         catch (...)
@@ -288,28 +448,14 @@ void OCIConnection::UserCredentialLogin(const DSIConnSettingRequestMap& in_conne
                 "Connect",
                 "Could not read encrypted password");
         }
-
     }
 
-    if (GetOptionalSetting(ENABLE_TABLE_TYPE_KEY, in_connectionSettings, &setting))
-    {
-        try
-        {
-            m_settings.m_isTableTypeEnabled = setting->GetBoolValue();
-        }
-        catch (...)
-        {
-            ; // Just use the default value.
-        }
-    }
-
-
-    if (m_useTNS)
+    if (m_settings.m_useTNS)
     {
         /*To use TNS name to create the connection, use OCISessionPoolCreate() and OCISessionGet()
         to replace OCILogon()
         */
-        simba_string tnsname = GetRequiredSetting(TNS_KEY, in_connectionSettings).GetStringValue();
+        simba_string tnsname = m_settings.m_TNS;
         OraText *poolname;
         ub4 poolnamelen;
 
@@ -355,8 +501,8 @@ void OCIConnection::UserCredentialLogin(const DSIConnSettingRequestMap& in_conne
         errorCode = OCIAttrSet(
             authinfo,
             OCI_HTYPE_AUTHINFO,
-            (dvoid *)userName.c_str(),
-            static_cast<sb4>(userName.length()),
+            (dvoid *)m_settings.m_uid.c_str(),
+            static_cast<sb4>(m_settings.m_uid.length()),
             OCI_ATTR_USERNAME,
             m_ociError);
         CHK_OCI_SUCCESS(m_ociError, errorCode);
@@ -364,8 +510,8 @@ void OCIConnection::UserCredentialLogin(const DSIConnSettingRequestMap& in_conne
         errorCode = OCIAttrSet(
             authinfo,
             OCI_HTYPE_AUTHINFO,
-            (dvoid *)password.c_str(),
-            static_cast<sb4>(password.length()),
+            (dvoid *)m_settings.m_password.c_str(),
+            static_cast<sb4>(m_settings.m_password.length()),
             OCI_ATTR_PASSWORD,
             m_ociError);
         CHK_OCI_SUCCESS(m_ociError, errorCode);
@@ -401,10 +547,10 @@ void OCIConnection::UserCredentialLogin(const DSIConnSettingRequestMap& in_conne
             m_ociEnv,
             m_ociError,
             &m_ociService,
-            reinterpret_cast<const text*>(userName.c_str()),
-            static_cast<sb4>(userName.length()),
-            reinterpret_cast<const text*>(password.c_str()),
-            static_cast<sb4>(password.length()),
+            reinterpret_cast<const text*>(m_settings.m_uid.c_str()),
+            static_cast<sb4>(m_settings.m_uid.length()),
+            reinterpret_cast<const text*>(m_settings.m_password.c_str()),
+            static_cast<sb4>(m_settings.m_password.length()),
             reinterpret_cast<const text*>(connectionString.c_str()),
             static_cast<sb4>(connectionString.length()),
             m_stmtCacheMode);
@@ -451,7 +597,7 @@ void OCIConnection::Disconnect()
             delete(m_cache);
         }
 
-        if (m_useExternalCredentials)
+        if (m_settings.m_useExternalCredentials)
         {
             errorCode = OCISessionEnd(
                 m_ociService,
@@ -470,7 +616,7 @@ void OCIConnection::Disconnect()
         }
         else {
 
-            if (m_useTNS)
+            if (m_settings.m_useTNS)
             {
                 // m_ociService is deallocated by OCISessionRelease()
                 errorCode = OCISessionRelease(m_ociService, ociError, NULL, 0, OCI_DEFAULT);
@@ -702,58 +848,37 @@ void OCIConnection::UpdateConnectionSettings(
         m_isLocaleSet = true;
     }
 
-
-
 #ifdef _MSC_VER
     // On windows, both TNS and Host setting exist in registry.
     // User can switch between them by setting "Use TNS Service Name" flag on DSN Dialog
-    // If Use TSN flag is set, possibly load from registry, do not check conflicts.
-    if (GetOptionalSetting(USE_TNS_KEY, in_connectionSettings, &var))
-    {
-        m_useTNS = var->GetBoolValue();
-
-    }
-#endif
-
-    //give first priority to use TNS over Host
-    if ( GetOptionalSetting(TNS_KEY, in_connectionSettings, &var))
-    {
-        simba_wstring tnsname = var->GetWStringValue();
-        
-        OracleODBCUtils::ValidateTnsName(tnsname);
-
-        m_useTNS = true;
-        DEBUG_LOG(m_log,
-            LOG_NAMESPACE,
-            "OCIConnection",
-            "UpdateConnectionSettings",
-            "TNS name set to %s",
-            tnsname.GetAsUTF8().c_str());
-    }
-    else
-    {
-        DEBUG_LOG(m_log,
-            LOG_NAMESPACE,
-            "OCIConnection",
-            "UpdateConnectionSettings",
-            "m_useTNS set to %d",
-            m_useTNS);
-    }
-
-
-    if (m_useTNS)
+    // If Use TNS flag is set, possibly load from registry, do not check conflicts.
+    if (DSConnectionUtils::ReadBooleanSetting(
+        USE_TNS_KEY,
+        in_connectionSettings,
+        m_settings.m_useTNS,
+        DS_OPTIONAL_SETTING,
+        *m_log) && m_settings.m_useTNS)
     {
         VerifyRequiredSetting(TNS_KEY, in_connectionSettings, out_connectionSettings);
     }
-    else
+#else
+    if (DSConnectionUtils::ReadUTF8StringSetting(
+        TNS_KEY,
+        in_connectionSettings,
+        m_settings.m_TNS,
+        DS_OPTIONAL_SETTING,
+        *m_log))
+    {
+        m_settings.m_useTNS = true;
+    }
+#endif
+
+    if (!m_settings.m_useTNS)
     {
         VerifyRequiredSetting(HOST_KEY, in_connectionSettings, out_connectionSettings);
-        VerifyRequiredSetting(PORT_KEY, in_connectionSettings, out_connectionSettings);
+        VerifyRequiredSetting(DS_PORT_KEY, in_connectionSettings, out_connectionSettings);
         VerifyRequiredSetting(SERVICE_KEY, in_connectionSettings, out_connectionSettings);
     }
-
-
-
     VerifyOptionalSetting(MEM_LIMIT_KEY, in_connectionSettings, out_connectionSettings);
 
     VerifyOptionalSetting(ENABLE_STMT_CACHE_KEY, in_connectionSettings, out_connectionSettings);
@@ -762,114 +887,24 @@ void OCIConnection::UpdateConnectionSettings(
 
     VerifyOptionalSetting(USE_TCPS_KEY, in_connectionSettings, out_connectionSettings);
 
-    if (GetOptionalSetting(DISABLE_DEFAULT_AUTO_IPD, in_connectionSettings, &var))
-    {
-        if (var->GetBoolValue() == TRUE)
-        {
-            SetProperty(
-                DSI_CONN_AUTO_IPD,
-                AttributeData::MakeNewUInt32AttributeData(SQL_FALSE));
-        }
-    }
-
-    if (GetOptionalSetting(USE_EXTERNAL_CREDENTIALS_KEY, in_connectionSettings, &var))
-    {
-        m_useExternalCredentials = var->GetBoolValue();
-
-        DEBUG_LOG(m_log,
-            LOG_NAMESPACE,
-            "OCIConnection",
-            "UpdateConnectionSettings",
-            "m_useExternalCredentials set to %d, no UID, PWD verification",
-            m_useExternalCredentials);
-    }
-    else 
+    VerifyOptionalSetting(USE_EXTERNAL_CREDENTIALS_KEY, in_connectionSettings, out_connectionSettings);
+    if (!(DSConnectionUtils::ReadBooleanSetting(
+        USE_EXTERNAL_CREDENTIALS_KEY,
+        in_connectionSettings,
+        m_settings.m_useExternalCredentials,
+        DS_OPTIONAL_SETTING,
+        *m_log) && m_settings.m_useExternalCredentials))
     {
         VerifyRequiredSetting(UID_KEY, in_connectionSettings, out_connectionSettings);
 
-        if (GetOptionalSetting(PWDE_KEY, in_connectionSettings, &var))
-        {   // if encrypted password PWDE present, then check value of PWD as optional
-            VerifyOptionalSetting(PWD_KEY, in_connectionSettings, out_connectionSettings);
-        }
-        else
-        {   // if clear text PWDE is absent, then PWD mandatory
-            VerifyRequiredSetting(PWD_KEY, in_connectionSettings, out_connectionSettings);
+        VerifyOptionalSetting(PWD_KEY, in_connectionSettings, out_connectionSettings);
+        if (!(DSConnectionUtils::ReadUTF8StringSetting(PWD_KEY, in_connectionSettings, m_settings.m_password, DS_OPTIONAL_SETTING, *m_log)))
+        {
+            VerifyRequiredSetting(PWDE_KEY, in_connectionSettings, out_connectionSettings);
         }
     }
 
     VerifyOptionalSetting(ENABLE_TABLE_TYPE_KEY, in_connectionSettings, out_connectionSettings);
-
-    if (GetOptionalSetting(MEM_LIMIT_KEY, in_connectionSettings, &var))
-    {
-        try {
-            simba_uint32 val;
-            val = var->GetUInt32Value();
-            if (val >= MIN_FETCH_BUFFER_SIZE && val <= MAX_FETCH_BUFFER_SIZE)
-            {
-                m_settings.m_bufferMemoryLimit = val;
-            }
-            else
-            {
-                OCITHROWGEN2(
-                    "OCIInvalidFetchBufferSize",
-                    NumberConverter::ConvertInt32ToWString(MIN_FETCH_BUFFER_SIZE),
-                    NumberConverter::ConvertUInt32ToWString(MAX_FETCH_BUFFER_SIZE));
-            }
-#if defined(WIN32)
-            if (m_settings.m_bufferMemoryLimit > MAX_WIN32_MEM_LIMIT)
-            {
-                m_settings.m_bufferMemoryLimit = MAX_WIN32_MEM_LIMIT;
-
-                GetLog()->LogDebug(
-                    LOG_NAMESPACE,
-                    "OCIDataEngine",
-                    "UpdateConnectionSettings",
-                    "Limiting buffer size for Win-32bit application to: %u bytes",
-                    MAX_WIN32_MEM_LIMIT);
-
-            }
-#endif
-        }
-        catch (...)
-        {
-            m_settings.m_bufferMemoryLimit = DEFAULT_MEM_LIMIT;
-            GetLog()->LogDebug(
-                LOG_NAMESPACE,
-                "OCIDataEngine",
-                "UpdateConnectionSettings",
-                "Setting MEMLIM to default value: %u bytes",
-                MAX_WIN32_MEM_LIMIT);
-        }
-    }
-
-    if (GetOptionalSetting(ENABLE_STMT_CACHE_KEY, in_connectionSettings, &var))
-    {
-        m_settings.m_isStmtCacheEnabled = var->GetBoolValue();
-        if (m_settings.m_isStmtCacheEnabled)
-        {
-            if (GetOptionalSetting(STMT_CACHE_SIZE_KEY, in_connectionSettings, &var))
-            {// Set the size of the cache 
-                ub4 val = var->GetUInt64Value();
-                if (val > 0)
-                {
-                    m_settings.m_stmtCacheSize = val;
-                }
-                else
-                {
-                    OCITHROWGEN1("OCIInvalidStatementCacheSize", NumberConverter::ConvertUInt32ToWString(1));
-                }
-            }
-            // if user does not set statement cache size but simply turns on statement chaching
-            // then set default statement cahce size
-            else
-            {
-                m_settings.m_stmtCacheSize = DEFAULT_STATEMENT_CACHE_SIZE;
-            }
-
-            m_cache = new OCIStatementCache(m_log, 0);
-            m_stmtCacheMode = OCI_LOGON2_STMTCACHE;
-        }
-    }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -922,7 +957,7 @@ simba_string OCIConnection::CreateConnectionString(
 
     connString.append("(DESCRIPTION = (ADDRESS = (PROTOCOL = ");
 
-    if (GetOptionalSettingOrDefault(USE_TCPS_KEY, in_connectionSettings, FALSE).GetBoolValue())
+    if (m_settings.m_useTcps)
     {
         connString.append("TCPS)(HOST = ");
     }
@@ -932,11 +967,11 @@ simba_string OCIConnection::CreateConnectionString(
         connString.append("TCP)(HOST = ");
     }
 
-    connString.append(GetRequiredSetting(HOST_KEY, in_connectionSettings).GetStringValue());
+    connString.append(m_settings.m_host);
     connString.append(")(PORT = ");
-    connString.append(GetRequiredSetting(PORT_KEY, in_connectionSettings).GetStringValue());
+    connString.append(NumberConverter::ConvertUInt16ToString(m_settings.m_port));
     connString.append(")) (CONNECT_DATA = (SERVER = DEDICATED) (SERVICE_NAME = ");
-    connString.append(GetRequiredSetting(SERVICE_KEY, in_connectionSettings).GetStringValue());
+    connString.append(m_settings.m_svc);
     connString.append(")))");
 
     return connString;
@@ -948,27 +983,27 @@ void OCIConnection::SetConnectedPropertyValues(
 {
     using namespace std;
 
-    if (!m_useExternalCredentials)
+    if (!m_settings.m_useExternalCredentials)
     {
         SetProperty(
             DSI_CONN_USER_NAME,
             AttributeData::MakeNewWStringAttributeData(
-                GetRequiredSetting(UID_KEY, in_connectionSettings).GetWStringValue()));
+                m_settings.m_uid));
     }
     
-    if (m_useTNS)
+    if (m_settings.m_useTNS)
     {
         SetProperty(
             DSI_CONN_SERVER_NAME,
             AttributeData::MakeNewWStringAttributeData(
-            GetRequiredSetting(TNS_KEY, in_connectionSettings).GetWStringValue()));
+                m_settings.m_TNS));
     }
     else
     {
         SetProperty(
             DSI_CONN_SERVER_NAME,
             AttributeData::MakeNewWStringAttributeData(
-            GetRequiredSetting(SERVICE_KEY, in_connectionSettings).GetWStringValue()));
+                m_settings.m_svc));
     }
 
     // Get the DBMS version.
