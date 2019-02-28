@@ -133,7 +133,7 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
             "OCIConnection",
             "Connect",
             "TNS name set to %s",
-            m_settings.m_TNS);
+            m_settings.m_TNS.c_str());
     }
     else
     {
@@ -435,7 +435,7 @@ void OCIConnection::UserCredentialLogin(const DSIConnSettingRequestMap& in_conne
                 (OracleODBCUtils::IsUserDSN() ? ENCRYPT_DPAPI_CURRENTUSER : ENCRYPT_DPAPI_LOCALMACHINE),
                 m_settings.m_password);
 #else
-            DSEncryptionUtils::DecryptPWDFromHex(password, m_settings.m_password)
+            DSEncryptionUtils::DecryptPWDFromHex(password, m_settings.m_password);
 #endif
         }
         catch (...)
