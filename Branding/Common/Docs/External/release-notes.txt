@@ -3,28 +3,58 @@ Simba Oracle ODBC Driver Release Notes
 ============================================================================= 
 
 The release notes provide details of enhancements, features, and known issues 
-in Simba Oracle ODBC Driver 1.2.9, as well as the version history. 
+in Simba Oracle ODBC Driver 1.2.10, as well as the version history. 
 
 
-1.2.9 =======================================================================
+1.2.10 ======================================================================
 
-Released 2019-02-08
+Released 2019-03-08
 
 Enhancements & New Features
 
- * [ORCL-464] Disable automatic IPD population
- 
-   You can now stop the driver from automatically populating the fields of 
-   the Implementation Parameter Descriptor (IPD). To do this, enable the new 
-   Disable Default Auto IPD (or DisableDefaultAutoIPD) property. For more 
-   information, see the Installation and Configuration Guide.
+ * [ORCL-376] Updated environment variable name
+
+   On macOS and Linux, the driver now stores the full path and name of the 
+   simba.oracleodbc.ini file in the SIMBA_ORACLE_ODBC_INI environment 
+   variable. Previously, this information was stored in the SIMBAINI 
+   environment variable.
+
+ * [ORCL-439] unixODBC support on macOS
+
+   On macOS, you can now use the driver with version 2.3.1 of the unixODBC 
+   driver manager.
+
+ * [ORCL-444] More informative error messages for port settings 
+
+   The driver now provides more detailed error messages when an invalid 
+   value is specified for the Port connection property.
+
+ * [ORCL-446] Dynamically linked third-party libraries 
+
+   The Linux driver has been updated to use dynamically linked libraries for 
+   ICU and OpenSSL. The installation directory now includes a "ThirdParty" 
+   directory which contains all required runtime libraries for the driver.
+
+ * [ORCL-468] Upgrade to OpenSSL 1.1.0j
+
+   The driver now uses OpenSSL 1.1.0j for encryption of data. Previously the 
+   driver used OpenSSL 1.1.0h.
+
+ * [ORCL-479] Updated ICU library
+
+   The driver has been updated to use version 58.2 of the ICU library.
 
 
 Resolved Issues
-The following issue has been resolved in Simba Oracle ODBC Driver 1.2.9.
+The following issues have been resolved in Simba Oracle ODBC Driver 1.2.10.
 
- * [ORCL-438] The driver cannot insert more than 1056 rows into an Oracle 
-   data store.
+ * [ORCL-443] When the driver is installed on a machine that uses Turkish
+   locale settings, if you try to connect using a connection string where one 
+   or more of the property names contains a lower-case "i" character, the 
+   driver does not connect to the server.
+
+ * [ORCL-469] When the driver uses the UTF-8 character set, it does not 
+   properly load surrogate characters.
 
 
 Known Issues
@@ -44,7 +74,7 @@ The following changes may disrupt workflows from earlier versions.
 
  * 32-bit applications no longer supported on macOS
  
-   Beginning with this release, the driver uses Oracle Instant Client 12.2
+   Beginning with this release, the driver requires Oracle Instant Client 12.2
    instead of 12.1. Due to platform support differences in the Oracle Instant 
    Client, the macOS version of the driver no longer supports 32-bit 
    applications.
@@ -61,6 +91,27 @@ The following changes may disrupt workflows from earlier versions.
 
 
 Version History ==============================================================
+
+1.2.9 ------------------------------------------------------------------------
+
+Released 2019-02-08
+
+Enhancements & New Features
+
+ * [ORCL-464] Disable automatic IPD population
+ 
+   You can now stop the driver from automatically populating the fields of 
+   the Implementation Parameter Descriptor (IPD). To do this, enable the new 
+   Disable Default Auto IPD (or DisableDefaultAutoIPD) property. For more 
+   information, see the Installation and Configuration Guide.
+
+
+Resolved Issues
+The following issue has been resolved in Simba Oracle ODBC Driver 1.2.9.
+
+ * [ORCL-438] The driver cannot insert more than 1056 rows into an Oracle 
+   data store.
+
 
 1.2.8 ------------------------------------------------------------------------
 
