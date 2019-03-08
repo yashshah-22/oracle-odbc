@@ -64,6 +64,9 @@ namespace OracleOCI
 
         // The using useTcps flag to test.
         bool m_useTcps;
+        
+        // The disableAutoIPD flag to test.
+        bool m_disableAutoIPD;
 
         /// @brief Generate a connection string from the settings.
         ///
@@ -91,13 +94,13 @@ namespace OracleOCI
             if (m_useTNS)
             {
                 connStr += TNS_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_tnsName) + SEMICOLON;
+                connStr += USE_TNS_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces("true") + SEMICOLON;
             }
             else
             {
                 connStr += HOST_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_host) + SEMICOLON;
                 connStr += DS_PORT_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_port) + SEMICOLON;
                 connStr += SERVICE_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces(m_serviceName) + SEMICOLON;
-
             }
 
             if (m_useTcps)
@@ -114,6 +117,11 @@ namespace OracleOCI
             else
             {
                 connStr += ENABLE_STMT_CACHE_KEY + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces("false") + SEMICOLON;
+            }
+
+            if (m_disableAutoIPD)
+            {
+                connStr += DISABLE_DEFAULT_AUTO_IPD + EQUALS + OCIBaseDialog::EscapeRBraceAndWrapInBraces("true") + SEMICOLON;
             }
             
             return connStr;
