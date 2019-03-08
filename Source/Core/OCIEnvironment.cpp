@@ -72,8 +72,13 @@ void OCIEnvironment::CreateOracleOCIEnv()
         0, 
         0, 
         0, 
-        OCI_UTF8ID,     // UTF8 for char charset.
+        OCI_AL32UTF8,     // AL32UTF8 for char charset.
         OCI_UTF16ID);   // UTF16 for nchar charset.
+    // Note: We use AL32UTF8 to be able to reperent surrogate characters, which require
+    // 4 bytes per character.
+    // Refer "When the NLS_LANG Character Set is UTF8 or AL32UTF8 in OCI" in 
+    // https://docs.oracle.com/cd/B10501_01/server.920/a96529/ch6.htm 
+
     if (0 != errcode)
     {
         OCITHROWGEN("OCIMemAllocErr");
