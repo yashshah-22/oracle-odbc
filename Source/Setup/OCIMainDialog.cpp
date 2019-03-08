@@ -419,7 +419,8 @@ TestSettings OCIMainDialog::GetSettings(HWND in_dialogHandle)
     settings.m_useTNS = IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_TNSNAME);
     settings.m_enableStatementCaching = config->GetEnableStmtCache();
     settings.m_statementCacheSize = config->GetStmtCacheSize();
-    settings.m_memlim = config->GetMemlim(); 
+    settings.m_disableAutoIPD = config->GetDisableDefaultAutoIPD();
+    settings.m_memlim = config->GetMemlim();
     settings.m_useExternalCredentials = IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_USEEXTERNALCREDENTIALS);
     settings.m_useTcps = IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_USETCPS);
 
