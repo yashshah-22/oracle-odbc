@@ -1474,4 +1474,7 @@ void OCIConnection::SetConnectionPropertyValues()
         AttributeData::MakeNewUInt32AttributeData(
             DSI_TXN_READ_COMMITTED |
             DSI_TXN_SERIALIZABLE));
+    SetProperty(
+        DSI_CONN_APP_CHAR_ENCODING,
+        AttributeData::MakeNewInt16AttributeData(ENC_UTF8));
 }
