@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[PROCEDURE_CAT]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision="1024" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[PROCEDURE_SCHEM]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[PROCEDURE_NAME]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision="92" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[NUM_INPUT_PARAMS]]></Name>
+      <SQLType Type="SQL_INTEGER" Precision="10" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[NUM_OUTPUT_PARAMS]]></Name>
+      <SQLType Type="SQL_INTEGER" Precision="10" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[NUM_RESULT_SETS]]></Name>
+      <SQLType Type="SQL_INTEGER" Precision="10" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[REMARKS]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision="254" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[PROCEDURE_TYPE]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision="5" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="1">
+    <Row RowNumber="1">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[TIMEOUT_SLEEP.]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[2]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>

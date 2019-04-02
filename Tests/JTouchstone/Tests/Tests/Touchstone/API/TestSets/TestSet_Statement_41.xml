@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestSet Name="StatementTests41" JavaClass="com.simba.testframework.testcases.jdbc41.StatementTests">
+
+    <!-- Oracle requires the FROM keyword in every query. -->
+    <!-- The original query is SELECT 1 -->
+    <!-- ORACLE compatible query is SELECT 1 FROM DUAL -->
+    <!-- About DUAL table in Oracle: https://en.wikipedia.org/wiki/DUAL_table -->
+
+    <Test JavaMethod="test_CloseOnCompletion" ID="1" >
+        <Query>SELECT 1 FROM DUAL</Query>
+    </Test>
+
+    <Test JavaMethod="test_isClosedOnCompletion" ID="2" >
+        <Query>SELECT 1 FROM DUAL</Query>
+    </Test>
+
+    <Test JavaMethod="test_CloseOnCompletion" ID="3" >
+        <Query>SELECT 1 FROM DUAL</Query>
+        <ErrorSetting>ClosedStatementBefore</ErrorSetting>
+        <ExpectException>true</ExpectException>
+        <ErrorMessage><![CDATA[java.sql.SQLNonTransientException: [Simba][JDBC](12080) Statement object has been closed.]]></ErrorMessage>
+    </Test>
+
+        <Test JavaMethod="test_isClosedOnCompletion" ID="4" >
+        <Query>SELECT 1 FROM DUAL</Query>
+        <ErrorSetting>ClosedStatementBefore</ErrorSetting>
+        <ExpectException>true</ExpectException>
+        <ErrorMessage><![CDATA[java.sql.SQLNonTransientException: [Simba][JDBC](12080) Statement object has been closed.]]></ErrorMessage>
+    </Test>
+
+</TestSet>

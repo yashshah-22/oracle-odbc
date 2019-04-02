@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestSet Name="SQLDriverConnect">
+<!--
+Using SQLDriverConnectTest test runner:
+    This is runner is designed to use with internal test driver only, as it requires a mock up PromptDialog() function
+    to provide certain behavior inorder to make the test work.
+
+    The runner takes ConnectionString and DriverCompletion parameters as input and run sqlDriverConnect.
+    It compare the outcome with outcome specified by "Result" parameter, and it compare the output connection string
+    from the SQLDriverConnect function with the value of "OutConnectionString" parameter.
+
+    According to the ODBC spec from this page : http://msdn.microsoft.com/en-us/library/ms715433(v=vs.85).aspx,
+    The output connection string should contains everything that returned from the popped up dialog of user input.
+    The InternalTest driver will check whether "TEST_CANCEL" attribute is in the connection string. If it is, the driver
+    will mimic cancel button clicked behavior, otherwise ok button is clicked. The driver will keep only UID and PWD
+    attribute of the input request map, and put PromptTypeName attribute in the request map. If the input connection
+    string does not have the PWD and UID attribute, the driver will put UID=postgres and PWD=postgres into the request map.
+    The following list all parameter inputs that can be used in the tests. See the actual test cases for examples.
+
+	<Test Name="SQL_DRIVER_CONNECT_TEST"   ID="0">
+		<ConnectionString>DSN=Bamboo DSN;TEST_CANCEL=;</ConnectionString>
+        <DriverCompletion>SQL_DRIVER_PROMPT</DriverCompletion>
+        <DriverCompletion>SQL_DRIVER_NOPROMPT</DriverCompletion>
+        <DriverCompletion>SQL_DRIVER_COMPLETE</DriverCompletion>
+        <DriverCompletion>SQL_DRIVER_COMPLETE_REQUIRED</DriverCompletion>
+        <Result>
+			<OutcomeType>Throw</OutcomeType>
+			<Alternative ID="1">
+				<ReturnCode>SQL_SUCCESS</ReturnCode>
+			</Alternative>
+            <Alternative ID="2">
+				<ReturnCode>SQL_NO_DATA</ReturnCode>
+			</Alternative>
+            <Alternative ID="3">
+				<ReturnCode>SQL_ERROR</ReturnCode>
+                <SQLState ID="1">08001</SQLState>
+			</Alternative>
+		</Result>
+		<OutConnectionString>DSN=Bamboo DSN;TEST_CANCEL=;PromptTypeName=PROMPT_OPTIONAL_AND_REQUIRED;</OutConnectionString>
+        <OutConnectionString>DSN=Bamboo DSN;PWD=postgres;UID=postgres;PromptTypeName=PROMPT_REQUIRED;</OutConnectionString>
+	</Test>
+-->
+	<Test Name="SQL_DRIVER_CONNECT_TEST"   ID="1">
+		<ConnectionString>DSN=Bamboo;PWD=postgres;UID=postgres;</ConnectionString>
+        <DriverCompletion>SQL_DRIVER_NOPROMPT</DriverCompletion>
+        <Result>
+			<OutcomeType>Throw</OutcomeType>
+			<Alternative ID="1">
+				<ReturnCode>SQL_SUCCESS</ReturnCode>
+			</Alternative>
+		</Result>
+        <OutConnectionString>DSN=Bamboo DSN;PWD=postgres;UID=postgres;</OutConnectionString>
+	</Test>
+
+    <Test Name="SQL_DRIVER_CONNECT_TEST"   ID="2">
+		<ConnectionString>DSN=Bamboo DSN;TEST_CANCEL=;PWD=postgres;UID=postgres;</ConnectionString>
+        <DriverCompletion>SQL_DRIVER_NOPROMPT</DriverCompletion>
+        <Result>
+			<OutcomeType>Throw</OutcomeType>
+			<Alternative ID="1">
+				<ReturnCode>SQL_SUCCESS</ReturnCode>
+			</Alternative>
+		</Result>
+        <OutConnectionString>DSN=Bamboo DSN;PWD=postgres;TEST_CANCEL=;UID=postgres;</OutConnectionString>
+	</Test>
+
+    <Test Name="SQL_DRIVER_CONNECT_TEST"   ID="3">
+		<ConnectionString>DSN=Bamboo DSN;</ConnectionString>
+        <DriverCompletion>SQL_DRIVER_NOPROMPT</DriverCompletion>
+        <Result>
+			<OutcomeType>Throw</OutcomeType>
+			<Alternative ID="1">
+				<ReturnCode>SQL_ERROR</ReturnCode>
+                <SQLState ID="1">28000</SQLState>
+                <SQLState ID="2">08001</SQLState>
+			</Alternative>
+		</Result>
+	</Test>
+
+    <Test Name="SQL_DRIVER_CONNECT_TEST"   ID="4">
+		<ConnectionString>DSN=Bamboo DSN;TEST_CANCEL=;</ConnectionString>
+        <DriverCompletion>SQL_DRIVER_NOPROMPT</DriverCompletion>
+        <Result>
+			<OutcomeType>Throw</OutcomeType>
+            <Alternative ID="1">
+				<ReturnCode>SQL_ERROR</ReturnCode>
+                <SQLState ID="1">28000</SQLState>
+                <SQLState ID="2">08001</SQLState>
+            </Alternative>
+		</Result>
+	</Test>
+
+<!--
+The following test cases are commented out because the driver manager force to prompt a dialog, and hence
+it is not possible for automated test. These test cases could be used as guide lines of behavior for manual test.
+	<Test Name="SQL_DRIVER_CONNECT_TEST"   ID="5">
+		<ConnectionString>DSN=Bamboo DSN;PWD=postgres;UID=postgres;</ConnectionString>
+        <DriverCompletion>SQL_DRIVER_PROMPT</DriverCompletion>
+        <Result>
+			<OutcomeType>Throw</OutcomeType>
+			<Alternative ID="1">
+				<ReturnCode>SQL_SUCCESS</ReturnCode>
+			</Alternative>
+		</Result>
+        <OutConnectionString>DSN=Bamboo DSN;PromptTypeName=PROMPT_OPTIONAL_AND_REQUIRED;PWD=postgres;UID=postgres;</OutConnectionString>
+	</Test>
+
+    <Test Name="SQL_DRIVER_CONNECT_TEST"   ID="6">
+		<ConnectionString>DSN=Bamboo DSN;TEST_CANCEL=;PWD=postgres;UID=postgres;</ConnectionString>
+        <DriverCompletion>SQL_DRIVER_PROMPT</DriverCompletion>
+        <Result>
+			<OutcomeType>Throw</OutcomeType>
+			<Alternative ID="1">
+				<ReturnCode>SQL_NO_DATA</ReturnCode>
+			</Alternative>
+		</Result>
+	</Test>
+
+    <Test Name="SQL_DRIVER_CONNECT_TEST"   ID="7">
+		<ConnectionString>DSN=Bamboo DSN;</ConnectionString>
+        <DriverCompletion>SQL_DRIVER_PROMPT</DriverCompletion>
+        <Result>
+			<OutcomeType>Throw</OutcomeType>
+			<Alternative ID="1">
+				<ReturnCode>SQL_SUCCESS</ReturnCode>
+			</Alternative>
+		</Result>
+        <OutConnectionString>DSN=Bamboo DSN;PromptTypeName=PROMPT_OPTIONAL_AND_REQUIRED;PWD=postgres;UID=postgres;</OutConnectionString>
+	</Test>
+
+    <Test Name="SQL_DRIVER_CONNECT_TEST"   ID="8">
+		<ConnectionString>DSN=Bamboo DSN;TEST_CANCEL=;PWD=postgres;UID=postgres;</ConnectionString>
+        <DriverCompletion>SQL_DRIVER_PROMPT</DriverCompletion>
+        <Result>
+			<OutcomeType>Throw</OutcomeType>
+			<Alternative ID="1">
+				<ReturnCode>SQL_NO_DATA</ReturnCode>
+			</Alternative>
+		</Result>
+	</Test>
+    -->
+    <Test Name="SQL_DRIVER_CONNECT_TEST"   ID="9">
+		<ConnectionString>DSN=Bamboo DSN;PWD=postgres;UID=postgres;</ConnectionString>
+        <DriverCompletion>SQL_DRIVER_COMPLETE</DriverCompletion>
+        <Result>
+			<OutcomeType>Throw</OutcomeType>
+			<Alternative ID="1">
+				<ReturnCode>SQL_SUCCESS</ReturnCode>
+			</Alternative>
+		</Result>
+		<OutConnectionString>DSN=Bamboo DSN;PWD=postgres;UID=postgres;</OutConnectionString>
+	</Test>
+    <Test Name="SQL_DRIVER_CONNECT_TEST"   ID="10">
+		<ConnectionString>DSN=Bamboo DSN;TEST_CANCEL=;PWD=postgres;UID=postgres;</ConnectionString>
+        <DriverCompletion>SQL_DRIVER_COMPLETE</DriverCompletion>
+        <Result>
+			<OutcomeType>Throw</OutcomeType>
+			<Alternative ID="1">
+				<ReturnCode>SQL_SUCCESS</ReturnCode>
+			</Alternative>
+		</Result>
+		<OutConnectionString>DSN=Bamboo DSN;PWD=postgres;TEST_CANCEL=;UID=postgres;</OutConnectionString>
+	</Test>
+    <Test Name="SQL_DRIVER_CONNECT_TEST"   ID="11">
+		<ConnectionString>DSN=Bamboo DSN;</ConnectionString>
+        <DriverCompletion>SQL_DRIVER_COMPLETE</DriverCompletion>
+        <Result>
+			<OutcomeType>Throw</OutcomeType>
+			<Alternative ID="1">
+				<ReturnCode>SQL_SUCCESS</ReturnCode>
+			</Alternative>
+		</Result>
+        <OutConnectionString>DSN=Bamboo DSN;PromptTypeName=PROMPT_OPTIONAL_AND_REQUIRED;PWD=postgres;UID=postgres;</OutConnectionString>
+	</Test>
+    <Test Name="SQL_DRIVER_CONNECT_TEST"   ID="12">
+		<ConnectionString>DSN=Bamboo DSN;TEST_CANCEL=;</ConnectionString>
+        <DriverCompletion>SQL_DRIVER_COMPLETE</DriverCompletion>
+        <Result>
+			<OutcomeType>Throw</OutcomeType>
+			<Alternative ID="1">
+				<ReturnCode>SQL_NO_DATA</ReturnCode>
+			</Alternative>
+		</Result>
+	</Test>
+
+    <Test Name="SQL_DRIVER_CONNECT_TEST"   ID="13">
+		<ConnectionString>DSN=Bamboo DSN;PWD=postgres;UID=postgres;</ConnectionString>
+        <DriverCompletion>SQL_DRIVER_COMPLETE_REQUIRED</DriverCompletion>
+        <Result>
+			<OutcomeType>Throw</OutcomeType>
+			<Alternative ID="1">
+				<ReturnCode>SQL_SUCCESS</ReturnCode>
+			</Alternative>
+		</Result>
+		<OutConnectionString>DSN=Bamboo DSN;PWD=postgres;UID=postgres;</OutConnectionString>
+	</Test>
+    <Test Name="SQL_DRIVER_CONNECT_TEST"   ID="14">
+		<ConnectionString>DSN=Bamboo DSN;TEST_CANCEL=;PWD=postgres;UID=postgres;</ConnectionString>
+        <DriverCompletion>SQL_DRIVER_COMPLETE_REQUIRED</DriverCompletion>
+        <Result>
+			<OutcomeType>Throw</OutcomeType>
+			<Alternative ID="1">
+				<ReturnCode>SQL_SUCCESS</ReturnCode>
+			</Alternative>
+		</Result>
+		<OutConnectionString>DSN=Bamboo DSN;PWD=postgres;TEST_CANCEL=;UID=postgres;</OutConnectionString>
+	</Test>
+    <Test Name="SQL_DRIVER_CONNECT_TEST"   ID="15">
+		<ConnectionString>DSN=Bamboo DSN;</ConnectionString>
+        <DriverCompletion>SQL_DRIVER_COMPLETE_REQUIRED</DriverCompletion>
+        <Result>
+			<OutcomeType>Throw</OutcomeType>
+			<Alternative ID="1">
+				<ReturnCode>SQL_SUCCESS</ReturnCode>
+			</Alternative>
+		</Result>
+        <OutConnectionString>DSN=Bamboo DSN;PromptTypeName=PROMPT_REQUIRED;PWD=postgres;UID=postgres;</OutConnectionString>
+	</Test>
+    <Test Name="SQL_DRIVER_CONNECT_TEST"   ID="16">
+		<ConnectionString>DSN=Bamboo DSN;TEST_CANCEL=;</ConnectionString>
+        <DriverCompletion>SQL_DRIVER_COMPLETE_REQUIRED</DriverCompletion>
+        <Result>
+			<OutcomeType>Throw</OutcomeType>
+			<Alternative ID="1">
+				<ReturnCode>SQL_NO_DATA</ReturnCode>
+			</Alternative>
+		</Result>
+	</Test>
+</TestSet>
+

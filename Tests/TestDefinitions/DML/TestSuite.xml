@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?> 
+<TestSuite Name="Oracle DML Tests">
+<ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=ssltest;PWD=Sunshine4u;SVC=orcl.simba.ad</ConnectionString>
+    <BaselineDirectory>DML/ResultSets</BaselineDirectory>
+    <ResultSetBaseDir>DML/ResultSets</ResultSetBaseDir>
+    <OrderMatters>false</OrderMatters>
+  <TestSet SetFile="DML/TestSets/Insert_DML.xml"></TestSet>
+  <TestSet SetFile="DML/TestSets/Update_DML.xml"></TestSet>
+  <TestSet SetFile="DML/TestSets/Delete_DML.xml"></TestSet>
+</TestSuite>

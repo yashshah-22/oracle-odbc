@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[PROCEDURE_CAT]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="31" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[PROCEDURE_SCHEM]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[PROCEDURE_NAME]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="92" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[NUM_INPUT_PARAMS]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision="5" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[NUM_OUTPUT_PARAMS]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision="5" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[NUM_RESULT_SETS]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision="5" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[REMARKS]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="254" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[PROCEDURE_TYPE]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision="5" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="0">
+  </RowDescriptions>
+</ResultSet>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Defines build variables used for branding the installer. -->
+<Include>
+    <?include $(sys.CURRENTDIR)..\..\..\Build\Staging\Payload\Config.DriverVersion.wxi?>
+
+    <!-- The long manufacturer name. -->
+  <?define Manufacturer = "Simba Technologies"?>
+
+  <!-- The short manufacturer name, used in the registry .-->
+  <?define ShortVendorName = "Simba"?>
+
+  <!-- The name of registry keys associated with the driver. -->
+  <?define DriverRegistryEntryName = "Simba Oracle ODBC Driver"?>
+
+  <!-- The name of the user guide. -->
+  <?define UserGuideName = "Simba ODBC Driver for Oracle Install Guide"?>
+
+  <!-- The file name of the user guide. -->
+  <?define UserGuideFileName = "$(var.UserGuideName).pdf"?>
+
+  <!-- The name of the entry in the Start Menu. This differs between 32-bit and 64-bit installations. -->
+  <?if $(var.Platform) = x64 ?>
+    <?define StartMenuName = "$(var.DriverRegistryEntryName) $(var.MajorDotMinorVersion) (64-bit)"?>
+  <?else ?>
+    <?define StartMenuName = "$(var.DriverRegistryEntryName) $(var.MajorDotMinorVersion) (32-bit)"?>
+  <?endif ?>
+
+  <!-- The name of the web url shortcut. -->
+  <?define WebLinkName = "Simba Oracle ODBC Driver on the Web"?>
+
+  <!-- The target of the web url shortcut. -->
+  <?define WebLinkTarget = "http://www.simba.com/"?>
+
+  <!-- The unique Product Code for the software. This differs between 32-bit and 64-bit installations. 
+       Each component in the package is given a GUID for both 32-bit and 64-bit installations.
+       When rebranding, a new set of GUIDs must be regenerated for your product. -->
+  <?if $(var.Platform) = x64 ?>
+    <?define ProductGuid =         "8A7DECD1-39A3-4127-A482-DEEC81359949"?>
+    <?define UpgradeGuid =         "C5ABBCFF-D96C-4DF9-903A-30326594B2D4"?>
+    <?define DocsGUID =            "EC53BBD6-70A4-47B2-A388-A7DC1BDBB56E"?>
+    <?define StartMenuGUID =       "6E05F6A4-8A48-4E70-A786-73CDE07A9DE7"?>
+    <?define DriverLibGUID =       "68568E47-AF98-4C8B-98FA-E41FDED12315"?>
+    <?define ErrorMessagesGUID =   "C3F54B91-9601-4451-8C39-F2D5A5A07E8B"?>
+    <?define RegistryEntriesGUID = "A6992BFE-498E-4B66-8E66-DFC2B1381125"?>
+    <?define ThirdPartyLibGUID =   "F177B38A-9F3F-4E1D-8A07-490A6E778790"?>
+    <?define SASLPluginsGUID =     "4718370B-A111-49A0-9AD7-D77B57619F83"?>
+  <?else ?>
+    <?define ProductGuid =         "BF0E42F8-3C79-44CB-A317-C566737DDF12"?>
+    <?define UpgradeGuid =         "819E2370-AE1B-4942-BDF3-89771BAB5A57"?>
+    <?define DocsGUID =            "6A477218-BB35-4502-8F82-0C7D456515F8"?>
+    <?define StartMenuGUID =       "B3FBC7C0-212D-456F-A8C2-60AED865A745"?>
+    <?define DriverLibGUID =       "77846C4A-6CCE-4271-90EA-09D5ADD7745D"?>
+    <?define ErrorMessagesGUID =   "F41644FE-C5D9-4320-BA0B-539832023F7F"?>
+    <?define RegistryEntriesGUID = "4EEC419C-B002-45F4-AD10-52BB2F13FB78"?>
+    <?define ThirdPartyLibGUID =   "816400EE-1D9E-49C4-A90D-5C62E0783C39"?>
+    <?define SASLPluginsGUID =     "82FAE5CB-11FC-4DCE-AB40-4B2BF69CA22D"?>
+  <?endif ?>
+
+  <!-- The base name of the driver DLL, before adding the _<bitness>.dll suffix. -->
+  <?define BaseDriverDLLName = "OracleODBC"?>
+
+  <!-- The name of the DID file, not including the .did suffix. -->
+  <?define DIDFile = "SimbaOracleODBC" ?>
+
+  <!-- Description to add to the Drivers entry in ODBCINST.INI. -->
+  <?define DriverDescription = "Simba Oracle ODBC Driver $(var.MajorDotMinorVersion)" ?>
+
+  <!-- Sample DSN to add-->
+  <?if $(var.Platform) = x64 ?>
+    <?define SampleDSN = "Sample Simba Oracle DSN" ?>
+    <?define DSNDescription = "Sample Simba Oracle DSN" ?>
+  <?else ?>
+    <?define SampleDSN = "Sample Simba Oracle DSN" ?>
+    <?define DSNDescription = "Sample Simba Oracle DSN" ?>
+  <?endif ?>
+
+  <!-- Specifies the directory where the product structure has been created.
+       For the Simba build systems this is usually the Build\Staging\Payload directory.
+       Redefine this variable to test the installer without using the build system. -->
+  <?define ProductDirectory = "$(sys.CURRENTDIR)..\..\..\Build\Staging\Payload" ?>
+  
+  <!-- The path to branded installer images and the EULA. The EULA must be a RTF file. -->
+  <?define EULAPath = "EULA\EULA.rtf" ?>
+  <?define TopBannerPath = "Images\banner.bmp" ?>
+  <?define WelcomeBgPath = "Images\left_bg.bmp" ?>
+
+</Include>

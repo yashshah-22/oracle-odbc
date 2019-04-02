@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestSet Name="DatabaseMetaData41" JavaClass="com.simba.testframework.testcases.jdbc41.DatabaseMetaDataTests">
+    <Test JavaMethod="test_getPseudoColumn" ID="1" >
+        <CallFunction>getPseudoColumn</CallFunction>
+    </Test>
+    <Test JavaMethod="test_generatedKeyAlwaysReturned" ID="2" >
+        <CallFunction>generatedKeyAlwaysReturned</CallFunction>
+    </Test>
+</TestSet>
