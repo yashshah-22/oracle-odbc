@@ -11,18 +11,16 @@ version history.
 
 Released 2019-04-30
 
-Enhancements & New Features
+Resolved Issues
+The following issue has been resolved in Simba Oracle ODBC Driver 1.2.11.
 
- * Internal driver improvements
-
-   The driver has been updated with minor internal improvements.
+ * [ORCL-498] On Linux, the driver cannot use third-party dependencies 
+   unless the LD_LIBRARY_PATH variable is set.
 
 
 Known Issues
 The following are known issues that you may encounter due to limitations in 
 the data source, the driver, or an application.
-
- * On Linux, setting LD_LIBRARY_PATH can cause the driver to stop responding.
 
  * When converting extremely large values to SQL_FLOAT
    (9.99999999999999e+125 or greater) the driver might stop responding.
