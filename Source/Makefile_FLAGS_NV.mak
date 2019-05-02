@@ -80,7 +80,7 @@ SO_LDFLAGS   = $(COMMON_LDFLAGS) \
                 -Wl,$(COMBINED_LIBS) \
                -Wl,--soname=$(notdir $(TARGET_SO_RELEASE))
 
-SO_LDFLAGS_DEBUG = = $(COMMON_LDFLAGS) \
+SO_LDFLAGS_DEBUG = $(COMMON_LDFLAGS) \
                -Wl,-lstdc++ \
                -Wl,-rpath='$$ORIGIN' \
                -Wl,-rpath='$$ORIGIN/ThirdParty/.' -ldl -lrt -L$(ICULIB_PATH) $(ICU_LIBS) \
