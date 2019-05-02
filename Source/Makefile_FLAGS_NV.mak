@@ -1,7 +1,7 @@
 #===================================================================================================
 
 # Simba Technologies Inc.
-# Copyright (C) 2015 Simba Technologies Incorporated
+# Copyright (C) 2019 Simba Technologies Incorporated
 #
 # Defines FLAGS (CFLAGS, LDFLAGS, etc) for the project.
 #===================================================================================================
@@ -70,14 +70,21 @@ OCI_LIBS = -locci -lclntsh
 
 COMMON_LDFLAGS = -L$(ICULIB_PATH) $(ICU_LIBS) $(EXPORT_DEF) -L$(OCI_LIB_PATH) $(OCI_LIBS) -lrt
 
-SO_LDFLAGS       = $(COMMON_LDFLAGS) \
+SO_LDFLAGS   = $(COMMON_LDFLAGS) \
+               -Wl,-lstdc++ \
                -Wl,-rpath='$$ORIGIN' \
+               -Wl,-rpath='$$ORIGIN/ThirdParty/.' -ldl -lrt -L$(ICULIB_PATH) $(ICU_LIBS) \
+               -Wl,-rpath='$$ORIGIN/ThirdParty/.' -ldl -lrt -L$(OPENSSLLIB_PATH) $(OPENSSL_LIBS) \
                -Wl,--no-undefined \
                -Wl,--whole-archive,$(SEN_LIBS) -Wl,--no-whole-archive \
                 -Wl,$(COMBINED_LIBS) \
                -Wl,--soname=$(notdir $(TARGET_SO_RELEASE))
 
 SO_LDFLAGS_DEBUG = $(COMMON_LDFLAGS) \
+               -Wl,-lstdc++ \
+               -Wl,-rpath='$$ORIGIN' \
+               -Wl,-rpath='$$ORIGIN/ThirdParty/.' -ldl -lrt -L$(ICULIB_PATH) $(ICU_LIBS) \
+               -Wl,-rpath='$$ORIGIN/ThirdParty/.' -ldl -lrt -L$(OPENSSLLIB_PATH) $(OPENSSL_LIBS) \
                -Wl,--no-undefined \
                -Wl,--whole-archive,$(SEN_LIBS) -Wl,--no-whole-archive \
                 -Wl,$(COMBINED_LIBS) \
