@@ -1,14 +1,12 @@
-PROPS_FILE           = ${PWD}/driver.props
-include $(word 1, ${RULES}  $$RULES)
+include $(or ${RULES}, $$RULES)
 
 driver              = ${S_NIX_SONAME_PREFIX}${BITS}.${SO}
 all  install        : ${driver}
+${driver}  			: OCIAbstractColumnMetadataSource.o  OCIBLOBBuffer.o  OCICLOBBuffer.o  OCIColumnPrivilegesMetadataSource.o  OCIColumnsMetadataSource.o  OCIConnection.o  OCICustomNumeric.o  OCICustomTimestamp.o  OCIDataEngine.o  OCIDataTypes.o  OCIDriver.o  OCIEnvironment.o  OCIFetchThread.o  OCIForeignKeysMetadataSource.o  OCIMetadataSource.o  OCINonArraySimpleResultSet.o  OCINumericBuffer.o  OCIPrimaryKeysMetadataSource.o  OCIProcedureColumnsMetadataSource.o  OCIProceduresMetadataSource.o  OCIQueryExecutor.o  OCISTCCharToBinaryCvt.o  OCISTCDaySecondIntervalToBinaryCvt.o  OCISTCNumericToBinaryCvt.o  OCISTCNumericToCharCvt.o  OCISTCRealToBinaryCvt.o  OCISTCTimestampTZToCharCvt.o  OCISTCTimestampToBinaryCvt.o  OCISTCYearMonthIntervalToBinaryCvt.o  OCISchemaOnlyMetadataSource.o  OCISimpleResultSet.o  OCISpecialColumnsMetadataSource.o  OCISqlConverterFactory.o  OCISqlDataFactory.o  OCISqlTypeMetadata.o  OCISqlTypeMetadataFactory.o  OCIStatement.o  OCIStatementCache.o  OCIStatisticsMetadataSource.o  OCIStringColumn.o  OCITablePrivilegesMetadataSource.o  OCITablesMetadataSource.o  OCITimestampBuffer.o  OCITypeInfoMetadataSource.o  OCIUtilityFactory.o  OCIVarLengthBuffer.o  OCIWVarCharColumn.o  OracleODBCUtils.o
 
-vpath.cpp           += $./Core  $./CustomDataTypes  $./CustomDataTypes/Converters  $./CustomDataTypes/DataTypes  $./DataEngine  $./DataEngine/Buffers  $./DataEngine/Metadata  
-${driver}           : OCIAbstractColumnMetadataSource.o   OCIBLOBBuffer.o   OCICLOBBuffer.o   OCIColumnPrivilegesMetadataSource.o   OCIColumnsMetadataSource.o   OCIConnection.o   OCICustomNumeric.o   OCICustomTimestamp.o   OCIDataEngine.o   OCIDataTypes.o   OCIDriver.o   OCIEnvironment.o   OCIFetchThread.o   OCIForeignKeysMetadataSource.o   OCIMetadataSource.o   OCINonArraySimpleResultSet.o   OCINumericBuffer.o   OCIPrimaryKeysMetadataSource.o   OCIProcedureColumnsMetadataSource.o   OCIProceduresMetadataSource.o   OCIQueryExecutor.o   OCISTCCharToBinaryCvt.o   OCISTCDaySecondIntervalToBinaryCvt.o   OCISTCNumericToBinaryCvt.o   OCISTCNumericToCharCvt.o   OCISTCRealToBinaryCvt.o   OCISTCTimestampTZToCharCvt.o   OCISTCTimestampToBinaryCvt.o   OCISTCYearMonthIntervalToBinaryCvt.o   OCISchemaOnlyMetadataSource.o   OCISimpleResultSet.o   OCISpecialColumnsMetadataSource.o   OCISqlConverterFactory.o   OCISqlDataFactory.o   OCISqlTypeMetadata.o   OCISqlTypeMetadataFactory.o   OCIStatement.o   OCIStatisticsMetadataSource.o   OCIStringColumn.o   OCITablePrivilegesMetadataSource.o   OCITablesMetadataSource.o   OCITimestampBuffer.o   OCITypeInfoMetadataSource.o   OCIUtilityFactory.o   OCIVarLengthBuffer.o   OCIWVarCharColumn.o   OracleODBCUtils.o
-
-CPPFLAGS			+= -I$./Resources
-CPPFLAGS            += ${PROPS_FLAGS}  ${SDK_FLAGS}  ${vpath.cpp:%=-I%}
+vpath.cpp           += $./Core  $./CustomDataTypes  $./CustomDataTypes/Converters  $./CustomDataTypes/DataTypes  $./DataEngine  $./DataEngine/Buffers  $./DataEngine/Metadata
+CPPFLAGS            += -I$./Resources
+CPPFLAGS            += ${PROPS_FLAGS}  ${SDK_FLAGS}  ${CORESDK_FLAGS}
 LDLIBS              += ${PROPS_LIBS}   ${SDK_LIBS}
 
 DESTDIR.lib         = $./../Bin/${CONFIG}
