@@ -24,9 +24,12 @@ namespace OracleOCI
         /// 
         /// @param in_restrictions      Restrictions that may be applied to the metadata table
         /// @param in_context           The data engine context. (NOT OWN)
+        /// @param in_settings          The settings for the connection to use.
+        /// @param in_logger            The Logger. (NOT OWN)
 		OCIForeignKeysMetadataSource(
 			Simba::DSI::DSIMetadataRestrictions& in_restrictions, 
             OCIContext* in_context,
+            const OCISettings& in_settings,
             ILogger* in_logger);
 
         /// @brief Destructor.
@@ -54,7 +57,7 @@ namespace OracleOCI
         /// @brief Generate the query based on search keywords.
         ///
         /// @param in_restrictions      The restrictions to use to create the query.
-		void GenerateQuery(Simba::DSI::DSIMetadataRestrictions& in_restrictions);
+        void GenerateQuery(Simba::DSI::DSIMetadataRestrictions& in_restrictions);
 		
 		/// @brief Retrieve metadata about tables and store them in the member data variables (for
 		/// the provided rows limit)

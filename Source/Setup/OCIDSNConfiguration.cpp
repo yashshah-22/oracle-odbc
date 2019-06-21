@@ -260,6 +260,11 @@ bool OCIDSNConfiguration::GetEnableTableTypes() const
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
+bool OCIDSNConfiguration::GetEnableUserFilteration() const
+{
+    GET_VALUE_BOOL(ENABLE_USER_FILTERATION);
+}
+////////////////////////////////////////////////////////////////////////////////////////////////////
 bool OCIDSNConfiguration::GetDisableDefaultAutoIPD() const
 {
     GET_VALUE_BOOL(DISABLE_DEFAULT_AUTO_IPD);
@@ -727,6 +732,18 @@ void OCIDSNConfiguration::SetEnableTableTypes(bool in_enableTableTypes)
     else
     {
         m_configuration[ENABLE_TABLE_TYPE_KEY] = L"0";
+    }
+}
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIDSNConfiguration::SetEnableUserFilteration(bool in_enableUserFilteration)
+{
+    if (in_enableUserFilteration)
+    {
+        m_configuration[ENABLE_USER_FILTERATION] = L"1";
+    }
+    else
+    {
+        m_configuration[ENABLE_USER_FILTERATION] = L"0";
     }
 }
 ////////////////////////////////////////////////////////////////////////////////////////////////////

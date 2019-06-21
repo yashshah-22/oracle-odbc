@@ -165,12 +165,49 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
             DS_REQUIRED_SETTING,
             *m_log);
     }
+
+    DSConnectionUtils::ReadBooleanSetting(
+        ENABLE_USER_FILTERATION,
+        in_connectionSettings,
+        m_settings.m_isUserFilterationEnabled,
+        DS_OPTIONAL_SETTING,
+        *m_log);
+
+    DEBUG_LOG(m_log,
+        LOG_NAMESPACE,
+        "OCIConnection",
+        "Connect",
+        "m_isUserFilterationEnabled set to %d",
+        m_settings.m_isUserFilterationEnabled);
+
     DSConnectionUtils::ReadBooleanSetting(
         ENABLE_TABLE_TYPE_KEY,
         in_connectionSettings,
         m_settings.m_isTableTypeEnabled,
         DS_OPTIONAL_SETTING,
         *m_log);
+
+    if (m_settings.m_isUserFilterationEnabled && m_settings.m_isTableTypeEnabled)
+    {
+        m_settings.m_isTableTypeEnabled = 0;
+        WARNING_LOG(m_log,
+            LOG_NAMESPACE,
+            "OCIConnection",
+            "Connect",
+            "Since m_isUserFilterationEnabled is set to %d, m_isTableTypeEnabled is set to %d",
+            m_settings.m_isUserFilterationEnabled,
+            m_settings.m_isTableTypeEnabled);
+    }
+    else
+    {
+        DEBUG_LOG(m_log,
+            LOG_NAMESPACE,
+            "OCIConnection",
+            "Connect",
+            "m_isTableTypeEnabled set to %d",
+            m_settings.m_isTableTypeEnabled);
+    }
+    
 
     DSConnectionUtils::ReadBooleanSetting(
         USE_TCPS_KEY,
@@ -905,6 +942,8 @@ void OCIConnection::UpdateConnectionSettings(
     }
 
     VerifyOptionalSetting(ENABLE_TABLE_TYPE_KEY, in_connectionSettings, out_connectionSettings);
+
+    VerifyOptionalSetting(ENABLE_USER_FILTERATION, in_connectionSettings, out_connectionSettings);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

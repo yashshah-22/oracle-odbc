@@ -20,8 +20,9 @@ using namespace Simba::DSI;
 OCISchemaOnlyMetadataSource::OCISchemaOnlyMetadataSource(
     DSIMetadataRestrictions& in_restrictions,
     OCIContext* in_context,
+    const OCISettings& in_settings,
     ILogger* in_logger) :
-        OCIMetadataSource(in_restrictions, in_context, in_logger),
+        OCIMetadataSource(in_restrictions, in_context, in_settings, in_logger),
         m_schemaName(in_context)
 {
     m_query = SQLSCHEMASONLY_QUERY;

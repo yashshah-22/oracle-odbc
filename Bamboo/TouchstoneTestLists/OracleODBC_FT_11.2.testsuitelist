@@ -2,5 +2,6 @@ SQLTests/TestSuite
 SQLTests/TestSuiteStatementCache
 DataConversion/BambooTestSuite
 API/ApiTestSuite
+API/ApiTestSuite11g
 API/ApiTestSuiteStatementCache
 DML/TestSuite

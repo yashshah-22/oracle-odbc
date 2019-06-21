@@ -31,19 +31,19 @@ static const simba_int32 TYPE_COUNT = 5;
 OCITablesMetadataSource::OCITablesMetadataSource(
     DSIMetadataRestrictions& in_restrictions, 
     OCIContext* in_context,
-    bool in_isTableTypeEnabled,
+    const OCISettings& in_settings,
     ILogger* in_logger) :
-        OCIMetadataSource(in_restrictions, in_context, in_logger),
+        OCIMetadataSource(in_restrictions, in_context, in_settings, in_logger),
         m_schemaName(in_context),
         m_tableName(in_context)
 {
-    if (in_isTableTypeEnabled)
+    if (in_settings.m_isTableTypeEnabled)
     {
         GenerateQueryWithTableTypeEnabled(in_restrictions);
     }
     else
     {
-        GenerateQuery(in_restrictions);  
+        GenerateQuery(in_restrictions);
     }
     InitializeData();
 }
@@ -248,7 +248,7 @@ void OCITablesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restrict
     if (typeFlags[TABLE])
     {
         // Add the main select statement and where clause.
-        m_query += SQLTABLES_QUERY_ALL_TABLES;
+        m_query += SQLTABLES_QUERY_ALL_TABLES;        
         m_query += whereClause;
         hasFlagSet = true;
     }
@@ -280,7 +280,8 @@ void OCITablesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restrict
         }
 
         // Add the main select statement and where clause for table synonyms.
-        m_query += SQLTABLES_QUERY_ALL_TABLE_SYNONYMS;
+        m_query += SQLTABLES_QUERY_ALL_TABLE_SYNONYMS1;
+        m_query += SQLTABLES_QUERY_ALL_TABLE_SYNONYMS2;
         whereClause = originalWhereClause;
         whereClause.Replace(L"ALL_TABLES", L"ALL_SYNONYMS");
         whereClause.Replace(L"TABLE_NAME", L"SYNONYM_NAME");
@@ -289,7 +290,8 @@ void OCITablesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restrict
         m_query += " UNION ";
 
         // Add the main select statement and where clause for view synonyms.
-        m_query += SQLTABLES_QUERY_ALL_VIEW_SYNONYMS;
+        m_query += SQLTABLES_QUERY_ALL_VIEW_SYNONYMS1;
+        m_query += SQLTABLES_QUERY_ALL_VIEW_SYNONYMS2;
         m_query += whereClause;
         hasFlagSet = true;
     }
@@ -299,8 +301,15 @@ void OCITablesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restrict
     {
         m_query += SQLTABLES_QUERY_UNKNOWN_TYPE;
     }
-
-    m_query += SQLTABLES_ENDQUERY;
+    if (m_isUserFilterationEnabled)
+    {
+        m_query += SQLTABLES_USERFILTERED_ENDQUERY;
+    }
+    else
+    {
+        m_query += SQLTABLES_ENDQUERY;
+    }
+ 
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -466,7 +475,7 @@ void OCITablesMetadataSource::GenerateQueryWithTableTypeEnabled(DSIMetadataRestr
         }
 
         // Add the main select statement and where clause for table synonyms.
-        m_query += SQLTABLES_QUERY_ALL_TABLE_SYNONYMS;
+        m_query += SQLTABLES_QUERY_ALL_TABLE_SYNONYMS1 + SQLTABLES_QUERY_ALL_TABLE_SYNONYMS2;
         whereClause = originalWhereClause;
         whereClause.Replace(L"ALL_TABLES", L"ALL_SYNONYMS");
         whereClause.Replace(L"TABLE_NAME", L"SYNONYM_NAME");
@@ -475,7 +484,7 @@ void OCITablesMetadataSource::GenerateQueryWithTableTypeEnabled(DSIMetadataRestr
         m_query += " UNION ";
 
         // Add the main select statement and where clause for view synonyms.
-        m_query += SQLTABLES_QUERY_ALL_VIEW_SYNONYMS;
+        m_query += SQLTABLES_QUERY_ALL_VIEW_SYNONYMS1 + SQLTABLES_QUERY_ALL_VIEW_SYNONYMS2;
         m_query += whereClause;
         hasFlagSet = true;
     }

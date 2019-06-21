@@ -22,15 +22,18 @@ using namespace Simba::DSI;
 OCIMetadataSource::OCIMetadataSource(
     DSIMetadataRestrictions& in_restrictions,
     OCIContext* in_context,
+    const OCISettings& in_settings,
     ILogger* in_logger) :
     DSIMetadataSource(in_restrictions),
     m_context(in_context),
     m_restrictionCount(0),
     m_restrictionsMap(NULL),
-    m_wStringCvt(Platform::GetPlatform()->GetWStringConverter())
+    m_wStringCvt(Platform::GetPlatform()->GetWStringConverter()),
+    m_isUserFilterationEnabled(in_settings.m_isUserFilterationEnabled)
 {
+    ENTRANCE_LOG(in_logger, LOG_NAMESPACE, "OCIMetadataSource", "OCIMetadataSource");
     assert(in_context);
-    m_stmtRelErrlog = in_logger;
+    m_log = in_logger;
     const AttributeData* dsiWideEncodingAttr = DSIDriverSingleton::GetDSIDriver()->GetProperty(
         DSI_DRIVER_WIDE_STRING_DATA_ENCODING);
 
@@ -47,6 +50,7 @@ OCIMetadataSource::~OCIMetadataSource()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIMetadataSource::CloseCursor()
 {
+    ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIMetadataSource", "CloseCursor");
     sword err = OCIStmtFetch2(
         m_context->m_stmtHandle,
         m_context->m_errorHandle,
@@ -60,6 +64,7 @@ void OCIMetadataSource::CloseCursor()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 bool OCIMetadataSource::Move(DSIDirection in_direction, simba_signed_native in_offset)
 {
+    ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIMetadataSource", "Move");
     UNUSED(in_offset);
     assert(DSI_DIR_NEXT == in_direction);
 
@@ -87,6 +92,7 @@ bool OCIMetadataSource::Move(DSIDirection in_direction, simba_signed_native in_o
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIMetadataSource::BindIntColumn(IntCell& in_number, ub4 in_colNumber)
 {
+    ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIMetadataSource", "BindIntColumn");
     OCIDefine* def = NULL;
     sword errCode = OCIDefineByPos(
         m_context->m_stmtHandle, 
@@ -105,6 +111,7 @@ void OCIMetadataSource::BindIntColumn(IntCell& in_number, ub4 in_colNumber)
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 simba_wstring OCIMetadataSource::Restriction(simba_wstring value, ub4 sqlType)
 {
+    ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIMetadataSource", "Restriction");
     std::pair<simba_string, ub4> restrictionInfo;
     restrictionInfo.first = value.GetAsUTF8().c_str();
     restrictionInfo.second = sqlType;
@@ -117,6 +124,7 @@ simba_wstring OCIMetadataSource::Restriction(simba_wstring value, ub4 sqlType)
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIMetadataSource::PrepareAndBind()
 {
+    ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIMetadataSource", "PrepareAndBind");
     // At this point, m_query should have been initialized already.
     assert(m_query.GetLength() > 0);
     sword errCode;
@@ -206,6 +214,8 @@ void OCIMetadataSource::PrepareAndBind()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIMetadataSource::ExecQuery()
 {
+    ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIMetadataSource", "ExecQuery");
+    m_log->LogInfo(LOG_NAMESPACE, "OCIMetadataSource", "ExecQuery", "Query statement: %s", m_query.GetAsUTF8().c_str());
     sword errCode;
     // Execute the query.
     errCode = OCIStmtExecute(

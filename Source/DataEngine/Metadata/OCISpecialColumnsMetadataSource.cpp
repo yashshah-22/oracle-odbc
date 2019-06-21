@@ -24,8 +24,9 @@ OCISpecialColumnsMetadataSource::OCISpecialColumnsMetadataSource(
     DSIMetadataRestrictions& in_restrictions, 
     OCIContext* in_context,
     bool in_isODBC3x,
+    const OCISettings& in_settings,
     ILogger* in_logger) :
-        OCIAbstractColumnMetadataSource(in_restrictions, in_context, in_isODBC3x, in_logger),
+        OCIAbstractColumnMetadataSource(in_restrictions, in_context, in_isODBC3x, in_settings, in_logger),
         m_schemaName(in_context),
         m_tableName(in_context),
         m_columnName(in_context)
@@ -251,6 +252,7 @@ void OCISpecialColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_
     m_query = SQLSPECIALCOLUMNS_QUERY1;
     m_query += whereClause;
     m_query += SQLSPECIALCOLUMNS_QUERY2;
+
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

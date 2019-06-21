@@ -3,37 +3,37 @@
   <ColumnDescriptions>
     <Column>
       <Name><![CDATA[SCOPE]]></Name>
-      <SQLType Type="SQL_SMALLINT" Precision="5" Scale="0" />
+      <SQLType Type="SQL_SMALLINT" Precision = "5" DisplaySize="6" />
     </Column>
     <Column>
       <Name><![CDATA[COLUMN_NAME]]></Name>
-      <SQLType Type="SQL_VARCHAR" Precision="30" Scale="0" />
+      <SQLType Type="SQL_WVARCHAR" Precision = "30" DisplaySize="30" />
     </Column>
     <Column>
       <Name><![CDATA[DATA_TYPE]]></Name>
-      <SQLType Type="SQL_SMALLINT" Precision="5" Scale="0" />
+      <SQLType Type="SQL_SMALLINT" Precision = "5" DisplaySize="6" />
     </Column>
     <Column>
       <Name><![CDATA[TYPE_NAME]]></Name>
-      <SQLType Type="SQL_VARCHAR" Precision="31" Scale="0" />
+      <SQLType Type="SQL_WVARCHAR" Precision = "128" DisplaySize="128" />
     </Column>
     <Column>
       <Name><![CDATA[COLUMN_SIZE]]></Name>
-      <SQLType Type="SQL_INTEGER" Precision="10" Scale="0" />
+      <SQLType Type="SQL_INTEGER" Precision = "10" DisplaySize="11" />
     </Column>
     <Column>
       <Name><![CDATA[BUFFER_LENGTH]]></Name>
-      <SQLType Type="SQL_INTEGER" Precision="10" Scale="0" />
+      <SQLType Type="SQL_INTEGER" Precision = "10" DisplaySize="11" />
     </Column>
     <Column>
       <Name><![CDATA[DECIMAL_DIGITS]]></Name>
-      <SQLType Type="SQL_SMALLINT" Precision="5" Scale="0" />
+      <SQLType Type="SQL_SMALLINT" Precision = "5" DisplaySize="6" />
     </Column>
     <Column>
       <Name><![CDATA[PSEUDO_COLUMN]]></Name>
-      <SQLType Type="SQL_SMALLINT" Precision="5" Scale="0" />
+      <SQLType Type="SQL_SMALLINT" Precision = "5" DisplaySize="6" />
     </Column>
   </ColumnDescriptions>
-  <RowDescriptions RowCount="0">
+  <RowDescriptions RowCount="0">                     
   </RowDescriptions>
 </ResultSet>

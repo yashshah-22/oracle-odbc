@@ -25,8 +25,9 @@ OCIColumnsMetadataSource::OCIColumnsMetadataSource(
     DSIMetadataRestrictions& in_restrictions,
     OCIContext* in_context,
     bool in_isODBC3x,
+    const OCISettings& in_settings,
     ILogger* in_logger) :
-        OCIAbstractColumnMetadataSource(in_restrictions, in_context, in_isODBC3x, in_logger),
+        OCIAbstractColumnMetadataSource(in_restrictions, in_context, in_isODBC3x, in_settings, in_logger),
         m_schemaName(in_context),
         m_tableName(in_context),
         m_columnName(in_context),
@@ -407,16 +408,12 @@ void OCIColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restric
     {
         if (0 != iter->second.GetLength())
         {
-            if( 0 != whereClause.GetLength())
-            {
-                whereClause += L" AND ";
-            }
             
             switch (iter->first)
             {
                 case DSI_SCHEMA_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L"OWNER LIKE ";
+                    whereClause += L" AND OWNER LIKE ";
                     whereClause += Restriction(iter->second, SQLT_STR);
                     whereClause += ESCAPE_CLAUSE;
 
@@ -425,7 +422,7 @@ void OCIColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restric
                 
                 case DSI_TABLE_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L"TABLE_NAME LIKE ";
+                    whereClause += L" AND TABLE_NAME LIKE ";
                     whereClause += Restriction(iter->second, SQLT_STR);
                     whereClause += ESCAPE_CLAUSE;
 
@@ -434,7 +431,7 @@ void OCIColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restric
                 
                 case DSI_COLUMN_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L"COLUMN_NAME LIKE ";
+                    whereClause += L" AND COLUMN_NAME LIKE ";
                     whereClause += Restriction(iter->second, SQLT_STR);
                     whereClause += ESCAPE_CLAUSE;
 
@@ -450,10 +447,9 @@ void OCIColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restric
         }
     }
     
-    if (0 != whereClause.GetLength())
+    if (m_isUserFilterationEnabled)
     {
-        // Pre-pend WHERE keyword.
-        whereClause = L"WHERE " + whereClause;
+        whereClause += SQLTABLES_QUERY_USER_OBJECTS;
     }
     
     m_query = SQLCOLUMNS_QUERY1;

@@ -21,8 +21,9 @@ using namespace Simba::DSI;
 OCIForeignKeysMetadataSource::OCIForeignKeysMetadataSource(
     DSIMetadataRestrictions& in_restrictions, 
     OCIContext* in_context,
+    const OCISettings& in_settings,
     ILogger* in_logger):
-        OCIMetadataSource(in_restrictions, in_context, in_logger),
+        OCIMetadataSource(in_restrictions, in_context, in_settings, in_logger),
         m_pkOwner(in_context),
         m_pkTable(in_context),
         m_pkColName(in_context),
@@ -144,6 +145,7 @@ void OCIForeignKeysMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_res
 {
     simba_wstring key1(L"");
     simba_wstring key2(L"");
+    simba_wstring whereClause(L"");
     
     for (DSIMetadataRestrictions::iterator iter = in_restrictions.begin(); 
          iter != in_restrictions.end(); 
@@ -198,6 +200,7 @@ void OCIForeignKeysMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_res
     m_query += SQLFOREIGNKEYS_QUERY2;
     m_query += key2;
     m_query += SQLFOREIGNKEYS_QUERY3;
+
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

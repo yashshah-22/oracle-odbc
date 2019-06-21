@@ -168,6 +168,9 @@ namespace OracleOCI
         // Enable or disable extra system table types 
         static const simba_wstring ENABLE_TABLE_TYPE_KEY(L"EnableTableTypes");
 
+        // Enable or disable extra system table types 
+        static const simba_wstring ENABLE_USER_FILTERATION(L"ENABLEUSERFILTERATION");
+
         // The flag is used to determine if AUTO_IPD should be switched on or off by default
         static const simba_wstring DISABLE_DEFAULT_AUTO_IPD(L"DISABLEDEFAULTAUTOIPD");
 
@@ -269,7 +272,11 @@ namespace OracleOCI
             // Optional upper limit for the amount of bytes the driver's buffers are to be bound by.
             simba_uint32 m_bufferMemoryLimit;
 
+            // Flag to check is sys/system tables are enabled
             bool m_isTableTypeEnabled;
+
+            // Flag to disable all system tables
+            bool m_isUserFilterationEnabled;
 
             // Indicated if Statement Cahcning  enabled on this connection.
             bool m_isStmtCacheEnabled;
@@ -308,6 +315,7 @@ namespace OracleOCI
             OCISettings() :
                 m_bufferMemoryLimit(DEFAULT_MEM_LIMIT),
                 m_isTableTypeEnabled(false),
+                m_isUserFilterationEnabled(false),
                 m_isStmtCacheEnabled(false),
                 m_useExternalCredentials(false),
                 m_useTcps(false),

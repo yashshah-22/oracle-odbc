@@ -21,8 +21,9 @@ OCIAbstractColumnMetadataSource::OCIAbstractColumnMetadataSource(
     DSIMetadataRestrictions& in_restrictions,
     OCIContext* in_context,
     bool in_isODBC3x,
+    const OCISettings& in_settings,
     ILogger* in_logger) :
-        OCIMetadataSource(in_restrictions, in_context, in_logger),
+        OCIMetadataSource(in_restrictions, in_context, in_settings, in_logger),
         m_dataTypeCell(in_context),
         m_dataTypeUtilities(SqlDataTypeUtilitiesSingleton::GetInstance()),
         m_isODBC3x(in_isODBC3x)

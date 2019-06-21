@@ -19,15 +19,16 @@ using namespace Simba::DSI;
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIStatisticsMetadataSource::OCIStatisticsMetadataSource(
-    DSIMetadataRestrictions& in_restrictions, 
+    DSIMetadataRestrictions& in_restrictions,
     OCIContext* in_context,
+    const OCISettings& in_settings,
     ILogger* in_logger) :
-        OCIMetadataSource(in_restrictions, in_context, in_logger),
-        m_tableOwner(in_context),
-        m_tableName(in_context),
-        m_indexName(in_context),
-        m_columnName(in_context),
-        m_descend(in_context)
+    OCIMetadataSource(in_restrictions, in_context, in_settings, in_logger),
+    m_tableOwner(in_context),
+    m_tableName(in_context),
+    m_indexName(in_context),
+    m_columnName(in_context),
+    m_descend(in_context)
 {
     GenerateQuery(in_restrictions);
     InitializeData();
@@ -163,32 +164,20 @@ void OCIStatisticsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_rest
             {
                 case DSI_SCHEMA_NAME_COLUMN_TAG: 
                 {
-                    if( 0 != key1.GetLength())
-                    {
-                        key1 += L" AND ";
-                    }
             
-                    key1 += L" OWNER=";
-                    key1 += Restriction(iter->second, SQLT_STR);
-                    
-                    key2 += L" AND A.TABLE_OWNER=";
+                    key2 += L" AND OWNER LIKE ";
                     key2 += Restriction(iter->second, SQLT_STR);
+                    key2 += ESCAPE_CLAUSE;
                     
                     break;
                 }
                 
                 case DSI_TABLE_NAME_COLUMN_TAG: 
                 {
-                    if( 0 != key1.GetLength())
-                    {
-                        key1 += L" AND ";
-                    }
-                    
-                    key1 += L" TABLE_NAME=";
-                    key1 += Restriction(iter->second, SQLT_STR);
-                    
-                    key2 += L" AND A.TABLE_NAME=";
+
+                    key2 += L" AND TABLE_NAME LIKE ";
                     key2 += Restriction(iter->second, SQLT_STR);
+                    key2 += ESCAPE_CLAUSE;
                     
                     break;
                 }
@@ -197,7 +186,7 @@ void OCIStatisticsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_rest
                 {
                     if (iter->second == L"0")
                     {
-                        key2 += L" AND A.UNIQUENESS='UNIQUE'";
+                        key1 += L" AND A.UNIQUENESS='UNIQUE'";
                     }
                     
                     break;
@@ -211,16 +200,11 @@ void OCIStatisticsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_rest
         }
     }
     
-    if (0 != key1.GetLength())
-    {
-        // Pre-pend WHERE keyword.
-        key1 = L"WHERE " + key1;
-    }
-    
     m_query = SQLSTATISTICS_QUERY1;
     m_query += key1;
     m_query += SQLSTATISTICS_QUERY2;
     m_query += key2;
+
     m_query += SQLSTATISTICS_QUERY3;
 }
 

@@ -24,9 +24,12 @@ namespace OracleOCI
         /// 
         /// @param in_restrictions      Restrictions that may be applied to the metadata table
         /// @param in_context           The data engine context. (NOT OWN)
+        /// @param in_settings          The settings for the connection to use.
+        /// @param in_logger            The Logger. (NOT OWN)
 		OCITablePrivilegesMetadataSource(
 			Simba::DSI::DSIMetadataRestrictions& in_restrictions, 
             OCIContext* in_context,
+            const OCISettings& in_settings,
             ILogger* in_logger);
 
         /// @brief Destructor.

@@ -131,7 +131,7 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
     {
         case DSI_TABLES_METADATA:
         {
-            return new OCITablesMetadataSource(in_restrictions, m_context, m_settings.m_isTableTypeEnabled, GetLog());
+            return new OCITablesMetadataSource(in_restrictions, m_context, m_settings, GetLog());
         }
 
         case DSI_CATALOGONLY_METADATA:
@@ -141,7 +141,7 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
 
         case DSI_SCHEMAONLY_METADATA:
         {
-            return new OCISchemaOnlyMetadataSource(in_restrictions, m_context, GetLog());
+            return new OCISchemaOnlyMetadataSource(in_restrictions, m_context, m_settings, GetLog());
         }
 
         case DSI_TABLETYPEONLY_METADATA:
@@ -160,52 +160,52 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
 
         case DSI_COLUMNS_METADATA:
         {
-            return new OCIColumnsMetadataSource(in_restrictions, m_context, IsODBCVersion3(), GetLog());
+            return new OCIColumnsMetadataSource(in_restrictions, m_context, IsODBCVersion3(), m_settings, GetLog());
         }
 
         case DSI_COLUMN_PRIVILEGES_METADATA:
         {
-            return new OCIColumnPrivilegesMetadataSource(in_restrictions, m_context, GetLog());
+            return new OCIColumnPrivilegesMetadataSource(in_restrictions, m_context, m_settings, GetLog());
         }
 
         case DSI_PROCEDURES_METADATA:
         {
-            return new OCIProceduresMetadataSource(in_restrictions, m_context, GetLog());
+            return new OCIProceduresMetadataSource(in_restrictions, m_context, m_settings, GetLog());
         }
 
         case DSI_PROCEDURES_COLUMNS_METADATA:
         {
-            return new OCIProcedureColumnsMetadataSource(in_restrictions, m_context, IsODBCVersion3(), GetLog());
+            return new OCIProcedureColumnsMetadataSource(in_restrictions, m_context, IsODBCVersion3(), m_settings, GetLog());
         }
 
         case DSI_PRIMARY_KEYS_METADATA:
         {
-            return new OCIPrimaryKeysMetadataSource(in_restrictions, m_context, GetLog());
+            return new OCIPrimaryKeysMetadataSource(in_restrictions, m_context, m_settings, GetLog());
         }
 
         case DSI_FOREIGN_KEYS_METADATA:
         {
-            return new OCIForeignKeysMetadataSource(in_restrictions, m_context, GetLog());
+            return new OCIForeignKeysMetadataSource(in_restrictions, m_context, m_settings, GetLog());
         }
 
         case DSI_STATISTICS_METADATA:
         {
-            return new OCIStatisticsMetadataSource(in_restrictions, m_context, GetLog());
+            return new OCIStatisticsMetadataSource(in_restrictions, m_context, m_settings, GetLog());
         }
 
         case DSI_TABLE_PRIVILEGES_METADATA:
         {
-            return new OCITablePrivilegesMetadataSource(in_restrictions, m_context, GetLog());
+            return new OCITablePrivilegesMetadataSource(in_restrictions, m_context, m_settings, GetLog());
         }
 
         case DSI_TYPE_INFO_METADATA:
         {
-            return new OCITypeInfoMetadataSource(in_restrictions, m_context, GetLog());
+            return new OCITypeInfoMetadataSource(in_restrictions, m_context, m_settings, GetLog());
         }
 
         case DSI_SPECIAL_COLUMNS_METADATA:
         {
-            return new OCISpecialColumnsMetadataSource(in_restrictions, m_context, IsODBCVersion3(), GetLog());
+            return new OCISpecialColumnsMetadataSource(in_restrictions, m_context, IsODBCVersion3(), m_settings, GetLog());
         }
 
         default:

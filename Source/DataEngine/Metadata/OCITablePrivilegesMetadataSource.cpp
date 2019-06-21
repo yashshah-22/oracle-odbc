@@ -21,8 +21,9 @@ using namespace Simba::DSI;
 OCITablePrivilegesMetadataSource::OCITablePrivilegesMetadataSource(
     DSIMetadataRestrictions& in_restrictions, 
     OCIContext* in_context,
+    const OCISettings& in_settings,
     ILogger* in_logger) :
-        OCIMetadataSource(in_restrictions, in_context, in_logger),
+        OCIMetadataSource(in_restrictions, in_context, in_settings, in_logger),
         m_schemaName(in_context), 
         m_tableName(in_context),
         m_grantor(in_context),
@@ -105,16 +106,11 @@ void OCITablePrivilegesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in
     {
         if (0 != iter->second.GetLength())
         {
-            if( 0 != whereClause.GetLength())
-            {
-                whereClause += L" AND ";
-            }
-            
             switch (iter->first)
             {
                 case DSI_SCHEMA_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L" TABLE_SCHEMA LIKE ";
+                    whereClause += L" AND OWNER LIKE ";
                     whereClause += Restriction(iter->second, SQLT_STR);
                     whereClause += ESCAPE_CLAUSE;
 
@@ -123,7 +119,7 @@ void OCITablePrivilegesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in
                 
                 case DSI_TABLE_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L" TABLE_NAME LIKE ";
+                    whereClause += L" AND TABLE_NAME LIKE ";
                     whereClause += Restriction(iter->second, SQLT_STR);
                     whereClause += ESCAPE_CLAUSE;
 
@@ -137,13 +133,7 @@ void OCITablePrivilegesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in
             }
         }
     }
-    
-    if (0 != whereClause.GetLength())
-    {
-        // Pre-pend WHERE keyword.
-        whereClause = L"WHERE " + whereClause;
-    }
-    
+
     m_query = SQLTABLEPRIVILEGES_QUERY1;
     m_query += whereClause;
     m_query += SQLTABLEPRIVILEGES_QUERY2;

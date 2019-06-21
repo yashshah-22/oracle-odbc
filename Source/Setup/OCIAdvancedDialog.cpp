@@ -192,6 +192,7 @@ void OCIAdvancedDialog::DoOkAction(HWND in_dialogHandle)
     config->GetLog()->LogFunctionEntrance(LOG_NAMESPACE, "OCIAdvancedDialog", "DoOkAction");
     config->SetEnableStmtCaching(IsDlgButtonChecked(in_dialogHandle, IDC_ENABLE_STMT_CACHING));
     config->SetDisableDefaultAutoIPD(IsDlgButtonChecked(in_dialogHandle, IDC_DISABLE_DEFAULT_AUTO_IPD));
+    config->SetEnableUserFilteration(IsDlgButtonChecked(in_dialogHandle, IDC_ENABLE_USER_FILTERATION));
     if (config->GetEnableStmtCache())
     {
         try {
@@ -269,6 +270,7 @@ void OCIAdvancedDialog::Initialize(HWND in_dialogHandle, LPARAM in_lParam)
 
     }
     CheckDlgButton(in_dialogHandle, IDC_DISABLE_DEFAULT_AUTO_IPD, settings->GetDisableDefaultAutoIPD() ? BST_CHECKED : BST_UNCHECKED);
+    CheckDlgButton(in_dialogHandle, IDC_ENABLE_USER_FILTERATION, settings->GetEnableUserFilteration() ? BST_CHECKED : BST_UNCHECKED);
 
 }
 

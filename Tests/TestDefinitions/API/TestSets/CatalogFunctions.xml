@@ -241,13 +241,6 @@
     <Test Name="T-FULL-API-12.198"   ID="198" />
     <Test Name="T-FULL-API-12.199"   ID="199" />
     <Test Name="T-FULL-API-12.200"   ID="200" />
-    <Test Name="T-FULL-API-12.204"   ID="201" >
-    <ConnectionString>DSN=Bamboo DSN;HOST=192.168.202.58;PORT=1521;UID=ssltest;PWD=Sunshine4u;SVC=ORCL.simba.ad;EnableTableTypes=1;</ConnectionString>
-    <TableTypeFilter>SYSTEM TABLE</TableTypeFilter>
-    <CatalogFilter></CatalogFilter>
-    <TableFilter></TableFilter>
-    <SchemaFilter></SchemaFilter>
-    </Test>
     <!-- Custom SQLTables for Escaped Wildcards -->
     <Test Name="T-FULL-API-12.204"    ID="202">
         <ResultFileName>T-FULL-API-12.204(EscapedWildcards)-202</ResultFileName>
@@ -286,5 +279,15 @@
         <SchemaFilter>INTERNAL\_TEST</SchemaFilter>
         <ProcFilter>TIMEOUT\_SLEEP</ProcFilter>
         <ProcColFilter>TIME\_</ProcColFilter>
+    </Test>
+
+    <!-- To test if UserFilteration takes precedence over EnableTableTypes -->
+    <Test Name="T-FULL-API-12.204"   ID="208" >
+        <ConnectionString>DSN=Bamboo DSN;UID=ssltest;PWD=Sunshine4u;SVC=orcl.simba.ad;EnableTableTypes=1;ENABLEUSERFILTERATION=1</ConnectionString>
+        <ResultFileName>T-FULL-API-12.204(UserFilteration)-208</ResultFileName>
+        <TableTypeFilter>SYSTEM TABLE</TableTypeFilter>
+        <CatalogFilter></CatalogFilter>
+        <TableFilter></TableFilter>
+        <SchemaFilter></SchemaFilter>
     </Test>
 </TestSet>

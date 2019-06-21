@@ -262,8 +262,8 @@
         <IncompleteDSN>Bamboo DSN</IncompleteDSN>
 
         <DSN>Bamboo DSN</DSN>
-		<UserName>ssltest</UserName>
-		<Password>Sunshine4u</Password>
+        <UserName>ssltest</UserName>
+        <Password>Sunshine4u</Password>
 
         <!-- A working connection string. -->
         <DriverConnectionString>DSN=Bamboo DSN;UID=ssltest;PWD=Sunshine4u</DriverConnectionString>
@@ -282,7 +282,7 @@
         <CatalogName>postgres</CatalogName>
     </TestSet>
 
-    <TestSet SetFile="API/TestSets/CatalogFunctions.xml" >
+    <TestSet Name="CatalogFunctions" SetFile="API/TestSets/CatalogFunctions.xml" >
         <Exclusion StartId="6"  EndId="6">Same behavior as Oracle's driver</Exclusion>
         <Exclusion StartId="55"  EndId="55">CatalogName not supported</Exclusion>
         <Exclusion StartId="60"  EndId="60">CatalogName not supported</Exclusion>
@@ -313,6 +313,7 @@
         <Exclusion StartId="160" EndId="160">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
         <Exclusion StartId="162" EndId="164">No keys set in data set</Exclusion>
         <Exclusion StartId="204" EndId="204">No  Catalog Support for Oracle</Exclusion>
+        <Exclusion StartId="208" EndId="208">Only for User Filteration</Exclusion>
 
         <QueryReturningEmptyResultSet>SELECT * FROM internal_test.varchar_table WHERE KeyColumn != KeyColumn </QueryReturningEmptyResultSet>
         <!-- The value of DATA_TYPE column in SqlGetTypeInfo result set when called with SQL_TYPE_DATE -->
@@ -379,7 +380,110 @@
         <ProcColNamePattern>%tableforest%</ProcColNamePattern>
     </TestSet>
 
-    <TestSet SetFile="API/TestSets/DataRetrieval.xml">
+
+    <TestSet Name="UserFilteredCatalogFunctions" SetFile="API/TestSets/CatalogFunctions.xml" >
+        <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=ssltest;PWD=Sunshine4u;SVC=ORCL.simba.ad;MEMLIM=1000000;ENABLEUSERFILTERATION=1</ConnectionString>
+        <ResultSetBaseDir>API/ResultSets/UserFilteration</ResultSetBaseDir>
+        <BaselineDirectory>API/ResultSets/UserFilteration</BaselineDirectory>
+        <Exclusion StartId="6"  EndId="6">Same behavior as Oracle's driver</Exclusion>
+        <Exclusion StartId="55"  EndId="55">CatalogName not supported</Exclusion>
+        <Exclusion StartId="60"  EndId="60">CatalogName not supported</Exclusion>
+        <Exclusion StartId="65"  EndId="65">CatalogName not supported</Exclusion>
+        <Exclusion StartId="68"  EndId="68">CatalogName not supported</Exclusion>
+        <Exclusion StartId="72"  EndId="72">CatalogName not supported</Exclusion>
+        <Exclusion StartId="76"  EndId="76">CatalogName not supported</Exclusion>
+        <Exclusion StartId="81"  EndId="81">CatalogName not supported</Exclusion>
+        <Exclusion StartId="85"  EndId="85">CatalogName not supported</Exclusion>
+        <Exclusion StartId="89"  EndId="89">CatalogName not supported</Exclusion>
+        <Exclusion StartId="93"  EndId="93">CatalogName not supported</Exclusion>
+        <Exclusion StartId="135" EndId="135">CatalogName not supported</Exclusion>
+        <Exclusion StartId="146" EndId="146">CatalogName not supported</Exclusion>
+        <Exclusion StartId="165" EndId="200">CatalogName not supported</Exclusion>
+        <Exclusion StartId="28"  EndId="32">SQLProcedureColumns known bug</Exclusion>
+        <Exclusion StartId="75"  EndId="79">SQLProcedureColumns known bug</Exclusion>
+        <Exclusion StartId="130" EndId="130">SQLProcedureColumns known bug</Exclusion>
+        <Exclusion StartId="141" EndId="141">SQLProcedureColumns known bug</Exclusion>
+        <Exclusion StartId="154" EndId="154">SQLProcedureColumns known bug</Exclusion>
+        <Exclusion StartId="137" EndId="140">ODBC 2.0 Only</Exclusion>
+        <Exclusion StartId="142" EndId="145">ODBC 2.0 Only</Exclusion>
+        <Exclusion StartId="147" EndId="147">ODBC 2.0 Only</Exclusion>
+        <Exclusion StartId="148" EndId="149">SQL_DATE, SQL_TIME, SQL_TIMESTAMP not supported</Exclusion>
+        <Exclusion StartId="12"  EndId="12">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
+        <Exclusion StartId="14"  EndId="16">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
+        <Exclusion StartId="59"  EndId="63">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
+        <Exclusion StartId="151" EndId="151">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
+        <Exclusion StartId="160" EndId="160">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
+        <Exclusion StartId="162" EndId="164">No keys set in data set</Exclusion>
+        <Exclusion StartId="204" EndId="204">No  Catalog Support for Oracle</Exclusion>
+        <Exclusion StartId="201" EndId="201">Not required for UserFilteration</Exclusion>
+
+
+        <QueryReturningEmptyResultSet>SELECT * FROM internal_test.varchar_table WHERE KeyColumn != KeyColumn </QueryReturningEmptyResultSet>
+        <!-- The value of DATA_TYPE column in SqlGetTypeInfo result set when called with SQL_TYPE_DATE -->
+        <SqlTypeDateDataType>91</SqlTypeDateDataType>
+        <!-- The value of DATA_TYPE column in SqlGetTypeInfo result set when called with SQL_TYPE_TIME -->
+        <SqlTypeTimeDataType>92</SqlTypeTimeDataType>
+        <!-- The value of DATA_TYPE column in SqlGetTypeInfo result set when called with SQL_TYPE_TIMESTAMP -->
+        <SqlTypeTimeStampDataType>93</SqlTypeTimeStampDataType>
+        <!-- The value of DATA_TYPE column in SqlGetTypeInfo result set when called with SQL_DATE -->
+        <SqlDateDataType>91</SqlDateDataType>
+        <!-- The value of DATA_TYPE column in SqlGetTypeInfo result set when called with SQL_TIME -->
+        <SqlTimeDataType>92</SqlTimeDataType>
+        <!-- The value of DATA_TYPE column in SqlGetTypeInfo result set when called with SQL_TIMESTAMP -->
+        <SqlTimeStampDataType>93</SqlTimeStampDataType>
+        <!-- The value of DATA_TYPE column in SqlGetTypeInfo result set when called with SQL_DATE when Application's ODBC version is 2.x -->
+        <SqlDateDataTypeV2>9</SqlDateDataTypeV2>
+        <!-- The value of DATA_TYPE column in SqlGetTypeInfo result set when called with SQL_TIME when Application's ODBC version is 2.x -->
+        <SqlTimeDataTypeV2>10</SqlTimeDataTypeV2>
+        <!-- The value of DATA_TYPE column in SqlGetTypeInfo result set when called with SQL_TIMESTAMP when Application's ODBC version is 2.x -->
+        <SqlTimeStampDataTypeV2>11</SqlTimeStampDataTypeV2>
+
+
+        <!-- <TableName> With incorrect case -->
+        <InCorrectCaseTableName>INTEGER_TABLE</InCorrectCaseTableName>
+        <!-- <CatalogName> with incorrect case -->
+        <IncorrectCasePKCatalogName></IncorrectCasePKCatalogName>
+        <!-- schema name for the primary key test -->
+        <PKSchemaName>internal_test</PKSchemaName>
+        <!-- Primary key schema name in incorrect case -->
+        <IncorrectCasePKSchemaName>INTERNAL_TEST</IncorrectCasePKSchemaName>
+        <!-- Primary key table name -->
+        <PKTableName>integer_table</PKTableName>
+        <!-- Primary key table name with wrong case for SqlForeignKeys function tests -->
+        <IncorrectCasePKTableName>INTEGER_TABLE</IncorrectCasePKTableName>
+        <!-- The Primary key's catalog name for SqlForeignKeys tests -->
+        <PKCatalogName></PKCatalogName>
+        <!-- Foreign key catalog name -->
+        <FKCatalogName></FKCatalogName>
+        <!-- Foreign key catalog name with incorrect case for SqlForeignKeys function tests -->
+        <IncorrectCaseFKCatalogName></IncorrectCaseFKCatalogName>
+        <!-- Foreign key schema name -->
+        <FKSchemaName>internal_test</FKSchemaName>
+        <!-- Foreign key table name -->
+        <FKTableName>float_table</FKTableName>
+        <!-- Primary key column name -->
+        <PKColumnName>KeyColumn</PKColumnName>
+        <!-- Foreign key column name -->
+        <FKColumnName>KeyColumn</FKColumnName>
+        <!-- Foreign key schema name with incorrect case-->
+        <IncorrectCaseFKSchemaName>INTERNAL_TEST</IncorrectCaseFKSchemaName>
+        <!-- Foreign key table name with incorrect case -->
+        <IncorrectCaseFKTableName>FLOAT_TABLE</IncorrectCaseFKTableName>
+        <!-- Procedure name for SqlPRocedureColumns test -->
+        <ProcName>table_to_xml</ProcName>
+        <!-- Procedure name in incorrect case -->
+        <IncorrectCaseProcName>TaBle_to_Xml</IncorrectCaseProcName>
+        <!-- Procedure name pattern for SqlPRocedureColumns test -->
+        <ProcNamePattern>%table_to_xml%</ProcNamePattern>
+        <!-- Procedure Column name for SqlProcedureColumns test -->
+        <ProcColName>tableforest</ProcColName>
+        <!-- Procedure column name in incorrect case -->
+        <IncorrectCaseProcColName>TabLeForest</IncorrectCaseProcColName>
+        <!-- Procedure Column name pattern for SqlProcedureColumns test -->
+        <ProcColNamePattern>%tableforest%</ProcColNamePattern>
+    </TestSet>
+
+     <TestSet SetFile="API/TestSets/DataRetrieval.xml">
         <Exclusion StartId="2" EndId="2">SEN 10.1 change in behavoiur returns SQL Success</Exclusion>
         <Exclusion StartId="30"  EndId="30">REAL is represented as FLOAT(63)???</Exclusion>
         <Exclusion StartId="31"  EndId="31">INTEGER is represented as NUMBER(38)???</Exclusion>        
@@ -1076,7 +1180,7 @@
     </TestSet>
 
      <TestSet SetFile="API/TestSets/DataAtExec.xml">
-	  <Exclusion StartId="13" EndId="13" driverManager="unixodbc">Not allowed by unixodbc</Exclusion>
+      <Exclusion StartId="13" EndId="13" driverManager="unixodbc">Not allowed by unixodbc</Exclusion>
       <CharRestoreTableQuery>DELETE FROM internal_test.VarChar_Table WHERE KeyColumn LIKE 'DataAtExecTemp%'</CharRestoreTableQuery>
 
       <IntParamSelectQuery>SELECT * FROM internal_test.Integer_Table WHERE Column1 = ?</IntParamSelectQuery>
@@ -1159,7 +1263,7 @@
       <Ignorable type="Bug" StartId="1" EndId="2" driverManager="iodbc">Maybe a DM issue?</Ignorable>
       <Ignorable type="Bug" StartId="7" EndId="10">parameter bind remains</Ignorable>
       <Ignorable StartId="3" EndId="6" driverManager="iodbc">[ODBC1399]. Maybe a DM issue</Ignorable>
-	  
+      
         <!--simple select query for test cases-->
         <SimpleSelectQuery>SELECT Column1 FROM internal_test.VarChar_table WHERE KeyColumn = 'AlphaNumeric1'</SimpleSelectQuery>
         <SimpleSelectQuery1>SELECT Column1 FROM internal_test.VarChar_table WHERE KeyColumn = 'AlphaNumeric2'</SimpleSelectQuery1>
@@ -1515,4 +1619,5 @@
       <verifytxnquery2>select KeyColumn, VarCharColumn from internal_test.Temp_table where KeyColumn = 'Key2'</verifytxnquery2>
   </TestSet>
 
+   
 </TestSuite>

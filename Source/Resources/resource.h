@@ -95,6 +95,7 @@
 #define IDC_CHECK_USETCPS               1051
 #define IDC_CHECK3                      1053
 #define IDC_DISABLE_DEFAULT_AUTO_IPD    1054
+#define IDC_ENABLE_USER_FILTERATION     1055
 
 // Next default values for new objects
 // 

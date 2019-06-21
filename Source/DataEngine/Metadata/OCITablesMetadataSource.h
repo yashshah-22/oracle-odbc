@@ -25,10 +25,12 @@ namespace OracleOCI
         /// @param in_restrictions          Restrictions that may be applied to the metadata table.
         /// @param in_context               The DataEngineContext. (NOT OWN)
         /// @param in_isTableTypeEnabled    The flag of if extra table types enabled.
+        /// @param in_settings          The settings for the connection to use.
+        /// @param in_logger            The Logger. (NOT OWN)
         OCITablesMetadataSource(
 			Simba::DSI::DSIMetadataRestrictions& in_restrictions, 
             OCIContext* in_context,
-            bool in_isTableTypeEnabled,
+            const OCISettings& in_settings,
             ILogger* in_logger);
 
         /// @brief Destructor.

@@ -3,38 +3,38 @@
   <ColumnDescriptions>
     <Column>
       <Name><![CDATA[PROCEDURE_CAT]]></Name>
-      <SQLType Type="SQL_WVARCHAR" Precision="1024" Scale="0" />
+      <SQLType Type="SQL_WVARCHAR" Precision = "1024" DisplaySize="1024" />
     </Column>
     <Column>
       <Name><![CDATA[PROCEDURE_SCHEM]]></Name>
-      <SQLType Type="SQL_WVARCHAR" Precision="30" Scale="0" />
+      <SQLType Type="SQL_WVARCHAR" Precision = "30" DisplaySize="30" />
     </Column>
     <Column>
       <Name><![CDATA[PROCEDURE_NAME]]></Name>
-      <SQLType Type="SQL_WVARCHAR" Precision="92" Scale="0" />
+      <SQLType Type="SQL_WVARCHAR" Precision = "92" DisplaySize="92" />
     </Column>
     <Column>
       <Name><![CDATA[NUM_INPUT_PARAMS]]></Name>
-      <SQLType Type="SQL_INTEGER" Precision="10" Scale="0" />
+      <SQLType Type="SQL_INTEGER" Precision = "10" DisplaySize="11" />
     </Column>
     <Column>
       <Name><![CDATA[NUM_OUTPUT_PARAMS]]></Name>
-      <SQLType Type="SQL_INTEGER" Precision="10" Scale="0" />
+      <SQLType Type="SQL_INTEGER" Precision = "10" DisplaySize="11" />
     </Column>
     <Column>
       <Name><![CDATA[NUM_RESULT_SETS]]></Name>
-      <SQLType Type="SQL_INTEGER" Precision="10" Scale="0" />
+      <SQLType Type="SQL_INTEGER" Precision = "10" DisplaySize="11" />
     </Column>
     <Column>
       <Name><![CDATA[REMARKS]]></Name>
-      <SQLType Type="SQL_WVARCHAR" Precision="254" Scale="0" />
+      <SQLType Type="SQL_WVARCHAR" Precision = "254" DisplaySize="254" />
     </Column>
     <Column>
       <Name><![CDATA[PROCEDURE_TYPE]]></Name>
-      <SQLType Type="SQL_SMALLINT" Precision="5" Scale="0" />
+      <SQLType Type="SQL_SMALLINT" Precision = "5" DisplaySize="6" />
     </Column>
   </ColumnDescriptions>
-  <RowDescriptions RowCount="1">
+  <RowDescriptions RowCount="1">                     
     <Row RowNumber="1">
       <Cell IsNull="true" />
       <Cell><![CDATA[INTERNAL_TEST]]></Cell>

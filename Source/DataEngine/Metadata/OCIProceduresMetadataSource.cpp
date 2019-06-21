@@ -21,8 +21,9 @@ using namespace Simba::DSI;
 OCIProceduresMetadataSource::OCIProceduresMetadataSource(
     DSIMetadataRestrictions& in_restrictions, 
     OCIContext* in_context,
+    const OCISettings& in_settings,
     ILogger* in_logger) :
-        OCIMetadataSource(in_restrictions, in_context, in_logger),
+        OCIMetadataSource(in_restrictions, in_context, in_settings, in_logger),
         m_schemaName(in_context), 
         m_procedureName(in_context)
 {
@@ -115,16 +116,12 @@ void OCIProceduresMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_rest
     {
         if (0 != iter->second.GetLength())
         {
-            if (0 != whereClause.GetLength())
-            {
-                whereClause += L" AND ";
-            }
             
             switch (iter->first)
             {
                 case DSI_SCHEMA_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L" OWNER LIKE ";
+                    whereClause += L" AND OWNER LIKE ";
                     whereClause += Restriction(iter->second, SQLT_STR);
                     whereClause += ESCAPE_CLAUSE;
 
@@ -133,7 +130,7 @@ void OCIProceduresMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_rest
                 
                 case DSI_PROCEDURE_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L" (PROCEDURE_NAME LIKE ";
+                    whereClause += L" AND (PROCEDURE_NAME LIKE ";
                     whereClause += Restriction(iter->second, SQLT_STR);
                     whereClause += ESCAPE_CLAUSE;
                     whereClause += L" OR OBJECT_NAME LIKE ";
@@ -151,10 +148,9 @@ void OCIProceduresMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_rest
         }
     }
     
-    if (0 != whereClause.GetLength())
+    if (m_isUserFilterationEnabled)
     {
-        // Pre-pend WHERE keyword.
-        whereClause = L"WHERE " + whereClause;
+        whereClause += SQLTABLES_QUERY_USER_OBJECTS;
     }
 
     m_query = SQLPROCEDURES_QUERY1;

@@ -21,8 +21,9 @@ using namespace Simba::DSI;
 OCIPrimaryKeysMetadataSource::OCIPrimaryKeysMetadataSource(
     DSIMetadataRestrictions& in_restrictions, 
     OCIContext* in_context,
+    const OCISettings& in_settings,
     ILogger* in_logger) :
-        OCIMetadataSource(in_restrictions, in_context, in_logger),
+        OCIMetadataSource(in_restrictions, in_context, in_settings, in_logger),
         m_pkOwner(in_context),
         m_pkTable(in_context),
         m_pkName(in_context),
@@ -104,7 +105,7 @@ void OCIPrimaryKeysMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_res
                 case DSI_PRIMARY_KEY_SCHEMA_NAME_COLUMN_TAG: 
                 {
                     whereClause += L" AND";
-                    whereClause += L" A.OWNER=";
+                    whereClause += L" OWNER=";
                     whereClause += Restriction(iter->second, SQLT_STR);
                     
                     break;
@@ -113,7 +114,7 @@ void OCIPrimaryKeysMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_res
                 case DSI_PRIMARY_KEY_TABLE_NAME_COLUMN_TAG: 
                 {
                     whereClause += L" AND";
-                    whereClause += L" A.TABLE_NAME=";
+                    whereClause += L" TABLE_NAME=";
                     whereClause += Restriction(iter->second, SQLT_STR);
                     
                     break;
@@ -126,7 +127,7 @@ void OCIPrimaryKeysMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_res
             }
         }
     }
-    
+
     m_query = SQLPRIMARYKEYS_QUERY1;
     m_query += whereClause;
     m_query += SQLPRIMARYKEYS_QUERY2;

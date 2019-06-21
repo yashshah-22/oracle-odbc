@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <TestEnvironment>
+	<_Monitor>
+        <GenerateResults>false</GenerateResults>
+        <timeout>20</timeout>
+        <maxConsecutiveTimeout>15</maxConsecutiveTimeout>
+        <maxAccumulatedTimeout>50</maxAccumulatedTimeout>
+    </_Monitor>
 	<SqlWcharEncoding>UTF-16</SqlWcharEncoding>	
 </TestEnvironment>

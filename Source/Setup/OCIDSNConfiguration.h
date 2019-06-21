@@ -139,6 +139,11 @@ namespace OracleOCI
         /// @return The Enable Table Types flag.
         bool GetEnableTableTypes() const;
 
+        /// @brief Gets the Enable User Filteration flag of the DSN entry.
+        ///
+        /// @return The Enable User Filteration flag.
+        bool GetEnableUserFilteration() const;
+
         /// @brief Gets the Disable Default Auto IPD flag of the DSN entry.
         ///
         /// @return The Disable Default Auto IPD flag.
@@ -268,6 +273,11 @@ namespace OracleOCI
         ///
         /// @param in_enableTableTypes        the flag of Enable Table Types.
         void SetEnableTableTypes(bool in_enableTableTypes);
+
+        /// @brief Sets the Enable User Filteration flag of the DSN entry.
+        ///
+        /// @param in_enableUserFilteration        the flag of Enable User Filteration.
+        void SetEnableUserFilteration(bool in_enableUserFilteration);
 
         /// @brief Sets the Disable Default Auto IPD flag of the DSN entry.
         ///

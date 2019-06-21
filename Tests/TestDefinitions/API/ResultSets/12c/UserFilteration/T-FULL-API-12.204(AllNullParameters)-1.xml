@@ -1,0 +1,615 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[TABLE_CAT]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "1024" DisplaySize="1024" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TABLE_SCHEM]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "30" DisplaySize="30" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TABLE_NAME]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "30" DisplaySize="30" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TABLE_TYPE]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "32" DisplaySize="32" />
+    </Column>
+    <Column>
+      <Name><![CDATA[REMARKS]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "254" DisplaySize="254" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="84">                    
+    <Row RowNumber="1">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[BD_MAX_MIN]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="2">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[BFILE_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="3">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[BF_MAX_MIN]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="4">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[BIGINT_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="5">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[BINARY_DOUBLE_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="6">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[BINARY_FLOAT_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="7">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[BINARY_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="8">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[BLOB_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="9">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[CHAR_DEFAULT_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="10">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[CHAR_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="11">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[CLOB_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="12">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[DATE_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="13">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[DECIMAL_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="14">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[FLOAT_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="15">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[INPUTPARAMARRAYS_TEST_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="16">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[INSERT_UPDATE_DELETE_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="17">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[INSERT_UPDATE_DELETE_TABLE_W]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="18">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[INTEGER_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="19">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[INTERVAL_DAY_SECOND_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="20">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[INTERVAL_YEAR_9_MONTH_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="21">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[INTERVAL_YEAR_MONTH_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="22">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[LONGVARBINARY_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="23">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[MAX_CHAR_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="24">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[MAX_NCHAR_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="25">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[MAX_NUMBER_PRECISION]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="26">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[MAX_NUMBER_PRECISION_SCALE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="27">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[MAX_NVARCHAR2_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="28">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[MAX_VARBINARY_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="29">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[MAX_VARCHAR2_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="30">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[METADATA_ESCAPE_WILDCARDS]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="31">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[NCHAR_DEFAULT_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="32">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[NCHAR_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="33">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[NCLOB_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="34">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[NUMBER_10_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="35">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[NUMBER_DECIMAL_38_1]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="36">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[NUMBER_DECIMAL_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="37">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[NUMBER_SMALLINT_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="38">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[NUMBER_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="39">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[NUMERIC_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="40">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[NVARCHAR2_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="41">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[REAL_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="42">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[ROWID_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="43">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[SMALLINT_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="44">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[TEMP_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="45">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[TIMESTAMP_9_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="46">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[TIMESTAMP_LOCAL_TIMEZONE_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="47">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[TIMESTAMP_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="48">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[TIMESTAMP_TIMEZONE_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="49">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[TINYINT_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="50">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[UNICODE_NCHAR_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="51">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[UNICODE_NVARCHAR2_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="52">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[UROWID_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="53">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[VARBINARY_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="54">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[VARCHAR2_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="55">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[VARCHAR_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="56">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[BIGINT_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="57">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[BINARY_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="58">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[BLOB_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="59">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[CHAR_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="60">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[CLOB_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="61">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[DATE_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="62">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[DECIMAL_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="63">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[DECIMAL_TABLE_2]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="64">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[DECIMAL_TABLE_3]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="65">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[DECIMAL_TABLE_4]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="66">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[DOUBLE_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="67">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[FLOAT_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="68">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[INTEGER_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="69">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[INTERVAL_DAY_SECOND_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="70">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[INTERVAL_YEAR_MONTH_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="71">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[LONGVARBINARY_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="72">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[NCLOB_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="73">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[NEW_NCLOB_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="74">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[NUMBER_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="75">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[NUMERIC_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="76">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[REAL_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="77">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[SMALLINT_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="78">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[TABLEDAYTOSECOND]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="79">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[TIMESTAMP_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="80">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[TINYINT_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="81">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[VARBINARY_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="82">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[VARCHAR_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="83">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[WCHAR_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="84">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[SEN]]></Cell>
+      <Cell><![CDATA[WVARCHAR_TABLE]]></Cell>
+      <Cell><![CDATA[TABLE]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+  </RowDescriptions>
+</ResultSet>

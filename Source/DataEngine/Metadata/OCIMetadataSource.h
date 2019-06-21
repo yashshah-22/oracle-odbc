@@ -72,16 +72,19 @@ namespace OracleOCI
     class OCIMetadataSource : public Simba::DSI::DSIMetadataSource
     {
     // logger for stmtrelease error state
-    ILogger* m_stmtRelErrlog;
+    ILogger* m_log;
     // Public ======================================================================================
     public:
         /// @brief Constructor.
         /// 
         /// @param in_restrictions      Restrictions that may be applied to the metadata table
         /// @param in_context           The OCI context. (NOT OWN)
+        /// @param in_settings          The settings for the connection to use.
+        /// @param in_logger            The Logger. (NOT OWN)
         OCIMetadataSource(
             Simba::DSI::DSIMetadataRestrictions& in_restrictions,
             OCIContext* in_context,
+            const OCISettings& in_settings,
             ILogger* in_logger);
 
         /// @brief Destructor.
@@ -295,6 +298,9 @@ namespace OracleOCI
 
         // Total number of actual restrictions given by the user
         ub4 m_restrictionCount;
+
+        // User Filteration flag
+        bool m_isUserFilterationEnabled;
 
         // Store the restrictions and its SQL type
         std::vector<std::pair<simba_string, ub4> > m_restrictionsMap;
