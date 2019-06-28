@@ -51,7 +51,7 @@
     <DRV_XCOPY>
   xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" ..\ErrorMessages\en-US 
   xcopy /Y /D "$(OCI_LIB_PATH)\oci.dll" "$(XCOPY_OUT_DIR)"
-  xcopy /Y /D "$(OCI_LIB_PATH)\oraociei12.dll" "$(XCOPY_OUT_DIR)"
+  xcopy /Y /D "$(OCI_LIB_PATH)\oraociei18.dll" "$(XCOPY_OUT_DIR)"
   xcopy /Y /D "$(OCI_LIB_PATH)\oraons.dll" "$(XCOPY_OUT_DIR)"
   xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\$(S_OPENSSL_V)\$(C_BLD_RELDIR)\bin\*.dll" "$(XCOPY_OUT_DIR)"
         xcopy /Y /D "$(THIRDPARTY_DIR)\icu\$(S_ICU_V)\$(C_BLD_RELDIR)\lib\sbicudt58_$(C_BITNESS).dll" "$(XCOPY_OUT_DIR)"
