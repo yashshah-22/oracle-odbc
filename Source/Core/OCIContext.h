@@ -29,6 +29,9 @@ namespace OracleOCI
         // The OCI Statement handle. (NOT OWN)
         OCIStmt* m_stmtHandle;
 
+        // The OCI Server handle. (NOT OWN)
+        OCIServer *m_ociServerHandle;
+
         // The OCI Statement Tag.
         simba_string  m_stmtTag;
 
@@ -37,7 +40,8 @@ namespace OracleOCI
             m_svcHandle(NULL), 
             m_envHandle(NULL), 
             m_errorHandle(NULL), 
-            m_stmtHandle(NULL)
+            m_stmtHandle(NULL),
+            m_ociServerHandle(NULL)
         {
             ; // Do nothing.
         }

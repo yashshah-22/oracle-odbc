@@ -47,7 +47,7 @@ using namespace Simba::DriverSupport;
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIConnection::OCIConnection(OCIEnvironment* in_environment) :
     DSLockableConnection(in_environment),
-    m_log(in_environment->GetLog()), 
+    m_log(in_environment->GetLog()),
     m_ociService(NULL),
     m_ociSPool(NULL),
     m_ociTxn(NULL),
@@ -202,11 +202,10 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
 
                 GetLog()->LogDebug(
                     LOG_NAMESPACE,
-                    "OCIDataEngine",
+                    "OCIConnection",
                     "Connect",
                     "Limiting buffer size for Win-32bit application to: %u bytes",
                     MAX_WIN32_MEM_LIMIT);
-
             }
 #endif
         }
@@ -215,7 +214,7 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
             m_settings.m_bufferMemoryLimit = DEFAULT_MEM_LIMIT;
             GetLog()->LogDebug(
                 LOG_NAMESPACE,
-                "OCIDataEngine",
+                "OCIConnection",
                 "Connect",
                 "Setting MEMLIM to default value: %u bytes",
                 DEFAULT_MEM_LIMIT);
@@ -225,7 +224,7 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
     {
         GetLog()->LogDebug(
             LOG_NAMESPACE,
-            "OCIDataEngine",
+            "OCIConnection",
             "Connect",
             "Setting MEMLIM to default value: %u bytes",
             DEFAULT_MEM_LIMIT);
@@ -276,6 +275,44 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
             SetProperty(
                 DSI_CONN_AUTO_IPD,
                 AttributeData::MakeNewUInt32AttributeData(SQL_FALSE));
+        }
+    }
+    simba_int32 roundTripTimeout;
+    if (DSConnectionUtils::ReadInt32Setting(
+        ROUND_TRIP_TIMEOUT_KEY,
+        in_connectionSettings,
+        roundTripTimeout,
+        DS_OPTIONAL_SETTING,
+        *m_log))
+    {
+
+        if (roundTripTimeout == MIN_ROUND_TRIP_TIMEOUT)
+            {
+            GetLog()->LogDebug(
+                LOG_NAMESPACE,
+                "OCIConnection",
+                "Connect",
+                "Round Trip Timeout Disabled");
+            }
+        else if(roundTripTimeout == DSIABLE_CONNECTION_LEVEL_ROUND_TRIP_TIMEOUT)
+            {
+            GetLog()->LogDebug(
+                LOG_NAMESPACE,
+                "OCIConnection",
+                "Connect",
+                "Round Trip Timeout Disabled: SQL_ATTR_QUERY_TIMEOUT  not currently supported");
+
+            //ToDo:  Implement SQL_ATTR_QUERY_TIMEOUT 
+            }
+        else if (roundTripTimeout > DSIABLE_CONNECTION_LEVEL_ROUND_TRIP_TIMEOUT)
+            {
+                m_settings.m_roundTripTimeout = roundTripTimeout * THOUSAND_MULTIPLYER;
+            }
+        else
+        {
+            OCITHROWGEN2("OCIInvalidRoundTripTimeout",
+                NumberConverter::ConvertInt32ToWString(MIN_ROUND_TRIP_TIMEOUT),
+                NumberConverter::ConvertUInt32ToWString(MAX_ROUND_TRIP_TIMEOUT));
         }
     }
 
@@ -334,6 +371,42 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
         GetProperty(DSI_CONN_ACCESS_MODE)->GetUInt32Value() == DSI_PROP_MODE_READ_ONLY ?
             OCI_TRANS_READONLY :
             OCI_TRANS_READWRITE;
+    
+    if (m_settings.m_roundTripTimeout > DSIABLE_CONNECTION_LEVEL_ROUND_TRIP_TIMEOUT)
+    {
+        // Setting Round Trip Timeout
+        errorCode = OCIAttrSet(m_ociService,
+            (ub4)OCI_HTYPE_SVCCTX,
+            (dvoid *)&m_settings.m_roundTripTimeout,
+            (ub4)0,
+            (ub4)OCI_ATTR_CALL_TIMEOUT,
+            m_ociError);
+        CHK_OCI_SUCCESS(m_ociError, errorCode);
+
+        GetLog()->LogDebug(
+            LOG_NAMESPACE,
+            "OCIConnection",
+            "Connect",
+            "Setting round trip timeout to %ums",
+            roundTripTimeout);
+
+        //Check if server status is set correctly (0- for down, 1- for up)
+        ub4 serverStatus = 2;
+        errorCode = OCIAttrGet(
+            (dvoid *)m_ociServer,
+            OCI_HTYPE_SERVER,
+            (dvoid *)&serverStatus,
+            (ub4 *)0,
+            OCI_ATTR_SERVER_STATUS,
+            m_ociError);
+        CHK_OCI_SUCCESS(m_ociError, errorCode);
+
+        if (serverStatus == OCI_SERVER_NOT_CONNECTED)
+        {
+            OCITHROWGEN("OCITimeoutLostConnection");
+        }
+
+    }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -409,6 +482,7 @@ void OCIConnection::ExternalCredentialLogin(const DSIConnSettingRequestMap& in_c
         (ub4)OCI_ATTR_SESSION,
         m_ociError);
     CHK_OCI_SUCCESS(m_ociError, errorCode);
+
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -535,7 +609,7 @@ void OCIConnection::UserCredentialLogin(const DSIConnSettingRequestMap& in_conne
             OCI_SESSGET_SPOOL);
         CHK_OCI_SUCCESS(m_ociError, errorCode);
         // Session pooled connections can also be enabled by setting the chace size to a value > 0 
-    }
+            }
 
     else
     {
@@ -556,6 +630,16 @@ void OCIConnection::UserCredentialLogin(const DSIConnSettingRequestMap& in_conne
             m_stmtCacheMode);
         CHK_OCI_SUCCESS(m_ociError, errorCode);
     }
+
+    // get server cotnext from service context
+    errorCode = OCIAttrGet(
+        m_ociService,
+        OCI_HTYPE_SVCCTX,
+        &m_ociServer,
+        NULL,
+        OCI_ATTR_SERVER,
+        m_ociError);
+    CHK_OCI_SUCCESS(m_ociError, errorCode);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -585,12 +669,6 @@ void OCIConnection::Disconnect()
     if (NULL != m_ociService)
     {
         OCIError* ociError = GetParentOciEnvironment()->GetOciErrorHandle();
-
-
-        if (NULL != m_trans)
-        {
-            errorCode = OCIHandleFree(m_ociServer, OCI_HTYPE_SERVER);
-        }
 
         if (m_settings.m_isStmtCacheEnabled)
         {
@@ -629,7 +707,6 @@ void OCIConnection::Disconnect()
             }
             else
             {
-                // m_ociService is deallocated by OCILogoff()
                 errorCode = OCILogoff(m_ociService, ociError);
                 CHK_OCI_SUCCESS(ociError, errorCode);
                 m_ociService = NULL;
@@ -905,6 +982,8 @@ void OCIConnection::UpdateConnectionSettings(
     }
 
     VerifyOptionalSetting(ENABLE_TABLE_TYPE_KEY, in_connectionSettings, out_connectionSettings);
+
+    VerifyOptionalSetting(ROUND_TRIP_TIMEOUT_KEY, in_connectionSettings, out_connectionSettings);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -243,4 +243,32 @@
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
+<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="49">
+       <SQL><![CDATA[Select internal_test.Timeout_Sleep(15) from DUAL]]>
+       </SQL>
+       <SQLRETURN>SQL_ERROR</SQLRETURN>
+       <SQLState>HY000</SQLState>
+   </Test>
+   <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="50">
+    <SQL><![CDATA[Select internal_test.Timeout_Sleep(5) from DUAL]]></SQL>
+    <ValidateColumns>true</ValidateColumns>
+    <ValidateNumericExactly>false</ValidateNumericExactly>
+  </Test>
+<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="51">
+       <SQL><![CDATA[Select internal_test.Timeout_Sleep(15) from DUAL]]>
+       </SQL>
+       <SQLRETURN>SQL_ERROR</SQLRETURN>
+       <SQLState>HY000</SQLState>
+   </Test>
+<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="52">
+       <SQL><![CDATA[Select internal_test.Timeout_Sleep(20) from DUAL]]>
+       </SQL>
+       <SQLRETURN>SQL_ERROR</SQLRETURN>
+       <SQLState>HY000</SQLState>
+   </Test>
+   <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="53">
+      <SQL><![CDATA[Select internal_test.Timeout_Sleep(7) from DUAL]]></SQL>
+      <ValidateColumns>true</ValidateColumns>
+      <ValidateNumericExactly>false</ValidateNumericExactly>
+  </Test>
 </TestSet>

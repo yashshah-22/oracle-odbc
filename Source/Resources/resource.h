@@ -89,12 +89,14 @@
 #define IDC_STATIC_STMT_CACHE_SIZE      1045
 #define IDC_EDIT_MEMLIM                 1046
 #define IDC_STATIC_FETCH_BUFFER_SIZE    1047
+#define IDC_EDIT_ROUNDTRIPTIMEOUT       1048
 #define IDC_STATIC_STATEMENT_CACHING    1049
 #define IDC_CHECK_USEEXTERNALCREDENTIALS 1050
 #define IDC_CHECK2                      1051
 #define IDC_CHECK_USETCPS               1051
 #define IDC_CHECK3                      1053
 #define IDC_DISABLE_DEFAULT_AUTO_IPD    1054
+#define IDC_STATIC_ROUNDTRIPTIMEOUT     1055
 
 // Next default values for new objects
 // 
