@@ -284,6 +284,12 @@ const simba_wstring& OCIDSNConfiguration::GetMemlim() const
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
+const simba_wstring& OCIDSNConfiguration::GetRoundTripTimeout() const
+{
+    GET_VALUE(ROUND_TRIP_TIMEOUT_KEY);
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
 bool OCIDSNConfiguration::GetUseExternalCredentials() const
 {
     GET_VALUE_BOOL(USE_EXTERNAL_CREDENTIALS_KEY);
@@ -745,6 +751,11 @@ void OCIDSNConfiguration::SetDisableDefaultAutoIPD(const bool in_disableDefaultA
 void OCIDSNConfiguration::SetMemlim(simba_wstring& in_memlim)
 {
     m_configuration[MEM_LIMIT_KEY] = in_memlim;
+}
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIDSNConfiguration::SetRoundTripTimeout(simba_wstring& in_roundTripTimeout)
+{
+    m_configuration[ROUND_TRIP_TIMEOUT_KEY] = in_roundTripTimeout;
 }
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIDSNConfiguration::SetUseExternalCredentials(bool in_useExternalCredentials)

@@ -98,11 +98,14 @@
       <!-- Error thrown when an error occurs while trying to decrypt data. -->
       <Error Key="OCIDecryptError" Params="1" NativeErrorCode="2130">Failed to decrypt data: %1%</Error>
 
-      <!-- Error thrown buffer len is null or 0 or invalid for that use case -->
-      <Error Key="OCIInvalidTimeoutValue" NativeErrorCode="2090">Invalid value assigned to timeout. Range: %1% to %2%.</Error>
-
       <!-- Error thrown for general oci errors -->
       <Error Key="OCIGeneralError" NativeErrorCode="3000">Oracle Caller Interface: %1%</Error>
+
+      <!-- Error thrown when Round Trip Timeout is invalid. -->
+      <Error Key="OCIInvalidRoundTripTimeout" Params="2" NativeErrorCode="2140">Round Trip timeout out of bounds. Range: %1% to %2%.</Error>
+
+      <!-- Error thrown when Round Trip Timeout connection is not reset correctly -->
+      <Error Key="OCITimeoutLostConnection"  NativeErrorCode="2150">Connection was lost after timeout operation. Please discard current connection and re-connect.</Error>
 
     </Package>
 </Messages>

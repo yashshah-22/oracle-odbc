@@ -159,6 +159,11 @@ namespace OracleOCI
         /// @return the Fetch Buffer size.
         const simba_wstring& GetMemlim() const;
 
+        /// @brief Gets the Round Trip Timeout from DSN entry.
+        ///
+        /// @return the Round Trip Timeout.
+        const simba_wstring& GetRoundTripTimeout() const;
+
         /// @brief Gets the UseExternalCredentials flag of the DSN enrty.
         ///
         /// @return the UseExternalCredentials flag.
@@ -288,6 +293,11 @@ namespace OracleOCI
         ///
         /// @param in_memlim        the max size of the fetch buffer.
         void SetMemlim(simba_wstring& in_memlim);
+
+        /// @brief Sets the round trip timeout from the DSN entry.
+        ///
+        /// @param in_roundTripTimeout        the round trip timeout (query timeout).
+        void SetRoundTripTimeout(simba_wstring& in_roundTripTimeout);
 
         /// @brief Sets the UseExternalCredentials flag of the DSN entry.
         ///

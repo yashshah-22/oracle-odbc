@@ -29,7 +29,8 @@ OCIStatement::OCIStatement(OCIConnection* in_connection) :
     SetProperty(DSI_STMT_MAX_LENGTH_MAX_LIMIT, AttributeData::MakeNewUIntNativeAttributeData(1024));
     OCIEnvironment* ociEnv = in_connection->GetParentOciEnvironment();
 
-    m_context.m_svcHandle = in_connection->GetOciServerContextHandle();
+    m_context.m_svcHandle = in_connection->GetOciServiceContextHandle();
+    m_context.m_ociServerHandle = in_connection->GetOciServerContextHandle();
     m_context.m_envHandle = ociEnv->GetOciEnvHandle();
     m_context.m_errorHandle = ociEnv->GetOciErrorHandle();
 }

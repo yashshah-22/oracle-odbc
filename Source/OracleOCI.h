@@ -116,6 +116,19 @@ namespace OracleOCI
         // Maximum upper bound for fetch buffer size 4GB
 #define MAX_FETCH_BUFFER_SIZE 4294967295
 
+        // Minimum lower bound for round trip timeout
+#define MIN_ROUND_TRIP_TIMEOUT -1
+
+        // Minimum lower bound for round trip timeout
+#define DSIABLE_CONNECTION_LEVEL_ROUND_TRIP_TIMEOUT 0
+
+        // Maximum upper bound for round trip timeout
+        // Maximum positive value for a 32-bit signed binary integer
+#define MAX_ROUND_TRIP_TIMEOUT 2147483647
+
+        // Conversion for milisecond to second
+#define THOUSAND_MULTIPLYER 1000
+
         // Default the memory limit to 100MB.
 #define DEFAULT_MEM_LIMIT 104857600
 
@@ -170,6 +183,9 @@ namespace OracleOCI
 
         // The flag is used to determine if AUTO_IPD should be switched on or off by default
         static const simba_wstring DISABLE_DEFAULT_AUTO_IPD(L"DISABLEDEFAULTAUTOIPD");
+
+        // The flag is used set the Round Trip Timeout
+        static const simba_wstring ROUND_TRIP_TIMEOUT_KEY(L"ROUNDTRIPTIMEOUT");
 
         // Custom data types - Type Name values.
         static const simba_string OCI_TN_BINARYDOUBLE("BINARY_DOUBLE");
@@ -303,6 +319,9 @@ namespace OracleOCI
 
             // Port (OWN)
             simba_uint16 m_port;
+
+            // Round Trip Timeout (OWN)
+            simba_uint32 m_roundTripTimeout;
             
             /// @brief Constructor.
             OCISettings() :
@@ -311,9 +330,10 @@ namespace OracleOCI
                 m_isStmtCacheEnabled(false),
                 m_useExternalCredentials(false),
                 m_useTcps(false),
-                m_useTNS(false)
+                m_useTNS(false),
+                m_stmtCacheSize(0),
+                m_roundTripTimeout(0)
             {
-                m_stmtCacheSize = 0;
             }
         };
 }
