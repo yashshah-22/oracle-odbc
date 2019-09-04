@@ -91,14 +91,6 @@ namespace OracleOCI
         /// the database. 
         virtual void Disconnect();
 
-        /// @brief Get the NLS character set for the database.
-        ///
-        /// @return The character set.
-        ub2 GetCharacterSet() const
-        {
-            return m_charSet;
-        }
-
         /// @brief Gets the ILogger for the connection.
         ///
         /// @return ILogger instance. (NOT OWN)
@@ -309,9 +301,6 @@ namespace OracleOCI
         // Mode for starting a transaction. Depends on if the connection's access mode is read-only
         // or read-write.
         ub4 m_transactionMode;
-
-        // The character set for the database that is connected.
-        ub2 m_charSet;
 
         // Indicated if auto-commit is enabled on this connection.
         bool m_isAutoCommitEnabled;

@@ -37,7 +37,7 @@
 #endif
 
 // Statics =========================================================================================
-static const simba_wstring CHARSET_QUERY(L"SELECT NLS_CHARSET_ID(VALUE) FROM NLS_DATABASE_PARAMETERS WHERE PARAMETER = 'NLS_CHARACTERSET'");
+static const simba_string CHARSET_QUERY("SELECT NLS_CHARSET_ID(VALUE) FROM NLS_DATABASE_PARAMETERS WHERE PARAMETER = 'NLS_CHARACTERSET'");
 
 using namespace Simba::OracleOCI;
 using namespace Simba::DSI;
@@ -52,7 +52,6 @@ OCIConnection::OCIConnection(OCIEnvironment* in_environment) :
     m_ociSPool(NULL),
     m_ociTxn(NULL),
     m_transactionMode(OCI_TRANS_READWRITE),
-    m_charSet(0),
     m_isAutoCommitEnabled(false),
     m_cache(NULL),
     m_stmtCacheMode(OCI_DEFAULT),
@@ -300,7 +299,7 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
         m_stmtCacheMode = OCI_LOGON2_STMTCACHE;
     }
 
-    bool disableDefaultAutoIPD;
+    bool disableDefaultAutoIPD = false;
     if (DSConnectionUtils::ReadBooleanSetting(
         DISABLE_DEFAULT_AUTO_IPD,
         in_connectionSettings,
@@ -371,6 +370,20 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
         GetProperty(DSI_CONN_ACCESS_MODE)->GetUInt32Value() == DSI_PROP_MODE_READ_ONLY ?
             OCI_TRANS_READONLY :
             OCI_TRANS_READWRITE;
+
+    bool autoEncoding = false;
+    if (DSConnectionUtils::ReadBooleanSetting(
+        ENABLE_AUTO_ENCODING,
+        in_connectionSettings,
+        autoEncoding,
+        DS_OPTIONAL_SETTING,
+        *m_log))
+    {
+        if (autoEncoding)
+        {
+            InitializeDBCharset();
+        }
+    }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -680,30 +693,54 @@ ILogger* OCIConnection::GetLog()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIConnection::InitializeDBCharset()
 {
-    if (0 == m_charSet)
-    {
-        // Get the database charset by issuing a query. Create the necessary plumbing to execute the
-        // query.
-        AutoPtr<IStatement> statement(CreateStatement());
-        AutoPtr<IDataEngine> dataEngine(statement->CreateDataEngine());
-        AutoPtr<IQueryExecutor> executor(dataEngine->Prepare(CHARSET_QUERY));
-        executor->Execute(GetWarningListener(), NULL, NULL, NULL);
+        OCIStmt *stmtp = (OCIStmt *)0;
+        sword errCode = OCIStmtPrepare2(
+            m_ociService,
+            &stmtp,
+            m_ociError,
+            reinterpret_cast<const text*>(CHARSET_QUERY.c_str()),
+            static_cast<ub4>(CHARSET_QUERY.length()),
+            NULL,
+            0,
+            OCI_NTV_SYNTAX,
+            OCI_DEFAULT);
+        CHK_OCI_SUCCESS(m_ociError, errCode);
 
-        // Get the results and move to the first row.
-        IResult* result = executor->GetResults()->GetCurrentResult();
+        sword err = OCIStmtExecute(
+            m_ociService,
+            stmtp,
+            m_ociError,
+            0,
+            0,
+            NULL,
+            NULL,
+            OCI_ATTR_CHARSET_FORM);
+        CHK_OCI_SUCCESS(m_ociError, errCode);
 
-        // Use the default charset if there are no rows.
-        if (result->Move(DSI_DIR_NEXT, 1))
-        {
-            // Retrieve the charset.
-            AutoPtr<SqlTypeMetadata> typeMeta(
-                SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(OCI_T_NUM));
-            AutoPtr<SqlData> data(SqlDataFactorySingleton::GetInstance()->CreateNewSqlData(typeMeta.Get()));
-            result->RetrieveData(0, data.Get(), 0, RETRIEVE_ALL_DATA);
+        OCIDefine* def = NULL;
 
-            m_charSet = reinterpret_cast<TDWExactNumericType*>(data->GetBuffer())->GetUInt16();
-        }
-    }
+        err = OCIDefineByPos(
+            stmtp,
+            &def,
+            m_ociError,
+            1,
+            (dvoid *)&m_settings.m_charactersetID,
+            (sword) sizeof(ub2), 
+            SQLT_INT,
+            (ub2 *)0,
+            (ub2 *)0,
+            0,
+            OCI_DEFAULT);
+        CHK_OCI_SUCCESS(m_ociError, err);
+
+        err = OCIStmtFetch2(
+            stmtp,
+            m_ociError,
+            1,
+            OCI_FETCH_NEXT,
+            0,
+            OCI_DEFAULT);
+        CHK_OCI_SUCCESS(m_ociError, errCode);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -938,6 +975,8 @@ void OCIConnection::UpdateConnectionSettings(
     VerifyOptionalSetting(ENABLE_TABLE_TYPE_KEY, in_connectionSettings, out_connectionSettings);
 
     VerifyOptionalSetting(ENABLE_USER_FILTERATION, in_connectionSettings, out_connectionSettings);
+
+    VerifyOptionalSetting(ENABLE_AUTO_ENCODING, in_connectionSettings, out_connectionSettings);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -174,6 +174,9 @@ namespace OracleOCI
         // The flag is used to determine if AUTO_IPD should be switched on or off by default
         static const simba_wstring DISABLE_DEFAULT_AUTO_IPD(L"DISABLEDEFAULTAUTOIPD");
 
+        // The flag is used to determine if AUTO_IPD should be switched on or off by default
+        static const simba_wstring ENABLE_AUTO_ENCODING(L"ENABLEAUTOENCODING");
+
         // Custom data types - Type Name values.
         static const simba_string OCI_TN_BINARYDOUBLE("BINARY_DOUBLE");
         static const simba_string OCI_TN_BINARYFLOAT("BINARY_FLOAT");
@@ -278,7 +281,7 @@ namespace OracleOCI
             // Flag to disable all system tables
             bool m_isUserFilterationEnabled;
 
-            // Indicated if Statement Cahcning  enabled on this connection.
+            // Indicated if Statement Caching  enabled on this connection.
             bool m_isStmtCacheEnabled;
 
             // Statement cahche size.
@@ -310,6 +313,9 @@ namespace OracleOCI
 
             // Port (OWN)
             simba_uint16 m_port;
+
+            // Characterset ID (OWN)
+            ub2 m_charactersetID;
             
             /// @brief Constructor.
             OCISettings() :
@@ -319,7 +325,8 @@ namespace OracleOCI
                 m_isStmtCacheEnabled(false),
                 m_useExternalCredentials(false),
                 m_useTcps(false),
-                m_useTNS(false)
+                m_useTNS(false),
+                m_charactersetID(OCI_AL32UTF8)
             {
                 m_stmtCacheSize = 0;
             }

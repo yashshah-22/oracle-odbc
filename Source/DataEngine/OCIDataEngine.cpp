@@ -124,9 +124,6 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
     ENTRANCE_LOG(GetLog(), LOG_NAMESPACE, "OCIDataEngine", "MakeNewMetadataTable");
 #pragma message (__FILE__ "(" MACRO_TO_STRING(__LINE__) ") : ToDo: Use new arguments to optimize table creation")
 
-    // Ensure the character set has been initialized.
-    reinterpret_cast<OCIConnection*>(m_statement->GetParentConnection())->InitializeDBCharset();
-
     switch (in_metadataTableID)
     {
         case DSI_TABLES_METADATA:
