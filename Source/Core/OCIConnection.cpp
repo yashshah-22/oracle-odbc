@@ -623,12 +623,6 @@ void OCIConnection::Disconnect()
     {
         OCIError* ociError = GetParentOciEnvironment()->GetOciErrorHandle();
 
-
-        if (NULL != m_trans)
-        {
-            errorCode = OCIHandleFree(m_ociServer, OCI_HTYPE_SERVER);
-        }
-
         if (m_settings.m_isStmtCacheEnabled)
         {
             delete(m_cache);
