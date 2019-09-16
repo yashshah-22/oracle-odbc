@@ -13,7 +13,6 @@
 
     <TestSet Name="UserFilteredCatalogFunctionsDSSpecific18c" SetFile="API/TestSets/CatalogFunctionsDSSpecific.xml" >
         <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=ssltest;PWD=Sunshine4u;SVC=ORCL.simba.ad;MEMLIM=1000000;ENABLEUSERFILTERATION=1</ConnectionString>
-        <timeout>1000000</timeout>
         <ResultSetBaseDir>API/ResultSets/18c/UserFilteration</ResultSetBaseDir>
         <BaselineDirectory>API/ResultSets/18c/UserFilteration</BaselineDirectory>
         <Exclusion StartId="3" EndId="3">SQLTablePrivileges known bug</Exclusion>
