@@ -32,7 +32,15 @@ SEN_LIBS = $(SEN_LIB_PATH)$(subst $(comma),$(comma)$(SEN_LIB_PATH),$(DRV_NIX_SEN
 DRIVERSUPPORT_LIBS = $(DRIVERSUPPORT_DIR)/Lib/$(C_BLD_DIR)/libDriverSupport.a
 
 # Use the libraries requested by props file too.  Note that windows and non-windows have diverged at this time.
+ifeq ($(OS),Darwin)
+MY_DRIVER_LIBS = $(subst ;,$(comma),$(DRV_NIX_LIBRARY_LIST) $(DRV_NIX_OPENSSL_STATIC_LIBS))
+else
+ifeq ($(USE_DYNAMIC_LINKING),1)
 MY_DRIVER_LIBS = $(subst ;,$(comma),$(DRV_NIX_LIBRARY_LIST))
+else
+MY_DRIVER_LIBS = $(subst ;,$(comma),$(DRV_NIX_LIBRARY_LIST) $(DRV_NIX_OPENSSL_STATIC_LIBS))
+endif
+endif
 
 # Add the license module dependencies. We only link to the release version of the license module.
 ifeq ($(RTU),1)
@@ -68,13 +76,21 @@ EXPORT_DEF = -Wl,--version-script=exports_Linux.map
 
 OCI_LIBS = -locci -lclntsh
 
-COMMON_LDFLAGS = -L$(ICULIB_PATH) $(ICU_LIBS) $(EXPORT_DEF) -L$(OCI_LIB_PATH) $(OCI_LIBS) -lrt
+ifeq ($(USE_DYNAMIC_LINKING), 0)
+  ## Statically linked
+COMMON_LDFLAGS = $(EXPORT_DEF) \
+                -L$(ICULIB_PATH) $(ICU_LIBS) \
+                -L$(OCI_LIB_PATH) $(OCI_LIBS) -ldl -lrt
+else
+  ## Dynamically linked
+COMMON_LDFLAGS = $(EXPORT_DEF) -L$(OCI_LIB_PATH) $(OCI_LIBS) \
+                -Wl,-rpath='$$ORIGIN' \
+               -Wl,-rpath='$$ORIGIN/ThirdParty/.' -L$(ICULIB_PATH) $(ICU_LIBS) \
+               -Wl,-rpath='$$ORIGIN/ThirdParty/.' -L$(OPENSSLLIB_PATH) $(OPENSSL_LIBS) -ldl -lrt
+endif
 
 SO_LDFLAGS   = $(COMMON_LDFLAGS) \
                -Wl,-lstdc++ \
-               -Wl,-rpath='$$ORIGIN' \
-               -Wl,-rpath='$$ORIGIN/ThirdParty/.' -ldl -lrt -L$(ICULIB_PATH) $(ICU_LIBS) \
-               -Wl,-rpath='$$ORIGIN/ThirdParty/.' -ldl -lrt -L$(OPENSSLLIB_PATH) $(OPENSSL_LIBS) \
                -Wl,--no-undefined \
                -Wl,--whole-archive,$(SEN_LIBS) -Wl,--no-whole-archive \
                 -Wl,$(COMBINED_LIBS) \
@@ -82,9 +98,6 @@ SO_LDFLAGS   = $(COMMON_LDFLAGS) \
 
 SO_LDFLAGS_DEBUG = $(COMMON_LDFLAGS) \
                -Wl,-lstdc++ \
-               -Wl,-rpath='$$ORIGIN' \
-               -Wl,-rpath='$$ORIGIN/ThirdParty/.' -ldl -lrt -L$(ICULIB_PATH) $(ICU_LIBS) \
-               -Wl,-rpath='$$ORIGIN/ThirdParty/.' -ldl -lrt -L$(OPENSSLLIB_PATH) $(OPENSSL_LIBS) \
                -Wl,--no-undefined \
                -Wl,--whole-archive,$(SEN_LIBS) -Wl,--no-whole-archive \
                 -Wl,$(COMBINED_LIBS) \

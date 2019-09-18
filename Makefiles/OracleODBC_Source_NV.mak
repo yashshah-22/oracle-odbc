@@ -40,7 +40,7 @@ $(foreach x,$(shell sed -n '/<PropertyGroup Label="UserMacros">/,/<\/PropertyGro
 
 OS_ICU_COUSTOM = $(shell uname)
 
-ifeq ($(OS_ICU_COUSTOM),Linux)
+ifeq ($(USE_DYNAMIC_LINKING),1)
 USE_STATIC_ICU_LIBS = 0
 else
 USE_STATIC_ICU_LIBS = 1
