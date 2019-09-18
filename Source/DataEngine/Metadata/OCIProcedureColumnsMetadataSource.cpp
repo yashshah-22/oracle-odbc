@@ -455,7 +455,7 @@ void OCIProcedureColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& i
         }
     }
 
-    if (m_isUserFilterationEnabled)
+    if (m_isUserFiltrationEnabled)
     {
         whereClause += SQLTABLES_QUERY_USER_OBJECTS;
     }

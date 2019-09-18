@@ -6,7 +6,6 @@
 #define IDD_DIALOG_TESTRESULT_1         102
 #define IDD_DIALOG_LOGGING_1            103
 #define IDS_ERROR_INVALID_HWND_1        104
-#define IDD_DIALOG_ADVANCED_1           104
 #define IDS_ERROR_INVALID_KEYWORD_VALUE_1 105
 #define IDS_ERROR_INVALID_NAME_1        106
 #define IDS_ERROR_INVALID_REQUEST_TYPE_1 107
@@ -48,12 +47,18 @@
 #define IDS_STATIC_ROTATION_1           142
 #define IDS_ERROR_INVALID_MAX_LOG_NUM_1 143
 #define IDS_ERROR_INVALID_MAX_LOG_SIZE_1 144
+#define IDS_TITLE_TAB_DSN               145
+#define IDS_TITLE_TAB_OPT               146
+#define IDS_TITLE_TAB_MTDT              147
+#define IDS_STATIC_TNSNAME              148
+#define IDD_DIALOG_TAB_DSN              151
+#define IDD_DIALOG_TAB_OPT              153
+#define IDD_DIALOG_TAB_MTDT             157
 #define IDC_STATIC_DSN                  1000
 #define IDC_EDIT_DSN                    1002
 #define IDC_EDIT_DESC                   1003
 #define IDC_STATIC_DESC                 1004
 #define IDC_BUTTON_BROWSE_1             1006
-#define IDC_BUTTON_ADVANCED             1006
 #define IDC_BUTTON_TEST                 1008
 #define IDC_BUTTON_LOGGING              1009
 #define IDC_STATIC_VERSION              1011
@@ -89,21 +94,23 @@
 #define IDC_STATIC_STMT_CACHE_SIZE      1045
 #define IDC_EDIT_MEMLIM                 1046
 #define IDC_STATIC_FETCH_BUFFER_SIZE    1047
+#define IDC_STATIC_ROUND_TRIP_TIMEOUT   1048
 #define IDC_STATIC_STATEMENT_CACHING    1049
 #define IDC_CHECK_USEEXTERNALCREDENTIALS 1050
-#define IDC_CHECK2                      1051
 #define IDC_CHECK_USETCPS               1051
-#define IDC_CHECK3                      1053
 #define IDC_DISABLE_DEFAULT_AUTO_IPD    1054
-#define IDC_ENABLE_USER_FILTERATION     1055
+#define IDC_ENABLE_USER_FILTRATION     1055
+#define IDC_TAB                         1056
+#define IDC_ENABLE_AUTO_ENCODING        1057
+#define ID_BUTTON2                      40001
 
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        148
-#define _APS_NEXT_COMMAND_VALUE         40001
-#define _APS_NEXT_CONTROL_VALUE         1055
-#define _APS_NEXT_SYMED_VALUE           101
+#define _APS_NEXT_RESOURCE_VALUE        161
+#define _APS_NEXT_COMMAND_VALUE         40002
+#define _APS_NEXT_CONTROL_VALUE         1058
+#define _APS_NEXT_SYMED_VALUE           102
 #endif
 #endif

@@ -29,7 +29,7 @@ OCIMetadataSource::OCIMetadataSource(
     m_restrictionCount(0),
     m_restrictionsMap(NULL),
     m_wStringCvt(Platform::GetPlatform()->GetWStringConverter()),
-    m_isUserFilterationEnabled(in_settings.m_isUserFilterationEnabled)
+    m_isUserFiltrationEnabled(in_settings.m_isUserFiltrationEnabled)
 {
     ENTRANCE_LOG(in_logger, LOG_NAMESPACE, "OCIMetadataSource", "OCIMetadataSource");
     assert(in_context);

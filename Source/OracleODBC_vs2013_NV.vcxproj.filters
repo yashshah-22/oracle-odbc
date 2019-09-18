@@ -194,25 +194,10 @@
     <ClCompile Include="Setup\ConfigDSN.cpp">
       <Filter>Setup</Filter>
     </ClCompile>
-    <ClCompile Include="Setup\OCIBaseDialog.cpp">
-      <Filter>Setup</Filter>
-    </ClCompile>
     <ClCompile Include="Setup\OCIDSNConfiguration.cpp">
       <Filter>Setup</Filter>
     </ClCompile>
-    <ClCompile Include="Setup\OCILoggingDialog.cpp">
-      <Filter>Setup</Filter>
-    </ClCompile>
     <ClCompile Include="Setup\OCIMainDialog.cpp">
-      <Filter>Setup</Filter>
-    </ClCompile>
-    <ClCompile Include="Setup\OCIResourceHelper.cpp">
-      <Filter>Setup</Filter>
-    </ClCompile>
-    <ClCompile Include="Setup\OCISetupException.cpp">
-      <Filter>Setup</Filter>
-    </ClCompile>
-    <ClCompile Include="Setup\OCITestResultDialog.cpp">
       <Filter>Setup</Filter>
     </ClCompile>
     <ClCompile Include="Setup\ODBCConnection.cpp">
@@ -220,9 +205,6 @@
     </ClCompile>
     <ClCompile Include="Core\OCIStatementCache.cpp">
       <Filter>Core</Filter>
-    </ClCompile>
-    <ClCompile Include="Setup\OCIAdvancedDialog.cpp">
-      <Filter>Setup</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -321,28 +303,13 @@
     <ClInclude Include="Core\OCIStatement.h">
       <Filter>Core\Include</Filter>
     </ClInclude>
-    <ClInclude Include="Setup\OCIBaseDialog.h">
-      <Filter>Setup\Include</Filter>
-    </ClInclude>
     <ClInclude Include="Setup\OCIDialogConsts.h">
       <Filter>Setup\Include</Filter>
     </ClInclude>
     <ClInclude Include="Setup\OCIDSNConfiguration.h">
       <Filter>Setup\Include</Filter>
     </ClInclude>
-    <ClInclude Include="Setup\OCILoggingDialog.h">
-      <Filter>Setup\Include</Filter>
-    </ClInclude>
     <ClInclude Include="Setup\OCIMainDialog.h">
-      <Filter>Setup\Include</Filter>
-    </ClInclude>
-    <ClInclude Include="Setup\OCIResourceHelper.h">
-      <Filter>Setup\Include</Filter>
-    </ClInclude>
-    <ClInclude Include="Setup\OCISetupException.h">
-      <Filter>Setup\Include</Filter>
-    </ClInclude>
-    <ClInclude Include="Setup\OCITestResultDialog.h">
       <Filter>Setup\Include</Filter>
     </ClInclude>
     <ClInclude Include="Setup\ODBCConnection.h">
@@ -425,9 +392,6 @@
     </ClInclude>
     <ClInclude Include="Core\OCIStatementCache.h">
       <Filter>Core\Include</Filter>
-    </ClInclude>
-    <ClInclude Include="Setup\OCIAdvancedDialog.h">
-      <Filter>Setup\Include</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

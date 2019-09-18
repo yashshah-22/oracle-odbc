@@ -166,9 +166,9 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
     }
 
     DSConnectionUtils::ReadBooleanSetting(
-        ENABLE_USER_FILTERATION,
+        ENABLE_USER_FILTRATION,
         in_connectionSettings,
-        m_settings.m_isUserFilterationEnabled,
+        m_settings.m_isUserFiltrationEnabled,
         DS_OPTIONAL_SETTING,
         *m_log);
 
@@ -176,8 +176,8 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
         LOG_NAMESPACE,
         "OCIConnection",
         "Connect",
-        "m_isUserFilterationEnabled set to %d",
-        m_settings.m_isUserFilterationEnabled);
+        "m_isUserFiltrationEnabled set to %d",
+        m_settings.m_isUserFiltrationEnabled);
 
     DSConnectionUtils::ReadBooleanSetting(
         ENABLE_TABLE_TYPE_KEY,
@@ -186,15 +186,15 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
         DS_OPTIONAL_SETTING,
         *m_log);
 
-    if (m_settings.m_isUserFilterationEnabled && m_settings.m_isTableTypeEnabled)
+    if (m_settings.m_isUserFiltrationEnabled && m_settings.m_isTableTypeEnabled)
     {
         m_settings.m_isTableTypeEnabled = 0;
         WARNING_LOG(m_log,
             LOG_NAMESPACE,
             "OCIConnection",
             "Connect",
-            "Since m_isUserFilterationEnabled is set to %d, m_isTableTypeEnabled is set to %d",
-            m_settings.m_isUserFilterationEnabled,
+            "Since m_isUserFiltrationEnabled is set to %d, m_isTableTypeEnabled is set to %d",
+            m_settings.m_isUserFiltrationEnabled,
             m_settings.m_isTableTypeEnabled);
     }
     else
@@ -760,7 +760,7 @@ bool OCIConnection::PromptDialog(
         io_connectionSettings,
         m_log,
         in_parentWindow,
-        (PROMPT_REQUIRED == in_promptType));
+        !(PROMPT_REQUIRED == in_promptType));
 #else
     UNUSED(in_parentWindow);
     UNUSED(in_promptType);
@@ -974,7 +974,7 @@ void OCIConnection::UpdateConnectionSettings(
 
     VerifyOptionalSetting(ENABLE_TABLE_TYPE_KEY, in_connectionSettings, out_connectionSettings);
 
-    VerifyOptionalSetting(ENABLE_USER_FILTERATION, in_connectionSettings, out_connectionSettings);
+    VerifyOptionalSetting(ENABLE_USER_FILTRATION, in_connectionSettings, out_connectionSettings);
 
     VerifyOptionalSetting(ENABLE_AUTO_ENCODING, in_connectionSettings, out_connectionSettings);
 }

@@ -169,7 +169,7 @@ namespace OracleOCI
         static const simba_wstring ENABLE_TABLE_TYPE_KEY(L"EnableTableTypes");
 
         // Enable or disable extra system table types 
-        static const simba_wstring ENABLE_USER_FILTERATION(L"ENABLEUSERFILTERATION");
+        static const simba_wstring ENABLE_USER_FILTRATION(L"ENABLEUSERFILTRATION");
 
         // The flag is used to determine if AUTO_IPD should be switched on or off by default
         static const simba_wstring DISABLE_DEFAULT_AUTO_IPD(L"DISABLEDEFAULTAUTOIPD");
@@ -279,7 +279,7 @@ namespace OracleOCI
             bool m_isTableTypeEnabled;
 
             // Flag to disable all system tables
-            bool m_isUserFilterationEnabled;
+            bool m_isUserFiltrationEnabled;
 
             // Indicated if Statement Caching  enabled on this connection.
             bool m_isStmtCacheEnabled;
@@ -321,7 +321,7 @@ namespace OracleOCI
             OCISettings() :
                 m_bufferMemoryLimit(DEFAULT_MEM_LIMIT),
                 m_isTableTypeEnabled(false),
-                m_isUserFilterationEnabled(false),
+                m_isUserFiltrationEnabled(false),
                 m_isStmtCacheEnabled(false),
                 m_useExternalCredentials(false),
                 m_useTcps(false),

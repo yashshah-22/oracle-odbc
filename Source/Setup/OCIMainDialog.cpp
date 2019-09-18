@@ -9,33 +9,60 @@
 #include "OCIMainDialog.h"
 
 #include "DSBaseResource.h"
+#include "DSTestResultDialog.h"
 #include "ILogger.h"
 #include "NumberConverter.h"
-#include "OCIDialogConsts.h"
-#include "OCILoggingDialog.h"
-#include "OCIResourceHelper.h"
-#include "OCISetupException.h"
+#include "DSDialogConsts.h"
+#include "OracleODBCUtils.h"
+#include "DSResourceHelper.h"
 #include "OracleODBCProductVersion.h"
 #include "DSProductHelper.h"
 #include "DSSetupException.h"
 #include "resource.h"
-#include "OCIAdvancedDialog.h"
+#include "DSLoggingDialog.h"
 #include <shlobj.h>
+
+namespace
+{
+    typedef struct _hwndrespair
+    {
+        HWND hwnd;
+        UINT resID;
+        _hwndrespair(HWND h, UINT r) :hwnd(h), resID(r) {};
+    } HwndResPair;
+
+    static std::vector<HwndResPair> HwndResPairs;
+}
 
 using namespace Simba::OracleOCI;
 using namespace Simba::DriverSupport;
-using namespace std; 
+using namespace std;
+
+#define TAB_DRIVER      0
+#define TAB_OPT         1
+#define TAB_MTDT        2
+
+// Static ==========================================================================================
+//Driver tab dialog handler
+static HWND hwndDriverTab;
+
+//Optimization tab dialog Handler
+static HWND hwndOptimizationTab;
+
+//Metadata tab dialog Handler
+static HWND hwndMetadataTab;
+
+// The tab controller's handler
+static HWND hwndTabCtrl;
+
 
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 bool OCIMainDialog::Show(
     HWND in_parentWindow, 
-    OCIDSNConfiguration& in_configSettings, 
-    bool in_onlyRequired /* = false */)
+    OCIDSNConfiguration& in_configSettings)
 {
     in_configSettings.GetLog()->LogFunctionEntrance(LOG_NAMESPACE, "OCIMainDialog", "Show");
-
-    DialogSettings settings(in_configSettings, in_onlyRequired);
 
     // Use the windows functions to show a dialog box which returns true if the user OK'ed it, 
     // false otherwise.
@@ -44,11 +71,11 @@ bool OCIMainDialog::Show(
     // MAINTENANCE NOTE: "false !=" is added to avoid compiler warning:
     // warning C4800: 'INT_PTR' : forcing value to bool 'true' or 'false' (performance warning)
     return (false != DialogBoxParam(
-        OCIResourceHelper::GetModuleInstance(),
+        DSProductHelper::GetModuleInstance(),
         MAKEINTRESOURCE(IDD_DIALOG_DSN_CONFIG),
         in_parentWindow,
         reinterpret_cast<DLGPROC>(ActionProc),
-        reinterpret_cast<LPARAM>(&settings)));
+        reinterpret_cast<LPARAM>(&in_configSettings)));
 }
 
 // Private =========================================================================================
@@ -73,27 +100,49 @@ INT_PTR OCIMainDialog::ActionProc(
                 break;
             }
 
+            case WM_NOTIFY:
+            {
+                LRESULT nSel;
+
+                UINT uNotify = ((LPNMHDR)lParam)->code;
+                //Switching on the tab number thats returned
+                switch (uNotify)
+                {
+                case TCN_SELCHANGE:
+                {
+                    nSel = SendMessage(hwndTabCtrl, TCM_GETCURSEL, 0, 0);
+                    if (nSel == TAB_DRIVER)
+                    {
+                        ShowWindow(hwndDriverTab, SW_SHOW);
+                        ShowWindow(hwndOptimizationTab, SW_HIDE);
+                        ShowWindow(hwndMetadataTab, SW_HIDE);
+                    }
+                    else if (nSel == TAB_OPT)
+                    {
+                        ShowWindow(hwndDriverTab, SW_HIDE);
+                        ShowWindow(hwndOptimizationTab, SW_SHOW);
+                        ShowWindow(hwndMetadataTab, SW_HIDE);
+                    }
+                    else if (nSel == TAB_MTDT)
+                    {
+                        ShowWindow(hwndDriverTab, SW_HIDE);
+                        ShowWindow(hwndOptimizationTab, SW_HIDE);
+                        ShowWindow(hwndMetadataTab, SW_SHOW);
+                    }
+                }
+
+                //Unexpected value returned from the notify
+                default:
+                {
+                    returnValue = static_cast<INT_PTR> (false);
+                    break;
+                }
+                }
+                break;
+            }
+
             case WM_COMMAND:
-            {   
-
-                if ((HIWORD(wParam) == BN_CLICKED) && (IDC_CHECK_TNSNAME == LOWORD(wParam)))
-                {
-                    // Enable/Disable edit fields when switch between using TNS or not
-                    CheckEnableFieldsTns(hwndDlg);
-                    // Enable/Disable the OK button if required fields are filled/empty.
-                    CheckEnableButtons(hwndDlg);
-                    break;
-                }
-
-                if ((HIWORD(wParam) == BN_CLICKED) && (IDC_CHECK_USEEXTERNALCREDENTIALS == LOWORD(wParam)))
-                {
-                    // Enable/Disable edit for PWD and UID
-                    CheckExternalCredentials(hwndDlg);
-                    // Enable/Disable the OK button if required fields are filled/empty.
-                    CheckEnableButtons(hwndDlg);
-                    break;
-                }
-                
+            {               
 
                 switch (LOWORD(wParam))
                 {
@@ -117,33 +166,9 @@ INT_PTR OCIMainDialog::ActionProc(
                         break;
                     }
 
-                    case IDC_BUTTON_ADVANCED:
-                    {
-                        DoAdvancedDialogAction(hwndDlg);
-                        break;
-                    }
                     case IDC_BUTTON_TEST:
                     {
                         DoTestAction(hwndDlg);
-                        break;
-                    }
-
-                    case IDC_EDIT_DSN:
-                    case IDC_EDIT_HOST:
-                    case IDC_EDIT_PORT:
-                    case IDC_EDIT_PWD:
-                    case IDC_EDIT_UID:
-                    case IDC_EDIT_SVCNAME:
-                    case IDC_EDIT_TNSNAME:
-                    {
-                        // Only changes to required fields will be checked for disabling/enabling of 
-                        // OK button.
-                        if (EN_CHANGE == HIWORD(wParam))
-                        {
-                            // Enable/Disable the OK button if required fields are filled/empty.
-                            CheckEnableButtons(hwndDlg);
-                        }
-
                         break;
                     }
 
@@ -174,12 +199,12 @@ INT_PTR OCIMainDialog::ActionProc(
             }
         }
     }
-    catch (OCISetupException& e)
+    catch (DSSetupException& e)
     {
         const simba_wstring wErrMsg = e.GetErrorMsg();
         const simba_string errMsg = wErrMsg.GetAsUTF8();
 
-        OCIDSNConfiguration* config = GET_CONFIG(hwndDlg, OCIDSNConfiguration);
+        OCIDSNConfiguration* config = GET_CONF(hwndDlg, OCIDSNConfiguration);
         assert(config);
         config->GetLog()->LogError(
             LOG_NAMESPACE,
@@ -191,7 +216,7 @@ INT_PTR OCIMainDialog::ActionProc(
     }
     catch (ErrorException& e)
     {
-        OCIDSNConfiguration* config = GET_CONFIG(hwndDlg, OCIDSNConfiguration);
+        OCIDSNConfiguration* config = GET_CONF(hwndDlg, OCIDSNConfiguration);
         assert(config);
         config->GetLog()->LogError(
             LOG_NAMESPACE,
@@ -205,27 +230,126 @@ INT_PTR OCIMainDialog::ActionProc(
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIMainDialog::CheckEnableButtons(HWND in_dialogHandle)
+INT_PTR OCIMainDialog::ActionProc_Pages(
+    HWND hwndPage,
+    UINT message,
+    WPARAM wParam,
+    LPARAM lParam)
 {
-    OCIDSNConfiguration* config = GET_CONFIG(in_dialogHandle, OCIDSNConfiguration);
-    assert(config);
+    INT_PTR returnValue = static_cast<INT_PTR>(true);
+    HWND hwndDlg = GetParent(hwndPage);
 
-    bool enableOK = !IsEditEmpty(in_dialogHandle, IDC_EDIT_DSN);
-
-    if (!IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_USEEXTERNALCREDENTIALS))
+    if (WM_COMMAND == message)
     {
-        enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_UID);
-        enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_PWD);
-    }
+        switch (LOWORD(wParam))
+        {
+            case IDC_EDIT_DSN:
+            case IDC_EDIT_HOST:
+            case IDC_EDIT_PORT:
+            case IDC_EDIT_PWD:
+            case IDC_EDIT_UID:
+            case IDC_EDIT_SVCNAME:
+            case IDC_EDIT_TNSNAME:
+            {
+                // Only changes to required fields will be checked for disabling/enabling of 
+                // OK button.
+                if (EN_CHANGE == HIWORD(wParam))
+                {
+                    // Enable/Disable the OK button if required fields are filled/empty.
+                    CheckEnableButtons(hwndDlg);
+                }
 
-    if (IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_TNSNAME))
-    {
-        enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_TNSNAME);
+                break;
+            }
+
+            case IDC_ENABLE_STMT_CACHING:
+            {
+                CheckStmtCaching();
+                CheckEnableButtons(hwndDlg);
+                break;
+            }
+
+            case IDC_CHECK_TNSNAME:
+            {
+                CheckEnableFieldsTns();
+                CheckEnableButtons(hwndDlg);
+            }
+
+            case IDC_CHECK_USEEXTERNALCREDENTIALS:
+            {
+                CheckExternalCredentials();
+                CheckEnableButtons(hwndDlg);
+            }
+
+            case IDC_EDIT_STMT_CACHE_SIZE:
+            case IDC_EDIT_MEMLIM:
+            //Todo: case IDC_EDIT_ROUNDTRIPTIMEOUT:
+            {
+                // Only changes to required fields will be checked for disabling/enabling of 
+                // OK button.
+                if (EN_CHANGE == HIWORD(wParam))
+                {
+                    // Enable/Disable the OK button if required fields are filled/empty.
+                    CheckEnableButtons(hwndDlg);
+                }
+                break;
+            }
+
+            default:
+            {
+                returnValue = static_cast<INT_PTR>(false);
+                break;
+            }
+        }
     }
     else
     {
-        enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_HOST);
-        enableOK = enableOK && !IsEditEmpty(in_dialogHandle, IDC_EDIT_SVCNAME);
+        returnValue = static_cast<INT_PTR>(false);
+    }
+
+    return returnValue;
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIMainDialog::AddHwndResidPair(HWND in_hwnd, UINT in_ResID)
+{
+    HwndResPairs.push_back(HwndResPair(in_hwnd, in_ResID));
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIMainDialog::ClearHwndResidPair()
+{
+    HwndResPairs.clear();
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIMainDialog::CheckEnableButtons(HWND in_dialogHandle)
+{
+
+    bool enableOK = !IsEditEmpty(hwndDriverTab, IDC_EDIT_DSN);
+
+    if (!IsDlgButtonChecked(hwndDriverTab, IDC_CHECK_USEEXTERNALCREDENTIALS))
+    {
+        enableOK = enableOK && !IsEditEmpty(hwndDriverTab, IDC_EDIT_UID);
+        enableOK = enableOK && !IsEditEmpty(hwndDriverTab, IDC_EDIT_PWD);
+    }
+
+    if (IsDlgButtonChecked(hwndDriverTab, IDC_CHECK_TNSNAME))
+    {
+        enableOK = enableOK && !IsEditEmpty(hwndDriverTab, IDC_EDIT_TNSNAME);
+    }
+    else
+    {
+        enableOK = enableOK && !IsEditEmpty(hwndDriverTab, IDC_EDIT_HOST);
+        enableOK = enableOK && !IsEditEmpty(hwndDriverTab, IDC_EDIT_PORT);
+        enableOK = enableOK && !IsEditEmpty(hwndDriverTab, IDC_EDIT_SVCNAME);
+    }
+
+    enableOK = enableOK && !IsEditEmpty(hwndOptimizationTab, IDC_EDIT_MEMLIM);// ToDo && !IsEditEmpty(in_dialogHandle, IDC_EDIT_ROUNDTRIPTIMEOUT);
+    bool usecache = IsDlgButtonChecked(hwndOptimizationTab, IDC_ENABLE_STMT_CACHING);
+    if (usecache)
+    {
+        enableOK = enableOK &&  !IsEditEmpty(hwndOptimizationTab, IDC_EDIT_STMT_CACHE_SIZE);
     }
 
     // If any required fields are empty, then disable the OK and test button.
@@ -234,31 +358,40 @@ void OCIMainDialog::CheckEnableButtons(HWND in_dialogHandle)
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIMainDialog::CheckEnableFieldsTns(HWND in_dialogHandle)
+void OCIMainDialog::CheckEnableFieldsTns()
 {
-    bool usetns = IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_TNSNAME);
+    bool usetns = IsDlgButtonChecked(hwndDriverTab, IDC_CHECK_TNSNAME);
 
-    EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_HOST), !usetns);
-    EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_PORT), !usetns);
-    EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_SVCNAME), !usetns);
-    EnableWindow(GetDlgItem(in_dialogHandle, IDC_CHECK_USETCPS), !usetns);
-    EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_TNSNAME), usetns);
+    EnableWindow(GetDlgItem(hwndDriverTab, IDC_EDIT_HOST), !usetns);
+    EnableWindow(GetDlgItem(hwndDriverTab, IDC_EDIT_PORT), !usetns);
+    EnableWindow(GetDlgItem(hwndDriverTab, IDC_EDIT_SVCNAME), !usetns);
+    EnableWindow(GetDlgItem(hwndDriverTab, IDC_CHECK_USETCPS), !usetns);
+    EnableWindow(GetDlgItem(hwndDriverTab, IDC_EDIT_TNSNAME), usetns);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIMainDialog::CheckExternalCredentials(HWND in_dialogHandle)
+void OCIMainDialog::CheckExternalCredentials()
 {
-    bool useExternalCredentials = IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_USEEXTERNALCREDENTIALS);
+    bool useExternalCredentials = IsDlgButtonChecked(hwndDriverTab, IDC_CHECK_USEEXTERNALCREDENTIALS);
 
-    EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_PWD), !useExternalCredentials);
-    EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_UID), !useExternalCredentials);
+    EnableWindow(GetDlgItem(hwndDriverTab, IDC_EDIT_PWD), !useExternalCredentials);
+    EnableWindow(GetDlgItem(hwndDriverTab, IDC_EDIT_UID), !useExternalCredentials);
+
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIMainDialog::CheckStmtCaching()
+{
+    bool enableStmtCaching = IsDlgButtonChecked(hwndOptimizationTab, IDC_ENABLE_STMT_CACHING);
+
+    EnableWindow(GetDlgItem(hwndOptimizationTab, IDC_EDIT_STMT_CACHE_SIZE), enableStmtCaching);
 
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIMainDialog::DoCancelAction(HWND in_dialogHandle)
 {
-    OCIDSNConfiguration* config = GET_CONFIG(in_dialogHandle, OCIDSNConfiguration);
+    OCIDSNConfiguration* config = GET_CONF(in_dialogHandle, OCIDSNConfiguration);
     assert(config);
 
     config->GetLog()->LogFunctionEntrance(LOG_NAMESPACE, "OCIMainDialog", "DoCancelAction");
@@ -269,75 +402,26 @@ void OCIMainDialog::DoCancelAction(HWND in_dialogHandle)
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIMainDialog::DoLoggingDialogAction(HWND in_dialogHandle)
 {
-    OCIDSNConfiguration* config = GET_CONFIG(in_dialogHandle, OCIDSNConfiguration);
+    OCIDSNConfiguration* config = GET_CONF(in_dialogHandle, OCIDSNConfiguration);
     assert(config);
 
     config->GetLog()->LogFunctionEntrance(LOG_NAMESPACE, "OCIMainDialog", "DoLoggingDialogAction");
 
-    OCILoggingDialog loggingDialog;
-    loggingDialog.Show(in_dialogHandle, *config);
-}
-////////////////////////////////////////////////////////////////////////////////////////////////////
-
-void OCIMainDialog::DoAdvancedDialogAction(HWND in_dialogHandle)
-{
-    OCIDSNConfiguration* config = GET_CONFIG(in_dialogHandle, OCIDSNConfiguration);
-    assert(config);
-
-    config->GetLog()->LogFunctionEntrance(LOG_NAMESPACE, "OCIMainDialog", "DoAdvancedDialogAction");
-
-    OCIAdvancedDialog advancedDialog;
-    advancedDialog.Show(in_dialogHandle, *config);
+    DSLoggingDialog::Show(in_dialogHandle, *config);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIMainDialog::DoOkAction(HWND in_dialogHandle)
 {
-    OCIDSNConfiguration* config = GET_CONFIG(in_dialogHandle, OCIDSNConfiguration);
+    OCIDSNConfiguration* config = GET_CONF(in_dialogHandle, OCIDSNConfiguration);
     assert(config);
 
     config->GetLog()->LogFunctionEntrance(LOG_NAMESPACE, "OCIMainDialog", "DoOkAction");
 
     try
     {
-        config->SetDSN(GetEditText(in_dialogHandle, IDC_EDIT_DSN));
-        config->SetDescription(GetEditText(in_dialogHandle, IDC_EDIT_DESC));
-        config->SetUseTNS(IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_TNSNAME));
-        config->SetEnableTableTypes(IsDlgButtonChecked(in_dialogHandle, IDC_ENABLE_TABLE_TYPE));
-        config->SetUseExternalCredentials(IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_USEEXTERNALCREDENTIALS));
-
-        if (!config->GetUseExternalCredentials())
-        { // if External Credentials are not used,then Set the UID and PWD 
-            config->SetUser(GetEditText(in_dialogHandle, IDC_EDIT_UID));
-            config->SetPassword(GetEditText(in_dialogHandle, IDC_EDIT_PWD));
-        }
-
-        if (config->GetUseTNS())
-        {
-            config->SetTNS(GetEditText(in_dialogHandle, IDC_EDIT_TNSNAME));
-        }
-        else
-        {
-            config->SetPort(GetEditText(in_dialogHandle, IDC_EDIT_PORT));
-            config->SetHost(GetEditText(in_dialogHandle, IDC_EDIT_HOST));
-            config->SetServiceName(GetEditText(in_dialogHandle, IDC_EDIT_SVCNAME));
-            config->SetUseTcps(IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_USETCPS));
-        }
-
+        SaveSettings(in_dialogHandle);
         EndDialog(in_dialogHandle, true);
-    }
-    catch (OCISetupException& e)
-    {
-        const simba_wstring wErrMsg = e.GetErrorMsg();
-        const simba_string errMsg = wErrMsg.GetAsUTF8();
-
-        config->GetLog()->LogError(
-            LOG_NAMESPACE, 
-            "OCIMainDialog", 
-            "DoOkAction",
-            "%s",
-            errMsg.c_str());
-        ShowErrorDialog(in_dialogHandle, wErrMsg);
     }
     catch (DSSetupException& e)
     {
@@ -351,6 +435,9 @@ void OCIMainDialog::DoOkAction(HWND in_dialogHandle)
             "%s",
             errMsg.c_str());
         ShowErrorDialog(in_dialogHandle, wErrMsg);
+        
+        // Clear the settings value to avoid loading disabled fields
+        config->ClearMap();
     }
     catch (ErrorException& e)
     {
@@ -360,25 +447,29 @@ void OCIMainDialog::DoOkAction(HWND in_dialogHandle)
             "DoOkAction",
             e);
         ShowErrorDialog(in_dialogHandle, e);
+
+        // Clear the settings value to avoid loading disabled fields
+        config->ClearMap();
     }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIMainDialog::DoTestAction(HWND in_dialogHandle)
 {
-    OCIDSNConfiguration* config = GET_CONFIG(in_dialogHandle, OCIDSNConfiguration);
+    OCIDSNConfiguration* config = GET_CONF(in_dialogHandle, OCIDSNConfiguration);
     assert(config);
 
     config->GetLog()->LogFunctionEntrance(LOG_NAMESPACE, "OCIMainDialog", "DoTestAction");
 
     try
     {
-        TestSettings testSettings = GetSettings(in_dialogHandle);
+        SaveSettings(in_dialogHandle);
+        DSTestResultDialog::Show(in_dialogHandle, *config);
 
-        OCITestResultDialog testDialog;
-        testDialog.Show(in_dialogHandle, testSettings);
+        // Clear the settings value to avoid loading disabled fields
+        config->ClearMap();
     }
-    catch (OCISetupException& e)
+    catch (DSSetupException& e)
     {
         config->GetLog()->LogError(
             LOG_NAMESPACE,
@@ -386,7 +477,10 @@ void OCIMainDialog::DoTestAction(HWND in_dialogHandle)
             "DoTestAction",
             "%s",
             e.GetErrorMsg());
-        OCIBaseDialog::ShowErrorDialog(in_dialogHandle, e.GetErrorMsg());
+        DSBaseDialog::ShowErrorDialog(in_dialogHandle, e.GetErrorMsg());
+
+        // Clear the settings value to avoid loading disabled fields
+        config->ClearMap();
     }
     catch (ErrorException& e)
     {
@@ -396,139 +490,138 @@ void OCIMainDialog::DoTestAction(HWND in_dialogHandle)
             "DoTestAction",
             e);
         ShowErrorDialog(in_dialogHandle, e);
+
+        // Clear the settings value to avoid loading disabled fields
+        config->ClearMap();
     }
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-TestSettings OCIMainDialog::GetSettings(HWND in_dialogHandle)
-{
-    OCIDSNConfiguration* config = GET_CONFIG(in_dialogHandle, OCIDSNConfiguration);
-    assert(config);
-
-    config->GetLog()->LogFunctionEntrance(LOG_NAMESPACE, "OCIMainDialog", "GetSettings");
-
-    TestSettings settings;
-
-    settings.m_log = config->GetLog();
-    settings.m_host = GetEditText(in_dialogHandle, IDC_EDIT_HOST);
-    settings.m_port = GetEditText(in_dialogHandle, IDC_EDIT_PORT);
-    settings.m_user = GetEditText(in_dialogHandle, IDC_EDIT_UID);
-    settings.m_password = GetEditText(in_dialogHandle, IDC_EDIT_PWD);
-    settings.m_serviceName = GetEditText(in_dialogHandle, IDC_EDIT_SVCNAME);
-    settings.m_tnsName = GetEditText(in_dialogHandle, IDC_EDIT_TNSNAME);
-    settings.m_useTNS = IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_TNSNAME);
-    settings.m_enableStatementCaching = config->GetEnableStmtCache();
-    settings.m_statementCacheSize = config->GetStmtCacheSize();
-    settings.m_disableAutoIPD = config->GetDisableDefaultAutoIPD();
-    settings.m_memlim = config->GetMemlim();
-    settings.m_useExternalCredentials = IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_USEEXTERNALCREDENTIALS);
-    settings.m_useTcps = IsDlgButtonChecked(in_dialogHandle, IDC_CHECK_USETCPS);
-
-    return settings;
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIMainDialog::Initialize(HWND in_dialogHandle, LPARAM in_lParam)
 {
     // Store handle to connect information.
-    DialogSettings* dialogSettings = reinterpret_cast<DialogSettings*>(in_lParam);
-    assert(dialogSettings);
+    OCIDSNConfiguration* config = reinterpret_cast<OCIDSNConfiguration*>(in_lParam);
+    assert(config);
 
-    OCIDSNConfiguration* settings = &dialogSettings->m_configSettings;
-    SetProp(in_dialogHandle, CONF_PROP, reinterpret_cast<HANDLE>(settings));
+    SetProp(in_dialogHandle, DS_CONF_PROP, reinterpret_cast<HANDLE>(config));
 
-    settings->GetLog()->LogFunctionEntrance(LOG_NAMESPACE, "OCIMainDialog", "Initialize");
+    config->GetLog()->LogFunctionEntrance(LOG_NAMESPACE, "OCIMainDialog", "Initialize");
 
-    OCIBaseDialog::CenterDialog(in_dialogHandle);
+    //Initialize the optional settings tabs
+    hwndTabCtrl = GetDlgItem(in_dialogHandle, IDC_TAB);
+
+    hwndDriverTab = CreateDialogParam(
+        DSProductHelper::GetModuleInstance(),
+        MAKEINTRESOURCE(IDD_DIALOG_TAB_DSN),
+        in_dialogHandle,
+        reinterpret_cast<DLGPROC>(ActionProc_Pages),
+        in_lParam);
+    hwndOptimizationTab = CreateDialogParam(
+        DSProductHelper::GetModuleInstance(),
+        MAKEINTRESOURCE(IDD_DIALOG_TAB_OPT),
+        in_dialogHandle,
+        reinterpret_cast<DLGPROC>(ActionProc_Pages),
+        in_lParam);
+    hwndMetadataTab = CreateDialogParam(
+        DSProductHelper::GetModuleInstance(),
+        MAKEINTRESOURCE(IDD_DIALOG_TAB_MTDT),
+        in_dialogHandle,
+        reinterpret_cast<DLGPROC>(ActionProc_Pages),
+        in_lParam);
+
+
+
+    TCITEM tci;
+    CString string;
+
+    tci.mask = TCIF_TEXT;
+    DSResourceHelper::LoadStringResource(IDS_TITLE_TAB_DSN, string);
+    tci.pszText = string.GetBuffer();
+    TabCtrl_InsertItem(hwndTabCtrl, TAB_DRIVER, &tci);
+
+    DSResourceHelper::LoadStringResource(IDS_TITLE_TAB_OPT, string);
+    tci.pszText = string.GetBuffer();
+    TabCtrl_InsertItem(hwndTabCtrl, TAB_OPT, &tci);
+
+    DSResourceHelper::LoadStringResource(IDS_TITLE_TAB_MTDT, string);
+    tci.pszText = string.GetBuffer();
+    TabCtrl_InsertItem(hwndTabCtrl, TAB_MTDT, &tci);
+
+    // Reset the vector before adding tab window handles [ORCL-543]
+    OCIMainDialog::ClearHwndResidPair();
+
+    OCIMainDialog::AddHwndResidPair(in_dialogHandle, IDD_DIALOG_DSN_CONFIG);
+    OCIMainDialog::AddHwndResidPair(hwndDriverTab, IDD_DIALOG_TAB_DSN);
+    OCIMainDialog::AddHwndResidPair(hwndOptimizationTab, IDD_DIALOG_TAB_OPT);
+    OCIMainDialog::AddHwndResidPair(hwndMetadataTab, IDD_DIALOG_TAB_MTDT);
+
+    DSBaseDialog::CenterDialog(in_dialogHandle);
     if (DSProductHelper::GetVendorName().IsEqual("Simba"))
     {
         // Only set the icon to the Simba one if the Vendor is Simba.
-        OCIBaseDialog::SetIcon(in_dialogHandle, IDI_ICON1);
+        DSBaseDialog::SetIcon(in_dialogHandle, IDI_ICON1);
     }
-    InitializeText(in_dialogHandle, (CT_CONNECTION == settings->GetConfigType()));
+    InitializeText(in_dialogHandle, (CONFIG_CONNECTION == config->GetConfigType()));
 
-    // Restrict the length of the DSN edit box.
-    SendDlgItemMessage(
-        in_dialogHandle,
-        IDC_EDIT_DSN,
-        EM_SETLIMITTEXT,
-        OCIDialogConsts::MaxDsnLength,
-        0);
+    // Restrict the length of the edit boxes.
+    SetMaxLength(hwndDriverTab, IDC_EDIT_DSN, DSDialogConsts::MaxDsnLength);
+    SetMaxLength(hwndDriverTab, IDC_EDIT_DESC, DSDialogConsts::MaxDescLength);
 
-    // Restrict the length of the description edit box.
-    SendDlgItemMessage(
-        in_dialogHandle,
-        IDC_EDIT_DESC,
-        EM_SETLIMITTEXT,
-        OCIDialogConsts::MaxDescLength,
-        0);
+    LoadSettings(in_dialogHandle);
 
-    // Set the text and check boxes.
-    SetEditText(in_dialogHandle, IDC_EDIT_DSN, settings->GetDSN());
-    SetEditText(in_dialogHandle, IDC_EDIT_DESC, settings->GetDescription());
-    SetEditText(in_dialogHandle, IDC_EDIT_HOST, settings->GetHost());
-    SetEditText(in_dialogHandle, IDC_EDIT_PORT, settings->GetPort());
-    SetEditText(in_dialogHandle, IDC_EDIT_SVCNAME, settings->GetServiceName());
-    SetEditText(in_dialogHandle, IDC_EDIT_UID, settings->GetUser());
-    SetEditText(in_dialogHandle, IDC_EDIT_PWD, settings->GetPassword());
-    SetEditText(in_dialogHandle, IDC_EDIT_TNSNAME, settings->GetTNS());
-    CheckDlgButton(in_dialogHandle, IDC_CHECK_TNSNAME, settings->GetUseTNS() ? BST_CHECKED : BST_UNCHECKED);
-    CheckDlgButton(in_dialogHandle, IDC_ENABLE_TABLE_TYPE, settings->GetEnableTableTypes() ? BST_CHECKED : BST_UNCHECKED);
-    CheckDlgButton(in_dialogHandle, IDC_CHECK_USEEXTERNALCREDENTIALS, settings->GetUseExternalCredentials() ? BST_CHECKED : BST_UNCHECKED);
-    CheckDlgButton(in_dialogHandle, IDC_CHECK_USETCPS, settings->GetUseTcps() ? BST_CHECKED : BST_UNCHECKED);
-
-    if (CT_EXISTING_DSN == settings->GetConfigType())
+    if (CONFIG_CONNECTION == config->GetConfigType())
     {
-        settings->GetLog()->LogTrace(
+        config->GetLog()->LogTrace(
+            LOG_NAMESPACE,
+            "OCIMainDialog",
+            "Initialize",
+            "Showing a connection dialog.");
+
+
+        EnableWindow(GetDlgItem(hwndDriverTab, IDC_EDIT_DESC), FALSE);
+
+        // Hide some of the configuration settings and disable others if this is a connection
+        // dialog.
+        EnableWindow(GetDlgItem(in_dialogHandle, IDC_BUTTON_TEST), FALSE);
+        ShowWindow(GetDlgItem(in_dialogHandle, IDC_BUTTON_TEST), SW_HIDE);
+        EnableWindow(GetDlgItem(in_dialogHandle, IDC_BUTTON_LOGGING), FALSE);
+        ShowWindow(GetDlgItem(in_dialogHandle, IDC_BUTTON_LOGGING), SW_HIDE);
+    }
+    else if (CONFIG_MODIFYDSN == config->GetConfigType())
+    {
+        config->GetLog()->LogTrace(
             LOG_NAMESPACE,
             "OCIMainDialog",
             "Initialize",
             "Modifying existing DSN.");
 
         // Disable editing the DSN name when not creating a new DSN.
-        EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_DSN), FALSE);
+        EnableWindow(GetDlgItem(hwndDriverTab, IDC_EDIT_DSN), FALSE);
     }
-    else if (CT_NEW_DSN == settings->GetConfigType())
+    else
     {
-        settings->GetLog()->LogTrace(
+        config->GetLog()->LogTrace(
             LOG_NAMESPACE,
             "OCIMainDialog",
             "Initialize",
             "Creating a new DSN.");
     }
-    else
-    {
-        settings->GetLog()->LogTrace(
-            LOG_NAMESPACE,
-            "OCIMainDialog",
-            "Initialize",
-            "Showing a connection dialog.");
 
-        // Hide some of the configuration settings and disable others if this is a connection
-        // dialog.
-        if (!settings->GetDSN().IsEmpty())
-        {
-            EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_DSN), FALSE);
-        }
-        EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_DESC), FALSE);
-        ShowWindow(GetDlgItem(in_dialogHandle, IDC_BUTTON_TEST), SW_HIDE);
-        ShowWindow(GetDlgItem(in_dialogHandle, IDC_BUTTON_LOGGING), SW_HIDE);
+    // Enable/Disable edit fields according to using TNS
+    CheckEnableFieldsTns();
 
-        if (dialogSettings->m_onlyRequired)
-        {
-            // Port is an optional setting.
-            EnableWindow(GetDlgItem(in_dialogHandle, IDC_EDIT_PORT), FALSE);
-        }
-    }
+    // Enable/Disable edit UID and PWD according to using External Credentials
+    CheckExternalCredentials();
 
-    // Enable/Disable edit fields according to using TNS or not
-    CheckEnableFieldsTns(in_dialogHandle);
-
-    // Enable/Disable edit fields according to using TNS or not
-    CheckExternalCredentials(in_dialogHandle);
+    // Enable/Disable edit statment cache size according to enable statement caching
+    CheckStmtCaching();
 
     // Check to make sure that the required fields are filled.
     CheckEnableButtons(in_dialogHandle);
+
+    ShowWindow(hwndDriverTab, SW_SHOW);
+    ShowWindow(hwndOptimizationTab, SW_HIDE);
+    ShowWindow(hwndMetadataTab, SW_HIDE);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -538,58 +631,247 @@ void OCIMainDialog::InitializeText(HWND in_dialogHandle, bool in_isConnDialog)
 
     if (in_isConnDialog)
     {
-        OCIResourceHelper::LoadStringResource(IDS_CONN_MAIN_TITLE, string);
+        DSResourceHelper::LoadStringResource(IDS_CONN_MAIN_TITLE, string);
     }
     else
     {
-        OCIResourceHelper::LoadStringResource(IDS_MAIN_TITLE, string);
+        DSResourceHelper::LoadStringResource(IDS_MAIN_TITLE, string);
     }
     string = CString((DSProductHelper::GetDriverName() + " ").GetAsPlatformString().c_str()) + string;
     SetWindowText(in_dialogHandle, string);
 
-    OCIResourceHelper::LoadStringResource(IDS_STATIC_DSN, string);
-    SetDlgItemText(in_dialogHandle, IDC_STATIC_DSN, string);
-
-    OCIResourceHelper::LoadStringResource(IDS_STATIC_DESC, string);
-    SetDlgItemText(in_dialogHandle, IDC_STATIC_DESC, string);
-
-    OCIResourceHelper::LoadStringResource(IDS_STATIC_HOST, string);
-    SetDlgItemText(in_dialogHandle, IDC_STATIC_HOST, string);
-
-    OCIResourceHelper::LoadStringResource(IDS_STATIC_PORT, string);
-    SetDlgItemText(in_dialogHandle, IDC_STATIC_PORT, string);
-
-    OCIResourceHelper::LoadStringResource(IDS_STATIC_SVCNAME, string);
-    SetDlgItemText(in_dialogHandle, IDC_STATIC_SVCNAME, string);
-
-    OCIResourceHelper::LoadStringResource(IDS_STATIC_CREDENTIALS, string);
-    SetDlgItemText(in_dialogHandle, IDC_STATIC_CREDENTIALS, string);
-
-    OCIResourceHelper::LoadStringResource(IDS_STATIC_UID, string);
-    SetDlgItemText(in_dialogHandle, IDC_STATIC_UID, string);
-
-    OCIResourceHelper::LoadStringResource(IDS_STATIC_PWD, string);
-    SetDlgItemText(in_dialogHandle, IDC_STATIC_PWD, string); 
-
-    OCIResourceHelper::LoadStringResource(IDC_STATIC_STMT_CACHE_SIZE, string);
-    SetDlgItemText(in_dialogHandle, IDC_STATIC_STMT_CACHE_SIZE, string);
-
     CString version("v");
     version += VER_PRODUCTVERSION_STR;
 #if (1 == PLATFORM_IS_64_BIT)
-    OCIResourceHelper::LoadStringResource(IDS_STATIC_VERSION_64, string);
+    DSResourceHelper::LoadStringResource(IDS_STATIC_VERSION_64, string);
 #else
-    OCIResourceHelper::LoadStringResource(IDS_STATIC_VERSION_32, string);
+    DSResourceHelper::LoadStringResource(IDS_STATIC_VERSION_32, string);
 #endif
     version += string;
     SetDlgItemText(in_dialogHandle, IDC_STATIC_VERSION, version);
+}
 
-    OCIResourceHelper::LoadStringResource(IDS_BUTTON_TEST, string);
-    SetDlgItemText(in_dialogHandle, IDC_BUTTON_TEST, string);
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIMainDialog::SaveSettings(HWND in_dialogHandle)
+{
+    OCIDSNConfiguration* config = GET_CONF(in_dialogHandle, OCIDSNConfiguration);
+    assert(config);
 
-    OCIResourceHelper::LoadStringResource(IDS_BUTTON_OK_1, string);
-    SetDlgItemText(in_dialogHandle, IDOK, string);
+    config->GetLog()->LogFunctionEntrance(LOG_NAMESPACE, "OCIMainDialog", "SaveSettings");
 
-    OCIResourceHelper::LoadStringResource(IDS_BUTTON_CANCEL_1, string);
-    SetDlgItemText(in_dialogHandle, IDCANCEL, string);
+    // Driver Tab
+    HWND hwnd = GetHwndFromResID(IDD_DIALOG_TAB_DSN);
+    config->SetAttribute(DSN_CONFIG_KEY_DSN, GetEditText(hwnd, IDC_EDIT_DSN));
+    config->SetAttribute(DS_DESC_KEY, GetEditText(hwnd, IDC_EDIT_DESC));
+    config->SetAttributeCheckbox(USE_TNS_KEY, IsDlgButtonChecked(hwnd, IDC_CHECK_TNSNAME));
+    config->SetAttributeCheckbox(USE_EXTERNAL_CREDENTIALS_KEY, IsDlgButtonChecked(hwnd, IDC_CHECK_USEEXTERNALCREDENTIALS));
+
+    if (IsDlgButtonChecked(hwnd, IDC_CHECK_TNSNAME) == BST_CHECKED)
+    {
+        config->SetAttribute(TNS_KEY, GetEditText(hwnd, IDC_EDIT_TNSNAME));
+    }
+    else
+    {
+        config->SetAttribute(HOST_KEY, GetEditText(hwnd, IDC_EDIT_HOST));
+        simba_wstring port = GetEditText(hwnd, IDC_EDIT_PORT);
+        try
+        {
+            NumberConverter::ConvertWStringToUInt16(port, true);
+            config->SetAttribute(DS_PORT_KEY, port);
+        }
+        catch (ErrorException&)
+        {
+            // Throwing common error from DSMessages.xml
+            DSTHROWGEN1(L"DSInvalidPortError", DS_PORT_KEY);
+        }
+        config->SetAttribute(SERVICE_KEY, GetEditText(hwnd, IDC_EDIT_SVCNAME));
+        config->SetAttributeCheckbox(USE_TCPS_KEY, IsDlgButtonChecked(hwnd, IDC_CHECK_USETCPS));
+    }
+
+    if (IsDlgButtonChecked(hwnd, IDC_CHECK_USEEXTERNALCREDENTIALS) == BST_UNCHECKED)
+    {
+        config->SetAttribute(UID_KEY, GetEditText(hwnd, IDC_EDIT_UID));
+        const simba_wstring password = GetEditText(hwnd, IDC_EDIT_PWD).GetAsPlatformString();
+        if (config->IsDSNConfiguration())
+        {
+            if (password.IsEmpty())
+            {
+                config->ClearAttribute(PWD_KEY);
+            }
+            else
+            {
+                // When configuring DSN, save encrypted password and clear other fields.
+                EncryptionMethod encMethod = config->IsUserDSN() ? ENCRYPT_DPAPI_CURRENTUSER : ENCRYPT_DPAPI_LOCALMACHINE;
+                simba_string encrypted;
+                OracleODBCUtils::EncryptProperty(
+                    password.GetAsPlatformString(),
+                    encMethod,
+                    encrypted);
+                DEBUG_LOG(config->GetLog(), LOG_NAMESPACE, "OCIMainDialog", "SaveSettings",
+                    config->IsUserDSN() ? "User DSN: Encrypting password for current user" :
+                    "System or System/User DSN: Encrypting password for users on local machine");
+                config->SetAttribute(PWDE_KEY, encrypted);
+            }
+            config->ClearAttribute(PWD_KEY);
+        }
+        else
+        {
+            config->SetAttribute(PWD_KEY, password);
+        }
+    }
+
+    // Optimization Tab
+    hwnd = GetHwndFromResID(IDD_DIALOG_TAB_OPT);
+    simba_wstring dialogString;
+    config->SetAttributeCheckbox(ENABLE_STMT_CACHE_KEY, IsDlgButtonChecked(hwnd, IDC_ENABLE_STMT_CACHING));
+    if (IsDlgButtonChecked(hwnd, IDC_ENABLE_STMT_CACHING) == BST_CHECKED)
+    {
+        try {
+            dialogString = GetEditText(hwnd, IDC_EDIT_STMT_CACHE_SIZE);
+            if (dialogString.IsEmpty()) {
+                OCITHROWGEN1("OCIInvalidStatementCacheSize", NumberConverter::ConvertUInt32ToWString(1));
+            }
+            const UINT16 statementCacheSizeVal = NumberConverter::ConvertStringToUInt16(dialogString.GetAsUTF8());
+
+            if ((statementCacheSizeVal < 1))
+            {
+                OCITHROWGEN1("OCIInvalidStatementCacheSize", NumberConverter::ConvertUInt32ToWString(1));
+            }
+            else
+            {
+                config->SetAttribute(STMT_CACHE_SIZE_KEY, GetEditText(hwnd, IDC_EDIT_STMT_CACHE_SIZE));
+            }
+
+        }
+        catch (...)
+        {
+            OCITHROWGEN2("OCIInvalidStatementCacheSize",
+                NumberConverter::ConvertUInt32ToWString(1),
+                NumberConverter::ConvertUInt32ToWString(MAX_STATEMENT_CACHE_SIZE));
+        }
+    }
+
+    try {
+
+        dialogString = GetEditText(hwnd, IDC_EDIT_MEMLIM);
+        if (dialogString.IsEmpty()) {
+            OCITHROWGEN2("OCIInvalidFetchBufferSize",
+                NumberConverter::ConvertUInt32ToWString(MIN_FETCH_BUFFER_SIZE),
+                NumberConverter::ConvertUInt32ToWString(MAX_FETCH_BUFFER_SIZE));
+        }
+
+        const UINT64 fetchBufferSizeVal = NumberConverter::ConvertStringToUInt32(dialogString.GetAsUTF8());
+
+        if ((fetchBufferSizeVal < MIN_FETCH_BUFFER_SIZE || fetchBufferSizeVal > MAX_FETCH_BUFFER_SIZE))
+        {
+            OCITHROWGEN2("OCIInvalidFetchBufferSize",
+                NumberConverter::ConvertUInt32ToWString(MIN_FETCH_BUFFER_SIZE),
+                NumberConverter::ConvertUInt32ToWString(MAX_FETCH_BUFFER_SIZE));
+        }
+        else
+        {
+            config->SetAttribute(MEM_LIMIT_KEY, GetEditText(hwnd, IDC_EDIT_MEMLIM));
+        }
+    }
+
+    catch (...)
+    {
+        OCITHROWGEN2("OCIInvalidFetchBufferSize",
+            NumberConverter::ConvertUInt32ToWString(MIN_FETCH_BUFFER_SIZE),
+            NumberConverter::ConvertUInt32ToWString(MAX_FETCH_BUFFER_SIZE));
+    }
+    // ToDo: add RoundTripTimeout
+
+    // Metadata Tab
+    hwnd = GetHwndFromResID(IDD_DIALOG_TAB_MTDT);
+    config->SetAttributeCheckbox(ENABLE_TABLE_TYPE_KEY, IsDlgButtonChecked(hwnd, IDC_ENABLE_TABLE_TYPE));
+    config->SetAttributeCheckbox(DISABLE_DEFAULT_AUTO_IPD, IsDlgButtonChecked(hwnd, IDC_DISABLE_DEFAULT_AUTO_IPD));
+    config->SetAttributeCheckbox(ENABLE_USER_FILTRATION, IsDlgButtonChecked(hwnd, IDC_ENABLE_USER_FILTRATION));
+    config->SetAttributeCheckbox(ENABLE_AUTO_ENCODING, IsDlgButtonChecked(hwnd, IDC_ENABLE_AUTO_ENCODING));
+
+    config->UpdateConfigurationMap();
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIMainDialog::LoadSettings(HWND in_dialogHandle)
+{
+    OCIDSNConfiguration* config = GET_CONF(in_dialogHandle, OCIDSNConfiguration);
+    assert(config);
+
+    // Driver Tab
+    HWND hwnd = GetHwndFromResID(IDD_DIALOG_TAB_DSN);
+    SetEditText(hwnd, IDC_EDIT_DSN, config->GetDSN());
+    SetEditText(hwnd, IDC_EDIT_DESC, config->GetDescription());
+    SetEditText(hwnd, IDC_EDIT_HOST, config->GetAttribute(HOST_KEY));
+    SetEditText(hwnd, IDC_EDIT_PORT, config->GetAttribute(DS_PORT_KEY));
+    SetEditText(hwnd, IDC_EDIT_SVCNAME, config->GetAttribute(SERVICE_KEY));
+    SetValueToCheckBox(hwnd, IDC_CHECK_TNSNAME, config->GetAttribute(USE_TNS_KEY));
+    SetEditText(hwnd, IDC_EDIT_TNSNAME, config->GetAttribute(TNS_KEY));
+    SetEditText(hwnd, IDC_EDIT_UID, config->GetAttribute(UID_KEY));
+
+    simba_wstring password = config->GetAttribute(PWD_KEY);
+    if (password.IsEmpty() && !(password = config->GetAttribute(PWDE_KEY)).IsEmpty())
+    {
+        try
+        {
+            EncryptionMethod encMethod = config->IsUserDSN() ? ENCRYPT_DPAPI_CURRENTUSER : ENCRYPT_DPAPI_LOCALMACHINE;
+            simba_string decrypted;
+            OracleODBCUtils::DecryptProperty(
+                password.GetAsPlatformString(),
+                encMethod,
+                decrypted);
+            SetEditText(hwnd, IDC_EDIT_PWD, decrypted);
+        }
+        catch (ErrorException& e)
+        {
+            password.Clear();
+            ShowErrorDialog(hwnd, e);
+        }
+    }
+    else
+    {
+        SetEditText(hwnd, IDC_EDIT_PWD, password);
+    }
+
+    SetValueToCheckBox(hwnd, IDC_CHECK_USEEXTERNALCREDENTIALS, config->GetAttribute(USE_EXTERNAL_CREDENTIALS_KEY));
+    SetValueToCheckBox(hwnd, IDC_CHECK_USETCPS, config->GetAttribute(USE_TCPS_KEY));
+
+    // Optimization Tab
+    hwnd = GetHwndFromResID(IDD_DIALOG_TAB_OPT);
+    SetValueToCheckBox(hwnd, IDC_ENABLE_STMT_CACHING, config->GetAttribute(ENABLE_STMT_CACHE_KEY));
+    SetEditText(hwnd, IDC_EDIT_STMT_CACHE_SIZE, config->GetAttribute(STMT_CACHE_SIZE_KEY));
+    SetEditText(hwnd, IDC_EDIT_MEMLIM, config->GetAttribute(MEM_LIMIT_KEY));
+
+    // ToDo: add RoundTrip Timeout
+
+    // Metadata Tab
+    hwnd = GetHwndFromResID(IDD_DIALOG_TAB_MTDT);
+    SetValueToCheckBox(hwnd, IDC_ENABLE_TABLE_TYPE, config->GetAttribute(ENABLE_TABLE_TYPE_KEY));
+    SetValueToCheckBox(hwnd, IDC_DISABLE_DEFAULT_AUTO_IPD, config->GetAttribute(DISABLE_DEFAULT_AUTO_IPD));
+    SetValueToCheckBox(hwnd, IDC_ENABLE_USER_FILTRATION, config->GetAttribute(ENABLE_USER_FILTRATION));
+    SetValueToCheckBox(hwnd, IDC_ENABLE_AUTO_ENCODING, config->GetAttribute(ENABLE_AUTO_ENCODING));
+    // ToDo: add Auto Encoding
+
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+HWND OCIMainDialog::GetHwndFromResID(UINT in_resID)
+{
+    for (int i = 0; i < HwndResPairs.size(); i++)
+    {
+        if (HwndResPairs[i].resID == in_resID)
+        {
+            return HwndResPairs[i].hwnd;
+        }
+    }
+    return NULL;
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIMainDialog::SetValueToCheckBox(HWND in_dialogHandle, const int& in_keyValue, simba_wstring in_value)
+{
+    if (in_value.IsEqual("1"))
+    {
+        CheckDlgButton(in_dialogHandle, in_keyValue, BST_CHECKED);
+    }
 }

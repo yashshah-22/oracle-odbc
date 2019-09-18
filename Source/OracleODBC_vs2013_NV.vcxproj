@@ -706,14 +706,8 @@ $(XCOPY)
     <ClCompile Include="Main_Windows.cpp" />
     <ClCompile Include="OracleODBCUtils.cpp" />
     <ClCompile Include="Setup\ConfigDSN.cpp" />
-    <ClCompile Include="Setup\OCIAdvancedDialog.cpp" />
-    <ClCompile Include="Setup\OCIBaseDialog.cpp" />
     <ClCompile Include="Setup\OCIDSNConfiguration.cpp" />
-    <ClCompile Include="Setup\OCILoggingDialog.cpp" />
     <ClCompile Include="Setup\OCIMainDialog.cpp" />
-    <ClCompile Include="Setup\OCIResourceHelper.cpp" />
-    <ClCompile Include="Setup\OCISetupException.cpp" />
-    <ClCompile Include="Setup\OCITestResultDialog.cpp" />
     <ClCompile Include="Setup\ODBCConnection.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -776,15 +770,9 @@ $(XCOPY)
     <ClInclude Include="OracleODBCUtils.h" />
     <ClInclude Include="Resources\OracleODBCProductVersion.h" />
     <ClInclude Include="Resources\resource.h" />
-    <ClInclude Include="Setup\OCIAdvancedDialog.h" />
-    <ClInclude Include="Setup\OCIBaseDialog.h" />
     <ClInclude Include="Setup\OCIDialogConsts.h" />
     <ClInclude Include="Setup\OCIDSNConfiguration.h" />
-    <ClInclude Include="Setup\OCILoggingDialog.h" />
     <ClInclude Include="Setup\OCIMainDialog.h" />
-    <ClInclude Include="Setup\OCIResourceHelper.h" />
-    <ClInclude Include="Setup\OCISetupException.h" />
-    <ClInclude Include="Setup\OCITestResultDialog.h" />
     <ClInclude Include="Setup\ODBCConnection.h" />
   </ItemGroup>
   <ItemGroup>
