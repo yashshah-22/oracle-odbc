@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<connection-customization class='genericodbc' enabled='true' version='9.1'>
+	<vendor name='Oracle' />
+	<driver name='Simba Oracle ODBC Driver' />
+	<customizations>
+		<customization name='CAP_ODBC_USE_NATIVE_PROTOCOL' value='yes' />
+		<customization name='CAP_SUPPRESS_DISCOVERY_QUERIES' value='yes' />
+		<customization name='CAP_SKIP_CONNECT_VALIDATION' value='yes' />
+		<customization name='CAP_SUPPRESS_DISPLAY_LIMITATIONS' value='yes' />
+		<customization name='CAP_ODBC_CURSOR_FORWARD_ONLY' value='yes' />
+		<customization name='CAP_ODBC_FETCH_BUFFERS_RESIZABLE' value='yes' />
+		<customization name='CAP_ODBC_METADATA_SKIP_DESC_TYPE_NAME' value='yes' />
+		<customization name='CAP_ODBC_REBIND_SKIP_UNBIND' value='yes' />
+		<customization name='CAP_ODBC_UNBIND_AUTO' value='yes' />
+		<customization name='CAP_QUERY_TOP_N' value='yes' />
+		<customization name='CAP_QUERY_TOPSTYLE_TOP' value='yes' />
+		<customization name='CAP_ODBC_FETCH_ESTIMATE_ROW_COUNT' value='yes' />
+		<customization name='CAP_ODBC_METADATA_SUPPRESS_PREPARED_QUERY' value='yes' />
+		<customization name='CAP_ODBC_METADATA_SUPPRESS_SELECT_STAR' value='yes' />
+		<customization name='CAP_QUERY_JOIN_ACROSS_SCHEMAS' value='yes' />
+		<customization name='CAP_QUERY_JOIN_REQUIRES_SCOPE' value='yes' />
+		<customization name='CAP_QUERY_SELECT_ALIASES_SORTED' value='yes' />
+		<customization name='CAP_QUERY_SORT_BY_DEGREE' value='yes' />
+		<customization name='CAP_QUERY_SUBQUERIES' value='yes' />
+		<customization name='CAP_QUERY_JOIN_REQUIRES_SUBQUERY' value='yes' />
+		<customization name='CAP_QUERY_TOP_N' value='no' />
+		<customization name='CAP_ODBC_EXPORT_BIND_FORCE_TARGET_METADATA' value='yes' />
+		<customization name='CAP_ODBC_EXPORT_BUFFERS_RESIZABLE' value='yes' />
+		<customization name='CAP_SET_ISOLATION_LEVEL_VIA_ODBC_API' value='yes' />
+		<customization name='CAP_ODBC_TRANSACTIONS_SUPPRESS_AUTO_COMMIT' value='yes' />
+		<customization name='CAP_ODBC_EXPORT_TRANSACTIONS_COMMIT_BYTES_MEDIUM' value='yes' />
+		<customization name='CAP_ODBC_TRANSACTIONS_COMMIT_INVALIDATES_PREPARED_QUERY' value='no' />
+		<customization name='CAP_ODBC_EXPORT_TRANSLATE_DATA_PARALLEL' value='yes' />
+		<customization name='CAP_ODBC_IMPORT_TRUST_METADATA_CONTAINSNULL' value='yes' />
+		<customization name='CAP_ODBC_ERROR_IGNORE_FALSE_ALARM' value='no' />
+		<customization name='SQL_CATALOG_USAGE' value='0' />
+	</customizations>
+</connection-customization>

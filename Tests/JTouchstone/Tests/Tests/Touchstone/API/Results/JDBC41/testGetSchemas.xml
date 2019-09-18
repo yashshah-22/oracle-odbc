@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[TABLE_SCHEM]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TABLE_CATALOG]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions>
+    <Row RowNumber="1">
+      <Cell><![CDATA[APPQOSSYS]]></Cell><Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="2">
+      <Cell><![CDATA[CTXSYS]]></Cell><Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="3">
+      <Cell><![CDATA[DBSNMP]]></Cell><Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="4">
+      <Cell><![CDATA[DIP]]></Cell><Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="5">
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell><Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="6">
+      <Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="7">
+      <Cell><![CDATA[OUTLN]]></Cell><Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="8">
+      <Cell><![CDATA[RDSADMIN]]></Cell><Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="9">
+      <Cell><![CDATA[SEN]]></Cell><Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="10">
+      <Cell><![CDATA[SSLTEST]]></Cell><Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="11">
+      <Cell><![CDATA[SYS]]></Cell><Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="12">
+      <Cell><![CDATA[SYSTEM]]></Cell><Cell IsNull="true" />
+    </Row>
+  </RowDescriptions>
+</ResultSet>

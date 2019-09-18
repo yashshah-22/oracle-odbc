@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+     Valid getter methods
+         - [x] getString
+         - [x] getBytes
+         - [] getAsciiStream
+         - [] getBinaryStream
+         - [] getCharacterStream
+         - [] getObject
+
+      Invalid getter methods
+         - [x] getByte
+         - [x] getSHort
+         - [x] getInt
+         - [x] getLong
+         - [x] getFloat
+         - [x] getDouble
+         - [x] getBigDecimal
+         - [x] getBoolean
+         - [] getTime
+         - [] getDate
+         - [] getTimestamp
+         - [] getArray
+ -->
+
+<TestSet JavaClass="com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests" Name="SQL_Binary_Conversions">
+
+    <SQLType>SQL_Binary</SQLType>
+
+    <!-- Invalid conversion. getBoolean is not valid for SQL Binary -->
+    <Test JavaMethod="selectConversionTest" ID="1">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>Null</ConversionKey>
+
+        <SQLState>07006</SQLState>
+    </Test>
+
+    <!-- Invalid conversion. getByte is not valid for SQL Binary -->
+    <Test JavaMethod="selectConversionTest" ID="2">
+        <ExpectedReturnType>java.lang.Byte</ExpectedReturnType>
+        <GetMethod>getByte</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+
+        <SQLState>07006</SQLState>
+    </Test>
+
+    <!-- Invalid conversion. getShort is not valid for SQL Binary -->
+    <Test JavaMethod="selectConversionTest" ID="3">
+        <ExpectedReturnType>java.lang.Short</ExpectedReturnType>
+        <GetMethod>getShort</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+
+        <SQLState>07006</SQLState>
+    </Test>
+
+    <!-- Invalid conversion. getInt is not valid for SQL Binary -->
+    <Test JavaMethod="selectConversionTest" ID="4">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+
+        <SQLState>07006</SQLState>
+    </Test>
+
+    <!-- Invalid conversion. getLong is not valid for SQL Binary -->
+    <Test JavaMethod="selectConversionTest" ID="5">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+
+        <SQLState>07006</SQLState>
+    </Test>
+
+    <!--  TODO : Why suspended -->
+    <Test JavaMethod="selectConversionTest" ID="6">
+        <ExpectedReturnType>java.math.BigInteger</ExpectedReturnType>
+        <GetMethod>getObject</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigInteger</ParseMethod>
+        <ComparisonClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests
+        </ComparisonClass>
+        <ComparisonMethod>compareBigInteger</ComparisonMethod><ConversionKey>Null</ConversionKey>
+    </Test>
+
+    <!-- Invalid conversion. getFloat is not valid for SQL Binary -->
+    <Test JavaMethod="selectConversionTest" ID="7">
+        <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ConversionKey>Null</ConversionKey>
+
+        <SQLState>07006</SQLState>
+    </Test>
+
+    <!-- Invalid conversion. getDouble is not valid for SQL Binary -->
+    <Test JavaMethod="selectConversionTest" ID="8">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ConversionKey>Null</ConversionKey>
+
+        <SQLState>07006</SQLState>
+    </Test>
+
+    <!-- Invalid conversion. getDouble is not valid for SQL Binary -->
+    <Test JavaMethod="selectConversionTest" ID="9" >
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ConversionKey>Null</ConversionKey>
+
+        <SQLState>07006</SQLState>
+    </Test>
+
+    <!--  getBytes tests -->
+    <Test JavaMethod="selectConversionTest" ID="10">
+        <ExpectedReturnType>[B</ExpectedReturnType>
+        <GetMethod>getBytes</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="11">
+        <ExpectedReturnType>[B</ExpectedReturnType>
+        <GetMethod>getBytes</GetMethod>
+        <ConversionKey>TypicalBinary0000ABCD</ConversionKey>
+    </Test>
+
+    <!-- TODO : Work on default binary table values -->
+    <!--  More binary conversion tests here  -->
+
+    <!--  getString tests -->
+    <Test JavaMethod="selectConversionTest" ID="12">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="13">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>TypicalBinaryABCD</ConversionKey>
+        <ExpectedResult>ABCD0000000000000000</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="14">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>TypicalBinary1234</ConversionKey>
+        <ExpectedResult>12340000000000000000</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="15">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>TypicalBinary_A</ConversionKey>
+        <ExpectedResult>00410000000000000000</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="16">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>TypicalBinary_B</ConversionKey>
+        <ExpectedResult>00420000000000000000</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="17">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>TypicalBinary0A0B0C0D</ConversionKey>
+        <ExpectedResult>0A0B0C0D000000000000</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="18">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>TypicalBinaryA0B0C0D0</ConversionKey>
+        <ExpectedResult>A0B0C0D0000000000000</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="19">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>TypicalBinary01020304</ConversionKey>
+        <ExpectedResult>01020304000000000000</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="20">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>TypicalBinary0000ABCD</ConversionKey>
+        <ExpectedResult>0000ABCD000000000000</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="21">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>TypicalBinaryMixed</ConversionKey>
+        <ExpectedResult>0A01FEFF991000000000</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="22">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="23">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>TypicalBinaryABCD</ConversionKey>
+        <ExpectedResult>ABCD0000000000000000</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="24">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>TypicalBinary1234</ConversionKey>
+        <ExpectedResult>12340000000000000000</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="25">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>TypicalBinary_A</ConversionKey>
+        <ExpectedResult>00410000000000000000</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="26">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>TypicalBinary_B</ConversionKey>
+        <ExpectedResult>00420000000000000000</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="27">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>TypicalBinary0A0B0C0D</ConversionKey>
+        <ExpectedResult>0A0B0C0D000000000000</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="28">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>TypicalBinaryA0B0C0D0</ConversionKey>
+        <ExpectedResult>A0B0C0D0000000000000</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="29">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>TypicalBinary01020304</ConversionKey>
+        <ExpectedResult>01020304000000000000</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="30">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>TypicalBinary0000ABCD</ConversionKey>
+        <ExpectedResult>0000ABCD000000000000</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="31">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>TypicalBinaryMixed</ConversionKey>
+        <ExpectedResult>0A01FEFF991000000000</ExpectedResult>
+    </Test>
+
+    <!-- TODO : Add getAsciiStream test -->
+
+    <!-- TODO : Add getBinaryStream test -->
+
+    <!-- TODO : Add getCharacterStream test -->
+
+    <!-- TODO : Add getObject test -->
+</TestSet>

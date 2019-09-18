@@ -1,0 +1,762 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestSet Name="Sql_Interval_Year_Month">
+<SQLType>SQL_Interval_Year_Month</SQLType>
+
+<Test Name="SQL_TO_C_Bit" ID="1">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="2">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="3">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyInt" ID="4">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="5">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="6">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TinyInt" ID="7">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="8">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="9">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyInt" ID="10">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="11">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="12">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="13">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="14">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="15">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="16">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="17">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="18">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="19">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="20">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="21">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="22">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="23">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="24">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="25">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="26">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="27">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="28">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="29">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="30">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="31">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="32">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="33">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="34">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="35">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="36">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="37">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="38">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="39">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="40">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="41">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="42">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="43">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Time" ID="44">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Date" ID="45">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Timestamp" ID="46">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Binary" ID="47">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="48">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="49">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<ExpectedResult>163-11</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="50">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<ExpectedResult>-163-11</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="51">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="52">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<ExpectedResult>163-11</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="53">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<ExpectedResult>-163-11</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="54">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<ExpectedResult>INTERVAL '163' YEAR(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="55">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<ExpectedResult>INTERVAL -'163' YEAR(6)</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="56">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<ExpectedResult>INTERVAL '1967' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="57">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<ExpectedResult>INTERVAL -'1967' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR_TO_MONTH" ID="58">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<ExpectedResult>INTERVAL '163-11' YEAR(6) TO MONTH</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR_TO_MONTH" ID="59">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<ExpectedResult>INTERVAL -'163-11' YEAR(6) TO MONTH</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="60">
+	<ConversionKey>NegativeIntervalYear</ConversionKey>
+	<ExpectedResult>INTERVAL -'326' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="61">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'163' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="62">
+	<ConversionKey>NegativeIntervalMonth</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'27' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="63">
+	<ConversionKey>NegativeOneIntervalYear</ConversionKey>
+	<ExpectedResult>INTERVAL -'1' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="64">
+	<ConversionKey>NegativeOneIntervalMonth</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL -'0' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="65">
+	<ConversionKey>OneIntervalYear</ConversionKey>
+	<ExpectedResult>INTERVAL '1' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="66">
+	<ConversionKey>OneIntervalMonth</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '0' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="67">
+	<ConversionKey>ZeroIntervalYear</ConversionKey>
+	<ExpectedResult>INTERVAL '0' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="68">
+	<ConversionKey>ZeroIntervalMonth</ConversionKey>
+	<ExpectedResult>INTERVAL '0' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="69">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="70">
+	<ConversionKey>TypicalIntervalYear</ConversionKey>
+	<ExpectedResult>INTERVAL '326' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="71">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '163' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR" ID="72">
+	<ConversionKey>TypicalIntervalMonth</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>INTERVAL '27' YEAR(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR_TO_MONTH" ID="73">
+	<ConversionKey>NegativeIntervalYear</ConversionKey>
+	<ExpectedResult>INTERVAL -'326-0' YEAR(6) TO MONTH</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR_TO_MONTH" ID="74">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<ExpectedResult>INTERVAL -'163-11' YEAR(6) TO MONTH</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR_TO_MONTH" ID="75">
+	<ConversionKey>NegativeIntervalMonth</ConversionKey>
+	<ExpectedResult>INTERVAL -'27-2' YEAR(6) TO MONTH</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR_TO_MONTH" ID="76">
+	<ConversionKey>NegativeOneIntervalYear</ConversionKey>
+	<ExpectedResult>INTERVAL -'1-0' YEAR(6) TO MONTH</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR_TO_MONTH" ID="77">
+	<ConversionKey>NegativeOneIntervalMonth</ConversionKey>
+	<ExpectedResult>INTERVAL -'0-1' YEAR(6) TO MONTH</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR_TO_MONTH" ID="78">
+	<ConversionKey>OneIntervalYear</ConversionKey>
+	<ExpectedResult>INTERVAL '1-0' YEAR(6) TO MONTH</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR_TO_MONTH" ID="79">
+	<ConversionKey>OneIntervalMonth</ConversionKey>
+	<ExpectedResult>INTERVAL '0-1' YEAR(6) TO MONTH</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR_TO_MONTH" ID="80">
+	<ConversionKey>ZeroIntervalYear</ConversionKey>
+	<ExpectedResult>INTERVAL '0-0' YEAR(6) TO MONTH</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR_TO_MONTH" ID="81">
+	<ConversionKey>ZeroIntervalMonth</ConversionKey>
+	<ExpectedResult>INTERVAL '0-0' YEAR(6) TO MONTH</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR_TO_MONTH" ID="82">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR_TO_MONTH" ID="83">
+	<ConversionKey>TypicalIntervalYear</ConversionKey>
+	<ExpectedResult>INTERVAL '326-0' YEAR(6) TO MONTH</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR_TO_MONTH" ID="84">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<ExpectedResult>INTERVAL '163-11' YEAR(6) TO MONTH</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_YEAR_TO_MONTH" ID="85">
+	<ConversionKey>TypicalIntervalMonth</ConversionKey>
+	<ExpectedResult>INTERVAL '27-2' YEAR(6) TO MONTH</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="86">
+	<ConversionKey>NegativeIntervalYear</ConversionKey>
+	<ExpectedResult>INTERVAL -'3912' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="87">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<ExpectedResult>INTERVAL -'1967' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="88">
+	<ConversionKey>NegativeIntervalMonth</ConversionKey>
+	<ExpectedResult>INTERVAL -'326' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="89">
+	<ConversionKey>NegativeOneIntervalYear</ConversionKey>
+	<ExpectedResult>INTERVAL -'12' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="90">
+	<ConversionKey>NegativeOneIntervalMonth</ConversionKey>
+	<ExpectedResult>INTERVAL -'1' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="91">
+	<ConversionKey>OneIntervalYear</ConversionKey>
+	<ExpectedResult>INTERVAL '12' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="92">
+	<ConversionKey>OneIntervalMonth</ConversionKey>
+	<ExpectedResult>INTERVAL '1' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="93">
+	<ConversionKey>ZeroIntervalYear</ConversionKey>
+	<ExpectedResult>INTERVAL '0' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="94">
+	<ConversionKey>ZeroIntervalMonth</ConversionKey>
+	<ExpectedResult>INTERVAL '0' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="95">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="96">
+	<ConversionKey>TypicalIntervalYear</ConversionKey>
+	<ExpectedResult>INTERVAL '3912' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="97">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<ExpectedResult>INTERVAL '1967' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MONTH" ID="98">
+	<ConversionKey>TypicalIntervalMonth</ConversionKey>
+	<ExpectedResult>INTERVAL '326' MONTH(6)</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_BIT" ID="99">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_FLOAT" ID="100">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_DOUBLE" ID="101">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TYPE_DATE" ID="102">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TYPE_TIME" ID="103">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TYPE_TIMESTAMP" ID="104">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_DATE" ID="105">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TIME" ID="106">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TIMESTAMP" ID="107">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY" ID="108">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_HOUR" ID="109">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_MINUTE" ID="110">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_DAY_TO_SECOND" ID="111">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR" ID="112">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_MINUTE" ID="113">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_HOUR_TO_SECOND" ID="114">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE" ID="115">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_MINUTE_TO_SECOND" ID="116">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_INTERVAL_SECOND" ID="117">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_TINYINT" ID="118">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STINYINT" ID="119">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTINYINT" ID="120">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SHORT" ID="121">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SSHORT" ID="122">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_USHORT" ID="123">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_LONG" ID="124">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SLONG" ID="125">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_ULONG" ID="126">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SBIGINT" ID="127">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UBIGINT" ID="128">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_NUMERIC" ID="129">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="130">
+	<ConversionKey>NegativeIntervalYear</ConversionKey>
+	<ExpectedResult>-326-00</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="131">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<ExpectedResult>-163-11</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="132">
+	<ConversionKey>NegativeIntervalMonth</ConversionKey>
+	<ExpectedResult>-27-02</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="133">
+	<ConversionKey>NegativeOneIntervalYear</ConversionKey>
+	<ExpectedResult>-1-00</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="134">
+	<ConversionKey>NegativeOneIntervalMonth</ConversionKey>
+	<ExpectedResult>-0-01</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="135">
+	<ConversionKey>OneIntervalYear</ConversionKey>
+	<ExpectedResult>1-00</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="136">
+	<ConversionKey>OneIntervalMonth</ConversionKey>
+	<ExpectedResult>0-01</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="137">
+	<ConversionKey>ZeroIntervalYear</ConversionKey>
+	<ExpectedResult>0-00</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="138">
+	<ConversionKey>ZeroIntervalMonth</ConversionKey>
+	<ExpectedResult>0-00</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="139">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="140">
+	<ConversionKey>TypicalIntervalYear</ConversionKey>
+	<ExpectedResult>326-00</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="141">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<ExpectedResult>163-11</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_CHAR" ID="142">
+	<ConversionKey>TypicalIntervalMonth</ConversionKey>
+	<ExpectedResult>27-02</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="143">
+	<ConversionKey>NegativeIntervalYear</ConversionKey>
+	<ExpectedResult>-326-00</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="144">
+	<ConversionKey>NegativeIntervalYearMonth</ConversionKey>
+	<ExpectedResult>-163-11</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="145">
+	<ConversionKey>NegativeIntervalMonth</ConversionKey>
+	<ExpectedResult>-27-02</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="146">
+	<ConversionKey>NegativeOneIntervalYear</ConversionKey>
+	<ExpectedResult>-1-00</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="147">
+	<ConversionKey>NegativeOneIntervalMonth</ConversionKey>
+	<ExpectedResult>-0-01</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="148">
+	<ConversionKey>OneIntervalYear</ConversionKey>
+	<ExpectedResult>1-00</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="149">
+	<ConversionKey>OneIntervalMonth</ConversionKey>
+	<ExpectedResult>0-01</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="150">
+	<ConversionKey>ZeroIntervalYear</ConversionKey>
+	<ExpectedResult>0-00</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="151">
+	<ConversionKey>ZeroIntervalMonth</ConversionKey>
+	<ExpectedResult>0-00</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="152">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="153">
+	<ConversionKey>TypicalIntervalYear</ConversionKey>
+	<ExpectedResult>326-00</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="154">
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<ExpectedResult>163-11</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_WCHAR" ID="155">
+	<ConversionKey>TypicalIntervalMonth</ConversionKey>
+	<ExpectedResult>27-02</ExpectedResult>
+</Test>
+
+</TestSet>

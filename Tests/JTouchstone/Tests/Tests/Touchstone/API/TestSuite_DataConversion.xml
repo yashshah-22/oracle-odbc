@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TODO : Adapt to :
+    - The driver supported data types*
+    - The test table names
+    ...
+
+    Data type conversions are describe in the "Data Type Conversion Tables" section of the JDBC
+    specification.
+
+    If necessary, add interval tests.
+ -->
+<TestSuite Name="JDBC DataConversion Tests">
+    <KeyColumn>KeyColumn</KeyColumn>
+    <ValueColumn>Column1</ValueColumn>
+
+    
+    <ConnectionString>jdbc:j2o://ConnectionString='DSN=Simba Oracle DSN 64;HOST=ora-11-ssl.c8uf5nto7odw.us-east-1.rds.amazonaws.com;PORT=1521;UID=ssltest;PWD=Sunshine4u;SVC=ORCL';</ConnectionString>   
+  <!-- ************ Get conversions for SDK and Oracle supported data types ****************** -->
+  <!--
+         - [] TINYINT (Not supported)
+         - [] SMALLINT
+         - [] INTEGER
+         - [] BIGINT
+         - [X] REAL
+         - [X] FLOAT
+         - [x] DOUBLE
+         - [x] DECIMAL
+         - [x] NUMERIC
+         - [] BIT      (Not supported)
+         - [] BOOLEAN
+         - [x] CHAR
+         - [x] VARCHAR
+         - [] LONGVARCHAR (Not supported)
+         - [X] BINARY
+         - [X] VARBINARY
+         - [X] LONGVARBINARY
+         - [x] DATE
+         - [] TIME         (Not supported)
+         - [x] TIMESTAMP
+         - [] ARRAY (Note : Be careful, Array is only partially supported by the SDK)
+  -->
+    <!-- Unsupported type -->
+ 
+    	
+	<TestSet SetFile="TestSets/DataConversion/Get/TestSet_SqlRealConversion.xml" >
+		<Ignorable StartID="24" EndID="25"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+        <Ignorable StartID="88" EndID="89"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+        <Ignorable StartID="135" EndID="136"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+        <Ignorable StartID="160" EndID="161"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+        <Ignorable StartID="189" EndID="190"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+		<!--Ignorable StartID="162" EndID="164"> Unsupported conversion</Ignorable-->
+        <Table>internal_test_j2o.real_Table</Table>
+    </TestSet>
+
+	<TestSet SetFile="TestSets/DataConversion/Get/TestSet_SqlFloatConversion.xml" >
+        <Ignorable StartID="24" EndID="25"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+        <Ignorable StartID="88" EndID="89"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+        <Ignorable StartID="135" EndID="136"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+        <Ignorable StartID="160" EndID="161"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+        <Ignorable StartID="189" EndID="190"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+		<!--Ignorable StartID="162" EndID="164"> Unsupported conversion</Ignorable-->
+        <Table>internal_test_j2o.float_table</Table>
+    </TestSet>
+		
+	<TestSet SetFile="TestSets/DataConversion/Get/TestSet_SqlDoubleConversion.xml" >
+        <Ignorable StartID="24" EndID="25"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+        <Ignorable StartID="88" EndID="89"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+        <Ignorable StartID="135" EndID="136"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+        <Ignorable StartID="160" EndID="161"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+        <Ignorable StartID="189" EndID="190"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+		<!--Ignorable StartID="162" EndID="164"> Unsupported conversion</Ignorable-->
+        <Table>internal_test_j2o.double_table</Table>
+    </TestSet>
+		
+	<TestSet SetFile="TestSets/DataConversion/Get/TestSet_SqlNumericConversion.xml" >
+		<!--Ignorable StartID="24" EndID="25"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+        <Ignorable StartID="88" EndID="89"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+        <Ignorable StartID="135" EndID="136"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+        <Ignorable StartID="160" EndID="161"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+        <Ignorable StartID="189" EndID="190"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+		<Ignorable StartID="162" EndID="164"> Unsupported conversion</Ignorable-->
+        <Table>internal_test_j2o.numeric_table</Table>
+    </TestSet>
+	
+	<TestSet SetFile="TestSets/DataConversion/Get/TestSet_SqlDecimalConversion.xml" >
+		<!--Ignorable StartID="24" EndID="25"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+        <Ignorable StartID="88" EndID="89"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+        <Ignorable StartID="135" EndID="136"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+        <Ignorable StartID="160" EndID="161"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+        <Ignorable StartID="189" EndID="190"> No 'MaxBInt' or 'MinBInt' values in table</Ignorable>
+		<Ignorable StartID="162" EndID="164"> Unsupported conversion</Ignorable-->
+        <Table>internal_test_j2o.decimal_table</Table>
+    </TestSet>
+		
+	<TestSet SetFile="TestSets/DataConversion/Get/TestSet_SqlVarCharConversion.xml" >
+		<!--Ignorable StartID="4" EndID="4"> MS SQL Server JDBC driver is interpreting anything other than 1 as false</Ignorable>
+        <Ignorable StartID="45" EndID="48"> No 'TypicalTime3', 'TypicalTime3Base24', 'TypicalTime6' or 'TypicalTime6Base24' values </Ignorable-->
+		<Table>internal_test_j2o.varchar_table</Table>
+    </TestSet>
+    
+    <TestSet SetFile="TestSets/DataConversion/Get/TestSet_SqlCharConversion.xml" >
+		<!--Ignorable StartID="4" EndID="4"> MS SQL Server JDBC driver is interpreting anything other than 1 as false</Ignorable>
+        <Ignorable StartID="45" EndID="48"> No 'TypicalTime3', 'TypicalTime3Base24', 'TypicalTime6' or 'TypicalTime6Base24' values </Ignorable-->
+		<Table>internal_test_j2o.char_table</Table>
+    </TestSet>
+    
+    <TestSet SetFile="TestSets/DataConversion/Get/TestSet_SqlBinaryConversion.xml" >
+        <Table>internal_test_j2o.binary_table</Table>
+    </TestSet>
+    
+    <TestSet SetFile="TestSets/DataConversion/Get/TestSet_SqlVarBinaryConversion.xml" >
+        <Table>internal_test_j2o.binary_table</Table>
+    </TestSet>
+	
+	
+	<TestSet SetFile="TestSets/DataConversion/Get/TestSet_SqlDateConversion.xml" >
+		<!--Ignorable StartID="1" EndID="9"> Unsupported conversion</Ignorable>
+		<Ignorable StartID="14" EndID="14"> Unsupported conversion</Ignorable-->
+        <Table>internal_test_j2o.date_table</Table>
+    </TestSet>
+	
+	<TestSet SetFile="TestSets/DataConversion/Get/TestSet_SqlTimestampConversion.xml" >
+        <Ignorable StartID="12" EndID="12">No 'testDate' value</Ignorable>
+        <Ignorable StartID="24" EndID="29">Time is not supported, no Time3 table</Ignorable>
+        <Table>internal_test_j2o.timestamp_table</Table>
+    </TestSet>
+</TestSuite>

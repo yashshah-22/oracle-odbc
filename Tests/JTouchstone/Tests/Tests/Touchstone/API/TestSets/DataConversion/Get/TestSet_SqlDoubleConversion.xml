@@ -1,0 +1,1969 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+     Valid getter methods
+         - [x] getByte
+         - [x] getSHort
+         - [x] getInt
+         - [x] getLong
+         - [x] getFloat
+         - [x] getDouble
+         - [x] getBigDecimal
+         - [x] getBoolean
+         - [x] getString
+         - [] getObject
+
+      Invalid getter methods
+         - [x] getTime
+         - [x] getDate
+         - [x] getTimestamp
+         - [x] getBytes
+         - [] getAsciiStream
+         - [] getBinaryStream
+         - [] getCharacterStream
+         - [] getArray
+ -->
+<TestSet  JavaClass="com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests" Name="SQL_Double_Conversions">
+
+    <SQLType>SQL_Double</SQLType>
+
+    <!--  getBoolean tests -->
+    <Test JavaMethod="selectConversionTest" ID="1">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>Null</ConversionKey>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="2">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>Zero</ConversionKey>
+        <ExpectedResult>0</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="3">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>One</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="4">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>MinusOne</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="5">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>Two</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="6">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>MaxTInt</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="7">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>MinTInt</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="8">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>MaxTIntP1</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="9">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>MinTIntM1</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="10">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>MaxUTInt</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="11">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>MaxUTIntP1</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="12">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>MaxSInt</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="13">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>MinSInt</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="14">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>MaxSIntP1</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="15">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>MinSIntM1</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="16">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>MaxUSInt</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="17">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>MaxUSIntP1</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="18">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>MaxSInt</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="19">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>MinSInt</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="20">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>MaxSIntP1</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="21">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>MinSIntM1</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="22">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>MaxUSInt</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="23">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>MaxUSIntP1</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="24">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>MaxBInt</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="25">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>MinBInt</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <!--  getByte tests -->
+    <Test JavaMethod="selectConversionTest" ID="26">
+        <ExpectedReturnType>java.lang.Byte</ExpectedReturnType>
+        <GetMethod>getByte</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="27">
+        <ExpectedReturnType>java.lang.Byte</ExpectedReturnType>
+        <GetMethod>getByte</GetMethod>
+        <ConversionKey>Zero</ConversionKey>
+        <ExpectedResult>0</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="28">
+        <ExpectedReturnType>java.lang.Byte</ExpectedReturnType>
+        <GetMethod>getByte</GetMethod>
+        <ConversionKey>One</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="29">
+        <ExpectedReturnType>java.lang.Byte</ExpectedReturnType>
+        <GetMethod>getByte</GetMethod>
+        <ConversionKey>MinusOne</ConversionKey>
+        <ExpectedResult>-1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="30">
+        <ExpectedReturnType>java.lang.Byte</ExpectedReturnType>
+        <GetMethod>getByte</GetMethod>
+        <ConversionKey>Two</ConversionKey>
+        <ExpectedResult>2</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="31">
+        <ExpectedReturnType>java.lang.Byte</ExpectedReturnType>
+        <GetMethod>getByte</GetMethod>
+        <ConversionKey>MaxTInt</ConversionKey>
+        <ExpectedResult>127</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="32">
+        <ExpectedReturnType>java.lang.Byte</ExpectedReturnType>
+        <GetMethod>getByte</GetMethod>
+        <ConversionKey>MinTInt</ConversionKey>
+        <ExpectedResult>-128</ExpectedResult>
+    </Test>
+
+    <!--  getShort tests -->
+    <Test JavaMethod="selectConversionTest" ID="33">
+        <ExpectedReturnType>java.lang.Short</ExpectedReturnType>
+        <GetMethod>getShort</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="34">
+        <ExpectedReturnType>java.lang.Short</ExpectedReturnType>
+        <GetMethod>getShort</GetMethod>
+        <ConversionKey>Zero</ConversionKey>
+        <ExpectedResult>0</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="35">
+        <ExpectedReturnType>java.lang.Short</ExpectedReturnType>
+        <GetMethod>getShort</GetMethod>
+        <ConversionKey>One</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="36">
+        <ExpectedReturnType>java.lang.Short</ExpectedReturnType>
+        <GetMethod>getShort</GetMethod>
+        <ConversionKey>MinusOne</ConversionKey>
+        <ExpectedResult>-1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="37">
+        <ExpectedReturnType>java.lang.Short</ExpectedReturnType>
+        <GetMethod>getShort</GetMethod>
+        <ConversionKey>Two</ConversionKey>
+        <ExpectedResult>2</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="38">
+        <ExpectedReturnType>java.lang.Short</ExpectedReturnType>
+        <GetMethod>getShort</GetMethod>
+        <ConversionKey>MaxTInt</ConversionKey>
+        <ExpectedResult>127</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="39">
+        <ExpectedReturnType>java.lang.Short</ExpectedReturnType>
+        <GetMethod>getShort</GetMethod>
+        <ConversionKey>MinTInt</ConversionKey>
+        <ExpectedResult>-128</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="40">
+        <ExpectedReturnType>java.lang.Short</ExpectedReturnType>
+        <GetMethod>getShort</GetMethod>
+        <ConversionKey>MaxTIntP1</ConversionKey>
+        <ExpectedResult>128</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="41">
+        <ExpectedReturnType>java.lang.Short</ExpectedReturnType>
+        <GetMethod>getShort</GetMethod>
+        <ConversionKey>MinTIntM1</ConversionKey>
+        <ExpectedResult>-129</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="42">
+        <ExpectedReturnType>java.lang.Short</ExpectedReturnType>
+        <GetMethod>getShort</GetMethod>
+        <ConversionKey>MaxUTInt</ConversionKey>
+        <ExpectedResult>255</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="43">
+        <ExpectedReturnType>java.lang.Short</ExpectedReturnType>
+        <GetMethod>getShort</GetMethod>
+        <ConversionKey>MaxUTIntP1</ConversionKey>
+        <ExpectedResult>256</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="44">
+        <ExpectedReturnType>java.lang.Short</ExpectedReturnType>
+        <GetMethod>getShort</GetMethod>
+        <ConversionKey>MaxSInt</ConversionKey>
+        <ExpectedResult>32767</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="45">
+        <ExpectedReturnType>java.lang.Short</ExpectedReturnType>
+        <GetMethod>getShort</GetMethod>
+        <ConversionKey>MinSInt</ConversionKey>
+        <ExpectedResult>-32768</ExpectedResult>
+    </Test>
+
+    <!--  getInt tests -->
+    <Test JavaMethod="selectConversionTest" ID="46">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="47">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>Zero</ConversionKey>
+        <ExpectedResult>0</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="48">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>One</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="49">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>MinusOne</ConversionKey>
+        <ExpectedResult>-1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="50">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>Two</ConversionKey>
+        <ExpectedResult>2</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="51">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>MaxTInt</ConversionKey>
+        <ExpectedResult>127</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="52">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>MinTInt</ConversionKey>
+        <ExpectedResult>-128</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="53">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>MaxTIntP1</ConversionKey>
+        <ExpectedResult>128</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="54">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>MinTIntM1</ConversionKey>
+        <ExpectedResult>-129</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="55">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>MaxUTInt</ConversionKey>
+        <ExpectedResult>255</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="56">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>MaxUTIntP1</ConversionKey>
+        <ExpectedResult>256</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="57">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>MaxSInt</ConversionKey>
+        <ExpectedResult>32767</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="58">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>MinSInt</ConversionKey>
+        <ExpectedResult>-32768</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="59">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>MaxSIntP1</ConversionKey>
+        <ExpectedResult>32768</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="60">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>MinSIntM1</ConversionKey>
+        <ExpectedResult>-32769</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="61">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>MaxUSInt</ConversionKey>
+        <ExpectedResult>65535</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="62">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>MaxUSIntP1</ConversionKey>
+        <ExpectedResult>65536</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="63">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>MaxSInt</ConversionKey>
+        <ExpectedResult>32767</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="64">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>MinSInt</ConversionKey>
+        <ExpectedResult>-32768</ExpectedResult>
+    </Test>
+
+    <!--  getLong tests -->
+    <Test JavaMethod="selectConversionTest" ID="65">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="66">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>Zero</ConversionKey>
+        <ExpectedResult>0</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="67">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>One</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="68">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>MinusOne</ConversionKey>
+        <ExpectedResult>-1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="69">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>Two</ConversionKey>
+        <ExpectedResult>2</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="70">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>MaxTInt</ConversionKey>
+        <ExpectedResult>127</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="71">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>MinTInt</ConversionKey>
+        <ExpectedResult>-128</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="72">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>MaxTIntP1</ConversionKey>
+        <ExpectedResult>128</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="73">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>MinTIntM1</ConversionKey>
+        <ExpectedResult>-129</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="74">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>MaxUTInt</ConversionKey>
+        <ExpectedResult>255</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="75">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>MaxUTIntP1</ConversionKey>
+        <ExpectedResult>256</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="76">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>MaxSInt</ConversionKey>
+        <ExpectedResult>32767</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="77">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>MinSInt</ConversionKey>
+        <ExpectedResult>-32768</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="78">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>MaxSIntP1</ConversionKey>
+        <ExpectedResult>32768</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="79">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>MinSIntM1</ConversionKey>
+        <ExpectedResult>-32769</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="80">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>MaxUSInt</ConversionKey>
+        <ExpectedResult>65535</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="81">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>MaxUSIntP1</ConversionKey>
+        <ExpectedResult>65536</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="82">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>MaxSInt</ConversionKey>
+        <ExpectedResult>32767</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="83">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>MinSInt</ConversionKey>
+        <ExpectedResult>-32768</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="84">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>MaxSIntP1</ConversionKey>
+        <ExpectedResult>32768</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="85">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>MinSIntM1</ConversionKey>
+        <ExpectedResult>-32769</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="86">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>MaxUSInt</ConversionKey>
+        <ExpectedResult>65535</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="87">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>MaxUSIntP1</ConversionKey>
+        <ExpectedResult>65536</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="88">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>MaxBInt</ConversionKey>
+        <ExpectedResult>9223372036854775807</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="89">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>MinBInt</ConversionKey>
+        <ExpectedResult>-9223372036854775808</ExpectedResult>
+    </Test>
+
+    <!--  getFloat tests -->
+    <Test JavaMethod="selectConversionTest" ID="90">
+        <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ConversionKey>Null</ConversionKey>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="91">
+        <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ConversionKey>Zero</ConversionKey>
+        <ExpectedResult>0</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="92">
+        <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ConversionKey>One</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="93">
+        <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ConversionKey>MinusOne</ConversionKey>
+        <ExpectedResult>-1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="94">
+        <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ConversionKey>Two</ConversionKey>
+        <ExpectedResult>2</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="95">
+        <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ConversionKey>MaxTInt</ConversionKey>
+        <ExpectedResult>127</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="96">
+        <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ConversionKey>MinTInt</ConversionKey>
+        <ExpectedResult>-128</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="97">
+        <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ConversionKey>MaxTIntP1</ConversionKey>
+        <ExpectedResult>128</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="98">
+        <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ConversionKey>MinTIntM1</ConversionKey>
+        <ExpectedResult>-129</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="99">
+        <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ConversionKey>MaxUTInt</ConversionKey>
+        <ExpectedResult>255</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="100">
+        <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ConversionKey>MaxUTIntP1</ConversionKey>
+        <ExpectedResult>256</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="101">
+        <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ConversionKey>MaxSInt</ConversionKey>
+        <ExpectedResult>32767</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="102">
+        <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ConversionKey>MinSInt</ConversionKey>
+        <ExpectedResult>-32768</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="103">
+        <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ConversionKey>MaxSIntP1</ConversionKey>
+        <ExpectedResult>32768</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="104">
+        <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ConversionKey>MinSIntM1</ConversionKey>
+        <ExpectedResult>-32769</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="105">
+        <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ConversionKey>MaxUSInt</ConversionKey>
+        <ExpectedResult>65535</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="106">
+        <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ConversionKey>MaxUSIntP1</ConversionKey>
+        <ExpectedResult>65536</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="107">
+        <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ConversionKey>MaxSInt</ConversionKey>
+        <ExpectedResult>32767</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="108">
+        <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ConversionKey>MinSInt</ConversionKey>
+        <ExpectedResult>-32768</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="109">
+        <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ConversionKey>MaxSIntP1</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ExpectedResult>32768</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="110">
+        <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ConversionKey>MinSIntM1</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ExpectedResult>-32769</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="111">
+         <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ConversionKey>MaxUSInt</ConversionKey>
+        <ExpectedResult>65535</ExpectedResult>
+    </Test>
+
+    <!--  getDouble tests -->
+    <Test JavaMethod="selectConversionTest" ID="112">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="113">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>Zero</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>0</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="114">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>One</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="115">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>MinusOne</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>-1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="116">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>Two</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>2</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="117">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>MaxTInt</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>127</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="118">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>MinTInt</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>-128</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="119">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>MaxTIntP1</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>128</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="120">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>MinTIntM1</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>-129</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="121">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>MaxUTInt</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>255</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="122">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>MaxUTIntP1</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>256</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="123">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>MaxSInt</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>32767</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="124">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>MinSInt</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>-32768</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="125">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>MaxSIntP1</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>32768</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="126">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>MinSIntM1</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>-32769</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="127">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>MaxUSInt</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>32767</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="128">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>MaxUSIntP1</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>32768</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="129">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>MaxSInt</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>32767</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="130">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>MinSInt</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>-2147483648</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="131">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>MaxSIntP1</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>32768</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="132">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>MinSIntM1</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>-2147483649</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="133">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>MaxUSInt</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>65535</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="134">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>MaxUSIntP1</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>65536</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="135">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>MaxBInt</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>9223372036854775807</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="136">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ConversionKey>MinBInt</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ExpectedResult>-9223372036854775808</ExpectedResult>
+    </Test>
+
+
+    <!--  getBigDecimal tests -->
+    <Test JavaMethod="selectConversionTest" ID="137">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="138">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>Zero</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>0</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="139">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>One</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="140">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>MinusOne</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>-1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="141">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>Two</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>2</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="142">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>MaxTInt</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>127</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="143">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>MinTInt</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>-128</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="144">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>MaxTIntP1</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>128</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="145">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>MinTIntM1</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>-129</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="146">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>MaxUTInt</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>255</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="147">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>MaxUTIntP1</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>256</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="148">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>MaxSInt</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>32767</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="149">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>MinSInt</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>-32768</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="150">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>MaxSIntP1</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>32768</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="151">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>MinSIntM1</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>-32769</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="152">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>MaxUSInt</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>65535</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="153">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>MaxUSIntP1</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>65536</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="154">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>MaxSInt</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>32767</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="155">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>MinSInt</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>-32768</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="156">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>MaxSIntP1</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>32768</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="157">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>MinSIntM1</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>-32769</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="158">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>MaxUSInt</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>65535</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="159">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>MaxUSIntP1</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>65536</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="160">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>MaxBInt</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>9223372036854775807</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="161">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ConversionKey>MinBInt</ConversionKey>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ExpectedResult>-9223372036854775808</ExpectedResult>
+    </Test>
+
+    <!-- Invalid conversion. getTime is not valid for SQL Bigint -->
+    <Test JavaMethod="selectConversionTest" ID="162">
+        <GetMethod>getTime</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+
+        <SQLState>07006</SQLState>
+    </Test>
+
+
+    <!-- Invalid conversion. getDate is not valid for SQL Bigint -->
+    <Test JavaMethod="selectConversionTest" ID="163">
+        <GetMethod>getDate</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+
+        <SQLState>07006</SQLState>
+    </Test>
+
+
+    <!-- Invalid conversion. getTimestamp is not valid for SQL Bigint -->
+    <Test JavaMethod="selectConversionTest" ID="164">
+        <GetMethod>getTimestamp</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+
+        <SQLState>07006</SQLState>
+    </Test>
+
+
+    <!-- Invalid conversion. getBytes is not valid for SQL Bigint -->
+    <Test JavaMethod="selectConversionTest" ID="165">
+        <ExpectedReturnType>[B</ExpectedReturnType>
+        <GetMethod>getBytes</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+    </Test>
+
+    <!-- getString tests -->
+    <Test JavaMethod="selectConversionTest" ID="166">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="167">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>Zero</ConversionKey>
+        <ExpectedResult>0</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="168">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>One</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="169">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>MinusOne</ConversionKey>
+        <ExpectedResult>-1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="170">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>Two</ConversionKey>
+        <ExpectedResult>2</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="171">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>MaxTInt</ConversionKey>
+        <ExpectedResult>127</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="172">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>MinTInt</ConversionKey>
+        <ExpectedResult>-128</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="173">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>MaxTIntP1</ConversionKey>
+        <ExpectedResult>128</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="174">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>MinTIntM1</ConversionKey>
+        <ExpectedResult>-129</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="175">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>MaxUTInt</ConversionKey>
+        <ExpectedResult>255</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="176">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>MaxUTIntP1</ConversionKey>
+        <ExpectedResult>256</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="177">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>MaxSInt</ConversionKey>
+        <ExpectedResult>32767</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="178">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>MinSInt</ConversionKey>
+        <ExpectedResult>-32768</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="179">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>MaxSIntP1</ConversionKey>
+        <ExpectedResult>32768</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="180">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>MinSIntM1</ConversionKey>
+        <ExpectedResult>-32769</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="181">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>MaxUSInt</ConversionKey>
+        <ExpectedResult>65535</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="182">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>MaxUSIntP1</ConversionKey>
+        <ExpectedResult>65536</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="183">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>MaxSInt</ConversionKey>
+        <ExpectedResult>2147483647</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="184">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>MinSInt</ConversionKey>
+        <ExpectedResult>-2147483648</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="185">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>MaxSIntP1</ConversionKey>
+        <ExpectedResult>2147483648</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="186">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>MinSIntM1</ConversionKey>
+        <ExpectedResult>-2147483649</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="187">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>MaxUSInt</ConversionKey>
+        <ExpectedResult>4294967295</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="188">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>MaxUSIntP1</ConversionKey>
+        <ExpectedResult>4294967296</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="189">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>MaxBInt</ConversionKey>
+        <ExpectedResult>9223372036854775807</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="190">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>MinBInt</ConversionKey>
+        <ExpectedResult>-9223372036854775808</ExpectedResult>
+    </Test>
+
+    <!-- Java doesn't have unsigned byte/short/int/long types -->
+    <!-- Skip all Interval tests . The JDBC specification and the Java language doesn't have
+         INTERVAL data types support. -->
+    <!-- Excluding "out of range tests" because JDBC always give back a rounded value and doesn't
+         throw any exception for that -->
+
+    <!-- More conversions -->
+    <!-- boolean conversions -->
+    <Test JavaMethod="selectConversionTest" ID="191">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros4P</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="192">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros4M</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="193">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros3M</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="194">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros2P</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="195">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros2M</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="196">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros1P</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="197">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros1M</ConversionKey>
+        <ExpectedResult>1</ExpectedResult>
+    </Test>
+
+    <!-- getByte tests -->
+    <Test JavaMethod="selectConversionTest" ID="198">
+        <ExpectedReturnType>java.lang.Byte</ExpectedReturnType>
+        <GetMethod>getByte</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros4P</ConversionKey>
+        <ExpectedResult>5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="199">
+        <ExpectedReturnType>java.lang.Byte</ExpectedReturnType>
+        <GetMethod>getByte</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros4M</ConversionKey>
+        <ExpectedResult>-5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="200">
+        <ExpectedReturnType>java.lang.Byte</ExpectedReturnType>
+        <GetMethod>getByte</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros3P</ConversionKey>
+        <ExpectedResult>5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="201">
+        <ExpectedReturnType>java.lang.Byte</ExpectedReturnType>
+        <GetMethod>getByte</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros3M</ConversionKey>
+        <ExpectedResult>-5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="202">
+        <ExpectedReturnType>java.lang.Byte</ExpectedReturnType>
+        <GetMethod>getByte</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros2P</ConversionKey>
+        <ExpectedResult>5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="203">
+        <ExpectedReturnType>java.lang.Byte</ExpectedReturnType>
+        <GetMethod>getByte</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros2M</ConversionKey>
+        <ExpectedResult>-5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="204">
+        <ExpectedReturnType>java.lang.Byte</ExpectedReturnType>
+        <GetMethod>getByte</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros1P</ConversionKey>
+        <ExpectedResult>5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="205">
+        <ExpectedReturnType>java.lang.Byte</ExpectedReturnType>
+        <GetMethod>getByte</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros1M</ConversionKey>
+        <ExpectedResult>-5</ExpectedResult>
+    </Test>
+
+    <!-- getShort tests -->
+    <Test JavaMethod="selectConversionTest" ID="206">
+        <ExpectedReturnType>java.lang.Short</ExpectedReturnType>
+        <GetMethod>getShort</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros4P</ConversionKey>
+        <ExpectedResult>5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="207">
+        <ExpectedReturnType>java.lang.Short</ExpectedReturnType>
+        <GetMethod>getShort</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros4M</ConversionKey>
+        <ExpectedResult>-5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="208">
+        <ExpectedReturnType>java.lang.Short</ExpectedReturnType>
+        <GetMethod>getShort</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros3P</ConversionKey>
+        <ExpectedResult>5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="209">
+        <ExpectedReturnType>java.lang.Short</ExpectedReturnType>
+        <GetMethod>getShort</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros3M</ConversionKey>
+        <ExpectedResult>-5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="210">
+        <ExpectedReturnType>java.lang.Short</ExpectedReturnType>
+        <GetMethod>getShort</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros2P</ConversionKey>
+        <ExpectedResult>5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="211">
+        <ExpectedReturnType>java.lang.Short</ExpectedReturnType>
+        <GetMethod>getShort</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros2M</ConversionKey>
+        <ExpectedResult>-5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="212">
+        <ExpectedReturnType>java.lang.Short</ExpectedReturnType>
+        <GetMethod>getShort</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros1P</ConversionKey>
+        <ExpectedResult>5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="213">
+        <ExpectedReturnType>java.lang.Short</ExpectedReturnType>
+        <GetMethod>getShort</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros1M</ConversionKey>
+        <ExpectedResult>-5</ExpectedResult>
+    </Test>
+
+    <!-- getInt tests -->
+    <Test JavaMethod="selectConversionTest" ID="214">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros4P</ConversionKey>
+        <ExpectedResult>5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="215">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros4M</ConversionKey>
+        <ExpectedResult>-5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="216">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros3P</ConversionKey>
+        <ExpectedResult>5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="217">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros3M</ConversionKey>
+        <ExpectedResult>-5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="218">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros2P</ConversionKey>
+        <ExpectedResult>5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="219">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros2M</ConversionKey>
+        <ExpectedResult>-5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="220">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros1P</ConversionKey>
+        <ExpectedResult>5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="221">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros1M</ConversionKey>
+        <ExpectedResult>-5</ExpectedResult>
+    </Test>
+
+    <!--  getLong tests -->
+    <Test JavaMethod="selectConversionTest" ID="222">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros4P</ConversionKey>
+        <ExpectedResult>5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="223">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros4M</ConversionKey>
+        <ExpectedResult>-5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="224">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros3P</ConversionKey>
+        <ExpectedResult>5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="225">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros3M</ConversionKey>
+        <ExpectedResult>-5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="226">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros2P</ConversionKey>
+        <ExpectedResult>5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="227">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros2M</ConversionKey>
+        <ExpectedResult>-5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="228">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros1P</ConversionKey>
+        <ExpectedResult>5</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="229">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros1M</ConversionKey>
+        <ExpectedResult>-5</ExpectedResult>
+    </Test>
+
+    <!--  getFloat tests -->
+    <Test JavaMethod="selectConversionTest" ID="230">
+       <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros4P</ConversionKey>
+        <ExpectedResult>5.00001</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="231">
+       <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros4M</ConversionKey>
+        <!-- Exact value is -5.00001 -->
+        <!-- Return value is the same as OS driver -->
+        <ExpectedResult>-5.0000544</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="232">
+       <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros3P</ConversionKey>
+        <ExpectedResult>5.00054321</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="233">
+       <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros3M</ConversionKey>
+        <ExpectedResult>-5.00054321</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="234">
+       <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros2P</ConversionKey>
+        <ExpectedResult>5.0054321</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="235">
+       <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros2M</ConversionKey>
+        <ExpectedResult>-5.0054321</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="236">
+       <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros1P</ConversionKey>
+        <ExpectedResult>5.054321</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="237">
+       <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros1M</ConversionKey>
+        <ExpectedResult>-5.054321</ExpectedResult>
+    </Test>
+
+    <!-- String conversions -->
+    <Test JavaMethod="selectConversionTest" ID="238">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros4P</ConversionKey>
+        <ExpectedResult>5.00001</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="239">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros4M</ConversionKey>
+        <!-- Exact value is -5.00001 -->
+        <!-- Return value is the same as OS driver -->
+        <ExpectedResult>-5.0000544</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="240">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros3M</ConversionKey>
+        <ExpectedResult>-5.00021</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="241">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros2P</ConversionKey>
+        <ExpectedResult>5.00321</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="242">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros2M</ConversionKey>
+        <ExpectedResult>-5.00321</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="243">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros1P</ConversionKey>
+        <ExpectedResult>5.04321</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="244">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>FractionalNumeric5LeadingZeros1M</ConversionKey>
+        <ExpectedResult>-5.04321</ExpectedResult>
+    </Test>
+</TestSet>

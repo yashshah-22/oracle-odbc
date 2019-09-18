@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<Dependencies>
+<File>
+<Source>..\Common\icu\58.2.x\vs2013\release32mt\lib\sbicudt58_32.dll</Source>
+<Target>lib\sbicudt58_32.dll</Target>
+</File>
+<File>
+<Source>..\Common\icu\58.2.x\vs2013\release32mt\lib\sbicuin58_32.dll</Source>
+<Target>lib\sbicuin58_32.dll</Target>
+</File>
+<File>
+<Source>..\Common\icu\58.2.x\vs2013\release32mt\lib\sbicuuc58_32.dll</Source>
+<Target>lib\sbicuuc58_32.dll</Target>
+</File>
+<File>
+<Source>..\Common\openssl\1.1.0\vs2013\release32mt\lib\OpenSSL32.DllA\libcrypto-1_1.dll</Source>
+<Target>lib\libcrypto-1_1.dll</Target>
+</File>
+<File>
+<Source>..\Common\openssl\1.1.0\vs2013\release32mt\lib\OpenSSL32.DllA\libssl-1_1.dll</Source>
+<Target>lib\libssl-1_1.dll</Target>
+</File>
+</Dependencies>

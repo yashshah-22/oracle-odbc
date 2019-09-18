@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestSet Name="CatalogFunctionsSQLInjection">
+    
+    <!-- Testset for SQL Injection related catalog queries, resultset should contain zero rows (empty)
+         if everything is being escaped correctly. This is a bootstrap testset that only tests escaping
+         single quote (') and backslash (\). Each data source might need to modify/add test cases to This
+         testset for data source specific escape sequences.
+    -->
+
+    <!-- Custom SQLTables for SQL Injection -->
+    <Test Name="T-FULL-API-12.204"    ID="1">
+        <ResultFileName>T-FULL-API-12.204-1</ResultFileName>
+        <SchemaFilter>' OR 1 = 1 --</SchemaFilter>
+        <TableFilter>invalid_table</TableFilter>
+        <TableTypeFilter>'TABLE','VIEW','SYSTEM','ALIAS','SYNONYM'</TableTypeFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.204"    ID="3">
+        <ResultFileName>T-FULL-API-12.204-3</ResultFileName>
+        <TableFilter>' OR 1 = 1 --</TableFilter>
+        <TableTypeFilter>'TABLE','VIEW','SYSTEM','ALIAS','SYNONYM'</TableTypeFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.204"    ID="5">
+        <ResultFileName>T-FULL-API-12.204-5</ResultFileName>
+        <TableFilter>OR '1' = '1</TableFilter>
+        <TableTypeFilter>'TABLE','VIEW','SYSTEM','ALIAS','SYNONYM'</TableTypeFilter>
+    </Test>
+    <!-- Custom SQLColumns for SQL Injection -->
+    <Test Name="T-FULL-API-12.205"    ID="6">
+        <ResultFileName>T-FULL-API-12.205-6</ResultFileName>
+        <SchemaFilter>' OR 1 = 1 --</SchemaFilter>
+        <CatalogFilter></CatalogFilter>
+        <TableFilter>invalid_table</TableFilter>
+        <ColumnFilter>column1</ColumnFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.205"    ID="8">
+        <ResultFileName>T-FULL-API-12.205-8</ResultFileName>
+        <TableFilter>' OR 1 = 1 --</TableFilter>
+        <SchemaName></SchemaName>
+        <ColumnFilter>column1</ColumnFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.205"    ID="9">
+        <ResultFileName>T-FULL-API-12.205-9</ResultFileName>
+        <TableFilter>bigint_table</TableFilter>
+        <SchemaName></SchemaName>
+        <ColumnFilter>' OR 1 = 1 --</ColumnFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.205"    ID="11">
+        <ResultFileName>T-FULL-API-12.205-11</ResultFileName>
+        <TableFilter>OR '1' = '1</TableFilter>
+        <SchemaName></SchemaName>
+        <ColumnFilter>column1</ColumnFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.205"    ID="12">
+        <ResultFileName>T-FULL-API-12.205-12</ResultFileName>
+        <TableFilter>FLOAT_TABLE</TableFilter>
+        <SchemaName></SchemaName>
+        <ColumnFilter>OR '1' = '1</ColumnFilter>
+    </Test>
+
+    <!-- Custom SQLColumnsPriviledges for SQL Injection -->
+    <Test Name="T-FULL-API-12.207"    ID="13">
+        <ResultFileName>T-FULL-API-12.207-13</ResultFileName>
+        <SchemaFilter>' OR 1 = 1 --</SchemaFilter>
+        <TableFilter>invalid_table</TableFilter>
+        <ColumnFilter>column1</ColumnFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.207"    ID="15">
+        <ResultFileName>T-FULL-API-12.207-15</ResultFileName>
+        <TableFilter>' OR 1 = 1 --</TableFilter>
+        <ColumnFilter>column1</ColumnFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.207"    ID="16">
+        <ResultFileName>T-FULL-API-12.207-16</ResultFileName>
+        <TableFilter>bigint_table</TableFilter>
+        <ColumnFilter>' OR 1 = 1 --</ColumnFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.207"    ID="18">
+        <ResultFileName>T-FULL-API-12.207-18</ResultFileName>
+        <TableFilter>OR '1' = '1</TableFilter>
+        <ColumnFilter>column1</ColumnFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.207"    ID="19">
+        <ResultFileName>T-FULL-API-12.207-19</ResultFileName>
+        <TableFilter>\</TableFilter>
+        <ColumnFilter>OR '1' = '1</ColumnFilter>
+    </Test>
+
+    <!-- Custom SQLTablePriviledges for SQL Injection -->
+   <Test Name="T-FULL-API-12.208"    ID="20">
+        <ResultFileName>T-FULL-API-12.208-20</ResultFileName>
+        <SchemaFilter>' OR 1 = 1 --</SchemaFilter>
+        <TableFilter>invalid_table</TableFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.208"    ID="22">
+        <ResultFileName>T-FULL-API-12.208-22</ResultFileName>
+        <TableFilter>' OR 1 = 1 --</TableFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.208"    ID="24">
+        <ResultFileName>T-FULL-API-12.208-24</ResultFileName>
+        <TableFilter>OR '1' = '1</TableFilter>
+    </Test>
+    <!-- Custom SQLPrimaryKeys for SQL Injection -->
+   <Test Name="T-FULL-API-12.209"    ID="25">
+        <ResultFileName>T-FULL-API-12.209-25</ResultFileName>
+        <SchemaFilter>' OR 1 = 1 --</SchemaFilter>
+        <TableFilter>invalid_table</TableFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.209"    ID="27">
+        <ResultFileName>T-FULL-API-12.209-27</ResultFileName>
+        <TableFilter>' OR 1 = 1 --</TableFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.209"    ID="29">
+        <ResultFileName>T-FULL-API-12.209-29</ResultFileName>
+        <TableFilter>OR '1' = '1</TableFilter>
+    </Test>
+    <!-- Custom SQLForeignKeys for SQL Injection -->
+   <Test Name="T-FULL-API-12.210"    ID="30">
+        <ResultFileName>T-FULL-API-12.210-30</ResultFileName>
+        <PKSchemaFilter>' OR 1 = 1 --</PKSchemaFilter>
+        <PKTableFilter>invalid_table</PKTableFilter>
+        <FKTableFilter>invalid_table</FKTableFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.210"    ID="32">
+        <ResultFileName>T-FULL-API-12.210-32</ResultFileName>
+        <PKTableFilter>' OR 1 = 1 --</PKTableFilter>
+        <FKTableFilter>bigint_table</FKTableFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.210"    ID="34">
+        <ResultFileName>T-FULL-API-12.210-34</ResultFileName>
+        <PKTableFilter>OR '1' = '1</PKTableFilter>
+        <FKTableFilter>bigint_table</FKTableFilter>
+    </Test>
+   <Test Name="T-FULL-API-12.210"    ID="35">
+        <ResultFileName>T-FULL-API-12.210-35</ResultFileName>
+        <FKSchemaFilter>' OR 1 = 1 --</FKSchemaFilter>
+        <PKTableFilter>invalid_table</PKTableFilter>
+        <FKTableFilter>invalid_table</FKTableFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.210"    ID="37">
+        <ResultFileName>T-FULL-API-12.210-37</ResultFileName>
+        <FKTableFilter>' OR 1 = 1 --</FKTableFilter>
+        <PKTableFilter>bigint_table</PKTableFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.210"    ID="39">
+        <ResultFileName>T-FULL-API-12.210-39</ResultFileName>
+        <FKTableFilter>OR '1' = '1</FKTableFilter>
+        <PKTableFilter>bigint_table</PKTableFilter>
+    </Test>
+    <!-- Custom SQLProcedures for SQL Injection -->
+   <Test Name="T-FULL-API-12.211"    ID="40">
+        <ResultFileName>T-FULL-API-12.211-40</ResultFileName>
+        <SchemaFilter>' OR 1 = 1 --</SchemaFilter>
+        <ProcFilter>invalid_proc</ProcFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.211"    ID="42">
+        <ResultFileName>T-FULL-API-12.211-42</ResultFileName>
+        <ProcFilter>' OR 1 = 1 --</ProcFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.211"    ID="44">
+        <ResultFileName>T-FULL-API-12.211-44</ResultFileName>
+        <ProcFilter>OR '1' = '1</ProcFilter>
+    </Test>
+    <!-- Custom SQLProcedureColumns for SQL Injection -->
+   <Test Name="T-FULL-API-12.212"    ID="45">
+        <ResultFileName>T-FULL-API-12.212-45</ResultFileName>
+        <SchemaFilter>' OR 1 = 1 --</SchemaFilter>
+        <ProcFilter>invalid_proc</ProcFilter>
+        <ProcColFilter>invalid_proc_col</ProcColFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.212"    ID="47">
+        <ResultFileName>T-FULL-API-12.212-47</ResultFileName>
+        <ProcFilter>' OR 1 = 1 --</ProcFilter>
+        <ProcColFilter>invalid_proc_col</ProcColFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.212"    ID="48">
+        <ResultFileName>T-FULL-API-12.212-48</ResultFileName>
+        <ProcFilter>invalid_proc</ProcFilter>
+        <ProcColFilter>' OR 1 = 1 --</ProcColFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.212"    ID="50">
+        <ResultFileName>T-FULL-API-12.212-50</ResultFileName>
+        <ProcFilter>OR '1' = '1</ProcFilter>
+        <ProcColFilter>invalid_proc_col</ProcColFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.212"    ID="51">
+        <ResultFileName>T-FULL-API-12.212-51</ResultFileName>
+        <ProcFilter>\</ProcFilter>
+        <ProcColFilter>OR '1' = '1</ProcColFilter>
+    </Test>
+    <!-- Custom SQLStatistics for SQL Injection -->
+   <Test Name="T-FULL-API-12.213"    ID="52">
+        <ResultFileName>T-FULL-API-12.213-52</ResultFileName>
+        <SchemaFilter>' OR 1 = 1 --</SchemaFilter>
+        <TableFilter>invalid_table</TableFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.213"    ID="54">
+        <ResultFileName>T-FULL-API-12.213-54</ResultFileName>
+        <TableFilter>' OR 1 = 1 --</TableFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.213"    ID="56">
+        <ResultFileName>T-FULL-API-12.213-56</ResultFileName>
+        <TableFilter>OR '1' = '1</TableFilter>
+    </Test>
+    <!-- Custom SQLSpecialColumns for SQL Injection -->
+   <Test Name="T-FULL-API-12.214"    ID="57">
+        <ResultFileName>T-FULL-API-12.214-57</ResultFileName>
+        <SchemaFilter>' OR 1 = 1 --</SchemaFilter>
+        <TableFilter>invalid_table</TableFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.214"    ID="59">
+        <ResultFileName>T-FULL-API-12.214-59</ResultFileName>
+        <TableFilter>' OR 1 = 1 --</TableFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.214"    ID="61">
+        <ResultFileName>T-FULL-API-12.214-61</ResultFileName>
+        <TableFilter>OR '1' = '1</TableFilter>
+    </Test>
+</TestSet>

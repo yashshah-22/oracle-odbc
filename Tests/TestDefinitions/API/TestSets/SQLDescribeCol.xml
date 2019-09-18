@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestSet Name="SQLDescribeCol">
+  <!-- Regression tests for SEN-2486 -->
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="1">
+    <Description>SQLDescribeColW for SQL_CHAR column</Description>
+    <SQLType>SQL_CHAR</SQLType>
+    <QueryParameter>SelectQueryWithCharCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="2">
+    <Description>SQLDescribeColW for SQL_VARCHAR column</Description>
+    <SQLType>SQL_VARCHAR</SQLType>
+    <QueryParameter>SelectQueryWithVarcharCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="3">
+    <Description>SQLDescribeColW for SQL_LONGVARCHAR column</Description>
+    <SQLType>SQL_LONGVARCHAR</SQLType>
+    <QueryParameter>SelectQueryWithLongvarcharCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="4">
+    <Description>SQLDescribeColW for SQL_BINARY column</Description>
+    <SQLType>SQL_VARBINARY</SQLType>
+    <QueryParameter>SelectQueryWithBinaryCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="5">
+    <Description>SQLDescribeColW for SQL_VARBINARY column</Description>
+    <SQLType>SQL_VARBINARY</SQLType>
+    <QueryParameter>SelectQueryWithVarbinaryCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="6">
+    <Description>SQLDescribeColW for SQL_LONGVARBINARY column</Description>
+    <SQLType>SQL_LONGVARBINARY</SQLType>
+    <QueryParameter>SelectQueryWithLongvarbinaryCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="7">
+    <Description>SQLDescribeColW for SQL_NUMERIC column</Description>
+    <SQLType>SQL_DECIMAL</SQLType>
+    <QueryParameter>SelectQueryWithNumericCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="8">
+    <Description>SQLDescribeColW for SQL_BIT column</Description>
+    <SQLType>SQL_BIT</SQLType>
+    <QueryParameter>SelectQueryWithBitCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="9">
+    <Description>SQLDescribeColW for signed SQL_TINYINT column</Description>
+    <SQLType>SQL_DECIMAL</SQLType>
+    <QueryParameter>SelectQueryWithSTinyintCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="11">
+    <Description>SQLDescribeColW for signed SQL_SMALLINT column</Description>
+    <SQLType>SQL_DECIMAL</SQLType>
+    <QueryParameter>SelectQueryWithSSmallintCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="12">
+    <Description>SQLDescribeColW for unsigned SQL_SMALLINT column</Description>
+    <SQLType>SQL_DECIMAL</SQLType>
+    <QueryParameter>SelectQueryWithUSmallintCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="13">
+    <Description>SQLDescribeColW for signed SQL_INTEGER column</Description>
+    <SQLType>SQL_DECIMAL</SQLType>
+    <QueryParameter>SelectQueryWithSIntegerCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="14">
+    <Description>SQLDescribeColW for unsigned SQL_INTEGER column</Description>
+    <SQLType>SQL_DECIMAL</SQLType>
+    <QueryParameter>SelectQueryWithUIntegerCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="15">
+    <Description>SQLDescribeColW for signed SQL_BIGINT column</Description>
+    <SQLType>SQL_DECIMAL</SQLType>
+    <QueryParameter>SelectQueryWithSBigintCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="16">
+    <Description>SQLDescribeColW for unsigned SQL_BIGINT column</Description>
+    <SQLType>SQL_DECIMAL</SQLType>
+    <QueryParameter>SelectQueryWithUBigintCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="17">
+    <Description>SQLDescribeColW for SQL_REAL column</Description>
+    <SQLType>SQL_FLOAT</SQLType>
+    <QueryParameter>SelectQueryWithRealCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="18">
+    <Description>SQLDescribeColW for SQL_FLOAT column</Description>
+    <SQLType>SQL_FLOAT</SQLType>
+    <QueryParameter>SelectQueryWithFloatCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="19">
+    <Description>SQLDescribeColW for SQL_DOUBLE column</Description>
+    <SQLType>SQL_DOUBLE</SQLType>
+    <QueryParameter>SelectQueryWithDoubleCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="20">
+    <Description>SQLDescribeColW for SQL_TYPE_DATE column</Description>
+    <SQLType>SQL_TYPE_TIMESTAMP</SQLType>
+    <QueryParameter>SelectQueryWithDateCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="21">
+    <Description>SQLDescribeColW for SQL_TYPE_TIME column</Description>
+    <SQLType>SQL_TYPE_TIME</SQLType>
+    <QueryParameter>SelectQueryWithTimeCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="22">
+    <Description>SQLDescribeColW for SQL_TYPE_TIMESTAMP column</Description>
+    <SQLType>SQL_TYPE_TIMESTAMP</SQLType>
+    <QueryParameter>SelectQueryWithTimestampCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="23">
+    <Description>SQLDescribeColW for SQL_WCHAR column</Description>
+    <SQLType>SQL_WCHAR</SQLType>
+    <QueryParameter>SelectQueryWithWCharCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="24">
+    <Description>SQLDescribeColW for SQL_WVARCHAR column</Description>
+    <SQLType>SQL_WVARCHAR</SQLType>
+    <QueryParameter>SelectQueryWithWVarcharCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="25">
+    <Description>SQLDescribeColW for SQL_WLONGVARCHAR column</Description>
+    <SQLType>SQL_WLONGVARCHAR</SQLType>
+    <QueryParameter>SelectQueryWithWLongvarcharCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="26">
+    <Description>SQLDescribeColW for SQL_WCHAR column</Description>
+    <SQLType>SQL_WCHAR</SQLType>
+    <QueryParameter>SelectQueryWithWCharCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="27">
+    <Description>SQLDescribeColW for SQL_WVARCHAR column</Description>
+    <SQLType>SQL_WVARCHAR</SQLType>
+    <QueryParameter>SelectQueryWithWVarcharCol</QueryParameter>
+  </Test>
+
+  <Test Name="SQLDESCRIBECOL_VERIFY_COLATTR" ID="28">
+    <Description>SQLDescribeColW for SQL_WLONGVARCHAR column</Description>
+    <SQLType>SQL_WLONGVARCHAR</SQLType>
+    <QueryParameter>SelectQueryWithWLongvarcharCol</QueryParameter>
+  </Test>
+</TestSet>

@@ -1,0 +1,7 @@
+ProductName=Simba Oracle ODBC Driver
+CompanyName=Simba Technologies Incorporated
+FileDescription=Simba Oracle ODBC Driver
+InternalName=Simba Oracle ODBC Driver
+LegalCopyright=Copyright (c) 2012-2015 Simba Technologies Incorporated
+LegalTrademarks=
+OriginalFilename=
