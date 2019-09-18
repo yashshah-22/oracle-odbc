@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestSet Name="DatabaseMetaData4" JavaClass="com.simba.testframework.testcases.jdbc4.DatabaseMetaDataTests">
+
+
+    <Test JavaMethod="test_getStringFunctions" ID="1">
+    </Test>
+
+    <Test JavaMethod="test_getTimeDateFunctions" ID="2">
+    </Test>
+
+    <Test JavaMethod="test_function" ID="3">
+        <MethodInvocation ID="1">
+            <Method>supportsStoredFunctionsUsingCallSyntax</Method>
+        </MethodInvocation>
+    </Test>
+
+    <Test JavaMethod="test_function" ID="4">
+        <MethodInvocation ID="1">
+            <Method>autoCommitFailureClosesAllResultSets</Method>
+        </MethodInvocation>
+    </Test>
+
+    <Test JavaMethod="test_getClientInfoProperties" ID="5">
+    </Test>
+
+    <!--  No Functions or procedures yet -->
+    
+    <Test JavaMethod="test_getFunctions_getFunctionColumns" ID="6">
+        <CallFunction>getFunctions</CallFunction>
+    </Test>
+
+    <Test JavaMethod="test_getFunctions_getFunctionColumns" ID="7">
+        <CallFunction>getFunctionColumns</CallFunction>
+    </Test>
+     
+
+    <Test JavaMethod="test_function" ID="8">
+        <checkRowIdLifetime>true</checkRowIdLifetime>
+
+        <MethodInvocation ID="1">
+            <Method>getRowIdLifetime</Method>
+        </MethodInvocation>
+    </Test>
+
+    <!--  No Functions or procedures -->
+    
+    <Test JavaMethod="test_getColumns" ID="9">
+        <MethodInvocation ID="1">
+            <Method>getString</Method>
+            <Argument ID="1">
+                <Type>String</Type>
+                <Value>IS_AUTOINCREMENT</Value>
+            </Argument>
+        </MethodInvocation>
+    </Test>
+
+    <Test JavaMethod="test_getColumns" ID="10">
+        <MethodInvocation ID="1">
+            <Method>getString</Method>
+            <Argument ID="1">
+                <Type>int</Type>
+                <Value>23</Value>
+            </Argument>
+        </MethodInvocation>
+    </Test>
+
+    <Test JavaMethod="test_getProcedures" ID="11">
+        <MethodInvocation ID="1">
+            <Method>getString</Method>
+            <Argument ID="1">
+                <Type>String</Type>
+                <Value>SPECIFIC_NAME</Value>
+            </Argument>
+        </MethodInvocation>
+    </Test>
+
+    <Test JavaMethod="test_getProcedures" ID="12">
+        <MethodInvocation ID="1">
+            <Method>getString</Method>
+            <Argument ID="1">
+                <Type>int</Type>
+                <Value>9</Value>
+            </Argument>
+        </MethodInvocation>
+    </Test>
+
+    <Test JavaMethod="test_getProcedureColumns" ID="13">
+        <MethodInvocation ID="1">
+            <Method>getString</Method>
+            <Argument ID="1">
+                <Type>String</Type>
+                <Value>COLUMN_DEF</Value>
+            </Argument>
+        </MethodInvocation>
+    </Test>
+
+    <Test JavaMethod="test_getProcedureColumns" ID="14">
+        <MethodInvocation ID="1">
+            <Method>getInt</Method>
+            <Argument ID="1">
+                <Type>String</Type>
+                <Value>SQL_DATA_TYPE</Value>
+            </Argument>
+        </MethodInvocation>
+    </Test>
+
+    <Test JavaMethod="test_getProcedureColumns" ID="15">
+        <MethodInvocation ID="1">
+            <Method>getInt</Method>
+            <Argument ID="1">
+                <Type>String</Type>
+                <Value>SQL_DATETIME_SUB</Value>
+            </Argument>
+        </MethodInvocation>
+    </Test>
+
+    <Test JavaMethod="test_getProcedureColumns" ID="16">
+        <MethodInvocation ID="1">
+            <Method>getInt</Method>
+            <Argument ID="1">
+                <Type>String</Type>
+                <Value>CHAR_OCTET_LENGTH</Value>
+            </Argument>
+        </MethodInvocation>
+    </Test>
+
+    <Test JavaMethod="test_getProcedureColumns" ID="17">
+        <MethodInvocation ID="1">
+            <Method>getInt</Method>
+            <Argument ID="1">
+                <Type>String</Type>
+                <Value>ORDINAL_POSITION</Value>
+            </Argument>
+        </MethodInvocation>
+    </Test>
+
+    <Test JavaMethod="test_getProcedureColumns" ID="18">
+        <MethodInvocation ID="1">
+            <Method>getString</Method>
+            <Argument ID="1">
+                <Type>String</Type>
+                <Value>IS_NULLABLE</Value>
+            </Argument>
+        </MethodInvocation>
+    </Test>
+
+    <Test JavaMethod="test_getProcedureColumns" ID="19">
+        <MethodInvocation ID="1">
+            <Method>getString</Method>
+            <Argument ID="1">
+                <Type>String</Type>
+                <Value>SPECIFIC_NAME</Value>
+            </Argument>
+        </MethodInvocation>
+    </Test>
+
+    <Test JavaMethod="test_getProcedureColumns" ID="20">
+        <MethodInvocation ID="1">
+            <Method>getString</Method>
+            <Argument ID="1">
+                <Type>int</Type>
+                <Value>14</Value>
+            </Argument>
+        </MethodInvocation>
+    </Test>
+
+    <Test JavaMethod="test_getProcedureColumns" ID="21">
+        <MethodInvocation ID="1">
+            <Method>getInt</Method>
+            <Argument ID="1">
+                <Type>int</Type>
+                <Value>15</Value>
+            </Argument>
+        </MethodInvocation>
+    </Test>
+
+    <Test JavaMethod="test_getProcedureColumns" ID="22">
+        <MethodInvocation ID="1">
+            <Method>getInt</Method>
+            <Argument ID="1">
+                <Type>int</Type>
+                <Value>16</Value>
+            </Argument>
+        </MethodInvocation>
+    </Test>
+
+    <Test JavaMethod="test_getProcedureColumns" ID="23">
+        <MethodInvocation ID="1">
+            <Method>getInt</Method>
+            <Argument ID="1">
+                <Type>int</Type>
+                <Value>17</Value>
+            </Argument>
+        </MethodInvocation>
+    </Test>
+
+    <Test JavaMethod="test_getProcedureColumns" ID="24">
+        <MethodInvocation ID="1">
+            <Method>getInt</Method>
+            <Argument ID="1">
+                <Type>int</Type>
+                <Value>18</Value>
+            </Argument>
+        </MethodInvocation>
+    </Test>
+
+    <Test JavaMethod="test_getProcedureColumns" ID="25">
+        <MethodInvocation ID="1">
+            <Method>getString</Method>
+            <Argument ID="1">
+                <Type>int</Type>
+                <Value>19</Value>
+            </Argument>
+        </MethodInvocation>
+    </Test>
+
+    <Test JavaMethod="test_getProcedureColumns" ID="26">
+        <MethodInvocation ID="1">
+            <Method>getString</Method>
+            <Argument ID="1">
+                <Type>int</Type>
+                <Value>20</Value>
+            </Argument>
+        </MethodInvocation>
+    </Test>
+    
+
+
+</TestSet>

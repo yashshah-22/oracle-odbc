@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+    <?include $(sys.CURRENTDIR)\Config.Common.wxi?>
+    <?include $(sys.CURRENTDIR)\Config.Variables.wxi?>
+    <Fragment>
+        <Component Id="ProgramMenuDir" Guid="$(var.StartMenuGUID)" Directory="ProgramMenuDir">
+            <RemoveFolder Id="ProgramMenuDir" On="uninstall" />
+            <RegistryValue Root="HKCU" Key="Software\$(var.ShortVendorName)\$(var.DriverRegistryEntryName)" Type="string" Value="" KeyPath="yes" />
+            <Shortcut Id="ODBCAdminShortcut" Target="$(var.OdbcAdminPath)" Name="$(var.OdbcAdminName)" Description="Opens the $(var.OdbcAdminName)" WorkingDirectory="SystemFolder" />
+            <?ifdef InstallGuideURL?>
+                <Shortcut Id="InstallGuideShortcut" Name="$(var.ShortVendorName) ODBC Driver for $(var.DataSource) Install Guide" Description="Opens $(var.ShortVendorName) ODBC Driver for $(var.DataSource) Install Guide" Target="[InstallGuideURL]" Icon="InstallGuideIcon.ico">
+                    <Icon Id="InstallGuideIcon.ico" SourceFile="$(var.IconPath)" />
+                </Shortcut>
+            <?endif?>
+            <?ifdef SchemaEditorURL?>
+                <Shortcut Id="SchemaEditorManualShortcut" Name="Schema Editor User Guide for ODBC Connections" Description="Opens Schema Editor User Guide for ODBC Connections" Target="[SchemaEditorURL]" Icon="SchemaEditorIcon.ico">
+                    <Icon Id="SchemaEditorIcon.ico" SourceFile="$(var.IconPath)" />
+                </Shortcut>
+                <Shortcut Id="SchemaEditorShortcut" Target="[INSTALLFOLDER]Tools\SchemaEditor\SchemaEditor.exe" Name="SchemaEditor" Description="Opens SchemaEditor" WorkingDirectory="ProgramFilesFolder"/>
+            <?endif?>
+            <Shortcut Id="UninstallShortcut" Target="$(var.UninstallerPath)" Name="Uninstall $(var.DriverRegistryEntryName)" Arguments="/x [ProductCode]" />
+        </Component>
+    </Fragment>
+</Wix>

@@ -1,0 +1,748 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<TestSet Name="BinaryConversion">
+
+<!-- A <NULL> and a typical value for each SQL type -->
+
+<Test Name="BINARY_CONVERSION" ID="1">
+	<SQLType>SQL_BIT</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="2">
+	<SQLType>SQL_BIT</SQLType>
+	<ConversionKey>Zero</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="3">
+	<SQLType>SQL_STINYINT</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="4">
+	<SQLType>SQL_STINYINT</SQLType>
+	<ConversionKey>MinusOne</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="5">
+	<SQLType>SQL_UTINYINT</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="6">
+	<SQLType>SQL_UTINYINT</SQLType>
+	<ConversionKey>Two</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="7">
+	<SQLType>SQL_SMALLINT</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="8">
+	<SQLType>SQL_SMALLINT</SQLType>
+	<ConversionKey>MinusOne</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="9">
+	<SQLType>SQL_USMALLINT</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="10">
+	<SQLType>SQL_USMALLINT</SQLType>
+	<ConversionKey>MaxUTInt</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="11">
+	<SQLType>SQL_INTEGER</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="12">
+	<SQLType>SQL_INTEGER</SQLType>
+	<ConversionKey>MinTInt</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="13">
+	<SQLType>SQL_UINTEGER</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="14">
+	<SQLType>SQL_UINTEGER</SQLType>
+	<ConversionKey>MaxSInt</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="15">
+	<SQLType>SQL_BIGINT</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="16">
+	<SQLType>SQL_BIGINT</SQLType>
+	<ConversionKey>MinSInt</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="17">
+	<SQLType>SQL_UBIGINT</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="18">
+	<SQLType>SQL_UBIGINT</SQLType>
+	<ConversionKey>MaxBInt</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="19">
+	<SQLType>SQL_FLOAT</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="20">
+	<SQLType>SQL_FLOAT</SQLType>
+	<ConversionKey>TypicalFloat</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="21">
+	<SQLType>SQL_DOUBLE</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="22">
+	<SQLType>SQL_DOUBLE</SQLType>
+	<ConversionKey>MaxFloat</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="23">
+	<SQLType>SQL_NUMERIC</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="24">
+	<SQLType>SQL_NUMERIC</SQLType>
+	<ConversionKey>OnePlusFraction</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="25">
+	<SQLType>SQL_DECIMAL</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="26">
+	<SQLType>SQL_DECIMAL</SQLType>
+	<ConversionKey>MaxNumericZeroDecimal</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="27">
+	<SQLType>SQL_DATE</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="28">
+	<SQLType>SQL_DATE</SQLType>
+	<ConversionKey>TypicalDate</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="29">
+	<SQLType>SQL_TIME</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="30">
+	<SQLType>SQL_TIME</SQLType>
+	<ConversionKey>TypicalTime</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="31">
+	<SQLType>SQL_TIMESTAMP</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="32">
+	<SQLType>SQL_TIMESTAMP</SQLType>
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="33">
+	<SQLType>SQL_CHAR</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="34">
+	<SQLType>SQL_CHAR</SQLType>
+	<ConversionKey>AlphaNumeric3</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="35">
+	<SQLType>SQL_VARCHAR</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="36">
+	<SQLType>SQL_VARCHAR</SQLType>
+	<ConversionKey>AlphaNumeric3</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="37">
+	<SQLType>SQL_LONGVARCHAR</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="38">
+	<SQLType>SQL_LONGVARCHAR</SQLType>
+	<ConversionKey>AlphaNumeric3</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="39">
+	<SQLType>SQL_WCHAR</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="40">
+	<SQLType>SQL_WCHAR</SQLType>
+	<ConversionKey>Unicode5</ConversionKey>
+	<BufferLength>1024</BufferLength>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="41">
+	<SQLType>SQL_WVARCHAR</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="42">
+	<SQLType>SQL_WVARCHAR</SQLType>
+	<ConversionKey>Unicode5</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="43">
+	<SQLType>SQL_WLONGVARCHAR</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="44">
+	<SQLType>SQL_WLONGVARCHAR</SQLType>
+	<ConversionKey>Unicode5</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="45">
+	<SQLType>SQL_INTERVAL_YEAR</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="46">
+	<SQLType>SQL_INTERVAL_YEAR</SQLType>
+	<ConversionKey>TypicalIntervalYear</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="47">
+	<SQLType>SQL_INTERVAL_YEAR_MONTH</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="48">
+	<SQLType>SQL_INTERVAL_YEAR_MONTH</SQLType>
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="49">
+	<SQLType>SQL_INTERVAL_MONTH</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="50">
+	<SQLType>SQL_INTERVAL_MONTH</SQLType>
+	<ConversionKey>TypicalIntervalMonth</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="51">
+	<SQLType>SQL_INTERVAL_DAY</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="52">
+	<SQLType>SQL_INTERVAL_DAY</SQLType>
+	<ConversionKey>TypicalIntervalDay</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="53">
+	<SQLType>SQL_INTERVAL_DAY_HOUR</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="54">
+	<SQLType>SQL_INTERVAL_DAY_HOUR</SQLType>
+	<ConversionKey>TypicalIntervalDayHour</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="55">
+	<SQLType>SQL_INTERVAL_DAY_MINUTE</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="56">
+	<SQLType>SQL_INTERVAL_DAY_MINUTE</SQLType>
+	<ConversionKey>TypicalIntervalDayMinute</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="57">
+	<SQLType>SQL_INTERVAL_DAY_SECOND</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="58">
+	<SQLType>SQL_INTERVAL_DAY_SECOND</SQLType>
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="59">
+	<SQLType>SQL_INTERVAL_HOUR</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="60">
+	<SQLType>SQL_INTERVAL_HOUR</SQLType>
+	<ConversionKey>TypicalIntervalHour</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="61">
+	<SQLType>SQL_INTERVAL_HOUR_MINUTE</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="62">
+	<SQLType>SQL_INTERVAL_HOUR_MINUTE</SQLType>
+	<ConversionKey>TypicalIntervalHourMinute</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="63">
+	<SQLType>SQL_INTERVAL_HOUR_SECOND</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="64">
+	<SQLType>SQL_INTERVAL_HOUR_SECOND</SQLType>
+	<ConversionKey>TypicalIntervalHourSecond</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="65">
+	<SQLType>SQL_INTERVAL_MINUTE</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="66">
+	<SQLType>SQL_INTERVAL_MINUTE</SQLType>
+	<ConversionKey>TypicalIntervalMinute</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="67">
+	<SQLType>SQL_INTERVAL_MINUTE_SECOND</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="68">
+	<SQLType>SQL_INTERVAL_MINUTE_SECOND</SQLType>
+	<ConversionKey>TypicalIntervalMinuteSecond</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="69">
+	<SQLType>SQL_INTERVAL_SECOND</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="70">
+	<SQLType>SQL_INTERVAL_SECOND</SQLType>
+	<ConversionKey>TypicalIntervalSecond</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="71">
+	<SQLType>SQL_BINARY</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="72">
+	<SQLType>SQL_BINARY</SQLType>
+	<ConversionKey>TypicalBinaryABCD</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="73">
+	<SQLType>SQL_VARBINARY</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="74">
+	<SQLType>SQL_VARBINARY</SQLType>
+	<ConversionKey>TypicalBinary1234</ConversionKey>
+</Test>
+
+<!-- Undersized buffer length for fixed lengths -->
+
+<Test Name="BINARY_CONVERSION" ID="75">
+	<SQLType>SQL_SMALLINT</SQLType>
+	<ConversionKey>MaxTInt</ConversionKey>
+	<BufferLength>1</BufferLength>
+	<SqlToCState>22003</SqlToCState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="76">
+	<SQLType>SQL_INTEGER</SQLType>
+	<ConversionKey>MaxTInt</ConversionKey>
+	<BufferLength>2</BufferLength>
+	<SqlToCState>22003</SqlToCState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="77">
+	<SQLType>SQL_BIGINT</SQLType>
+	<ConversionKey>MaxTInt</ConversionKey>
+	<BufferLength>4</BufferLength>
+	<SqlToCState>22003</SqlToCState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="78">
+	<SQLType>SQL_FLOAT</SQLType>
+	<ConversionKey>MaxFloat</ConversionKey>
+	<BufferLength>2</BufferLength>
+	<SqlToCState>22003</SqlToCState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="79">
+	<SQLType>SQL_DOUBLE</SQLType>
+	<ConversionKey>MaxFloat</ConversionKey>
+	<BufferLength>4</BufferLength>
+	<SqlToCState>22003</SqlToCState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="80">
+	<SQLType>SQL_NUMERIC</SQLType>
+	<ConversionKey>OnePlusFraction</ConversionKey>
+	<BufferLength>4</BufferLength>
+	<SqlToCState>22003</SqlToCState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="81">
+	<SQLType>SQL_DATE</SQLType>
+	<ConversionKey>TypicalDate</ConversionKey>
+	<BufferLength>2</BufferLength>
+	<SqlToCState>22003</SqlToCState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="82">
+	<SQLType>SQL_TIME</SQLType>
+	<ConversionKey>TypicalTime</ConversionKey>
+	<BufferLength>2</BufferLength>
+	<SqlToCState>22003</SqlToCState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="83">
+	<SQLType>SQL_TIMESTAMP</SQLType>
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+	<BufferLength>2</BufferLength>
+	<SqlToCState>22003</SqlToCState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="84">
+	<SQLType>SQL_INTERVAL_YEAR_MONTH</SQLType>
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<BufferLength>2</BufferLength>
+	<SqlToCState>22003</SqlToCState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="85">
+	<SQLType>SQL_INTERVAL_DAY_SECOND</SQLType>
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<BufferLength>2</BufferLength>
+	<SqlToCState>22003</SqlToCState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="86">
+	<SQLType>SQL_CHAR</SQLType>
+	<ConversionKey>AlphaNumeric2</ConversionKey>
+	<BufferLength>2</BufferLength>
+	<SqlToCState>01004</SqlToCState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="87">
+	<SQLType>SQL_WCHAR</SQLType>
+	<ConversionKey>AlphaNumeric2</ConversionKey>
+	<BufferLength>2</BufferLength>
+	<SqlToCState>01004</SqlToCState>
+</Test>
+
+<!-- Undersized buffer length for variable lengths -->
+
+<Test Name="BINARY_CONVERSION" ID="88">
+	<SQLType>SQL_VARCHAR</SQLType>
+	<ConversionKey>AlphaNumeric1</ConversionKey>
+	<BufferLength>2</BufferLength>
+	<SqlToCState>01004</SqlToCState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="89">
+	<SQLType>SQL_WVARCHAR</SQLType>
+	<ConversionKey>AlphaNumeric1</ConversionKey>
+	<BufferLength>2</BufferLength>
+	<SqlToCState>01004</SqlToCState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="90">
+	<SQLType>SQL_LONGVARCHAR</SQLType>
+	<ConversionKey>AlphaNumeric1</ConversionKey>
+	<BufferLength>2</BufferLength>
+	<SqlToCState>01004</SqlToCState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="91">
+	<SQLType>SQL_WLONGVARCHAR</SQLType>
+	<ConversionKey>AlphaNumeric1</ConversionKey>
+	<BufferLength>2</BufferLength>
+	<SqlToCState>01004</SqlToCState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="92">
+	<SQLType>SQL_VARBINARY</SQLType>
+	<ConversionKey>TypicalBinaryMixed</ConversionKey>
+	<BufferLength>2</BufferLength>
+	<SqlToCState>01004</SqlToCState>
+</Test>
+
+<!-- Undersized indicator for fixed lengths -->
+
+
+<Test Name="BINARY_CONVERSION" ID="93">
+	<SQLType>SQL_SMALLINT</SQLType>
+	<ConversionKey>MaxTInt</ConversionKey>
+	<IndicatorLength>1</IndicatorLength>
+	<CToSqlState>22003</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="94">
+	<SQLType>SQL_INTEGER</SQLType>
+	<ConversionKey>MaxTInt</ConversionKey>
+	<IndicatorLength>2</IndicatorLength>
+	<CToSqlState>22003</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="95">
+	<SQLType>SQL_BIGINT</SQLType>
+	<ConversionKey>MaxTInt</ConversionKey>
+	<IndicatorLength>4</IndicatorLength>
+	<CToSqlState>22003</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="96">
+	<SQLType>SQL_FLOAT</SQLType>
+	<ConversionKey>MaxFloat</ConversionKey>
+	<IndicatorLength>2</IndicatorLength>
+	<CToSqlState>22003</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="97">
+	<SQLType>SQL_DOUBLE</SQLType>
+	<ConversionKey>MaxFloat</ConversionKey>
+	<IndicatorLength>4</IndicatorLength>
+	<CToSqlState>22003</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="98">
+	<SQLType>SQL_NUMERIC</SQLType>
+	<ConversionKey>OnePlusFraction</ConversionKey>
+	<IndicatorLength>4</IndicatorLength>
+	<CToSqlState>22003</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="99">
+	<SQLType>SQL_DATE</SQLType>
+	<ConversionKey>TypicalDate</ConversionKey>
+	<IndicatorLength>2</IndicatorLength>
+	<CToSqlState>22003</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="100">
+	<SQLType>SQL_TIME</SQLType>
+	<ConversionKey>TypicalTime</ConversionKey>
+	<IndicatorLength>2</IndicatorLength>
+	<CToSqlState>22003</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="101">
+	<SQLType>SQL_TIMESTAMP</SQLType>
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+	<IndicatorLength>2</IndicatorLength>
+	<CToSqlState>22003</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="102">
+	<SQLType>SQL_INTERVAL_YEAR_MONTH</SQLType>
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<IndicatorLength>2</IndicatorLength>
+	<CToSqlState>22003</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="103">
+	<SQLType>SQL_INTERVAL_DAY_SECOND</SQLType>
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<IndicatorLength>2</IndicatorLength>
+	<CToSqlState>22003</CToSqlState>
+</Test>
+
+
+<!-- Oversized indicator for fixed lengths -->
+
+<Test Name="BINARY_CONVERSION" ID="104">
+	<SQLType>SQL_SMALLINT</SQLType>
+	<ConversionKey>MaxTInt</ConversionKey>
+	<IndicatorLength>200</IndicatorLength>
+	<CToSqlState>22003</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="105">
+	<SQLType>SQL_INTEGER</SQLType>
+	<ConversionKey>MaxTInt</ConversionKey>
+	<IndicatorLength>200</IndicatorLength>
+	<CToSqlState>22003</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="106">
+	<SQLType>SQL_BIGINT</SQLType>
+	<ConversionKey>MaxTInt</ConversionKey>
+	<IndicatorLength>200</IndicatorLength>
+	<CToSqlState>22003</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="107">
+	<SQLType>SQL_FLOAT</SQLType>
+	<ConversionKey>MaxFloat</ConversionKey>
+	<IndicatorLength>200</IndicatorLength>
+	<CToSqlState>22003</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="108">
+	<SQLType>SQL_DOUBLE</SQLType>
+	<ConversionKey>MaxFloat</ConversionKey>
+	<IndicatorLength>200</IndicatorLength>
+	<CToSqlState>22003</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="109">
+	<SQLType>SQL_NUMERIC</SQLType>
+	<ConversionKey>OnePlusFraction</ConversionKey>
+	<IndicatorLength>200</IndicatorLength>
+	<CToSqlState>22003</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="110">
+	<SQLType>SQL_DATE</SQLType>
+	<ConversionKey>TypicalDate</ConversionKey>
+	<IndicatorLength>200</IndicatorLength>
+	<CToSqlState>22003</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="111">
+	<SQLType>SQL_TIME</SQLType>
+	<ConversionKey>TypicalTime</ConversionKey>
+	<IndicatorLength>200</IndicatorLength>
+	<CToSqlState>22003</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="112">
+	<SQLType>SQL_TIMESTAMP</SQLType>
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+	<IndicatorLength>200</IndicatorLength>
+	<CToSqlState>22003</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="113">
+	<SQLType>SQL_INTERVAL_YEAR_MONTH</SQLType>
+	<ConversionKey>TypicalIntervalYearMonth</ConversionKey>
+	<IndicatorLength>200</IndicatorLength>
+	<CToSqlState>22003</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="114">
+	<SQLType>SQL_INTERVAL_DAY_SECOND</SQLType>
+	<ConversionKey>TypicalIntervalDaySecond</ConversionKey>
+	<IndicatorLength>200</IndicatorLength>
+	<CToSqlState>22003</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="115">
+	<SQLType>SQL_CHAR</SQLType>
+	<ConversionKey>AlphaNumeric2</ConversionKey>
+	<!-- Indicator Length is MAX Length of the SQL_CHAR column + 1 for extra char. -->
+	<IndicatorLength>256</IndicatorLength>
+	<CToSqlState>01004</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="116">
+	<SQLType>SQL_WCHAR</SQLType>
+	<ConversionKey>AlphaNumeric2</ConversionKey>
+	<!-- Indicator Length is MAX Length of the SQL_WCHAR column * 4 bytes (maximum num bytes per char) + 4 bytes for extra char. -->
+	<IndicatorLength>1024</IndicatorLength>
+	<CToSqlState>01004</CToSqlState>
+	<BufferLength>1024</BufferLength>
+</Test>
+
+<!-- Oversized indicator for variable lengths -->
+
+<Test Name="BINARY_CONVERSION" ID="117">
+	<SQLType>SQL_VARCHAR</SQLType>
+	<ConversionKey>AlphaNumeric1</ConversionKey>
+	<!-- Indicator Length is MAX Length of the SQL_VARCHAR column + 1 for the nul-terminator. -->
+	<IndicatorLength>511</IndicatorLength>
+	<CToSqlState>01004</CToSqlState>
+	<BufferLength>511</BufferLength>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="118">
+	<SQLType>SQL_WVARCHAR</SQLType>
+	<ConversionKey>AlphaNumeric1</ConversionKey>
+	<!-- Indicator Length is MAX Length of the SQL_WVARCHAR column * 4 bytes (maximum num bytes per char) + 4 bytes for extra char. -->
+	<IndicatorLength>2044</IndicatorLength>
+	<CToSqlState>01004</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="119">
+	<SQLType>SQL_LONGVARCHAR</SQLType>
+	<ConversionKey>AlphaNumeric1</ConversionKey>
+	<!-- Indicator Length is MAX Length of the SQL_LONGVARCHAR column + 1 for extra char -->
+	<IndicatorLength>32769</IndicatorLength>
+	<CToSqlState>01004</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="120">
+	<SQLType>SQL_WLONGVARCHAR</SQLType>
+	<ConversionKey>AlphaNumeric1</ConversionKey>
+	<!-- Indicator Length is MAX Length of the SQL_WLONGVARCHAR column * 4 bytes (maximum it can be on any platform) + 4 bytes for extra char -->
+	<IndicatorLength>131076</IndicatorLength>
+	<CToSqlState>01004</CToSqlState>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="121">
+	<SQLType>SQL_VARBINARY</SQLType>
+	<ConversionKey>TypicalBinaryMixed</ConversionKey>
+	<IndicatorLength>6</IndicatorLength>
+	<!--<CToSqlState>01004</CToSqlState>-->
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="122">
+	<SQLType>SQL_GUID</SQLType>
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="BINARY_CONVERSION" ID="123">
+	<SQLType>SQL_GUID</SQLType>
+	<ConversionKey>TypicalGuid</ConversionKey>
+	<IndicatorLength>20</IndicatorLength>
+</Test>	
+
+<Test Name="BINARY_CONVERSION" ID="124">
+	<SQLType>SQL_GUID</SQLType>
+	<ConversionKey>TypicalGuid2</ConversionKey>
+	<IndicatorLength>20</IndicatorLength>
+</Test>	
+
+	<Ignorable StartId="47" EndId="48">SQL to SQL Interval type conversions not currently supported.</Ignorable>
+	<Ignorable StartId="53" EndId="58">SQL to SQL Interval type conversions not currently supported.</Ignorable>
+	<Ignorable StartId="61" EndId="64">SQL to SQL Interval type conversions not currently supported.</Ignorable>
+	<Ignorable StartId="67" EndId="70">SQL to SQL Interval type conversions not currently supported.</Ignorable>
+	
+</TestSet>

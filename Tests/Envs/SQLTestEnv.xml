@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestEnvironment>
+	<ConnectionString>DSN=Bamboo DSN;HOST=192.168.202.68;PORT=$(PORT);UID=ssltest;PWD=Sunshine4u;SVC=orcl.simba.ad</ConnectionString>
+	<SqlWcharEncoding>UTF-16</SqlWcharEncoding>	
+</TestEnvironment>

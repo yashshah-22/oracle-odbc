@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[PKTABLE_CAT]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "1024" DisplaySize="1024" />
+    </Column>
+    <Column>
+      <Name><![CDATA[PKTABLE_SCHEM]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "30" DisplaySize="30" />
+    </Column>
+    <Column>
+      <Name><![CDATA[PKTABLE_NAME]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "30" DisplaySize="30" />
+    </Column>
+    <Column>
+      <Name><![CDATA[PKCOLUMN_NAME]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "30" DisplaySize="30" />
+    </Column>
+    <Column>
+      <Name><![CDATA[FKTABLE_CAT]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "1024" DisplaySize="1024" />
+    </Column>
+    <Column>
+      <Name><![CDATA[FKTABLE_SCHEM]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "30" DisplaySize="30" />
+    </Column>
+    <Column>
+      <Name><![CDATA[FKTABLE_NAME]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "30" DisplaySize="30" />
+    </Column>
+    <Column>
+      <Name><![CDATA[FKCOLUMN_NAME]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "30" DisplaySize="30" />
+    </Column>
+    <Column>
+      <Name><![CDATA[KEY_SEQ]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision = "5" DisplaySize="6" />
+    </Column>
+    <Column>
+      <Name><![CDATA[UPDATE_RULE]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision = "5" DisplaySize="6" />
+    </Column>
+    <Column>
+      <Name><![CDATA[DELETE_RULE]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision = "5" DisplaySize="6" />
+    </Column>
+    <Column>
+      <Name><![CDATA[FK_NAME]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "30" DisplaySize="30" />
+    </Column>
+    <Column>
+      <Name><![CDATA[PK_NAME]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "30" DisplaySize="30" />
+    </Column>
+    <Column>
+      <Name><![CDATA[DEFERRABILITY]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision = "5" DisplaySize="6" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="0">                     
+  </RowDescriptions>
+</ResultSet>

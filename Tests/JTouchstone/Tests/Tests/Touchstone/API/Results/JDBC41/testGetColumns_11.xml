@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[TABLE_CAT]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TABLE_SCHEM]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TABLE_NAME]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN_NAME]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[DATA_TYPE]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TYPE_NAME]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="106" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN_SIZE]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[BUFFER_LENGTH]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[DECIMAL_DIGITS]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[NUM_PREC_RADIX]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[NULLABLE]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[REMARKS]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN_DEF]]></Name>
+      <JDBCType Type="-1" TypeName="LONG" Precision="2147483647" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[SQL_DATA_TYPE]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[SQL_DATETIME_SUB]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[CHAR_OCTET_LENGTH]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[ORDINAL_POSITION]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[IS_NULLABLE]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="3" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[SCOPE_CATALOG]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[SCOPE_SCHEMA]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[SCOPE_TABLE]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[SOURCE_DATA_TYPE]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[IS_AUTOINCREMENT]]></Name>
+      <JDBCType Type="1" TypeName="CHAR" Precision="2" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions>
+  </RowDescriptions>
+</ResultSet>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[KEYCOLUMN]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="255" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN1]]></Name>
+      <SQLType Type="SQL_TYPE_TIMESTAMP" Precision="0" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="15">
+    <Row RowNumber="1">
+      <Cell><![CDATA[ANSI Date Literal]]></Cell>
+      <Cell><![CDATA[1999-01-08 00:00:00]]></Cell>
+    </Row>
+    <Row RowNumber="2">
+      <Cell><![CDATA[ISO 8601; January 8, 1999 in any mode]]></Cell>
+      <Cell><![CDATA[2099-01-08 00:00:00]]></Cell>
+    </Row>
+    <Row RowNumber="3">
+      <Cell><![CDATA[ISO 8601; January 8, 1999 in any mode]]></Cell>
+      <Cell><![CDATA[1999-01-08 00:00:00]]></Cell>
+    </Row>
+    <Row RowNumber="4">
+      <Cell><![CDATA[January 8 in British style]]></Cell>
+      <Cell><![CDATA[1999-01-08 00:00:00]]></Cell>
+    </Row>
+    <Row RowNumber="5">
+      <Cell><![CDATA[January 8 in M/D/Y mode; August 1 in DMY mode]]></Cell>
+      <Cell><![CDATA[1999-08-01 00:00:00]]></Cell>
+    </Row>
+    <Row RowNumber="6">
+      <Cell><![CDATA[January 8, except error in DD-MM-YYYY mode]]></Cell>
+      <Cell><![CDATA[2099-01-08 00:00:00]]></Cell>
+    </Row>
+    <Row RowNumber="7">
+      <Cell><![CDATA[January 8, except error in Mon-DD-YY mode]]></Cell>
+      <Cell><![CDATA[2099-01-08 00:00:00]]></Cell>
+    </Row>
+    <Row RowNumber="8">
+      <Cell><![CDATA[Julian day]]></Cell>
+      <Cell><![CDATA[1999-01-08 00:00:00]]></Cell>
+    </Row>
+    <Row RowNumber="9">
+      <Cell><![CDATA[MaxDate]]></Cell>
+      <Cell><![CDATA[9999-12-31 00:00:00]]></Cell>
+    </Row>
+    <Row RowNumber="10">
+      <Cell><![CDATA[MinDate-2]]></Cell>
+      <Cell><![CDATA[-4712-01-01 00:00:00]]></Cell>
+    </Row>
+    <Row RowNumber="11">
+      <Cell><![CDATA[Month DD YYYY]]></Cell>
+      <Cell><![CDATA[1999-01-08 00:00:00]]></Cell>
+    </Row>
+    <Row RowNumber="12">
+      <Cell><![CDATA[TypicalDate]]></Cell>
+      <Cell><![CDATA[1955-10-11 00:00:00]]></Cell>
+    </Row>
+    <Row RowNumber="13">
+      <Cell><![CDATA[YYYY Month DD]]></Cell>
+      <Cell><![CDATA[1955-10-11 00:00:00]]></Cell>
+    </Row>
+    <Row RowNumber="14">
+      <Cell><![CDATA[year 99 before the Common Era]]></Cell>
+      <Cell><![CDATA[-4712-01-08 00:00:00]]></Cell>
+    </Row>
+    <Row RowNumber="15">
+      <Cell><![CDATA[year and day of year]]></Cell>
+      <Cell><![CDATA[1999-01-08 00:00:00]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>

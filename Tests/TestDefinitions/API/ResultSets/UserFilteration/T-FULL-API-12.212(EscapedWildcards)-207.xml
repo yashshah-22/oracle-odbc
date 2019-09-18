@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[PROCEDURE_CAT]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "1024" DisplaySize="1024" />
+    </Column>
+    <Column>
+      <Name><![CDATA[PROCEDURE_SCHEM]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "30" DisplaySize="30" />
+    </Column>
+    <Column>
+      <Name><![CDATA[PROCEDURE_NAME]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "92" DisplaySize="92" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN_NAME]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "30" DisplaySize="30" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN_TYPE]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision = "5" DisplaySize="6" />
+    </Column>
+    <Column>
+      <Name><![CDATA[DATA_TYPE]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision = "5" DisplaySize="6" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TYPE_NAME]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "128" DisplaySize="128" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN_SIZE]]></Name>
+      <SQLType Type="SQL_INTEGER" Precision = "10" DisplaySize="11" />
+    </Column>
+    <Column>
+      <Name><![CDATA[BUFFER_LENGTH]]></Name>
+      <SQLType Type="SQL_INTEGER" Precision = "10" DisplaySize="11" />
+    </Column>
+    <Column>
+      <Name><![CDATA[DECIMAL_DIGITS]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision = "5" DisplaySize="6" />
+    </Column>
+    <Column>
+      <Name><![CDATA[NUM_PREC_RADIX]]></Name>
+      <SQLType Type="SQL_INTEGER" Precision = "10" DisplaySize="11" />
+    </Column>
+    <Column>
+      <Name><![CDATA[NULLABLE]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision = "5" DisplaySize="6" />
+    </Column>
+    <Column>
+      <Name><![CDATA[REMARKS]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "254" DisplaySize="254" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN_DEF]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "4000" DisplaySize="4000" />
+    </Column>
+    <Column>
+      <Name><![CDATA[SQL_DATA_TYPE]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision = "5" DisplaySize="6" />
+    </Column>
+    <Column>
+      <Name><![CDATA[SQL_DATETIME_SUB]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision = "5" DisplaySize="6" />
+    </Column>
+    <Column>
+      <Name><![CDATA[CHAR_OCTET_LENGTH]]></Name>
+      <SQLType Type="SQL_INTEGER" Precision = "10" DisplaySize="11" />
+    </Column>
+    <Column>
+      <Name><![CDATA[ORDINAL_POSITION]]></Name>
+      <SQLType Type="SQL_INTEGER" Precision = "10" DisplaySize="11" />
+    </Column>
+    <Column>
+      <Name><![CDATA[IS_NULLABLE]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "254" DisplaySize="254" />
+    </Column>
+    <Column>
+      <Name><![CDATA[IS RESULT SET COLUMN]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision = "5" DisplaySize="5" />
+    </Column>
+    <Column>
+      <Name><![CDATA[USER_DATA_TYPE]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision = "5" DisplaySize="5" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="1">                     
+    <Row RowNumber="1">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERNAL_TEST]]></Cell>
+      <Cell><![CDATA[TIMEOUT_SLEEP]]></Cell>
+      <Cell><![CDATA[TIME_]]></Cell>
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[3]]></Cell>
+      <Cell><![CDATA[NUMBER]]></Cell>
+      <Cell><![CDATA[38]]></Cell>
+      <Cell><![CDATA[40]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[10]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[3]]></Cell>
+      <Cell><![CDATA[10]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[1]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+    </Row>
+  </RowDescriptions>
+</ResultSet>

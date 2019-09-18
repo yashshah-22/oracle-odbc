@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestSet Name="BasicDescriptor">
+
+  <!-- Parameter to be defined in the test suite file: -->
+  <!--SimpleSelectQuery>SELECT Column1 FROM SEN.Char_table</SimpleSelectQuery-->
+
+  <Test Name="T-FULL-API-24.1" ID="1" />
+
+  <Test Name="T-FULL-API-24.2" ID="2" />
+
+  <Test Name="T-FULL-API-24.3" ID="3" />
+
+  <Test Name="T-FULL-API-24.4" ID="4" />
+
+  <Test Name="T-FULL-API-24.5" ID="5" />
+
+  <Test Name="T-FULL-API-24.6" ID="6" />
+
+  <Test Name="T-FULL-API-24.7" ID="7" />
+
+  <Test Name="T-FULL-API-24.8" ID="8" />
+
+  <Test Name="T-FULL-API-24.9" ID="9" />
+
+  <Test Name="T-FULL-API-24.10" ID="10" />
+
+  <Test Name="T-FULL-API-24.11" ID="11" />
+
+  <Test Name="T-FULL-API-24.12" ID="12" />
+
+  <Test Name="T-FULL-API-24.13" ID="13" />
+
+  <Test Name="T-FULL-API-24.14" ID="14" />
+
+  <Test Name="T-FULL-API-24.15" ID="15" />
+
+  <Test Name="T-FULL-API-24.16" ID="16" />
+
+  <Test Name="T-FULL-API-24.17" ID="17" />
+
+  <Test Name="T-FULL-API-24.18" ID="18" />
+
+  <Test Name="T-FULL-API-24.19" ID="19" />
+
+  <Test Name="T-FULL-API-24.20" ID="20" />
+
+  <Test Name="T-FULL-API-24.21" ID="21" />
+
+  <Test Name="T-FULL-API-24.22" ID="22" />
+
+  <Test Name="T-FULL-API-24.23" ID="23" />
+
+  <Test Name="T-FULL-API-24.24" ID="24" />
+  
+  <Test Name="T-FULL-API-24.25" ID="25" />
+
+  <Test Name="T-FULL-API-24.26" ID="26" />
+
+  <Test Name="T-FULL-API-24.27" ID="27" />
+
+  <Test Name="T-FULL-API-24.28" ID="28" />
+
+  <Test Name="T-FULL-API-24.29" ID="29" />
+
+  <Test Name="T-FULL-API-24.30" ID="30" />
+
+  <Test Name="T-FULL-API-24.31" ID="31" />
+
+  <Test Name="T-FULL-API-24.32" ID="32" />
+
+  <Test Name="T-FULL-API-24.33" ID="33" />
+
+  <Test Name="T-FULL-API-24.34" ID="34" />
+
+  <Test Name="T-FULL-API-24.35" ID="35" />
+
+  <Test Name="T-FULL-API-24.36" ID="36" />
+
+  <Test Name="T-FULL-API-24.37" ID="37" />
+
+  <Test Name="T-FULL-API-24.38" ID="38" />
+
+  <Test Name="T-FULL-API-24.39" ID="39" />
+
+  <Test Name="T-FULL-API-24.40" ID="40" />
+
+  <Test Name="T-FULL-API-24.41" ID="41" />
+
+  <Test Name="T-FULL-API-24.42" ID="42" />
+
+  <Test Name="T-FULL-API-24.43" ID="43" />
+
+  <Test Name="T-FULL-API-24.44" ID="44" />
+  
+  <Test Name="T-FULL-API-24.45" ID="45" />
+
+  <Test Name="T-FULL-API-24.46" ID="46" />
+
+  <Test Name="T-FULL-API-24.47" ID="47" />
+
+  <Test Name="T-FULL-API-24.48" ID="48" />
+
+  <Test Name="T-FULL-API-24.49" ID="49" />
+
+  <Test Name="T-FULL-API-24.50" ID="50" />
+
+  <Test Name="T-FULL-API-24.51" ID="51" />
+
+  <Test Name="T-FULL-API-24.52" ID="52" />
+
+  <Test Name="T-FULL-API-24.53" ID="53" />
+
+  <Test Name="T-FULL-API-24.54" ID="54" />
+
+  <Test Name="T-FULL-API-24.55" ID="55" />
+
+  <Test Name="T-FULL-API-24.56" ID="56" />
+
+  <Test Name="T-FULL-API-24.57" ID="57" />
+
+  <Test Name="T-FULL-API-24.58" ID="58" />
+
+  <Test Name="T-FULL-API-24.59" ID="59" />
+
+  <Test Name="T-FULL-API-24.60" ID="60" />
+
+  <Test Name="T-FULL-API-24.61" ID="61" />
+
+  <Test Name="T-FULL-API-24.62" ID="62" />
+
+  <Test Name="T-FULL-API-24.63" ID="63" />
+
+  <Test Name="T-FULL-API-24.64" ID="64" />
+
+  <Test Name="T-FULL-API-24.65" ID="65" />
+
+  <Test Name="T-FULL-API-24.66" ID="66" />
+
+  <Test Name="T-FULL-API-24.67" ID="67" />
+
+  <Test Name="T-FULL-API-24.68" ID="68" />
+
+  <Test Name="T-FULL-API-24.69" ID="69" />
+
+  <Test Name="T-FULL-API-24.70" ID="70" />
+
+  <Test Name="T-FULL-API-24.71" ID="71" />
+
+  <Test Name="T-FULL-API-24.72" ID="72" />
+
+  <Test Name="T-FULL-API-24.73" ID="73" />
+
+  <Test Name="T-FULL-API-24.74" ID="74" />
+
+  <Test Name="T-FULL-API-24.75" ID="75" />
+
+  <Test Name="T-FULL-API-24.76" ID="76" />
+
+  <Test Name="T-FULL-API-24.77" ID="77" />
+
+  <Test Name="T-FULL-API-24.78" ID="78" />
+
+  <Test Name="T-FULL-API-24.79" ID="79" />
+
+  <Test Name="T-FULL-API-24.80" ID="80" />
+
+  <Test Name="T-FULL-API-24.81" ID="81" />
+
+  <Test Name="T-FULL-API-24.82" ID="82" />
+
+  <Test Name="T-FULL-API-24.83" ID="83" />
+
+  <Test Name="T-FULL-API-24.84" ID="84" />
+
+  <Test Name="T-FULL-API-24.85" ID="85" />
+
+  <Test Name="T-FULL-API-24.86" ID="86" />
+
+  <Test Name="T-FULL-API-24.87" ID="87" />
+
+  <Test Name="T-FULL-API-24.88" ID="88" />
+
+  <Test Name="T-FULL-API-24.89" ID="89" />
+
+  <Test Name="T-FULL-API-24.90" ID="90" />
+
+  <Test Name="T-FULL-API-24.91" ID="91" />
+
+  <Test Name="T-FULL-API-24.92" ID="92" />
+
+  <Test Name="T-FULL-API-24.93" ID="93" />
+
+  <Test Name="T-FULL-API-24.94" ID="94" />
+
+  <Test Name="T-FULL-API-24.95" ID="95" />
+
+  <Test Name="T-FULL-API-24.96" ID="96" />
+
+  <Test Name="T-FULL-API-24.97" ID="97" />
+
+  <Test Name="T-FULL-API-24.98" ID="98" />
+
+  <Test Name="T-FULL-API-24.99" ID="99" />
+
+  <Test Name="T-FULL-API-24.100" ID="100" />
+
+  <Test Name="T-FULL-API-24.101" ID="101" />
+
+  <Test Name="T-FULL-API-24.102" ID="102" />
+
+  <Test Name="T-FULL-API-24.103" ID="103" />
+
+  <Test Name="T-FULL-API-24.104" ID="104" />
+
+  <Test Name="T-FULL-API-24.105" ID="105" />
+
+  <Test Name="T-FULL-API-24.106" ID="106" />
+
+  <Test Name="T-FULL-API-24.107" ID="107" />
+
+  <Test Name="T-FULL-API-24.108" ID="108" />
+
+  <Test Name="T-FULL-API-24.109" ID="109" />
+
+  <Test Name="T-FULL-API-24.110" ID="110" />
+
+  <Test Name="T-FULL-API-24.111" ID="111" />
+
+  <Test Name="T-FULL-API-24.112" ID="112" />
+
+  <Test Name="T-FULL-API-24.113" ID="113" />
+
+  <Test Name="T-FULL-API-24.114" ID="114" />
+
+  <Test Name="T-FULL-API-24.115" ID="115" />
+
+  <Test Name="T-FULL-API-24.116" ID="116" />
+
+  <Test Name="T-FULL-API-24.117" ID="117" />
+
+  <Test Name="T-FULL-API-24.118" ID="118" />
+
+  <Test Name="T-FULL-API-24.119" ID="119" />
+
+  <Test Name="T-FULL-API-24.120" ID="120" />
+
+  <Test Name="T-FULL-API-24.121" ID="121" />
+
+  <Test Name="T-FULL-API-24.122" ID="122" />
+
+  <Test Name="T-FULL-API-24.123" ID="123" />
+
+  <Test Name="T-FULL-API-24.124" ID="124" />
+
+  <Test Name="T-FULL-API-24.125" ID="125" />
+
+  <Test Name="T-FULL-API-24.126" ID="126" />
+
+  <Test Name="T-FULL-API-24.127" ID="127" />
+
+  <Test Name="T-FULL-API-24.128" ID="128" />
+
+  <Test Name="T-FULL-API-24.129" ID="129" />
+
+  <Test Name="T-FULL-API-24.130" ID="130" />
+
+  <Test Name="T-FULL-API-24.131" ID="131" />
+
+  <Test Name="T-FULL-API-24.132" ID="132" />
+
+  <Test Name="T-FULL-API-24.133" ID="133" />
+
+  <Test Name="T-FULL-API-24.134" ID="134" />
+
+  <Test Name="T-FULL-API-24.135" ID="135" />
+
+  <Test Name="T-FULL-API-24.136" ID="136" />
+
+  <Test Name="T-FULL-API-24.137" ID="137" />
+
+  <Test Name="T-FULL-API-24.138" ID="138" />
+
+  <Test Name="T-FULL-API-24.139" ID="139" />
+
+  <Test Name="T-FULL-API-24.140" ID="140" />
+
+  <Test Name="T-FULL-API-24.141" ID="141" />
+
+  <Test Name="T-FULL-API-24.142" ID="142" />
+
+  <Test Name="T-FULL-API-24.143" ID="143" />
+
+  <Test Name="T-FULL-API-24.144" ID="144" />
+
+  <Test Name="T-FULL-API-24.145" ID="145" />
+
+  <Test Name="T-FULL-API-24.146" ID="146" />
+
+  <Test Name="T-FULL-API-24.147" ID="147" />
+
+  <Test Name="T-FULL-API-24.148" ID="148" />
+
+  <Test Name="T-FULL-API-24.149" ID="149" />
+
+  <Test Name="T-FULL-API-24.150" ID="150" />
+
+  <Test Name="T-FULL-API-24.151" ID="151" />
+
+  <Test Name="T-FULL-API-24.152" ID="152" />
+
+  <Test Name="T-FULL-API-24.153" ID="153" />
+
+  <Test Name="T-FULL-API-24.154" ID="154" />
+
+  <Test Name="T-FULL-API-24.155" ID="155" />
+
+  <Test Name="T-FULL-API-24.156" ID="156" />
+
+  <Test Name="T-FULL-API-24.157" ID="157" />
+
+  <Test Name="T-FULL-API-24.158" ID="158" />
+
+  <Test Name="T-FULL-API-24.159" ID="159" />
+
+  <Test Name="T-FULL-API-24.160" ID="160" />
+
+  <Test Name="T-FULL-API-24.161" ID="161" />
+
+  <Test Name="T-FULL-API-24.162" ID="162" />
+
+  <Test Name="T-FULL-API-24.163" ID="163" />
+
+  <Test Name="T-FULL-API-24.164" ID="164" />
+
+  <Test Name="T-FULL-API-24.165" ID="165" />
+
+  <Test Name="T-FULL-API-24.166" ID="166" />
+
+  <Test Name="T-FULL-API-24.167" ID="167" />
+
+  <Test Name="T-FULL-API-24.168" ID="168" />
+
+  <Test Name="T-FULL-API-24.169" ID="169" />
+
+  <Test Name="T-FULL-API-24.170" ID="170" />
+
+  <Test Name="T-FULL-API-24.171" ID="171" />
+
+  <Test Name="T-FULL-API-24.172" ID="172" />
+
+  <Test Name="T-FULL-API-24.173" ID="173" />
+
+  <Test Name="T-FULL-API-24.174" ID="174" />
+
+  <Test Name="T-FULL-API-24.175" ID="175" />
+
+  <Test Name="T-FULL-API-24.176" ID="176" />
+
+  <Test Name="T-FULL-API-24.177" ID="177" />
+
+  <Test Name="T-FULL-API-24.178" ID="178" />
+
+  <Test Name="T-FULL-API-24.179" ID="179" />
+
+  <Test Name="T-FULL-API-24.180" ID="180" />
+
+  <Test Name="T-FULL-API-24.181" ID="181" />
+
+  <Test Name="T-FULL-API-24.182" ID="182" />
+
+  <Test Name="T-FULL-API-24.183" ID="183" />
+
+  <Test Name="T-FULL-API-24.184" ID="184" />
+
+  <Test Name="T-FULL-API-24.185" ID="185" />
+
+  <Test Name="T-FULL-API-24.186" ID="186" />
+
+  <Test Name="T-FULL-API-24.187" ID="187" />
+
+  <Test Name="T-FULL-API-24.188" ID="188" />
+
+  <Test Name="T-FULL-API-24.189" ID="189" />
+
+  <Test Name="T-FULL-API-24.190" ID="190" />
+
+  <Test Name="T-FULL-API-24.191" ID="191" />
+
+  <Test Name="T-FULL-API-24.192" ID="192" />
+
+  <Test Name="T-FULL-API-24.193" ID="193" />
+
+  <Test Name="T-FULL-API-24.194" ID="194" />
+
+  <Test Name="T-FULL-API-24.195" ID="195" />
+
+  <Test Name="T-FULL-API-24.196" ID="196" />
+
+  <Test Name="T-FULL-API-24.197" ID="197" />
+
+  <Test Name="T-FULL-API-24.198" ID="198" />
+
+  <Test Name="T-FULL-API-24.199" ID="199" />
+
+  <Test Name="T-FULL-API-24.200" ID="200" />
+
+  <Test Name="T-FULL-API-24.201" ID="201" />
+
+  <Test Name="T-FULL-API-24.202" ID="202" />
+
+  <Test Name="T-FULL-API-24.203" ID="203" />
+
+  <Test Name="T-FULL-API-24.204" ID="204" />
+
+  <Test Name="T-FULL-API-24.205" ID="205" />
+
+  <Test Name="T-FULL-API-24.206" ID="206" />
+
+  <Test Name="T-FULL-API-24.207" ID="207" />
+
+  <Test Name="T-FULL-API-24.208" ID="208" />
+
+  <Test Name="T-FULL-API-24.209" ID="209" />
+
+  <Test Name="T-FULL-API-24.210" ID="210" />
+
+  <Test Name="T-FULL-API-24.211" ID="211" />
+
+  <Test Name="T-FULL-API-24.212" ID="212" />
+
+  <Test Name="T-FULL-API-24.213" ID="213" />
+
+  <Test Name="T-FULL-API-24.214" ID="214" />
+
+  <Test Name="T-FULL-API-24.215" ID="215" />
+
+  <Test Name="T-FULL-API-24.216" ID="216" />
+
+  <Test Name="T-FULL-API-24.217" ID="217" />
+
+  <Test Name="T-FULL-API-24.218" ID="218" />
+
+  <Test Name="T-FULL-API-24.219" ID="219" />
+
+  <Test Name="T-FULL-API-24.220" ID="220" />
+
+  <Test Name="T-FULL-API-24.221" ID="221" />
+
+  <Test Name="T-FULL-API-24.222" ID="222" />
+
+  <Test Name="T-FULL-API-24.223" ID="223" />
+
+  <Test Name="T-FULL-API-24.224" ID="224" />
+
+  <Test Name="T-FULL-API-24.225" ID="225" />
+
+  <Test Name="T-FULL-API-24.226" ID="226" />
+
+  <Test Name="T-FULL-API-24.227" ID="227" />
+
+  <Test Name="T-FULL-API-24.228" ID="228" />
+
+  <Test Name="T-FULL-API-24.229" ID="229" />
+
+  <Test Name="T-FULL-API-24.230" ID="230" />
+
+  <Test Name="T-FULL-API-24.231" ID="231" />
+
+  <Test Name="T-FULL-API-24.232" ID="232" />
+
+  <Test Name="T-FULL-API-24.233" ID="233" />
+
+  <Test Name="T-FULL-API-24.234" ID="234" />
+
+  <Test Name="T-FULL-API-24.235" ID="235" />
+
+  <Test Name="T-FULL-API-24.236" ID="236" />
+
+  <Test Name="T-FULL-API-24.237" ID="237" />
+
+  <Test Name="T-FULL-API-24.238" ID="238" />
+
+  <Test Name="T-FULL-API-24.239" ID="239" />
+
+  <Test Name="T-FULL-API-24.240" ID="240" />
+
+  <Test Name="T-FULL-API-24.241" ID="241" />
+
+  <Test Name="T-FULL-API-24.242" ID="242" />
+
+  <Test Name="T-FULL-API-24.243" ID="243" />
+
+  <Test Name="T-FULL-API-24.244" ID="244" />
+
+  <Test Name="T-FULL-API-24.245" ID="245" />
+
+  <Test Name="T-FULL-API-24.246" ID="246" />
+
+  <Test Name="T-FULL-API-24.247" ID="247" />
+
+  <Test Name="T-FULL-API-24.248" ID="248" />
+
+  <Test Name="T-FULL-API-24.249" ID="249" />
+
+  <Test Name="T-FULL-API-24.250" ID="250" />
+
+  <Test Name="T-FULL-API-24.251" ID="251" />
+
+  <Test Name="T-FULL-API-24.252" ID="252" />
+
+  <Test Name="T-FULL-API-24.253" ID="253" />
+
+</TestSet>
