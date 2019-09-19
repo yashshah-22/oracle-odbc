@@ -14,7 +14,7 @@
     <S_EXPAT_V>2.2.0</S_EXPAT_V>
   <S_JAVAJDK_V>oracle_8u66</S_JAVAJDK_V>
   <S_LOG4J_V>log4j-1.2.17</S_LOG4J_V>
-  <S_OCI_V>18.x</S_OCI_V>
+  <S_OCI_V>19.x</S_OCI_V>
   <S_SLICK_V>Maintenance\1.0</S_SLICK_V>
     <DRIVERSHARED_DIR>$(P4_ROOT)\Drivers\DriverShared</DRIVERSHARED_DIR>
     <RENORMALIZATIONSUPPORT_DIR>$(DRIVERSHARED_DIR)\RenormalizationSupport\Development\Dev01</RENORMALIZATIONSUPPORT_DIR>
@@ -52,7 +52,7 @@
     <DRV_XCOPY>
   xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" ..\ErrorMessages\en-US 
   xcopy /Y /D "$(OCI_LIB_PATH)\oci.dll" "$(XCOPY_OUT_DIR)"
-  xcopy /Y /D "$(OCI_LIB_PATH)\oraociei18.dll" "$(XCOPY_OUT_DIR)"
+  xcopy /Y /D "$(OCI_LIB_PATH)\oraociei19.dll" "$(XCOPY_OUT_DIR)"
   xcopy /Y /D "$(OCI_LIB_PATH)\oraons.dll" "$(XCOPY_OUT_DIR)"
   xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\$(S_OPENSSL_V)\$(C_BLD_RELDIR)\bin\*.dll" "$(XCOPY_OUT_DIR)"
         xcopy /Y /D "$(THIRDPARTY_DIR)\icu\$(S_ICU_V)\$(C_BLD_RELDIR)\lib\sbicudt58_$(C_BITNESS).dll" "$(XCOPY_OUT_DIR)"
