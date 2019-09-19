@@ -12,9 +12,9 @@
     </TestSet>
 
     <TestSet Name="UserFilteredCatalogFunctionsDSSpecific11g" SetFile="API/TestSets/CatalogFunctionsDSSpecific.xml" >
-        <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=ssltest;PWD=Sunshine4u;SVC=ORCL.simba.ad;MEMLIM=1000000;ENABLEUSERFILTERATION=1</ConnectionString>
-        <ResultSetBaseDir>API/ResultSets/11g/UserFilteration</ResultSetBaseDir>
-        <BaselineDirectory>API/ResultSets/11g/UserFilteration</BaselineDirectory>
+        <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=ssltest;PWD=Sunshine4u;SVC=ORCL.simba.ad;MEMLIM=1000000;ENABLEUSERFILTRATION=1</ConnectionString>
+        <ResultSetBaseDir>API/ResultSets/11g/UserFiltration</ResultSetBaseDir>
+        <BaselineDirectory>API/ResultSets/11g/UserFiltration</BaselineDirectory>
         <Exclusion StartId="3" EndId="3">SQLTablePrivileges known bug</Exclusion>
         <Exclusion StartId="6" EndId="7">Not required (Since it's already run in CatalogFunctions)</Exclusion>
     </TestSet>

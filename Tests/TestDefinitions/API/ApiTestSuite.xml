@@ -313,7 +313,7 @@
         <Exclusion StartId="160" EndId="160">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
         <Exclusion StartId="162" EndId="164">No keys set in data set</Exclusion>
         <Exclusion StartId="204" EndId="204">No  Catalog Support for Oracle</Exclusion>
-        <Exclusion StartId="208" EndId="208">Only for User Filteration</Exclusion>
+        <Exclusion StartId="208" EndId="208">Only for User Filtration</Exclusion>
 
         <QueryReturningEmptyResultSet>SELECT * FROM internal_test.varchar_table WHERE KeyColumn != KeyColumn </QueryReturningEmptyResultSet>
         <!-- The value of DATA_TYPE column in SqlGetTypeInfo result set when called with SQL_TYPE_DATE -->
@@ -382,9 +382,9 @@
 
 
     <TestSet Name="UserFilteredCatalogFunctions" SetFile="API/TestSets/CatalogFunctions.xml" >
-        <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=ssltest;PWD=Sunshine4u;SVC=ORCL.simba.ad;MEMLIM=1000000;ENABLEUSERFILTERATION=1</ConnectionString>
-        <ResultSetBaseDir>API/ResultSets/UserFilteration</ResultSetBaseDir>
-        <BaselineDirectory>API/ResultSets/UserFilteration</BaselineDirectory>
+        <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=ssltest;PWD=Sunshine4u;SVC=ORCL.simba.ad;MEMLIM=1000000;ENABLEUSERFILTRATION=1</ConnectionString>
+        <ResultSetBaseDir>API/ResultSets/UserFiltration</ResultSetBaseDir>
+        <BaselineDirectory>API/ResultSets/UserFiltration</BaselineDirectory>
         <Exclusion StartId="6"  EndId="6">Same behavior as Oracle's driver</Exclusion>
         <Exclusion StartId="55"  EndId="55">CatalogName not supported</Exclusion>
         <Exclusion StartId="60"  EndId="60">CatalogName not supported</Exclusion>
@@ -415,7 +415,7 @@
         <Exclusion StartId="160" EndId="160">Provide extra column "USER_DATA_TYPE" following DSI implementation from SEN</Exclusion>
         <Exclusion StartId="162" EndId="164">No keys set in data set</Exclusion>
         <Exclusion StartId="204" EndId="204">No  Catalog Support for Oracle</Exclusion>
-        <Exclusion StartId="201" EndId="201">Not required for UserFilteration</Exclusion>
+        <Exclusion StartId="201" EndId="201">Not required for UserFiltration</Exclusion>
 
 
         <QueryReturningEmptyResultSet>SELECT * FROM internal_test.varchar_table WHERE KeyColumn != KeyColumn </QueryReturningEmptyResultSet>
