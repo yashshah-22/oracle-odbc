@@ -10,7 +10,7 @@
 #define VER_PRODUCTVERSION_WSTR L"1.0.0.1000\0"
 
 #define VER_COMPANYNAME_STR     "Simba Technologies Incorporated\0"
-#define VER_LEGALCOPYRIGHT_STR  "Copyright (c) 2012-2016 Simba Technologies Incorporated\0"
+#define VER_LEGALCOPYRIGHT_STR  "Copyright (c) 2012-2019 Simba Technologies Incorporated\0"
 #define VER_LEGALTRADEMARKS_STR "Simba® is a registered trademark of Simba Technologies Incorporated\0"
 #define VER_VERSION_STR         "1.0.0.1000"
 
