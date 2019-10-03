@@ -44,7 +44,7 @@ Enhancements & New Features
 
  * [ORCL-530] Updated OCI version
 
-   The driver now uses the Oracle OCI 18.x packages. Previoulsy, the driver
+   The driver now uses the Oracle OCI 18.x packages. Previously, the driver
    used OCI 12.2 packages.
 
  * [ORCL-533] Updated third-party library linking for Linux
