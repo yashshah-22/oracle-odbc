@@ -52,6 +52,11 @@ Enhancements & New Features
    In the Linux driver, minor internal improvements have been implemented for 
    the linking between the third-party libraries and the main driver library.
 
+ * [ORCL-448] Upgrade to OpenSSL 1.1.1
+
+   The driver now uses OpenSSL 1.1.1 for encryption of data. Previously the 
+   driver used OpenSSL 1.1.0j.
+
 
 Known Issues
 The following are known issues that you may encounter due to limitations in 
