@@ -13,11 +13,11 @@
 <Target>lib\sbicuuc53_64.dll</Target>
 </File>
 <File>
-<Source>..\Common\openssl\1.1.0\vs2013\release64mt\lib\OpenSSL64.DllA\libcrypto-1_1-x64.dll</Source>
+<Source>..\Common\openssl\1.1.1\vs2015\release64mt\lib\OpenSSL64.DllA\libcrypto-1_1-x64.dll</Source>
 <Target>lib\libcrypto-1_1-x64.dll</Target>
 </File>
 <File>
-<Source>..\Common\openssl\1.1.0\vs2013\release64mt\lib\OpenSSL64.DllA\libssl-1_1-x64.dll</Source>
+<Source>..\Common\openssl\1.1.1\vs2015\release64mt\lib\OpenSSL64.DllA\libssl-1_1-x64.dll</Source>
 <Target>lib\libssl-1_1-x64.dll</Target>
 </File>
 </Dependencies>
