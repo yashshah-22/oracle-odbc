@@ -9,7 +9,7 @@ version history.
 
 1.4.0 =======================================================================
 
-Released 2019-10-11
+Released 2019-10-07
 
 Enhancements & New Features
 
@@ -42,7 +42,7 @@ Enhancements & New Features
    "$driver_version_sb$:". The driver's version number is listed after this
    text.
 
- * [ORCL-530] Updated OCI version
+ * [ORCL-526] Updated OCI version
 
    The driver now uses the OCI 19.3 packages. 
 
