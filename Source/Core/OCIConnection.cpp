@@ -239,7 +239,7 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
 
                 GetLog()->LogDebug(
                     LOG_NAMESPACE,
-                    "OCIDataEngine",
+                    "OCIConnection",
                     "Connect",
                     "Limiting buffer size for Win-32bit application to: %u bytes",
                     MAX_WIN32_MEM_LIMIT);
@@ -252,7 +252,7 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
             m_settings.m_bufferMemoryLimit = DEFAULT_MEM_LIMIT;
             GetLog()->LogDebug(
                 LOG_NAMESPACE,
-                "OCIDataEngine",
+                "OCIConnection",
                 "Connect",
                 "Setting MEMLIM to default value: %u bytes",
                 DEFAULT_MEM_LIMIT);
@@ -262,7 +262,7 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
     {
         GetLog()->LogDebug(
             LOG_NAMESPACE,
-            "OCIDataEngine",
+            "OCIConnection",
             "Connect",
             "Setting MEMLIM to default value: %u bytes",
             DEFAULT_MEM_LIMIT);
@@ -313,6 +313,45 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
             SetProperty(
                 DSI_CONN_AUTO_IPD,
                 AttributeData::MakeNewUInt32AttributeData(SQL_FALSE));
+        }
+    }
+
+    simba_int32 queryTimeout;
+    if (DSConnectionUtils::ReadInt32Setting(
+        QUERY_TIMEOUT_KEY,
+        in_connectionSettings,
+        queryTimeout,
+        DS_OPTIONAL_SETTING,
+        *m_log))
+    {
+
+        if (queryTimeout == MIN_QUERY_TIMEOUT)
+        {
+            GetLog()->LogDebug(
+                LOG_NAMESPACE,
+                "OCIConnection",
+                "Connect",
+                "Query Timeout Disabled");
+        }
+        else if (queryTimeout == DISABLE_CONNECTION_LEVEL_QUERY_TIMEOUT)
+        {
+            GetLog()->LogDebug(
+                LOG_NAMESPACE,
+                "OCIConnection",
+                "Connect",
+                "Query Timeout Disabled: SQL_ATTR_QUERY_TIMEOUT  not currently supported");
+
+            //ToDo:  Implement SQL_ATTR_QUERY_TIMEOUT 
+        }
+        else if (queryTimeout > DISABLE_CONNECTION_LEVEL_QUERY_TIMEOUT)
+        {
+            m_settings.m_queryTimeout = queryTimeout * THOUSAND_MULTIPLYER;
+        }
+        else
+        {
+            OCITHROWGEN2("OCIInvalidQueryTimeout",
+                NumberConverter::ConvertInt32ToWString(MIN_QUERY_TIMEOUT),
+                NumberConverter::ConvertUInt32ToWString(MAX_QUERY_TIMEOUT));
         }
     }
 
@@ -607,12 +646,60 @@ void OCIConnection::UserCredentialLogin(const DSIConnSettingRequestMap& in_conne
             m_stmtCacheMode);
         CHK_OCI_SUCCESS(m_ociError, errorCode);
     }
+
+    // get server context from service context
+    errorCode = OCIAttrGet(
+        m_ociService,
+        OCI_HTYPE_SVCCTX,
+        &m_ociServer,
+        NULL,
+        OCI_ATTR_SERVER,
+        m_ociError);
+    CHK_OCI_SUCCESS(m_ociError, errorCode);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 IStatement* OCIConnection::CreateStatement()
 {
     ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "CreateStatement");
+
+    // Setting query timeout
+    if (m_settings.m_queryTimeout > DISABLE_CONNECTION_LEVEL_QUERY_TIMEOUT)
+    {
+        // Setting Query Timeout
+        errorCode = OCIAttrSet(m_ociService,
+            (ub4)OCI_HTYPE_SVCCTX,
+            (dvoid *)&m_settings.m_queryTimeout,
+            (ub4)0,
+            (ub4)OCI_ATTR_CALL_TIMEOUT,
+            m_ociError);
+        CHK_OCI_SUCCESS(m_ociError, errorCode);
+
+        GetLog()->LogDebug(
+            LOG_NAMESPACE,
+            "OCIConnection",
+            "CreateStatement",
+            "Setting query timeout to %d",
+            m_settings.m_queryTimeout);
+
+        //Check if server status is set correctly (0- for down, 1- for up)
+        ub4 serverStatus = 2;
+        errorCode = OCIAttrGet(
+            (dvoid *)m_ociServer,
+            OCI_HTYPE_SERVER,
+            (dvoid *)&serverStatus,
+            (ub4 *)0,
+            OCI_ATTR_SERVER_STATUS,
+            m_ociError);
+        CHK_OCI_SUCCESS(m_ociError, errorCode);
+
+        if (serverStatus == OCI_SERVER_NOT_CONNECTED)
+        {
+            OCITHROWGEN("OCITimeoutLostConnection");
+        }
+
+    }
+
     return new OCIStatement(this);
 }
 
@@ -987,6 +1074,8 @@ void OCIConnection::UpdateConnectionSettings(
     VerifyOptionalSetting(ENABLE_USER_FILTRATION, in_connectionSettings, out_connectionSettings);
 
     VerifyOptionalSetting(ENABLE_AUTO_ENCODING, in_connectionSettings, out_connectionSettings);
+
+    VerifyOptionalSetting(QUERY_TIMEOUT_KEY, in_connectionSettings, out_connectionSettings);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

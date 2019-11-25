@@ -116,6 +116,20 @@ namespace OracleOCI
         // Maximum upper bound for fetch buffer size 4GB
 #define MAX_FETCH_BUFFER_SIZE 4294967295
 
+        // Minimum lower bound for query timeout
+#define MIN_QUERY_TIMEOUT -1
+
+        // Minimum lower bound for query timeout
+#define DISABLE_CONNECTION_LEVEL_QUERY_TIMEOUT 0
+
+        // Maximum upper bound for query timeout
+        // Since we multiply the value with THOUSAND_MULTIPLYER, Max value is 
+        // Maximum positive value for a 32-bit signed binary integer / THOUSAND_MULTIPLYER
+#define MAX_QUERY_TIMEOUT 2147483
+
+        // Conversion for milisecond to second
+#define THOUSAND_MULTIPLYER 1000
+
         // Default the memory limit to 100MB.
 #define DEFAULT_MEM_LIMIT 104857600
 
@@ -176,6 +190,9 @@ namespace OracleOCI
 
         // The flag is used to determine if AUTO_IPD should be switched on or off by default
         static const simba_wstring ENABLE_AUTO_ENCODING(L"ENABLEAUTOENCODING");
+
+        // The flag is used set the Query Timeout
+        static const simba_wstring QUERY_TIMEOUT_KEY(L"QUERYTIMEOUT");
 
         // Custom data types - Type Name values.
         static const simba_string OCI_TN_BINARYDOUBLE("BINARY_DOUBLE");
@@ -316,6 +333,9 @@ namespace OracleOCI
 
             // Characterset ID (OWN)
             ub2 m_charactersetID;
+
+            // Query Timeout (OWN)
+            simba_uint32 m_queryTimeout;
             
             /// @brief Constructor.
             OCISettings() :
@@ -326,9 +346,10 @@ namespace OracleOCI
                 m_useExternalCredentials(false),
                 m_useTcps(false),
                 m_useTNS(false),
-                m_charactersetID(OCI_AL32UTF8)
+                m_charactersetID(OCI_AL32UTF8),
+                m_queryTimeout(0),
+                m_stmtCacheSize(0)
             {
-                m_stmtCacheSize = 0;
             }
         };
 }

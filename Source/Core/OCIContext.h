@@ -20,6 +20,9 @@ namespace OracleOCI
         // The OCI Service handle. (NOT OWN)
         OCISvcCtx* m_svcHandle;
 
+        // The OCI Server handle. (NOT OWN)
+        OCIServer *m_ociServerHandle;
+
         // The OCI Environment handle. (NOT OWN)
         OCIEnv* m_envHandle;
 
@@ -34,7 +37,8 @@ namespace OracleOCI
 
         // @brief Constructor.
         OCIContext() : 
-            m_svcHandle(NULL), 
+            m_svcHandle(NULL),
+            m_ociServerHandle(NULL),
             m_envHandle(NULL), 
             m_errorHandle(NULL), 
             m_stmtHandle(NULL)
