@@ -21,7 +21,8 @@ using namespace Simba::DSI;
 OCIEnvironment::OCIEnvironment(IDriver* in_driver) :
     DSIEnvironment(in_driver), 
     m_ociEnv(NULL), 
-    m_ociError(NULL)
+    m_ociError(NULL),
+    m_connectionID(0)
 {
     ENTRANCE_LOG(GetLog(), LOG_NAMESPACE, "OCIConnection", "OCIEnvironment");
     CreateOracleOCIEnv();
@@ -55,7 +56,7 @@ OCIEnvironment::~OCIEnvironment()
 IConnection* OCIEnvironment::CreateConnection()
 {
     ENTRANCE_LOG(GetLog(), LOG_NAMESPACE, "OCIConnection", "CreateConnection");
-    return new OCIConnection(this);
+    return new OCIConnection(this, m_connectionID++);
 }
 
 // Private =========================================================================================
