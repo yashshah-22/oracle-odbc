@@ -107,9 +107,17 @@ namespace OracleOCI
         /// @brief Retrieve the OCISvcCtx handle.
         /// 
         /// @return The OCISvcCtx handle. (NOT OWN)
-        OCISvcCtx* GetOciServerContextHandle() const
+        OCISvcCtx* GetOciServiceContextHandle() const
         {
             return m_ociService;
+        }
+
+        /// @brief Retrieve the OCIServer handle.
+        /// 
+        /// @return The OCIServer handle. (NOT OWN)
+        OCIServer* GetOciServerContextHandle() const
+        {
+            return m_ociServer;
         }
 
         /// @brief Retrieve the parent OCIEnvironemnt.

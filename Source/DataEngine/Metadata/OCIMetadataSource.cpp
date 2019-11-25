@@ -209,6 +209,22 @@ void OCIMetadataSource::PrepareAndBind()
         NULL,
         OCI_DESCRIBE_ONLY);
     CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+    //Check if server status is set correctly (0- for down, 1- for up)
+    ub4 serverStatus = 2;
+    errCode = OCIAttrGet(
+        (dvoid *)m_context->m_ociServerHandle,
+        OCI_HTYPE_SERVER,
+        (dvoid *)&serverStatus,
+        (ub4 *)0,
+        OCI_ATTR_SERVER_STATUS,
+        m_context->m_errorHandle);
+    CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+    if (serverStatus == OCI_SERVER_NOT_CONNECTED)
+    {
+        OCITHROWGEN("OCITimeoutLostConnection");
+    }
  }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -227,6 +243,22 @@ void OCIMetadataSource::ExecQuery()
         NULL,
         NULL,
         OCI_DEFAULT);
-CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+    CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+    //Check if server status is set correctly (0- for down, 1- for up)
+    ub4 serverStatus = 2;
+    errCode = OCIAttrGet(
+        (dvoid *)m_context->m_ociServerHandle,
+        OCI_HTYPE_SERVER,
+        (dvoid *)&serverStatus,
+        (ub4 *)0,
+        OCI_ATTR_SERVER_STATUS,
+        m_context->m_errorHandle);
+    CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+    if (serverStatus == OCI_SERVER_NOT_CONNECTED)
+    {
+        OCITHROWGEN("OCITimeoutLostConnection");
+    }
 
 }

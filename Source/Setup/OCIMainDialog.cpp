@@ -283,7 +283,7 @@ INT_PTR OCIMainDialog::ActionProc_Pages(
 
             case IDC_EDIT_STMT_CACHE_SIZE:
             case IDC_EDIT_MEMLIM:
-            //Todo: case IDC_EDIT_ROUNDTRIPTIMEOUT:
+            case IDC_EDIT_QUERY_TIMEOUT:
             {
                 // Only changes to required fields will be checked for disabling/enabling of 
                 // OK button.
@@ -345,7 +345,7 @@ void OCIMainDialog::CheckEnableButtons(HWND in_dialogHandle)
         enableOK = enableOK && !IsEditEmpty(hwndDriverTab, IDC_EDIT_SVCNAME);
     }
 
-    enableOK = enableOK && !IsEditEmpty(hwndOptimizationTab, IDC_EDIT_MEMLIM);// ToDo && !IsEditEmpty(in_dialogHandle, IDC_EDIT_ROUNDTRIPTIMEOUT);
+    enableOK = enableOK && !IsEditEmpty(hwndOptimizationTab, IDC_EDIT_MEMLIM) && !IsEditEmpty(hwndOptimizationTab, IDC_EDIT_QUERY_TIMEOUT);
     bool usecache = IsDlgButtonChecked(hwndOptimizationTab, IDC_ENABLE_STMT_CACHING);
     if (usecache)
     {
@@ -780,7 +780,36 @@ void OCIMainDialog::SaveSettings(HWND in_dialogHandle)
             NumberConverter::ConvertUInt32ToWString(MIN_FETCH_BUFFER_SIZE),
             NumberConverter::ConvertUInt32ToWString(MAX_FETCH_BUFFER_SIZE));
     }
-    // ToDo: add RoundTripTimeout
+    
+    try {
+
+        dialogString = GetEditText(hwnd, IDC_EDIT_QUERY_TIMEOUT);
+        if (dialogString.IsEmpty()) {
+            OCITHROWGEN2("OCIInvalidQueryTimeout",
+                NumberConverter::ConvertInt32ToWString(MIN_QUERY_TIMEOUT),
+                NumberConverter::ConvertInt32ToWString(MAX_QUERY_TIMEOUT));
+        }
+
+        const INT32 fetchBufferSizeVal = NumberConverter::ConvertStringToInt32(dialogString.GetAsUTF8());
+
+        if ((fetchBufferSizeVal < MIN_QUERY_TIMEOUT || fetchBufferSizeVal > MAX_QUERY_TIMEOUT))
+        {
+            OCITHROWGEN2("OCIInvalidQueryTimeout",
+                NumberConverter::ConvertInt32ToWString(MIN_QUERY_TIMEOUT),
+                NumberConverter::ConvertInt32ToWString(MAX_QUERY_TIMEOUT));
+        }
+        else
+        {
+            config->SetAttribute(QUERY_TIMEOUT_KEY, GetEditText(hwnd, IDC_EDIT_QUERY_TIMEOUT));
+        }
+    }
+
+    catch (...)
+    {
+        OCITHROWGEN2("OCIInvalidQueryTimeout",
+            NumberConverter::ConvertInt32ToWString(MIN_QUERY_TIMEOUT),
+            NumberConverter::ConvertInt32ToWString(MAX_QUERY_TIMEOUT));
+    }
 
     // Metadata Tab
     hwnd = GetHwndFromResID(IDD_DIALOG_TAB_MTDT);
@@ -841,8 +870,7 @@ void OCIMainDialog::LoadSettings(HWND in_dialogHandle)
     SetValueToCheckBox(hwnd, IDC_ENABLE_STMT_CACHING, config->GetAttribute(ENABLE_STMT_CACHE_KEY));
     SetEditText(hwnd, IDC_EDIT_STMT_CACHE_SIZE, config->GetAttribute(STMT_CACHE_SIZE_KEY));
     SetEditText(hwnd, IDC_EDIT_MEMLIM, config->GetAttribute(MEM_LIMIT_KEY));
-
-    // ToDo: add RoundTrip Timeout
+    SetEditText(hwnd, IDC_EDIT_QUERY_TIMEOUT, config->GetAttribute(QUERY_TIMEOUT_KEY));
 
     // Metadata Tab
     hwnd = GetHwndFromResID(IDD_DIALOG_TAB_MTDT);
@@ -850,7 +878,6 @@ void OCIMainDialog::LoadSettings(HWND in_dialogHandle)
     SetValueToCheckBox(hwnd, IDC_DISABLE_DEFAULT_AUTO_IPD, config->GetAttribute(DISABLE_DEFAULT_AUTO_IPD));
     SetValueToCheckBox(hwnd, IDC_ENABLE_USER_FILTRATION, config->GetAttribute(ENABLE_USER_FILTRATION));
     SetValueToCheckBox(hwnd, IDC_ENABLE_AUTO_ENCODING, config->GetAttribute(ENABLE_AUTO_ENCODING));
-    // ToDo: add Auto Encoding
 
 }
 

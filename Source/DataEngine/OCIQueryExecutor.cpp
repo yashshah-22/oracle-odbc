@@ -604,6 +604,22 @@ void OCIQueryExecutor::ExecuteQuery(simba_unsigned_native in_numParamSets)
                 m_executeMode);
             CheckStmtExecute(m_context->m_errorHandle, err, m_statement->GetWarningListener());
 
+            //Check if server status is set correctly (0- for down, 1- for up)
+            ub4 serverStatus = 2;
+            err = OCIAttrGet(
+                (void *)m_context->m_ociServerHandle,
+                OCI_HTYPE_SERVER,
+                (void *)&serverStatus,
+                (ub4 *)0,
+                OCI_ATTR_SERVER_STATUS,
+                m_context->m_errorHandle);
+            CHK_OCI_SUCCESS(m_context->m_errorHandle, err);
+
+            if (serverStatus == OCI_SERVER_NOT_CONNECTED)
+            {
+                OCITHROWGEN("OCITimeoutLostConnection");
+            }
+
             // Check number of fetched rows to make sure that the query returns successfully.
             simba_int32 fetched = 0;
 
@@ -643,6 +659,22 @@ void OCIQueryExecutor::ExecuteQuery(simba_unsigned_native in_numParamSets)
                 m_executeMode);
             CheckStmtExecute(m_context->m_errorHandle, err, m_statement->GetWarningListener());
 
+            //Check if server status is set correctly (0- for down, 1- for up)
+            ub4 serverStatus = 2;
+            err = OCIAttrGet(
+                (void *)m_context->m_ociServerHandle,
+                OCI_HTYPE_SERVER,
+                (void *)&serverStatus,
+                (ub4 *)0,
+                OCI_ATTR_SERVER_STATUS,
+                m_context->m_errorHandle);
+            CHK_OCI_SUCCESS(m_context->m_errorHandle, err);
+
+            if (serverStatus == OCI_SERVER_NOT_CONNECTED)
+            {
+                OCITHROWGEN("OCITimeoutLostConnection");
+            }
+
             break;
         }
 
@@ -660,6 +692,22 @@ void OCIQueryExecutor::ExecuteQuery(simba_unsigned_native in_numParamSets)
                 NULL, 
                 m_executeMode);
             CheckStmtExecute(m_context->m_errorHandle, err, m_statement->GetWarningListener());
+
+            //Check if server status is set correctly (0- for down, 1- for up)
+            ub4 serverStatus = 2;
+            err = OCIAttrGet(
+                (void *)m_context->m_ociServerHandle,
+                OCI_HTYPE_SERVER,
+                (void *)&serverStatus,
+                (ub4 *)0,
+                OCI_ATTR_SERVER_STATUS,
+                m_context->m_errorHandle);
+            CHK_OCI_SUCCESS(m_context->m_errorHandle, err);
+
+            if (serverStatus == OCI_SERVER_NOT_CONNECTED)
+            {
+                OCITHROWGEN("OCITimeoutLostConnection");
+            }
 
             simba_int32 numAffectedRows = 0;
 
