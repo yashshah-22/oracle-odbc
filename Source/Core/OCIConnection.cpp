@@ -13,6 +13,7 @@
 #include "DSIPropertyUtilities.h"
 #include "DSProductHelper.h"
 #include "DSIPropertyValues.h"
+#include "DSLoggerFactory.h"
 #include "IAutoCommitChangedListener.h"
 #include "IDataEngine.h"
 #include "ILogger.h"
@@ -45,9 +46,9 @@ using namespace Simba::DriverSupport;
 
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-OCIConnection::OCIConnection(OCIEnvironment* in_environment) :
+OCIConnection::OCIConnection(OCIEnvironment* in_environment, const simba_uint32 in_connectionID) :
     DSLockableConnection(in_environment),
-    m_log(in_environment->GetLog()), 
+    m_log(CreateConnectionLog(in_connectionID)),
     m_ociService(NULL),
     m_ociSPool(NULL),
     m_ociTxn(NULL),
@@ -688,6 +689,15 @@ void OCIConnection::Disconnect()
 ILogger* OCIConnection::GetLog()
 {
     return m_log;
+}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ILogger* OCIConnection::CreateConnectionLog(const simba_uint32 in_connectionID)
+{
+    // Each connection will create its own log file.  This helps in debugging when you are testing 
+    // the driver in a multi-threaded environment.
+    return DSLoggerFactory::CreateLogger(
+        DSProductHelper::GetStandardizedConnectionLogFileName(in_connectionID));
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

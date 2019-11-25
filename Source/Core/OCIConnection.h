@@ -53,7 +53,8 @@ namespace OracleOCI
         /// @brief Constructor.
         ///
         /// @param in_environment           The parent IEnvironment. (NOT OWN)
-        OCIConnection(OCIEnvironment* in_environment);
+        /// @param  in_connectionID     The connection ID
+        OCIConnection(OCIEnvironment* in_environment, const simba_uint32 in_connectionID);
 
         /// @brief Destructor.
         ~OCIConnection();
@@ -95,6 +96,13 @@ namespace OracleOCI
         ///
         /// @return ILogger instance. (NOT OWN)
         virtual ILogger* GetLog();
+
+        /// @brief Creates a connection logger
+        /// 
+        /// @param in_connectionID Connection ID
+        ///
+        /// @return ILogger instance. (NOT OWN)
+        virtual ILogger* CreateConnectionLog(const simba_uint32 in_connectionID);
 
         /// @brief Retrieve the OCISvcCtx handle.
         /// 
