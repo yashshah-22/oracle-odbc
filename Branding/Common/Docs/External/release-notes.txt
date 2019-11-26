@@ -16,10 +16,10 @@ Enhancements & New Features
  * [ORCL-572] Implemented timeout for database round-trip calls using 
    OCI_ATTR_CALL_TIMEOUT
  
-   The driver now uses the OCI_ATTR_CALL_TIMEOUT attribute to set the round-trip 
-   timeout. To configure round-trip timeout through the driver, use the new 
-   ROUNDTRIPTIMEOUT connection property. For more information, see the 
-   Installation and Configuration Guide.
+   The driver now uses the OCI_ATTR_CALL_TIMEOUT attribute to set the 
+   round-trip timeout. To configure round-trip timeout through the driver, 
+   use the new Query Timeout (or QueryTimeout) property. For more 
+   information, see the Installation and Configuration Guide.
 
  * [ORCL-573] Standardized log file names
 
