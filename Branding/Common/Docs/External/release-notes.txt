@@ -1,19 +1,19 @@
-============================================================================= 
+==============================================================================
 Simba Oracle ODBC Driver Release Notes 
-============================================================================= 
+==============================================================================
 
 The release notes provide details of enhancements, features, known issues, 
 and workflow changes in Simba Oracle ODBC Driver 1.4.1, as well as the 
 version history. 
 
 
-1.4.1 =======================================================================
+1.4.1 ========================================================================
 
 Released 2019-11-29
 
 Enhancements & New Features
 
- * [ORCL-572] Implemented timeout for database round-trip calls using 
+ * [ORCL-572] Implemented timeouts for database round-trip calls using 
    OCI_ATTR_CALL_TIMEOUT
  
    The driver now uses the OCI_ATTR_CALL_TIMEOUT attribute to set the 
@@ -27,7 +27,6 @@ Enhancements & New Features
 
    - A simbaoracleodbcdriver.log file that logs driver activity that is not
      specific to a connection.
-
    - A simbaoracleodbcdriver_connection_[Number].log for each connection made
      to the database, where [Number] is a number that identifies each log
      file. This file logs driver activity that is specific to the connection.
@@ -68,7 +67,7 @@ The following changes may disrupt established workflows for the driver.
 
 Version History ==============================================================
 
-1.4.0 -----------------------------------------------------------------------
+1.4.0 ------------------------------------------------------------------------
 
 Released 2019-10-07
 
@@ -86,8 +85,8 @@ Enhancements & New Features
 
    You can now configure the driver to automatically use the same character 
    set as that being used by the data source. To do this, enable the new 
-   Enable Auto Encoding (or EnableAutoEncoding) property. For more information, 
-   see the Installation and Configuration Guide.
+   Enable Auto Encoding (or EnableAutoEncoding) property. For more 
+   information, see the Installation and Configuration Guide.
 
  * [ORCL-491] [ORCL-382] DSN Setup dialog box enhanced
    
