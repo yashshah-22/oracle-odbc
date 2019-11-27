@@ -49,7 +49,7 @@ The following changes may disrupt established workflows for the driver.
 
  * [ORCL-556] Updated system requirements
 
-   Beginning with this release, the system requirements has been updated. For
+   Beginning with this release, the system requirements have been updated. For
    more information, see the Installation and Configuration Guide.
 
 
