@@ -45,6 +45,14 @@ Workflow Changes =============================================================
 The following changes may disrupt established workflows for the driver.
 
 
+1.4.0 -----------------------------------------------------------------------
+
+ * [ORCL-556] Updated system requirements
+
+   Beginning with this release, the system requirements has been updated. For
+   more information, see the Installation and Configuration Guide.
+
+
 1.2.7 ------------------------------------------------------------------------
 
  * 32-bit applications no longer supported on macOS
