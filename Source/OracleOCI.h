@@ -348,7 +348,7 @@ namespace OracleOCI
                 m_useTNS(false),
                 m_charactersetID(OCI_AL32UTF8),
                 m_queryTimeout(0),
-                m_stmtCacheSize(0)
+                m_stmtCacheSize(DEFAULT_STATEMENT_CACHE_SIZE)
             {
             }
         };

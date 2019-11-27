@@ -66,6 +66,10 @@ std::vector<ConfigurationPair> OCIDSNConfiguration::GetDefaultDriverProperties()
         MEM_LIMIT_KEY,
         NumberConverter::ConvertUInt32ToWString(DEFAULT_MEM_LIMIT)));
 
+    defaultProperties.push_back(ConfigurationPair(
+        QUERY_TIMEOUT_KEY,
+        NumberConverter::ConvertUInt32ToWString(DISABLE_CONNECTION_LEVEL_QUERY_TIMEOUT)));
+
     return defaultProperties;
 }
 

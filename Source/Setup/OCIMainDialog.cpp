@@ -55,6 +55,8 @@ static HWND hwndMetadataTab;
 // The tab controller's handler
 static HWND hwndTabCtrl;
 
+// Intermediate Cache Value
+static simba_wstring stmtCacheSize;
 
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -264,7 +266,7 @@ INT_PTR OCIMainDialog::ActionProc_Pages(
 
             case IDC_ENABLE_STMT_CACHING:
             {
-                CheckStmtCaching();
+                CheckStmtCaching(hwndDlg);
                 CheckEnableButtons(hwndDlg);
                 break;
             }
@@ -380,11 +382,34 @@ void OCIMainDialog::CheckExternalCredentials()
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIMainDialog::CheckStmtCaching()
+void OCIMainDialog::CheckStmtCaching(HWND in_dialogHandle)
 {
+    OCIDSNConfiguration* config = GET_CONF(in_dialogHandle, OCIDSNConfiguration);
+    assert(config);
+
     bool enableStmtCaching = IsDlgButtonChecked(hwndOptimizationTab, IDC_ENABLE_STMT_CACHING);
 
     EnableWindow(GetDlgItem(hwndOptimizationTab, IDC_EDIT_STMT_CACHE_SIZE), enableStmtCaching);
+    if (enableStmtCaching)
+    {
+        simba_wstring cacheSize = config->GetAttribute(STMT_CACHE_SIZE_KEY);
+        if (cacheSize.IsEqual(L"") && stmtCacheSize.IsEqual(L""))
+        {
+            SetEditText(hwndOptimizationTab, IDC_EDIT_STMT_CACHE_SIZE, NumberConverter::ConvertInt16ToWString(DEFAULT_STATEMENT_CACHE_SIZE));
+        }
+        else if (!(stmtCacheSize.IsEqual(L"") || stmtCacheSize.IsNull()))
+        {
+            SetEditText(hwndOptimizationTab, IDC_EDIT_STMT_CACHE_SIZE, stmtCacheSize);
+        }
+        else
+        {
+            SetEditText(hwndOptimizationTab, IDC_EDIT_STMT_CACHE_SIZE, cacheSize);
+        }       
+    }
+    else
+    {
+        stmtCacheSize = GetEditText(hwndOptimizationTab, IDC_EDIT_STMT_CACHE_SIZE);
+    }
 
 }
 
@@ -614,7 +639,7 @@ void OCIMainDialog::Initialize(HWND in_dialogHandle, LPARAM in_lParam)
     CheckExternalCredentials();
 
     // Enable/Disable edit statment cache size according to enable statement caching
-    CheckStmtCaching();
+    CheckStmtCaching(in_dialogHandle);
 
     // Check to make sure that the required fields are filled.
     CheckEnableButtons(in_dialogHandle);
@@ -826,6 +851,7 @@ void OCIMainDialog::LoadSettings(HWND in_dialogHandle)
 {
     OCIDSNConfiguration* config = GET_CONF(in_dialogHandle, OCIDSNConfiguration);
     assert(config);
+    simba_wstring key;
 
     // Driver Tab
     HWND hwnd = GetHwndFromResID(IDD_DIALOG_TAB_DSN);

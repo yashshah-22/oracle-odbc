@@ -88,7 +88,7 @@ namespace OracleOCI
 
         /// @brief Enable or disable the statment cache size fields based on the Enable Statment Caching.
         ///
-        static void CheckStmtCaching();
+        static void CheckStmtCaching(HWND in_dialogHandle);
 
         /// @brief Action taken when users click on the cancel button.
         ///
