@@ -53,8 +53,8 @@ The following changes may disrupt established workflows for the driver.
  * [ORCL-556] Updated list of supported operating systems
 
    Beginning with this release, the list of supported operating systems has 
-   been updated. For more information, see the 
-   Installation and Configuration Guide.
+   been updated. For more information, see the Installation and Configuration 
+   Guide.
 
 
 1.2.7 ------------------------------------------------------------------------
