@@ -36,6 +36,9 @@ Known Issues
 The following are known issues that you may encounter due to limitations in 
 the data source, the driver, or an application.
 
+ * Be aware that, if you run a large query while round-trip timeout is enabled, 
+   your connection might time out.
+
  * When converting extremely large values to SQL_FLOAT
    (9.99999999999999e+125 or greater) the driver might stop responding.
 
@@ -47,10 +50,11 @@ The following changes may disrupt established workflows for the driver.
 
 1.4.0 -----------------------------------------------------------------------
 
- * [ORCL-556] Updated system requirements
+ * [ORCL-556] Updated list of supported operating systems
 
-   Beginning with this release, the system requirements have been updated. For
-   more information, see the Installation and Configuration Guide.
+   Beginning with this release, the list of supported operating systems has 
+   been updated. For more information, see the 
+   Installation and Configuration Guide.
 
 
 1.2.7 ------------------------------------------------------------------------
