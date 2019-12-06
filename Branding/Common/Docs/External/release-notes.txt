@@ -36,7 +36,7 @@ Resolved Issues
 The following issue has been resolved in Simba Oracle ODBC Driver 1.4.1.
 
  * [ORCL-578] When the driver is installed on a macOS machine, the driver
-   does not connect to the data source.
+   does not load.
 
 
 Known Issues
