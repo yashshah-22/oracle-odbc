@@ -80,7 +80,8 @@ ifeq ($(USE_DYNAMIC_LINKING), 0)
   ## Statically linked
 COMMON_LDFLAGS = $(EXPORT_DEF) \
                 -L$(ICULIB_PATH) $(ICU_LIBS) \
-                -L$(OCI_LIB_PATH) $(OCI_LIBS) -ldl -lrt
+                -L$(OCI_LIB_PATH) $(OCI_LIBS) -ldl -lrt \
+                -Wl,-rpath='$$ORIGIN'
 else
   ## Dynamically linked
 COMMON_LDFLAGS = $(EXPORT_DEF) -L$(OCI_LIB_PATH) $(OCI_LIBS) \
