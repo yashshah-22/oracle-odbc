@@ -3,11 +3,96 @@ Simba Oracle ODBC Driver Release Notes
 ==============================================================================
 
 The release notes provide details of enhancements, features, known issues, 
-and workflow changes in Simba Oracle ODBC Driver 1.4.1, as well as the 
+and workflow changes in Simba Oracle ODBC Driver 1.4.2, as well as the 
 version history. 
 
 
-1.4.1 ========================================================================
+1.4.2 ========================================================================
+
+Released 2020-02-14
+
+Enhancements & New Features
+
+ * Updated Expat library
+ 
+   The driver has been updated to use version 2.2.9 of the Expat library. 
+   Previously, the driver used version 2.2.0.
+
+
+Resolved Issues
+The following issue has been resolved in Simba Oracle ODBC Driver 1.4.2.
+
+ * [ORCL-569] The driver terminates unexpectedly when both of the 
+   following occur:
+   - Multiple database drivers are loaded to the same process.
+   - One driver unloads and calls ICU's u_cleanup() function, while another 
+     driver continues to run and tries to access the memory space that has 
+     been cleaned up.
+
+ * [ORCL-587] Sometimes, the driver truncates Russian language text. 
+
+
+Known Issues
+The following are known issues that you may encounter due to limitations in 
+the data source, the driver, or an application.
+
+ * If you run a large query while round-trip timeout is enabled, your 
+   connection might time out.
+
+   Round-trip timeout is configured through the Query Timeout (or 
+   QueryTimeout) connection property. For more information, see the
+   Installation and Configuration Guide.
+
+ * When converting extremely large values to SQL_FLOAT
+   (9.99999999999999e+125 or greater) the driver might stop responding.
+
+   
+Workflow Changes =============================================================
+
+The following changes may disrupt established workflows for the driver.
+
+
+1.4.2 ------------------------------------------------------------------------
+
+* [ORCL-587] "Enable Auto Encoding" option not supported by driver.
+
+  Beginning with this release, the driver will always use the same character 
+  set as that being used by the data source and the "Enable Auto Encoding" 
+  EnableAutoEncoding option is no longer supported by the driver.
+
+
+1.4.0 ------------------------------------------------------------------------
+
+ * [ORCL-556] Updated list of supported operating systems
+
+   Beginning with this release, the list of supported operating systems has 
+   been updated. For more information, see the Installation and Configuration 
+   Guide.
+
+
+1.2.7 ------------------------------------------------------------------------
+
+ * 32-bit applications no longer supported on macOS
+ 
+   Beginning with this release, the driver requires Oracle Instant Client 12.2
+   instead of 12.1. Due to platform support differences in the Oracle Instant 
+   Client, the macOS version of the driver no longer supports 32-bit 
+   applications.
+
+ * Oracle Instant Client upgrade
+ 
+   Beginning with this release, the driver requires Oracle Instant Client 12.2
+   instead of 12.1. If you installed Oracle Instant Client and the driver 
+   through separate installation processes, then the Oracle Instant Client
+   does not get updated automatically and the driver may not work as expected.
+
+   To resolve this, make sure to upgrade your installation of Oracle Instant 
+   Client. For instructions, see the Installation and Configuration Guide.
+
+
+Version History ==============================================================
+
+1.4.1 ------------------------------------------------------------------------
 
 Released 2019-12-10
 
@@ -38,57 +123,6 @@ The following issue has been resolved in Simba Oracle ODBC Driver 1.4.1.
  * [ORCL-578] When the driver is installed on a macOS machine, the driver
    does not load.
 
-
-Known Issues
-The following are known issues that you may encounter due to limitations in 
-the data source, the driver, or an application.
-
- * If you run a large query while round-trip timeout is enabled, your 
-   connection might time out.
-
-   Round-trip timeout is configured through the Query Timeout (or 
-   QueryTimeout) connection property. For more information, see the
-   Installation and Configuration Guide.
-
- * When converting extremely large values to SQL_FLOAT
-   (9.99999999999999e+125 or greater) the driver might stop responding.
-
-   
-Workflow Changes =============================================================
-
-The following changes may disrupt established workflows for the driver.
-
-
-1.4.0 -----------------------------------------------------------------------
-
- * [ORCL-556] Updated list of supported operating systems
-
-   Beginning with this release, the list of supported operating systems has 
-   been updated. For more information, see the Installation and Configuration 
-   Guide.
-
-
-1.2.7 ------------------------------------------------------------------------
-
- * 32-bit applications no longer supported on macOS
- 
-   Beginning with this release, the driver requires Oracle Instant Client 12.2
-   instead of 12.1. Due to platform support differences in the Oracle Instant 
-   Client, the macOS version of the driver no longer supports 32-bit 
-   applications.
-
- * Oracle Instant Client upgrade
- 
-   Beginning with this release, the driver requires Oracle Instant Client 12.2
-   instead of 12.1. If you installed Oracle Instant Client and the driver 
-   through separate installation processes, then the Oracle Instant Client
-   does not get updated automatically and the driver may not work as expected.
-
-   To resolve this, make sure to upgrade your installation of Oracle Instant 
-   Client. For instructions, see the Installation and Configuration Guide.
-
-
-Version History ==============================================================
 
 1.4.0 ------------------------------------------------------------------------
 
