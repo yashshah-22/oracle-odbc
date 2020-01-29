@@ -144,9 +144,6 @@ namespace OracleOCI
         /// @brief access mothod to OCIStatementCache::CacheStmtRelease() .
         void UpdateCacheAndRelease(OCIContext *m_context);
 
-        /// @brief Fetch and initialize the database character set.
-        void InitializeDBCharset();
-
         /// @brief  Indicates if auto-commit is enabled on this connection.
         ///
         /// @return True if auto-commit is enabled. False otherwise.

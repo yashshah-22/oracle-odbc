@@ -32,7 +32,7 @@ OCIVarLengthBuffer::OCIVarLengthBuffer(
         case SQL_VARCHAR:
         case SQL_LONGVARCHAR:
         {
-            m_length = (in_columnSize + 1) ;
+            m_length = (in_columnSize + 1) * OCI_MAX_NUM_BYTES_PER_CHAR;
             m_ociDataType = SQLT_STR;
             break;
         }

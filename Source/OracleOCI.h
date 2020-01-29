@@ -188,9 +188,6 @@ namespace OracleOCI
         // The flag is used to determine if AUTO_IPD should be switched on or off by default
         static const simba_wstring DISABLE_DEFAULT_AUTO_IPD(L"DISABLEDEFAULTAUTOIPD");
 
-        // The flag is used to determine if AUTO_IPD should be switched on or off by default
-        static const simba_wstring ENABLE_AUTO_ENCODING(L"ENABLEAUTOENCODING");
-
         // The flag is used set the Query Timeout
         static const simba_wstring QUERY_TIMEOUT_KEY(L"QUERYTIMEOUT");
 
@@ -331,9 +328,6 @@ namespace OracleOCI
             // Port (OWN)
             simba_uint16 m_port;
 
-            // Characterset ID (OWN)
-            ub2 m_charactersetID;
-
             // Query Timeout (OWN)
             simba_uint32 m_queryTimeout;
             
@@ -346,7 +340,6 @@ namespace OracleOCI
                 m_useExternalCredentials(false),
                 m_useTcps(false),
                 m_useTNS(false),
-                m_charactersetID(OCI_AL32UTF8),
                 m_queryTimeout(0),
                 m_stmtCacheSize(DEFAULT_STATEMENT_CACHE_SIZE)
             {

@@ -180,9 +180,6 @@ namespace OracleOCI
 
         // Cached user data types for use during data retrieval.
         std::vector<simba_uint16> m_userDataTypes;
-
-        // Connection settings.
-        const OCISettings& m_settings;
     };
 }
 }
