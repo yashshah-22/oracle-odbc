@@ -29,7 +29,8 @@ The following issue has been resolved in Simba Oracle ODBC Driver 1.4.2.
      driver continues to run and tries to access the memory space that has 
      been cleaned up.
 
- * [ORCL-587] Sometimes, the driver truncates Russian language text. 
+ * [ORCL-587] Sometimes, the driver truncates truncates data with non-default
+   character set encoding.
 
 
 Known Issues
