@@ -37,8 +37,6 @@
     #include "OCIConnectionDialog.h"
 #endif
 
-// Statics =========================================================================================
-static const simba_string CHARSET_QUERY("SELECT NLS_CHARSET_ID(VALUE) FROM NLS_DATABASE_PARAMETERS WHERE PARAMETER = 'NLS_CHARACTERSET'");
 
 using namespace Simba::OracleOCI;
 using namespace Simba::DSI;
@@ -410,20 +408,6 @@ void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSetting
         GetProperty(DSI_CONN_ACCESS_MODE)->GetUInt32Value() == DSI_PROP_MODE_READ_ONLY ?
             OCI_TRANS_READONLY :
             OCI_TRANS_READWRITE;
-
-    bool autoEncoding = false;
-    if (DSConnectionUtils::ReadBooleanSetting(
-        ENABLE_AUTO_ENCODING,
-        in_connectionSettings,
-        autoEncoding,
-        DS_OPTIONAL_SETTING,
-        *m_log))
-    {
-        if (autoEncoding)
-        {
-            InitializeDBCharset();
-        }
-    }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -788,59 +772,6 @@ ILogger* OCIConnection::CreateConnectionLog(const simba_uint32 in_connectionID)
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIConnection::InitializeDBCharset()
-{
-        OCIStmt *stmtp = (OCIStmt *)0;
-        sword errCode = OCIStmtPrepare2(
-            m_ociService,
-            &stmtp,
-            m_ociError,
-            reinterpret_cast<const text*>(CHARSET_QUERY.c_str()),
-            static_cast<ub4>(CHARSET_QUERY.length()),
-            NULL,
-            0,
-            OCI_NTV_SYNTAX,
-            OCI_DEFAULT);
-        CHK_OCI_SUCCESS(m_ociError, errCode);
-
-        sword err = OCIStmtExecute(
-            m_ociService,
-            stmtp,
-            m_ociError,
-            0,
-            0,
-            NULL,
-            NULL,
-            OCI_ATTR_CHARSET_FORM);
-        CHK_OCI_SUCCESS(m_ociError, errCode);
-
-        OCIDefine* def = NULL;
-
-        err = OCIDefineByPos(
-            stmtp,
-            &def,
-            m_ociError,
-            1,
-            (dvoid *)&m_settings.m_charactersetID,
-            (sword) sizeof(ub2), 
-            SQLT_INT,
-            (ub2 *)0,
-            (ub2 *)0,
-            0,
-            OCI_DEFAULT);
-        CHK_OCI_SUCCESS(m_ociError, err);
-
-        err = OCIStmtFetch2(
-            stmtp,
-            m_ociError,
-            1,
-            OCI_FETCH_NEXT,
-            0,
-            OCI_DEFAULT);
-        CHK_OCI_SUCCESS(m_ociError, errCode);
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
 bool OCIConnection::PromptDialog(
     DSIConnSettingResponseMap& in_connResponseMap,
     DSIConnSettingRequestMap& io_connectionSettings,
@@ -1072,8 +1003,6 @@ void OCIConnection::UpdateConnectionSettings(
     VerifyOptionalSetting(ENABLE_TABLE_TYPE_KEY, in_connectionSettings, out_connectionSettings);
 
     VerifyOptionalSetting(ENABLE_USER_FILTRATION, in_connectionSettings, out_connectionSettings);
-
-    VerifyOptionalSetting(ENABLE_AUTO_ENCODING, in_connectionSettings, out_connectionSettings);
 
     VerifyOptionalSetting(QUERY_TIMEOUT_KEY, in_connectionSettings, out_connectionSettings);
 }

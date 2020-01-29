@@ -13,7 +13,6 @@
 #include "OCIBLOBBuffer.h"
 #include "OCIBufferHelpers.h"
 #include "OCICLOBBuffer.h"
-#include "OCIConnection.h"
 #include "OCICustomNumeric.h"
 #include "OCICustomTimestamp.h"
 #include "OCIInternalBuffer.h"
@@ -36,8 +35,7 @@ OCINonArraySimpleResultSet::OCINonArraySimpleResultSet(
         m_context(in_context),
         m_log(in_log),
         m_rowIndicator(m_columns->GetColumnCount(), 0),
-        m_cellLengths(m_columns->GetColumnCount(), 0),
-        m_settings(reinterpret_cast<OCIConnection*>(in_statement->GetParentConnection())->GetSettings())
+        m_cellLengths(m_columns->GetColumnCount(), 0)
 {
     const simba_uint16 columnCount = m_columns->GetColumnCount();
     m_userDataTypes.reserve(columnCount);
@@ -340,20 +338,6 @@ void OCINonArraySimpleResultSet::BindColumnsForOCI()
             0, 
             OCI_DEFAULT);
         CHK_OCI_SUCCESS(m_context->m_errorHandle, err);
-
-        // Setting OCI_ATTR_CHARSET_ID of the define handle to the characterset ID of DataSource.
-        // By default it is set to OCI_AL32UTF8 by the OCIEnvNlsCreate.
-        if (m_settings.m_charactersetID != OCI_AL32UTF8)
-        {
-            err = OCIAttrSet(
-                def,
-                OCI_HTYPE_DEFINE,
-                (void*)&m_settings.m_charactersetID,
-                0,
-                OCI_ATTR_CHARSET_ID,
-                m_context->m_errorHandle);
-            CHK_OCI_SUCCESS(m_context->m_errorHandle, err);
-        }
 
         // For OCI, we need to set the character set to UTF16 explicitly for nchar columns.
         // Reference: http://docs.oracle.com/cd/B10500_01/server.920/a96529/ch6.htm#1005368

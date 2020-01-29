@@ -113,9 +113,6 @@ namespace OracleOCI
 
             // Number of rows in the buffer to allocate for array fetching.
             simba_uint32 m_ociArrayFetchRows;
-
-            // Connection settings.
-            const OCISettings& m_settings;
     };
 }
 }

@@ -73,9 +73,8 @@ BEGIN
     CONTROL         "Enable Table Types",IDC_ENABLE_TABLE_TYPE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,31,73,82,10
     CONTROL         "Disable Default Auto IPD",IDC_DISABLE_DEFAULT_AUTO_IPD,
                     "Button",BS_AUTOCHECKBOX | WS_GROUP | WS_TABSTOP,151,73,93,10
-    CONTROL         "Enable Auto Encoding",IDC_ENABLE_AUTO_ENCODING,"Button",BS_AUTOCHECKBOX | WS_GROUP | WS_TABSTOP,30,105,93,10
     CONTROL         "Enable User Filtration",IDC_ENABLE_USER_FILTRATION,
-                    "Button",BS_AUTOCHECKBOX | WS_GROUP | WS_TABSTOP,150,106,93,10
+                    "Button",BS_AUTOCHECKBOX | WS_GROUP | WS_TABSTOP,31,106,93,10
 END
 
 

@@ -841,7 +841,6 @@ void OCIMainDialog::SaveSettings(HWND in_dialogHandle)
     config->SetAttributeCheckbox(ENABLE_TABLE_TYPE_KEY, IsDlgButtonChecked(hwnd, IDC_ENABLE_TABLE_TYPE));
     config->SetAttributeCheckbox(DISABLE_DEFAULT_AUTO_IPD, IsDlgButtonChecked(hwnd, IDC_DISABLE_DEFAULT_AUTO_IPD));
     config->SetAttributeCheckbox(ENABLE_USER_FILTRATION, IsDlgButtonChecked(hwnd, IDC_ENABLE_USER_FILTRATION));
-    config->SetAttributeCheckbox(ENABLE_AUTO_ENCODING, IsDlgButtonChecked(hwnd, IDC_ENABLE_AUTO_ENCODING));
 
     config->UpdateConfigurationMap();
 }
@@ -903,7 +902,6 @@ void OCIMainDialog::LoadSettings(HWND in_dialogHandle)
     SetValueToCheckBox(hwnd, IDC_ENABLE_TABLE_TYPE, config->GetAttribute(ENABLE_TABLE_TYPE_KEY));
     SetValueToCheckBox(hwnd, IDC_DISABLE_DEFAULT_AUTO_IPD, config->GetAttribute(DISABLE_DEFAULT_AUTO_IPD));
     SetValueToCheckBox(hwnd, IDC_ENABLE_USER_FILTRATION, config->GetAttribute(ENABLE_USER_FILTRATION));
-    SetValueToCheckBox(hwnd, IDC_ENABLE_AUTO_ENCODING, config->GetAttribute(ENABLE_AUTO_ENCODING));
 
 }
 
