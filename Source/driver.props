@@ -11,7 +11,7 @@
     <S_ICU_V>58.2.x</S_ICU_V>
     <S_TOOLS_V>Maintenance\1.0</S_TOOLS_V>
     <S_OPENSSL_V>1.1.1</S_OPENSSL_V>
-    <S_EXPAT_V>2.2.0</S_EXPAT_V>
+    <S_EXPAT_V>2.2.9</S_EXPAT_V>
   <S_JAVAJDK_V>oracle_8u66</S_JAVAJDK_V>
   <S_LOG4J_V>log4j-1.2.17</S_LOG4J_V>
   <S_OCI_V>19.x</S_OCI_V>
