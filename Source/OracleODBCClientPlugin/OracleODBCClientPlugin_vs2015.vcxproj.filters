@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{bfdc7fb2-6d8e-4841-b066-b2643da69ee7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shared">
+      <UniqueIdentifier>{6de7a185-bcd2-4068-9569-bd543aaa5428}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="OracleODBCPlugin.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginOCISTCTimestampTZToCharCvt.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginOCISTCNumericToCharCvt.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+	<ClCompile Include="PluginOCISTCCharToBinaryCvt.cpp" >
+	  <Filter>Source Files</Filter>
+    </ClCompile>
+	<ClCompile Include="PluginOCISTCNumericToBinaryCvt.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <!--ClCompile Include="..\DataEngine\XMCustomConverters.cpp">
+      <Filter>Shared</Filter>
+    </ClCompile-->
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="PluginOCISTCTimestampTZToCharCvt.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginOCISTCNumericToCharCvt.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+	<ClInclude Include="PluginOCISTCCharToBinaryCvt.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+	<ClInclude Include="PluginOCISTCNumericToBinaryCvt.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <!--ClInclude Include="..\DataEngine\Include\XMCustomConverters.h">
+      <Filter>Shared</Filter>
+    </ClInclude-->
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="exports_win.def" />
+  </ItemGroup>
+</Project>

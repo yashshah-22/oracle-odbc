@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source">
+      <UniqueIdentifier>{45db354c-b9c2-4db8-bc17-ec5b32cc7712}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shared">
+      <UniqueIdentifier>{edb30b65-ef44-417e-b65e-b8c13472a99b}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <!--ClCompile Include="..\DataEngine\XMCustomConverters.cpp">
+      <Filter>Shared</Filter>
+    </ClCompile>
+    <ClCompile Include="XMCustomDescFields.cpp">
+      <Filter>Source</Filter>
+    </ClCompile-->
+    <ClCompile Include="XMPlugin.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <!--ClCompile Include="XMPluginCCharToSQLTimeConverter.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="XMPluginCTimeToSQLTimeConverter.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="XMPluginTimeSQLType.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="XMPluginXMSQLTimeToCCharConverter.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="XMPluginXMSQLTimeToCTimeConverter.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="XMSqlCharSQLType.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="XMSqlTimeSQLType.cpp">
+      <Filter>Source</Filter>
+    </ClCompile-->
+  </ItemGroup>
+  <ItemGroup>
+    <!--ClInclude Include="..\DataEngine\Include\XMCustomConverters.h">
+      <Filter>Shared</Filter>
+    </ClInclude>
+    <ClInclude Include="XMCustomDescFields.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="XMPluginCCharToSQLTimeConverter.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="XMPluginCTimeToSQLTimeConverter.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="XMPluginTimeSQLType.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="XMPluginXMSQLTimeToCCharConverter.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="XMPluginXMSQLTimeToCTimeConverter.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="XMSqlCharSQLType.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="XMSqlTimeSQLType.h">
+      <Filter>Source</Filter>
+    </ClInclude-->
+  </ItemGroup>
+</Project>
