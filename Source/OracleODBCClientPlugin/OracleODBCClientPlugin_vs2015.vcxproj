@@ -264,7 +264,7 @@
       <Optimization>Disabled</Optimization>
       <SDLCheck>
       </SDLCheck>
-      <AdditionalIncludeDirectories>D:\Perforce\mraqeeb_MRaqeeb_generic\Drivers\OracleODBC\ThirdParty\OracleOCI\19.x\w2012r2\vs2015\release64mt\include;D:\Perforce\mraqeeb_MRaqeeb_generic\SimbaShared\Tools\Maintenance\1.0\source;D:\Perforce\mraqeeb_MRaqeeb_generic\SimbaEngine\Maintenance\10.1\Product\Source\ClientServer;D:\Perforce\mraqeeb_MRaqeeb_generic\SimbaEngine\Maintenance\10.1\Product\Source\ClientServer\Client\C++;D:\Perforce\mraqeeb_MRaqeeb_generic\SimbaEngine\Maintenance\10.1\Product\Include\Support\Exceptions;D:\Perforce\mraqeeb_MRaqeeb_generic\SimbaEngine\Maintenance\10.1\Product\Include\Support;D:\Perforce\mraqeeb_MRaqeeb_generic\SimbaEngine\Maintenance\10.1\Product\Include\Support\TypedDataWrapper;..\..\Include;..\DataEngine\Include;$(SIMBAENGINE_DIR)\Include\Client;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>D:\Perforce\mraqeeb_MRaqeeb_generic\Drivers\OracleODBC\Maintenance\1.4\Product\Source\DataEngine\Buffers;D:\Perforce\mraqeeb_MRaqeeb_generic\Drivers\OracleODBC\Maintenance\1.4\Product\Source\CustomDataTypes\DataTypes;D:\Perforce\mraqeeb_MRaqeeb_generic\SimbaEngine\Maintenance\10.1\Product\Include\DSI;D:\Perforce\mraqeeb_MRaqeeb_generic\Drivers\OracleODBC\Maintenance\1.4\Product\Source;D:\Perforce\mraqeeb_MRaqeeb_generic\Drivers\OracleODBC\ThirdParty\OracleOCI\19.x\w2012r2\vs2015\release64mt\include;D:\Perforce\mraqeeb_MRaqeeb_generic\SimbaShared\Tools\Maintenance\1.0\source;D:\Perforce\mraqeeb_MRaqeeb_generic\SimbaEngine\Maintenance\10.1\Product\Source\ClientServer;D:\Perforce\mraqeeb_MRaqeeb_generic\SimbaEngine\Maintenance\10.1\Product\Source\ClientServer\Client\C++;D:\Perforce\mraqeeb_MRaqeeb_generic\SimbaEngine\Maintenance\10.1\Product\Include\Support\Exceptions;D:\Perforce\mraqeeb_MRaqeeb_generic\SimbaEngine\Maintenance\10.1\Product\Include\Support;D:\Perforce\mraqeeb_MRaqeeb_generic\SimbaEngine\Maintenance\10.1\Product\Include\Support\TypedDataWrapper;..\..\Include;..\DataEngine\Include;$(SIMBAENGINE_DIR)\Include\Client;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <DebugInformationFormat>None</DebugInformationFormat>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <PreprocessorDefinitions>UNICODE;_UNICODE;WIN64;_WIN64;_DEBUG;_LIB;SIMBA;_CRT_SECURENO_WARNINGS;PCRE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -363,20 +363,20 @@
     <None Include="exports_win.def" />
   </ItemGroup>
   <ItemGroup>
-    <!--ClCompile Include="..\DataEngine\XMCustomConverters.cpp" /-->
     <ClCompile Include="OracleODBCPlugin.cpp" />
     <ClCompile Include="PluginOCISTCTimestampTZToCharCvt.cpp" />
     <ClCompile Include="PluginOCISTCNumericToCharCvt.cpp" />
-	<ClCompile Include="PluginOCISTCCharToBinaryCvt.cpp" />
-	<ClCompile Include="PluginOCISTCNumericToBinaryCvt.cpp" />
-    </ItemGroup>
+    <ClCompile Include="PluginOCISTCCharToBinaryCvt.cpp" />
+    <ClCompile Include="PluginOCISTCNumericToBinaryCvt.cpp" />
+    <ClCompile Include="OracleODBCCustomConverters.cpp" />
+  </ItemGroup>
   <ItemGroup>
-    <!--ClInclude Include="..\DataEngine\Include\XMCustomConverters.h" /-->
     <ClInclude Include="PluginOCISTCTimestampTZToCharCvt.h" />
     <ClInclude Include="PluginOCISTCNumericToCharCvt.h" />
-	<ClInclude Include="PluginOCISTCCharToBinaryCvt.h" />
-	<ClInclude Include="PluginOCISTCNumericToBinaryCvt.h" />
-    </ItemGroup>
+    <ClInclude Include="PluginOCISTCCharToBinaryCvt.h" />
+    <ClInclude Include="PluginOCISTCNumericToBinaryCvt.h" />
+    <ClInclude Include="OracleODBCCustomConverters.h" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

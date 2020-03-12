@@ -24,9 +24,9 @@
 	<ClCompile Include="PluginOCISTCNumericToBinaryCvt.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <!--ClCompile Include="..\DataEngine\XMCustomConverters.cpp">
-      <Filter>Shared</Filter>
-    </ClCompile-->
+    <ClCompile Include="OracleODBCCustomConverters.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="PluginOCISTCTimestampTZToCharCvt.h">
@@ -41,9 +41,9 @@
 	<ClInclude Include="PluginOCISTCNumericToBinaryCvt.h">
       <Filter>Source Files</Filter>
     </ClInclude>
-    <!--ClInclude Include="..\DataEngine\Include\XMCustomConverters.h">
-      <Filter>Shared</Filter>
-    </ClInclude-->
+    <ClInclude Include="OracleODBCCustomConverters.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="exports_win.def" />
