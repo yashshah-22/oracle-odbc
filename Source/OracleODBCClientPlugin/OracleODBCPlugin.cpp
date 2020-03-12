@@ -5,7 +5,7 @@
 
 #include "SimbaSettingReader.h"
 
-#include "oci.h"
+#include "OracleOCI.h"
 
 #include "PluginOCISTCNumericToCharCvt.h"
 #include "PluginOCISTCTimestampTZToCharCvt.h"
@@ -200,7 +200,7 @@ private:
         /*if (in_sqlType == OracleODBC_SQL_TIME_WITH_FRACTIONAL_SECOND)
             return SERVER_DSII_UNSIGNED_BY_DEFAULT;
         else*/
-            return SERVER_DSII_UNKNOWN_TYPE;
+            return SERVER_DSII_SIGNED_BY_DEFAULT;
     }
 
     /// @brief Get the type of the given custom SQL metadata field.
@@ -231,13 +231,46 @@ private:
         ServerDSIIPluginSQLToCConverterV1** out_created,
         int32_t* out_useDefault)
     {
-        *out_useDefault = 0;
+        //*out_useDefault = 0;
+
         OracleODBCPlugin* _this = static_cast<OracleODBCPlugin*>(in_this);
         const ServerDSIIPluginSqlTypeIDV1* sqlTypeId = in_sqlType->VTable->GetType(in_sqlType);
         const int16_t sqlType = sqlTypeId->SQLType;
+        const int16_t userType = sqlTypeId->UserDataType;
         const int16_t cType = in_cType->VTable->GetType(in_cType);
+        int32_t cTypeEnc = in_cType->VTable->GetEncoding(in_cType);
 
         const simba_string useTDBinaryConverters = SimbaSettingReader::ReadSetting("UseAlternateBinaryConversions");
+
+        bool isCCharacter = (cType == SQL_C_CHAR || cType == SQL_C_WCHAR); // TODO: check for this possibility
+
+        isCCharacter = isCCharacter || (cType == SQL_CHAR || cType == SQL_LONGVARCHAR || cType == SQL_VARCHAR);
+
+        isCCharacter = isCCharacter || (cType == SQL_WCHAR || cType == SQL_WLONGVARCHAR || cType == SQL_WVARCHAR);
+
+        ServerDSIIPluginEncodingConverterV1* encConverter = NULL;
+        if (isCCharacter)
+        {
+            if (!_this->m_clientServices->VTable->IsAsciiCompatible(_this->m_clientServices, cTypeEnc))
+            {
+                const ServerDSIIPluginErrorV1* err = _this->m_clientServices->VTable->CreateEncodingConverter(
+                    _this->m_clientServices,
+                    0, /*UTF-8*/
+                    cTypeEnc,
+                    true,
+                    &encConverter);
+                if (err)
+                {
+                    return err;
+                }
+            }
+        }
+        else
+        {
+            // return early as custom SQL->C converters is not needed.
+            *out_useDefault = 1;
+            return NULL;
+        }
 
         // if (in_target.GetMetadata()->IsCharacterType())
         if (cType == SQL_CHAR || cType == SQL_LONGVARCHAR || cType == SQL_VARCHAR)
@@ -245,16 +278,14 @@ private:
             // if (sourceMeta->IsExactNumericType())
             if (sqlType == SQL_DECIMAL || sqlType == SQL_NUMERIC)
             {
-                *out_created = new PluginOCISTCNumericToCharCvt(cType, in_cType->VTable->GetPrecision(in_cType));
+                *out_created = new PluginOCISTCNumericToCharCvt(encConverter, in_cType);
             }
 
             if ((SQLT_TIMESTAMP_TZ == sqlType) || (SQLT_TIMESTAMP_LTZ == sqlType))
             {
-                ServerDSIIPluginEncodingConverterV1* encConverter = NULL;
-
-                *out_created = new PluginOCISTCTimestampTZToCharCvt(
-                                            in_sqlType->VTable->GetPrecision(in_sqlType),
-                                            encConverter);
+                //*out_created = new PluginOCISTCTimestampTZToCharCvt(
+                     //                       in_sqlType->VTable->GetPrecision(in_sqlType),
+                       //                     encConverter);
             }
         }
         // else if (in_target.GetMetadata()->IsWideCharacterType())
@@ -263,17 +294,15 @@ private:
             // if (sourceMeta->IsExactNumericType())
             if (sqlType == SQL_DECIMAL || sqlType == SQL_NUMERIC)
             {
-                *out_created = new PluginOCISTCNumericToCharCvt(cType, in_cType->VTable->GetPrecision(in_cType));
+                //*out_created = new PluginOCISTCNumericToCharCvt(in_sqlType->VTable->GetPrecision(in_sqlType),
+                   //                         encConverter);
             }
 
             if ((SQLT_TIMESTAMP_TZ == sqlType) || (SQLT_TIMESTAMP_LTZ == sqlType))
             {
-                ServerDSIIPluginEncodingConverterV1* encConverter = NULL;
-
                 //return AutoPtr<ISqlToCConverter>(new OCISTCTimestampTZToCharCvt<wchar_t*>());
-                *out_created = new PluginOCISTCTimestampTZToCharCvt(
-                                                in_sqlType->VTable->GetPrecision(in_sqlType),
-                                                encConverter);
+                //*out_created = new PluginOCISTCTimestampTZToCharCvt(in_sqlType->VTable->GetPrecision(in_sqlType),
+                    //                        encConverter);
             }
         }
         //else if (m_useTDBinaryConverters && in_target.GetMetadata()->IsBinaryType())
@@ -283,10 +312,8 @@ private:
             //if (sourceMeta->IsCharacterType())
             if (sqlType == SQL_CHAR || sqlType == SQL_LONGVARCHAR || sqlType == SQL_VARCHAR)
             {
-                ServerDSIIPluginEncodingConverterV1* encConverter = NULL;
-
-                *out_created = new PluginOCISTCCharToBinaryCvt(in_sqlType->VTable->GetPrecision(in_sqlType),
-                                                                encConverter);
+                //*out_created = new PluginOCISTCCharToBinaryCvt(in_sqlType->VTable->GetPrecision(in_sqlType),
+                  //                                              encConverter);
             }
             //else if (sourceMeta->IsExactNumericType())
             else if (sqlType == SQL_DECIMAL || sqlType == SQL_NUMERIC)
@@ -333,7 +360,7 @@ private:
         else
         {
             *out_useDefault = 1;
-            *out_created = NULL;
+            //*out_created = NULL;
         }
         
         return NULL;

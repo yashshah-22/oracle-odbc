@@ -1,0 +1,5 @@
+<ClientPlugin ReleaseDate="2020-03-31">
+    <SupportedVersions>
+        <Version>1.0</Version>
+    </SupportedVersions>
+</ClientPlugin>

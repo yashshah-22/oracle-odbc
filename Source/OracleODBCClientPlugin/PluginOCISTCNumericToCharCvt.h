@@ -1,14 +1,27 @@
+// =================================================================================================
+///  @file PluginOCISTCNumericToCharCvt.h
+///
+///  Definition of the class PluginOCISTCNumericToCharCvt
+///
+///  Copyright (C) 2020 Simba Technologies Incorporated.
+// =================================================================================================
+
 #ifndef _PLUGINOCISTCNUMERICTOCHARCVT_H_
 #define _PLUGINOCISTCNUMERICTOCHARCVT_H_
 
 #include "ServerDSIIPlugin/Conversions.h"
 #include "ServerDSIIPlugin/Factory.h"
 
+#include <vector>
+
+#include "OracleOCI.h"
+
 class PluginOCISTCNumericToCharCvt : public ServerDSIIPluginSQLToCConverterV1
 {
 public:
-    PluginOCISTCNumericToCharCvt(int16_t in_targetCType, int16_t in_targetPrecision);
+    PluginOCISTCNumericToCharCvt(ServerDSIIPluginEncodingConverterV1* in_encConverter, const ServerDSIIPluginCMetadataV1* in_cType);
 
+    ~PluginOCISTCNumericToCharCvt();
 
     static ServerDSIIPluginSQLToCConverterV1_VT CreateVTable();
 
@@ -47,10 +60,21 @@ public:
 
 private:
 
-    const int16_t m_targetCType;
-    const int16_t m_targetPrecision;
+    //const int16_t m_sourcePrecision;
+    ServerDSIIPluginEncodingConverterV1* m_encConverter;
 
     static ServerDSIIPluginSQLToCConverterV1_VT s_vtable;
+
+    // The cached pointer to the target metadata, used for determining when to change the code
+    // unit size. (NOT OWN)
+    const ServerDSIIPluginCMetadataV1* m_cType;
+
+    // The cached code unit size.
+    simba_int32 m_codeUnitSize;
+
+public:
+    // Buffer for temporary char data. Only used for SQL_C_WCHAR conversion.
+    std::vector<simba_char> m_asciiBuffer;
 };
 
 
