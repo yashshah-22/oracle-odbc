@@ -1,0 +1,65 @@
+<Tabs>
+    <Tab>
+        <Name>Primary</Name>
+        <Markup>
+            <![CDATA[
+                <div>
+                    <NameDescription id="__NameDescription__" :isCreate="isCreate" :isShared="isShared" :notify="toggleNotify" :sharedGdsns="sharedGdsns" :userGdsns="userGdsns" :uuid="uuid" @input="update()" />
+                    
+                    <TabSet label="Oracle TNS" id="USETNS" default="True" @input="update()">
+                        <Tab label="Enabled" value="True">
+                            <TextField id="TNS" label="Oracel TNS Name" :isRequired= true description="TNS Name as defined in your tnsnames.ora file." @input="update()" />
+                        </Tab>
+                        <Tab label="Disable" value="False">
+                            <TextField id="HOST" label="Server" :isRequired=true description="Host name or IP address of the Oracle server." @input="update()"/>
+                            <NumberField id="PORT" label="Port" :isRequired=true description="The TCP port the Oracle server uses to listen for connections."  min=1 max=65535 @input="update()" />
+                            <Checkbox id="USETCPS" description="TCP/IP with Secure Socket Layer" label="TCP/IP with Secure Socket Layer" :options="[{text: 'Enabled', value: 'True'}, {text: 'Disabled', value: 'False'}]" default="False" @input="update()" />
+                            <TextField id="SVC" label="Service Name" :isRequired=true description="Service Name of the Oracle database." @input="update()" />
+                        </Tab>
+                    </TabSet>
+
+                    <TabSet label="Authentication Method" id="USEEXTERNALCREDENTIALS" default="False" @input="update()">
+                        <Tab label="User" value="False">
+                            <TextField id="UID" label="User" :isRequired=true description="User name used to access the Oracle server." @input="update()" />
+                            <PasswordField id="PWD" label="Password" :isRequired=true description="Password for the user name used to access the Oracle server." @input="update()" />
+                        </Tab>
+                        <Tab label="Use External Credentials" value="True">
+                        </Tab>
+                    </TabSet>
+                </div>
+            ]]>
+        </Markup>
+        <TabOrder>1</TabOrder>
+    </Tab>
+    <Tab>
+        <Name>Optimizations</Name>
+        <Markup>
+            <![CDATA[
+                <div>
+                    <TabSet label="Statement Caching" id="ENABLESTMTCACHE" default="False" @input="update()">
+                        <Tab label="Enabled" value="True">
+                            <NumberField id="STMTCACHESIZE" label="Cache Size" :isRequired=true default= "20" description="TMaximum number of statements the cahce can contain (higher value consumes more memory). Note that setting the cache size to a value higher than the maximum number of open cursors allowed for the database may cause an error."  min=1 max=4294967259 @input="update()" />   
+                        </Tab>
+                        <Tab label="Disabled" value="False">
+                        </Tab>
+                    </Tabset>
+                    
+                    <NumberField id="MEMLIM" label="Fetch Buffer Size" :isRequired=true default= "104857600" description="The size of the buffer that will be used for data retrieval, in bytes."  min=1 max=4294967259 @input="update()" />   
+
+                </div>
+            ]]>
+        </Markup>
+        <TabOrder>2</TabOrder>
+    </Tab>
+    <Tab>
+        <Name>Metadata</Name>
+        <Markup>
+            <![CDATA[
+                <div>
+                    <Checkbox id="EnableTableTypes" description="Enable to recognize tables as type TABLE, SYSTME TABLE or GLOBAL TEMPORARY." label="Table Types" :options="[{text: 'Enabled', value: 'True'}, {text: 'Disabled', value: 'False'}]" default="False" @input="update()" />
+                </div>
+            ]]>
+        </Markup>
+    <TabOrder>3</TabOrder>
+    </Tab>
+</Tabs>

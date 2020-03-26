@@ -1,6 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="12.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="debug_server|Win32">
+      <Configuration>debug_server</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="debug_server|x64">
+      <Configuration>debug_server</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
     <ProjectConfiguration Include="debug_RTU|Win32">
       <Configuration>debug_RTU</Configuration>
       <Platform>Win32</Platform>
@@ -23,6 +31,14 @@
     </ProjectConfiguration>
     <ProjectConfiguration Include="Generate CBName Parser|x64">
       <Configuration>Generate CBName Parser</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="release_server|Win32">
+      <Configuration>release_server</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="release_server|x64">
+      <Configuration>release_server</Configuration>
       <Platform>x64</Platform>
     </ProjectConfiguration>
     <ProjectConfiguration Include="release_RTU|Win32">
@@ -56,10 +72,21 @@
     <WholeProgramOptimization>false</WholeProgramOptimization>
     <PlatformToolset>v120</PlatformToolset>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='release_server|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <PlatformToolset>v120</PlatformToolset>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='release_RTU|Win32'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <CharacterSet>Unicode</CharacterSet>
     <WholeProgramOptimization>false</WholeProgramOptimization>
+    <PlatformToolset>v120</PlatformToolset>
+  </PropertyGroup>
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='debug_server|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
     <PlatformToolset>v120</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='debug|Win32'" Label="Configuration">
@@ -84,6 +111,12 @@
     <WholeProgramOptimization>false</WholeProgramOptimization>
     <PlatformToolset>v120</PlatformToolset>
   </PropertyGroup>
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='release_server|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <PlatformToolset>v120</PlatformToolset>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='debug|x64'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <CharacterSet>Unicode</CharacterSet>
@@ -91,6 +124,11 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='debug_RTU|x64'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v120</PlatformToolset>
+  </PropertyGroup>
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='debug_server|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
     <CharacterSet>Unicode</CharacterSet>
     <PlatformToolset>v120</PlatformToolset>
   </PropertyGroup>
@@ -105,11 +143,19 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
     <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
   </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='release_server|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
   <ImportGroup Condition="'$(Configuration)|$(Platform)'=='debug|Win32'" Label="PropertySheets">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
     <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
   </ImportGroup>
   <ImportGroup Condition="'$(Configuration)|$(Platform)'=='debug_RTU|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='debug_server|Win32'" Label="PropertySheets">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
     <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
   </ImportGroup>
@@ -121,11 +167,19 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
     <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
   </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='release_server|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
   <ImportGroup Condition="'$(Configuration)|$(Platform)'=='debug|x64'" Label="PropertySheets">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
     <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
   </ImportGroup>
   <ImportGroup Condition="'$(Configuration)|$(Platform)'=='debug_RTU|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='debug_server|x64'" Label="PropertySheets">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
     <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
   </ImportGroup>
@@ -154,6 +208,13 @@
     <C_COMPILER2>vs2011</C_COMPILER2>
   </PropertyGroup>
   <!-- Set config variables to reduce repetition of paths and files -->
+  <PropertyGroup Condition="'$(Configuration)'=='debug_server'" Label="Configuration">
+    <C_BLD_DIR>w2012r2\$(C_COMPILER)\debug$(C_BITNESS)mt</C_BLD_DIR>
+    <C_BLD_RELDIR>w2012r2\$(C_COMPILER)\release$(C_BITNESS)mt</C_BLD_RELDIR>
+    <C_BLD_OUTDIR>w2012r2\$(C_COMPILER)\debug$(C_BITNESS)mt</C_BLD_OUTDIR>
+    <C_BLD_NAME>w2012r2_$(C_COMPILER)_debug$(C_BITNESS)mt</C_BLD_NAME>
+    <C_RTU_EXT />
+  </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)'=='debug'" Label="Configuration">
     <C_BLD_DIR>w2012r2\$(C_COMPILER)\debug$(C_BITNESS)mt</C_BLD_DIR>
     <C_BLD_RELDIR>w2012r2\$(C_COMPILER)\release$(C_BITNESS)mt</C_BLD_RELDIR>
@@ -168,6 +229,13 @@
     <C_BLD_OUTDIR>w2012r2\$(C_COMPILER)\debug$(C_BITNESS)mt_RTU</C_BLD_OUTDIR>
     <C_BLD_NAME>w2012r2_$(C_COMPILER)_debug$(C_BITNESS)mt</C_BLD_NAME>
     <C_RTU_EXT>_RTU</C_RTU_EXT>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='release_server'" Label="Configuration">
+    <C_BLD_DIR>w2012r2\$(C_COMPILER)\release$(C_BITNESS)mt</C_BLD_DIR>
+    <C_BLD_RELDIR>w2012r2\$(C_COMPILER)\release$(C_BITNESS)mt</C_BLD_RELDIR>
+    <C_BLD_OUTDIR>w2012r2\$(C_COMPILER)\release$(C_BITNESS)mt</C_BLD_OUTDIR>
+    <C_BLD_NAME>w2012r2_$(C_COMPILER)_release$(C_BITNESS)mt</C_BLD_NAME>
+    <C_RTU_EXT />
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)'=='release'" Label="Configuration">
     <C_BLD_DIR>w2012r2\$(C_COMPILER)\release$(C_BITNESS)mt</C_BLD_DIR>
@@ -196,29 +264,41 @@
   <PropertyGroup>
     <_ProjectFileVersion>10.0.30319.1</_ProjectFileVersion>
     <OutDir Condition="'$(Configuration)|$(Platform)'=='debug|Win32'">..\Bin\$(C_BLD_DIR)\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='debug_server|Win32'">..\Bin\$(C_BLD_DIR)\</OutDir>
     <OutDir Condition="'$(Configuration)|$(Platform)'=='debug_RTU|Win32'">..\Bin\$(C_BLD_DIR)\</OutDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='debug|Win32'">$(C_BLD_DIR)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='debug_server|Win32'">$(C_BLD_DIR)\</IntDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='debug_RTU|Win32'">$(C_BLD_DIR)\</IntDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='debug_server|x64'">..\Bin\$(C_BLD_DIR)\</OutDir>
     <OutDir Condition="'$(Configuration)|$(Platform)'=='debug|x64'">..\Bin\$(C_BLD_DIR)\</OutDir>
     <OutDir Condition="'$(Configuration)|$(Platform)'=='debug_RTU|x64'">..\Bin\$(C_BLD_DIR)\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='debug_server|x64'">$(C_BLD_DIR)\</IntDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='debug|x64'">$(C_BLD_DIR)\</IntDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='debug_RTU|x64'">$(C_BLD_DIR)\</IntDir>
     <OutDir Condition="'$(Configuration)|$(Platform)'=='release|Win32'">..\Bin\$(C_BLD_DIR)\</OutDir>
     <OutDir Condition="'$(Configuration)|$(Platform)'=='release_RTU|Win32'">..\Bin\$(C_BLD_DIR)\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='release_server|Win32'">..\Bin\$(C_BLD_DIR)\</OutDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='release|Win32'">$(C_BLD_DIR)\</IntDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='release_RTU|Win32'">$(C_BLD_DIR)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='release_server|Win32'">$(C_BLD_DIR)\</IntDir>
     <OutDir Condition="'$(Configuration)|$(Platform)'=='release|x64'">..\Bin\$(C_BLD_DIR)\</OutDir>
     <OutDir Condition="'$(Configuration)|$(Platform)'=='release_RTU|x64'">..\Bin\$(C_BLD_DIR)\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='release_server|x64'">..\Bin\$(C_BLD_DIR)\</OutDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='release|x64'">$(C_BLD_DIR)\</IntDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='release_RTU|x64'">$(C_BLD_DIR)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='release_server|x64'">$(C_BLD_DIR)\</IntDir>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='debug|Win32'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='debug_RTU|Win32'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='debug_server|Win32'">OracleODBC_sb$(C_BITNESS)</TargetName>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='debug|x64'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='debug_RTU|x64'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='debug_server|x64'">OracleODBC_sb$(C_BITNESS)</TargetName>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='release|x64'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='release_RTU|x64'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='release_server|x64'">OracleODBC_sb$(C_BITNESS)</TargetName>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='release|Win32'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='release_RTU|Win32'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='release_server|Win32'">OracleODBC_sb$(C_BITNESS)</TargetName>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='debug|Win32'">
     <ClCompile>
@@ -270,6 +350,60 @@
       <Command>
 $(XCOPY)</Command>
     </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='debug_server|Win32'">
+    <ClCompile>
+      <AdditionalOptions>/Gs  %(AdditionalOptions)</AdditionalOptions>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>$(SEN_INCLUDE_LIST);$(DRV_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>SERVER_TARGET;UNICODE;_UNICODE;WIN32;_debug;_LIB;SIMBA;_CRT_SECURE_NO_WARNINGS;PCRE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <MinimalRebuild>false</MinimalRebuild>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadeddebug</RuntimeLibrary>
+      <FloatingPointModel>Strict</FloatingPointModel>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level4</WarningLevel>
+      <debugInformationFormat>ProgramDatabase</debugInformationFormat>
+      <DisableSpecificWarnings>4245;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>
+      </PrecompiledHeaderOutputFile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_debug;_UNICODE;UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Culture>0x0409</Culture>
+      <AdditionalIncludeDirectories>$(SIMBAENGINE_DIR)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <Link>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>$(DRV_LIBRARY_LIST)</AdditionalDependencies>
+      <OutputFile>$(OutDir)$(TargetFileName)</OutputFile>
+      <AdditionalLibraryDirectories>$(DRV_LIBRARY_DIRS);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <IgnoreAllDefaultLibraries>false</IgnoreAllDefaultLibraries>
+      <IgnoreSpecificDefaultLibraries>LIBCMT;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ModuleDefinitionFile>exports.def</ModuleDefinitionFile>
+      <GeneratedebugInformation>true</GeneratedebugInformation>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <TargetMachine>MachineX86</TargetMachine>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <PostBuildEvent>
+      <Message>Copying ICU DLLs and Error Messages...</Message>
+      <Command>$(XCOPY)</Command>
+    </PostBuildEvent>
+    <Manifest>
+      <AssemblyIdentity>
+      </AssemblyIdentity>
+    </Manifest>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='debug_RTU|Win32'">
     <ClCompile>
@@ -370,6 +504,61 @@ $(XCOPY)</Command>
       <Command>
 $(XCOPY)</Command>
     </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='debug_server|x64'">
+    <Midl>
+      <TargetEnvironment>X64</TargetEnvironment>
+    </Midl>
+    <ClCompile>
+      <AdditionalOptions>/Gs  %(AdditionalOptions)</AdditionalOptions>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>$(SEN_INCLUDE_LIST);$(DRV_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST);</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>SERVER_TARGET;UNICODE;_UNICODE;WIN32;_debug;_LIB;SIMBA;_CRT_SECURE_NO_WARNINGS;PCRE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <MinimalRebuild>false</MinimalRebuild>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadeddebug</RuntimeLibrary>
+      <FloatingPointModel>Strict</FloatingPointModel>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level4</WarningLevel>
+      <debugInformationFormat>ProgramDatabase</debugInformationFormat>
+      <DisableSpecificWarnings>4245;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_debug;_UNICODE;UNICODE;%(PreprocessorDefinitions)_WIN64_WIN64_WIN64;_WIN64;_WIN64;</PreprocessorDefinitions>
+      <Culture>0x0409</Culture>
+      <AdditionalIncludeDirectories>$(SIMBAENGINE_DIR)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ResourceOutputFileName>$(IntDir)\Master.res</ResourceOutputFileName>
+    </ResourceCompile>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <Link>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>$(DRV_LIBRARY_LIST)</AdditionalDependencies>
+      <OutputFile>$(OutDir)$(TargetFileName)</OutputFile>
+      <AdditionalLibraryDirectories>$(DRV_LIBRARY_DIRS);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <IgnoreAllDefaultLibraries>false</IgnoreAllDefaultLibraries>
+      <IgnoreSpecificDefaultLibraries>LIBCMT;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ModuleDefinitionFile>
+      </ModuleDefinitionFile>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <TargetMachine>MachineX64</TargetMachine>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <PostBuildEvent>
+      <Message>Copying ICU DLLs and Error Messages...</Message>
+      <Command>$(XCOPY)</Command>
+    </PostBuildEvent>
+    <Manifest>
+      <AssemblyIdentity>
+      </AssemblyIdentity>
+    </Manifest>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='debug_RTU|x64'">
     <Midl>
@@ -479,6 +668,61 @@ $(XCOPY)</Command>
       <Command>
 $(XCOPY)</Command>
     </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='release_server|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(SEN_INCLUDE_LIST);$(DRV_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST);</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>SERVER_TARGET;UNICODE;_UNICODE;WIN32;Ndebug;_LIB;SIMBA;_CRT_SECURE_NO_WARNINGS;PCRE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>true</StringPooling>
+      <MinimalRebuild>false</MinimalRebuild>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <debugInformationFormat>ProgramDatabase</debugInformationFormat>
+      <DisableSpecificWarnings>4245;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>
+      </PrecompiledHeaderOutputFile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_UNICODE;UNICODE;_VC80_UPGRADE=0x0710;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Culture>0x0409</Culture>
+      <AdditionalIncludeDirectories>$(SIMBAENGINE_DIR)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <Link>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>$(DRV_LIBRARY_LIST)</AdditionalDependencies>
+      <OutputFile>$(OutDir)$(TargetFileName)</OutputFile>
+      <AdditionalLibraryDirectories>$(DRV_LIBRARY_DIRS);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ModuleDefinitionFile>
+      </ModuleDefinitionFile>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapExports>
+      </MapExports>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <TargetMachine>MachineX86</TargetMachine>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <PostBuildEvent>
+      <Message>Copying ICU DLLs and Error Messages...</Message>
+      <Command>$(XCOPY)</Command>
+    </PostBuildEvent>
+    <Manifest>
+      <AssemblyIdentity>
+      </AssemblyIdentity>
+    </Manifest>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='release_RTU|Win32'">
     <ClCompile>
@@ -597,6 +841,69 @@ $(XCOPY)</Command>
       <Command>
 $(XCOPY)</Command>
     </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='release_server|x64'">
+    <Midl>
+      <TargetEnvironment>X64</TargetEnvironment>
+    </Midl>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(SEN_INCLUDE_LIST);$(DRV_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST);</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>SERVER_TARGET;UNICODE;_UNICODE;WIN64;_WIN64;NDEBUG;_LIB;SIMBA;_CRT_SECURE_NO_WARNINGS;PCRE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>true</StringPooling>
+      <MinimalRebuild>false</MinimalRebuild>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <debugInformationFormat>ProgramDatabase</debugInformationFormat>
+      <DisableSpecificWarnings>4245;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>
+      </PrecompiledHeaderOutputFile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_UNICODE;UNICODE;_VC80_UPGRADE=0x0710;%(PreprocessorDefinitions)_WIN64_WIN64_WIN64;_WIN64;_WIN64;</PreprocessorDefinitions>
+      <Culture>0x0409</Culture>
+      <AdditionalIncludeDirectories>$(SIMBAENGINE_DIR)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ResourceOutputFileName>$(IntDir)\Master.res</ResourceOutputFileName>
+    </ResourceCompile>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+    <Link>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>$(DRV_LIBRARY_LIST)</AdditionalDependencies>
+      <OutputFile>$(OutDir)$(TargetFileName)</OutputFile>
+      <AdditionalLibraryDirectories>$(DRV_LIBRARY_DIRS);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ModuleDefinitionFile>
+      </ModuleDefinitionFile>
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapExports>
+      </MapExports>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <TargetMachine>MachineX64</TargetMachine>
+      <IgnoreSpecificDefaultLibraries>
+      </IgnoreSpecificDefaultLibraries>
+      <IgnoreAllDefaultLibraries>
+      </IgnoreAllDefaultLibraries>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <PostBuildEvent>
+      <Message>Copying ICU DLLs and Error Messages...</Message>
+      <Command>$(XCOPY)</Command>
+    </PostBuildEvent>
+    <Manifest>
+      <AssemblyIdentity>
+      </AssemblyIdentity>
+    </Manifest>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='release_RTU|x64'">
     <Midl>

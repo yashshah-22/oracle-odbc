@@ -3,7 +3,7 @@
 ///
 ///  Implementation of the DllMain() and DSIDriverFactory() for Windows platforms.
 ///
-///  Copyright (C) 2008-2014 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2020 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "DSIDriverFactory.h"
@@ -15,6 +15,13 @@
 using namespace Simba::OracleOCI;
 using namespace Simba::DriverSupport;
 using namespace Simba::DSI;
+
+#ifdef SERVER_TARGET
+namespace
+{
+    static simba_handle s_moduleId = 0;
+}
+#endif
 
 //==================================================================================================
 /// @brief DLL entry point.
@@ -30,8 +37,11 @@ BOOL APIENTRY DllMain(HINSTANCE in_module, DWORD in_reasonForCall, LPVOID in_res
 {
     if (DLL_PROCESS_ATTACH == in_reasonForCall)
     {
+#ifdef SERVER_TARGET
+        s_moduleId = reinterpret_cast<simba_handle>(in_module);
+#else
         DSProductHelper::SetModuleId(reinterpret_cast<simba_handle>(in_module));
-        OracleODBCUtils::SetProductInfo();
+#endif
     }
 
     return TRUE;
@@ -48,7 +58,15 @@ BOOL APIENTRY DllMain(HINSTANCE in_module, DWORD in_reasonForCall, LPVOID in_res
 //==================================================================================================
 IDriver* Simba::DSI::DSIDriverFactory(simba_handle& out_instanceID)
 {
+#ifdef SERVER_TARGET
+    // MAINTENANCE NOTE:
+    // DllMain isn't called for server configuration, so set the instance ID here.
+    DSProductHelper::SetModuleId(s_moduleId);
+    out_instanceID = s_moduleId;;
+#else
     out_instanceID = DSProductHelper::GetModuleId();
+#endif
+    OracleODBCUtils::SetProductInfo();
     SimbaSettingReader::SetConfigurationBranding(OracleODBCUtils::GetConfigBranding());
 #ifdef SERVERTARGET
     Simba::Server::SetServiceName(_T("SimbaOracleService"), _T("SimbaOracleService"));
