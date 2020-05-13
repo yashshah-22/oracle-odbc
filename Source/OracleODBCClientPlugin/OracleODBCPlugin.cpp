@@ -5,12 +5,13 @@
 
 #include "SimbaSettingReader.h"
 
-#include "OracleOCI.h"
+#include "OCICustomTypes.h"
 
 #include "PluginOCISTCNumericToCharCvt.h"
 #include "PluginOCISTCTimestampTZToCharCvt.h"
 #include "PluginOCISTCCharToBinaryCvt.h"
 #include "PluginOCISTCNumericToBinaryCvt.h"
+#include "PluginOCINumericType.h"
 
 #include "SqlTypeMetadata.h"
 
@@ -107,10 +108,8 @@ public:
         m_logger(in_logger),
         m_pluginVersion(_strdup(in_pluginVersion)),
         m_dsiiVersion(_strdup(in_dsiiVersion)),
-        m_clientServices(in_clientServices)//,
-        /*m_xmTimeType(new OracleODBCPluginTimeSQLType(m_pluginVersion, m_dsiiVersion)),
-        m_sqlTimeType(new OracleODBCSqlTimeSQLType(m_pluginVersion, m_dsiiVersion)),
-        m_sqlCharType(new OracleODBCSqlCharSQLType(m_pluginVersion, m_dsiiVersion))*/
+        m_clientServices(in_clientServices),
+        m_numericType(new PluginOCINumericType())
     {
         VTable = &s_vtable;
         //OracleODBCCustomDescFields::InitializeDescFields();
@@ -169,23 +168,13 @@ private:
         const uint16_t* in_userDataType,
         const uint16_t* in_dataSourceType)
     {
-        //if (in_sqlType == OracleODBC_SQL_TIME_WITH_FRACTIONAL_SECOND)
-        //{
-        //    // TODO: Verify type version? XM only has one version.
-        //    return static_cast<const OracleODBCPlugin*>(in_this)->m_xmTimeType;
-        //}
-        //else if (in_dataSourceType && *in_dataSourceType == OracleODBC_SQL_TIME_WITH_FRACTIONAL_SECOND)
-        //{
-        //    if (in_sqlType == SQL_TYPE_TIME || in_sqlType == SQL_TIME)
-        //    {
-        //        return static_cast<const OracleODBCPlugin*>(in_this)->m_sqlTimeType;
-        //    }
-        //    else if (in_sqlType == SQL_CHAR)
-        //    {
-        //        return static_cast<const OracleODBCPlugin*>(in_this)->m_sqlCharType;
-        //    }
-        //}
-        return NULL;
+        switch (in_sqlType)
+        {
+            case SQL_DECIMAL:
+                return static_cast<const OracleODBCPlugin*>(in_this)->m_numericType;
+            default:
+                return NULL;
+        }
     }
 
     /// @brief Get the default signedness for the given SQL type ID.
@@ -231,7 +220,7 @@ private:
         ServerDSIIPluginSQLToCConverterV1** out_created,
         int32_t* out_useDefault)
     {
-        //*out_useDefault = 0;
+         *out_useDefault = 0;
 
         OracleODBCPlugin* _this = static_cast<OracleODBCPlugin*>(in_this);
         const ServerDSIIPluginSqlTypeIDV1* sqlTypeId = in_sqlType->VTable->GetType(in_sqlType);
@@ -278,7 +267,7 @@ private:
             // if (sourceMeta->IsExactNumericType())
             if (sqlType == SQL_DECIMAL || sqlType == SQL_NUMERIC)
             {
-                *out_created = new PluginOCISTCNumericToCharCvt(encConverter, in_cType);
+                *out_created = new PluginOCISTCNumericToCharCvt(cTypeEnc);
             }
 
             if ((SQLT_TIMESTAMP_TZ == sqlType) || (SQLT_TIMESTAMP_LTZ == sqlType))
@@ -294,8 +283,7 @@ private:
             // if (sourceMeta->IsExactNumericType())
             if (sqlType == SQL_DECIMAL || sqlType == SQL_NUMERIC)
             {
-                //*out_created = new PluginOCISTCNumericToCharCvt(in_sqlType->VTable->GetPrecision(in_sqlType),
-                   //                         encConverter);
+                *out_created = new PluginOCISTCNumericToCharCvt(cTypeEnc);
             }
 
             if ((SQLT_TIMESTAMP_TZ == sqlType) || (SQLT_TIMESTAMP_LTZ == sqlType))
@@ -360,7 +348,7 @@ private:
         else
         {
             *out_useDefault = 1;
-            //*out_created = NULL;
+            *out_created = NULL;
         }
         
         return NULL;
@@ -423,9 +411,7 @@ private:
     const char* m_pluginVersion;
     const char* m_dsiiVersion;
     const ServerDSIIPluginClientServicesV1* m_clientServices;
-    /*OracleODBCPluginTimeSQLType* m_xmTimeType;
-    OracleODBCSqlTimeSQLType* m_sqlTimeType;
-    OracleODBCSqlCharSQLType* m_sqlCharType;*/
+    PluginOCINumericType* m_numericType;
 };
 
 const ServerDSIIPluginV1_VT OracleODBCPlugin::s_vtable = OracleODBCPlugin::CreateVTable();
@@ -472,13 +458,7 @@ class OracleODBCPluginFactory : public ServerDSIIPluginFactoryV1
         /// @brief Get the DSII type associated with this plugin.
         static const ServerDSIITypeGuid* SSDP_CALLBACK GetType(const struct ServerDSIIPluginFactoryV1* in_this)
         {
-            ServerDSIITypeGuid* guid = new ServerDSIITypeGuid();
-            //guid->Data1 = _OracleODBC_DRIVER_GUID_DATA1;
-            //guid->Data2 = _OracleODBC_DRIVER_GUID_DATA2;
-            //guid->Data3 = _OracleODBC_DRIVER_GUID_DATA3;
-            //const unsigned char data4[] = _OracleODBC_DRIVER_GUID_DATA4;
-            //memcpy(guid->Data4,data4,sizeof(data4));
-            return guid;
+            return new ServerDSIITypeGuid(OCI_PLUGIN_GUID);
         }
 
         /// @brief Create an instance of the plugin to associate with a connection.

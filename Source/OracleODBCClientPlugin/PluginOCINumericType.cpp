@@ -1,0 +1,134 @@
+// =================================================================================================
+///  @file PluginOCINumericType.cpp
+///
+///  Implementation of the class PluginOCINumericType.
+///
+///  Copyright (C) 2020 Simba Technologies Incorporated.
+// =================================================================================================
+
+#include "PluginOCINumericType.h"
+#include "TypedDataWrapperDefns.h"
+#include "OracleODBCCustomConverters.h"
+#include "TypeDefines.h"
+#include "OracleOCI.h"
+
+#define OFFSET_OF(obj, member) static_cast<uint32_t>((size_t)&obj.member - (size_t)&obj)
+///////////////////////////////////////////////////////////////////////////////////////////////////
+PluginOCINumericType::PluginOCINumericType() :
+    m_typeID({
+    SQL_DECIMAL, /*int16_t SQLType;*/
+    OCI_T_NUM, /*uint16_t UserDataType;*/
+    1, /*int16_t DataSourceType;*/
+    1, /*int16_t TypeVersion;*/
+    false/*char IsUnsigned;*/
+}),
+m_metadataFields({ NULL,0 }),
+m_typeDefaults({
+    "precision,scale",/*const char* CreateParams;*/
+    "",/*const char* LiteralPrefix;*/
+    "",/*const char* LiteralSuffix;*/
+    "NUMBER",/*const char* LocalTypeName;*/
+    "NUMBER",/*const char* TypeName;*/
+    (NUMERIC_PRECISION + 2),/*intptr_t OctetLength;*/ // 0 for variable length types, when returned from ServerDSIIPluginSQLTypeV1_VT.GetDefaults()
+    NUMERIC_PRECISION,/*uintptr_t LengthOrIntervalPrecision;*/
+    ENC_UTF8,/*int32_t Encoding;*/ // Value from EncodingType enum.
+    TDW_SQL_DECIMAL,/*int32_t TDWType;*/ // Value from TDWType enum.
+    0/*Possibly corrected from XM*/,/*uint32_t ColumnSize;*/ // 0 for variable length types, when returned from ServerDSIIPluginSQLTypeV1_VT.GetDefaults()
+    0/*Possibly corrected from XM*/,/*uint32_t DisplaySize;*/ // 0 for variable length types, when returned from ServerDSIIPluginSQLTypeV1_VT.GetDefaults()
+    SQL_DECIMAL,/*int16_t VerboseType;*/
+    0,/*int16_t IntervalCode;*/
+    0,/*int16_t Scale;*/
+    NUMERIC_PRECISION,/*int16_t Precision;*/
+    NUMPREC_EXACT,/*char NumPrecRadix;*/ // Value from NumericPrecisionRadix enum.
+    false,/*char IsApproxNum;*/
+    false,/*char IsBinary;*/
+    false,/*char IsChar;*/
+    false,/*char IsDateTime;*/
+    true,/*char IsExactNumeric;*/
+    false,/*char IsInteger;*/
+    false,/*char IsInterval;*/
+    false,/*char IsLOB;*/
+    false,/*char IsTime;*/
+    false,/*char IsWideChar;*/
+    false/*char IsFixedPrecScale; */
+}),
+m_descriptorFields(),
+m_typeDescriptor({
+    68,/*size_t Size;*/
+    0,/*uint8_t Alignment;*/
+    m_descriptorFields,/*const ServerDSIIPluginField* Fields;*/
+    1,/*size_t NumFields;*/
+    PluginOCINumericType::ValidationFn/*const ServerDSIIPluginErrorV1* (SSDP_CALLBACK *ValidationFn)(const struct ServerDSIIPluginSQLTypeV1*, const void* / * in_data * /, size_t / * in_length * /);*/
+})
+{
+    VTable = &s_vtable;
+    m_descriptorFields[0] = ServerDSIIPluginField({ SERVER_DSII_PLUGIN_FIELD_VAR_BYTES,0,0 });
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+const ServerDSIIPluginSQLTypeV1_VT PluginOCINumericType::CreateVTable()
+{
+    ServerDSIIPluginSQLTypeV1_VT result =
+    {
+        SERVER_DSII_PLUGIN_SQL_TYPE_VERSION,
+        &GetID,
+        &GetCustomFields,
+        &SetCustomField,
+        &GetDefaults,
+        &GetTypeDescriptor,
+        &CheckValidity
+    };
+
+    return result;
+}
+
+/// @brief Get this type's identifier. (NOT OWN)
+const ServerDSIIPluginSqlTypeIDV1* SSDP_CALLBACK PluginOCINumericType::GetID(const struct ServerDSIIPluginSQLTypeV1* in_this)
+{
+    return &static_cast<const PluginOCINumericType*>(in_this)->m_typeID;
+}
+
+/// @brief Get the custom metadata fields supported for this type. (NOT OWN)
+const ServerDSIIPluginMetadataFields* SSDP_CALLBACK PluginOCINumericType::GetCustomFields(const struct ServerDSIIPluginSQLTypeV1* in_this)
+{
+    return &static_cast<const PluginOCINumericType*>(in_this)->m_metadataFields;
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+const ServerDSIIPluginErrorV1* SSDP_CALLBACK PluginOCINumericType::SetCustomField(
+    const struct ServerDSIIPluginSQLTypeV1* in_this,
+    ServerDSIIPluginSQLMetadataV1* in_metadata,
+    int16_t in_fieldID,
+    ServerDSIIAttributeV1 in_value,
+    int32_t* out_wasValueChanged)
+{
+    return NULL; // No custom fields
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+const ServerDSIIPluginSqlTypeParamsV1* SSDP_CALLBACK PluginOCINumericType::GetDefaults(const struct ServerDSIIPluginSQLTypeV1* in_this)
+{
+    return &static_cast<const PluginOCINumericType*>(in_this)->m_typeDefaults;
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+const ServerDSIIPluginTypeDescriptor* SSDP_CALLBACK PluginOCINumericType::GetTypeDescriptor(const struct ServerDSIIPluginSQLTypeV1* in_this)
+{
+    return &static_cast<const PluginOCINumericType*>(in_this)->m_typeDescriptor;
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+const ServerDSIIPluginErrorV1* SSDP_CALLBACK PluginOCINumericType::CheckValidity(
+    const struct ServerDSIIPluginSQLTypeV1* in_this,
+    const ServerDSIIPluginSQLMetadataV1* in_metadata)
+{
+    return NULL;
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+const ServerDSIIPluginErrorV1* SSDP_CALLBACK PluginOCINumericType::ValidationFn(const struct ServerDSIIPluginSQLTypeV1*, const void* in_data, size_t in_length)
+{
+    return NULL;
+}
+
+const ServerDSIIPluginSQLTypeV1_VT PluginOCINumericType::s_vtable = PluginOCINumericType::CreateVTable();

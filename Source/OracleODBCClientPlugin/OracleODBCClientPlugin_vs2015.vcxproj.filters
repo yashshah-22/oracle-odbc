@@ -18,13 +18,16 @@
     <ClCompile Include="PluginOCISTCNumericToCharCvt.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-	<ClCompile Include="PluginOCISTCCharToBinaryCvt.cpp" >
-	  <Filter>Source Files</Filter>
+    <ClCompile Include="PluginOCISTCCharToBinaryCvt.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
-	<ClCompile Include="PluginOCISTCNumericToBinaryCvt.cpp">
+    <ClCompile Include="PluginOCISTCNumericToBinaryCvt.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="OracleODBCCustomConverters.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginOCINumericType.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -35,13 +38,16 @@
     <ClInclude Include="PluginOCISTCNumericToCharCvt.h">
       <Filter>Source Files</Filter>
     </ClInclude>
-	<ClInclude Include="PluginOCISTCCharToBinaryCvt.h">
+    <ClInclude Include="PluginOCISTCCharToBinaryCvt.h">
       <Filter>Source Files</Filter>
     </ClInclude>
-	<ClInclude Include="PluginOCISTCNumericToBinaryCvt.h">
+    <ClInclude Include="PluginOCISTCNumericToBinaryCvt.h">
       <Filter>Source Files</Filter>
     </ClInclude>
     <ClInclude Include="OracleODBCCustomConverters.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginOCINumericType.h">
       <Filter>Source Files</Filter>
     </ClInclude>
   </ItemGroup>

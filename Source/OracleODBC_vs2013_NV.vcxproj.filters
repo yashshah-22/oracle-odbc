@@ -393,6 +393,7 @@
     <ClInclude Include="Core\OCIStatementCache.h">
       <Filter>Core\Include</Filter>
     </ClInclude>
+    <ClInclude Include="OCICustomTypes.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="exports.def" />

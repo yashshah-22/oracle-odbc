@@ -9,10 +9,14 @@
 #include "OCIDriver.h"
 
 #include "DSProductHelper.h"
+#include "EncodingInfo.h"
 #include "OCIDataTypes.h"
 #include "OCIEnvironment.h"
 #include "OCISqlDataFactory.h"
 #include "OCIUtilityFactory.h"
+#include "OCIConnection.h"
+#include "TypeDescriptor.h"
+#include "OCICustomTypes.h"
 
 using namespace Simba::OracleOCI;
 using namespace Simba::DSI;
@@ -99,4 +103,76 @@ AutoPtr<UtilityFactory> OCIDriver::CreateUtilityFactory()
 ILogger* OCIDriver::GetDriverLog()
 {
     return &m_driverLog;
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+AutoPtr<Simba::DSI::ServerSemantics> OCIDriver::CreateServerSemantics()
+{
+    class OCIServerSemantics : public ServerSemantics
+    {
+    public:
+        OCIServerSemantics(OCIDriver& in_driver) :
+            ServerSemantics(in_driver),
+            m_guid(OCI_PLUGIN_GUID_STR),
+            m_config(simba_wstring(L"DBF=") + simba_wstring::CreateFromUTF8(SimbaSettingReader::ReadSetting("DBF")) + L";"), // TODO add hostname?
+            m_dsiiVersion(simba_wstring::CreateFromUTF8(SimbaSettingReader::ReadSetting("DSIIVersion")))
+        {
+            if (m_dsiiVersion.GetLength() == 0)
+            {
+                m_dsiiVersion = "1";
+            }
+        }
+
+        virtual const TDWGuid& GetDSIIType() const
+        {
+            return m_guid;
+        }
+
+        virtual const simba_wstring& GetDSIIConfig() const
+        {
+            return m_config;
+        }
+
+        /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        std::vector<simba_wstring>::const_iterator NegotiateDSIIVersionOnConnection(
+            IConnection& in_connection,
+            const std::vector<simba_wstring>& in_clientSupportedVersions,
+            bool in_clientHasPlugins,
+            simba_wstring& out_dsiiConfig) const
+        {
+            return static_cast<OCIConnection&>(in_connection).NegotiateDSIIVersion(m_dsiiVersion, in_clientSupportedVersions, in_clientHasPlugins, out_dsiiConfig);
+        }
+
+        /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        TypeDescriptor CreateTypeDescriptor(const SqlTypeMetadata& in_sqlType) const
+        {
+            switch (in_sqlType.GetTDWType())
+            {
+            case TDW_SQL_TYPE_DATE:
+            case TDW_SQL_TYPE_TIME:
+            case TDW_SQL_TYPE_TIMESTAMP:
+            case TDW_SQL_DECIMAL:
+            case TDW_SQL_NUMERIC:
+            case TDW_SQL_DOUBLE:
+            {
+                simba_uint32 size =
+                    (EncodingInfo::GetNumBytesInCodeUnit(in_sqlType.GetEncoding()) *
+                        in_sqlType.GetLengthOrIntervalPrecision());
+                return TypeDescriptor(Field(Field::FIELD_VAR_BYTES, 0, size));
+            }
+            default:
+            {
+                return TypeDescriptor::GetDescriptorForStandardType(in_sqlType);
+            }
+            }
+        }
+
+
+    private:
+        const TDWGuid m_guid;
+        const simba_wstring m_config;
+        simba_wstring m_dsiiVersion;
+    };
+
+    return AutoPtr<Simba::DSI::ServerSemantics>(new OCIServerSemantics(*this));
 }
