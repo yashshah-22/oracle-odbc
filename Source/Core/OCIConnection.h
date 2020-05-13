@@ -258,6 +258,13 @@ namespace OracleOCI
         /// A DSII can override it if it is able to handle a cancel.
         virtual void OnCancel();
 
+        /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        std::vector<simba_wstring>::const_iterator NegotiateDSIIVersion(
+            const simba_wstring& in_serverDSIIVersion,
+            const std::vector<simba_wstring>& in_clientSupportedVersions,
+            bool in_clientHasPlugins,
+            simba_wstring& out_dsiiConfig);
+
 
 
     // Private =====================================================================================

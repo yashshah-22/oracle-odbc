@@ -1578,3 +1578,14 @@ void OCIConnection::SetConnectionPropertyValues()
         DSI_CONN_APP_CHAR_ENCODING,
         AttributeData::MakeNewInt16AttributeData(ENC_UTF8));
 }
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+std::vector<simba_wstring>::const_iterator OCIConnection::NegotiateDSIIVersion(
+    const simba_wstring& in_serverDSIIVersion,
+    const std::vector<simba_wstring>& in_clientSupportedVersions,
+    bool in_clientHasPlugins,
+    simba_wstring& out_dsiiConfig)
+{
+    return std::find(in_clientSupportedVersions.begin(), in_clientSupportedVersions.end(), "1.0");
+}
+

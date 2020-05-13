@@ -226,7 +226,10 @@ OCICustomNumeric::~OCICustomNumeric()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void* OCICustomNumeric::GetBuffer()
 {
-    assert(!IsNull());
+	if (IsNull())
+	{
+		return NULL;
+	}
 
     // Perform the conversion from Oracle NUMBER to SDK numeric.
     // NOTE: We assume that if m_buffer is NULL, we're actually getting a buffer for a parameter.

@@ -19,7 +19,7 @@
 class PluginOCISTCNumericToCharCvt : public ServerDSIIPluginSQLToCConverterV1
 {
 public:
-    PluginOCISTCNumericToCharCvt(ServerDSIIPluginEncodingConverterV1* in_encConverter, const ServerDSIIPluginCMetadataV1* in_cType);
+    PluginOCISTCNumericToCharCvt(int32_t in_cTypeEnc);
 
     ~PluginOCISTCNumericToCharCvt();
 
@@ -60,17 +60,15 @@ public:
 
 private:
 
-    //const int16_t m_sourcePrecision;
-    ServerDSIIPluginEncodingConverterV1* m_encConverter;
-
     static ServerDSIIPluginSQLToCConverterV1_VT s_vtable;
 
     // The cached pointer to the target metadata, used for determining when to change the code
     // unit size. (NOT OWN)
-    const ServerDSIIPluginCMetadataV1* m_cType;
+	int32_t m_cTypeEnc;
 
     // The cached code unit size.
     simba_int32 m_codeUnitSize;
+	
 
 public:
     // Buffer for temporary char data. Only used for SQL_C_WCHAR conversion.

@@ -47,6 +47,9 @@ namespace OracleOCI
         /// @return The driver-wide logging interface. (NOT OWN)
         virtual ILogger* GetDriverLog();
 
+        /// @brief Create a ServerSemantics object to customize this driver's behaviour.
+        virtual AutoPtr<Simba::DSI::ServerSemantics> CreateServerSemantics();
+
     // Private =====================================================================================
     private:
         // Driver-wide ILogger.

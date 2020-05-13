@@ -1,72 +1,57 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Source">
-      <UniqueIdentifier>{45db354c-b9c2-4db8-bc17-ec5b32cc7712}</UniqueIdentifier>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{bfdc7fb2-6d8e-4841-b066-b2643da69ee7}</UniqueIdentifier>
     </Filter>
     <Filter Include="Shared">
-      <UniqueIdentifier>{edb30b65-ef44-417e-b65e-b8c13472a99b}</UniqueIdentifier>
+      <UniqueIdentifier>{6de7a185-bcd2-4068-9569-bd543aaa5428}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <!--ClCompile Include="..\DataEngine\XMCustomConverters.cpp">
-      <Filter>Shared</Filter>
+    <ClCompile Include="OracleODBCPlugin.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="XMCustomDescFields.cpp">
-      <Filter>Source</Filter>
-    </ClCompile-->
-    <ClCompile Include="XMPlugin.cpp">
-      <Filter>Source</Filter>
+    <ClCompile Include="PluginOCISTCTimestampTZToCharCvt.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
-    <!--ClCompile Include="XMPluginCCharToSQLTimeConverter.cpp">
-      <Filter>Source</Filter>
+    <ClCompile Include="PluginOCISTCNumericToCharCvt.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="XMPluginCTimeToSQLTimeConverter.cpp">
-      <Filter>Source</Filter>
+    <ClCompile Include="PluginOCISTCCharToBinaryCvt.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="XMPluginTimeSQLType.cpp">
-      <Filter>Source</Filter>
+    <ClCompile Include="PluginOCISTCNumericToBinaryCvt.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="XMPluginXMSQLTimeToCCharConverter.cpp">
-      <Filter>Source</Filter>
+    <ClCompile Include="OracleODBCCustomConverters.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="XMPluginXMSQLTimeToCTimeConverter.cpp">
-      <Filter>Source</Filter>
+    <ClCompile Include="PluginOCINumericType.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="XMSqlCharSQLType.cpp">
-      <Filter>Source</Filter>
-    </ClCompile>
-    <ClCompile Include="XMSqlTimeSQLType.cpp">
-      <Filter>Source</Filter>
-    </ClCompile-->
   </ItemGroup>
   <ItemGroup>
-    <!--ClInclude Include="..\DataEngine\Include\XMCustomConverters.h">
-      <Filter>Shared</Filter>
+    <ClInclude Include="PluginOCISTCTimestampTZToCharCvt.h">
+      <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="XMCustomDescFields.h">
-      <Filter>Source</Filter>
+    <ClInclude Include="PluginOCISTCNumericToCharCvt.h">
+      <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="XMPluginCCharToSQLTimeConverter.h">
-      <Filter>Source</Filter>
+    <ClInclude Include="PluginOCISTCCharToBinaryCvt.h">
+      <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="XMPluginCTimeToSQLTimeConverter.h">
-      <Filter>Source</Filter>
+    <ClInclude Include="PluginOCISTCNumericToBinaryCvt.h">
+      <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="XMPluginTimeSQLType.h">
-      <Filter>Source</Filter>
+    <ClInclude Include="OracleODBCCustomConverters.h">
+      <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="XMPluginXMSQLTimeToCCharConverter.h">
-      <Filter>Source</Filter>
+    <ClInclude Include="PluginOCINumericType.h">
+      <Filter>Source Files</Filter>
     </ClInclude>
-    <ClInclude Include="XMPluginXMSQLTimeToCTimeConverter.h">
-      <Filter>Source</Filter>
-    </ClInclude>
-    <ClInclude Include="XMSqlCharSQLType.h">
-      <Filter>Source</Filter>
-    </ClInclude>
-    <ClInclude Include="XMSqlTimeSQLType.h">
-      <Filter>Source</Filter>
-    </ClInclude-->
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="exports_win.def" />
   </ItemGroup>
 </Project>

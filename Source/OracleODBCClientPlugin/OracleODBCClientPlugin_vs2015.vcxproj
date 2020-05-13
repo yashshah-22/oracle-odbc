@@ -187,7 +187,7 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <TargetName>$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
+    <TargetName>SSDPlugin</TargetName>
     <TargetExt>.dll</TargetExt>
     <OutDir>..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
     <IntDir>$(C_BLD_DIR)\</IntDir>
@@ -204,6 +204,8 @@
     <IntDir>$(C_BLD_OUTDIR)\</IntDir>
     <TargetName>OracleODBCPlugin</TargetName>
     <TargetExt>.dll</TargetExt>
+    <LinkIncremental>
+    </LinkIncremental>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug_MTDLL|Win32'">
     <OutDir>..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
@@ -237,15 +239,21 @@
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
-      <WarningLevel>Level3</WarningLevel>
+      <WarningLevel>Level4</WarningLevel>
       <Optimization>Disabled</Optimization>
-      <SDLCheck>true</SDLCheck>
-      <AdditionalIncludeDirectories>D:\Perforce\mraqeeb_MRaqeeb_generic\SimbaEngine\Maintenance\10.1\Product\Include\Support;D:\Perforce\mraqeeb_MRaqeeb_generic\SimbaEngine\Maintenance\10.1\Product\Include\Support\TypedDataWrapper;..\..\Include;..\DataEngine\Include;$(SIMBAENGINE_DIR)\Include\Client;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <SDLCheck>
+      </SDLCheck>
+      <AdditionalIncludeDirectories>$(DRV_INCLUDE_LIST);$(SEN_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST);$(P4_ROOT)\Drivers\OracleODBC\Maintenance\1.4\Product\Source\DataEngine\Buffers;$(P4_ROOT)\Drivers\OracleODBC\Maintenance\1.4\Product\Source\CustomDataTypes\DataTypes;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Include\DSI;$(P4_ROOT)\Drivers\OracleODBC\Maintenance\1.4\Product\Source;$(P4_ROOT)\Drivers\OracleODBC\ThirdParty\OracleOCI\19.x\w2012r2\vs2015\release64mt\include;$(P4_ROOT)\SimbaShared\Tools\Maintenance\1.0\source;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Source\ClientServer;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Source\ClientServer\Client\C++;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Include\Support\Exceptions;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Include\Support;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Include\Support\TypedDataWrapper;..\..\Include;..\DataEngine\Include;$(SIMBAENGINE_DIR)\Include\Client;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
       <ModuleDefinitionFile>exports_win.def</ModuleDefinitionFile>
       <AdditionalDependencies>$(DRV_LIBRARY_LIST)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(DRV_LIBRARY_DIRS)</AdditionalLibraryDirectories>
     </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug_MTDLL|Win32'">
     <ClCompile>
@@ -264,7 +272,7 @@
       <Optimization>Disabled</Optimization>
       <SDLCheck>
       </SDLCheck>
-      <AdditionalIncludeDirectories>D:\Perforce\mraqeeb_MRaqeeb_generic\Drivers\OracleODBC\Maintenance\1.4\Product\Source\DataEngine\Buffers;D:\Perforce\mraqeeb_MRaqeeb_generic\Drivers\OracleODBC\Maintenance\1.4\Product\Source\CustomDataTypes\DataTypes;D:\Perforce\mraqeeb_MRaqeeb_generic\SimbaEngine\Maintenance\10.1\Product\Include\DSI;D:\Perforce\mraqeeb_MRaqeeb_generic\Drivers\OracleODBC\Maintenance\1.4\Product\Source;D:\Perforce\mraqeeb_MRaqeeb_generic\Drivers\OracleODBC\ThirdParty\OracleOCI\19.x\w2012r2\vs2015\release64mt\include;D:\Perforce\mraqeeb_MRaqeeb_generic\SimbaShared\Tools\Maintenance\1.0\source;D:\Perforce\mraqeeb_MRaqeeb_generic\SimbaEngine\Maintenance\10.1\Product\Source\ClientServer;D:\Perforce\mraqeeb_MRaqeeb_generic\SimbaEngine\Maintenance\10.1\Product\Source\ClientServer\Client\C++;D:\Perforce\mraqeeb_MRaqeeb_generic\SimbaEngine\Maintenance\10.1\Product\Include\Support\Exceptions;D:\Perforce\mraqeeb_MRaqeeb_generic\SimbaEngine\Maintenance\10.1\Product\Include\Support;D:\Perforce\mraqeeb_MRaqeeb_generic\SimbaEngine\Maintenance\10.1\Product\Include\Support\TypedDataWrapper;..\..\Include;..\DataEngine\Include;$(SIMBAENGINE_DIR)\Include\Client;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(DRV_INCLUDE_LIST);$(SEN_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST);$(P4_ROOT)\Drivers\OracleODBC\Maintenance\1.4\Product\Source\DataEngine\Buffers;$(P4_ROOT)\Drivers\OracleODBC\Maintenance\1.4\Product\Source\CustomDataTypes\DataTypes;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Include\DSI;$(P4_ROOT)\Drivers\OracleODBC\Maintenance\1.4\Product\Source;$(P4_ROOT)\Drivers\OracleODBC\ThirdParty\OracleOCI\19.x\w2012r2\vs2015\release64mt\include;$(P4_ROOT)\SimbaShared\Tools\Maintenance\1.0\source;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Source\ClientServer;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Source\ClientServer\Client\C++;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Include\Support\Exceptions;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Include\Support;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Include\Support\TypedDataWrapper;..\..\Include;..\DataEngine\Include;$(SIMBAENGINE_DIR)\Include\Client;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <DebugInformationFormat>None</DebugInformationFormat>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <PreprocessorDefinitions>UNICODE;_UNICODE;WIN64;_WIN64;_DEBUG;_LIB;SIMBA;_CRT_SECURENO_WARNINGS;PCRE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -364,6 +372,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="OracleODBCPlugin.cpp" />
+    <ClCompile Include="PluginOCINumericType.cpp" />
     <ClCompile Include="PluginOCISTCTimestampTZToCharCvt.cpp" />
     <ClCompile Include="PluginOCISTCNumericToCharCvt.cpp" />
     <ClCompile Include="PluginOCISTCCharToBinaryCvt.cpp" />
@@ -371,6 +380,7 @@
     <ClCompile Include="OracleODBCCustomConverters.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="PluginOCINumericType.h" />
     <ClInclude Include="PluginOCISTCTimestampTZToCharCvt.h" />
     <ClInclude Include="PluginOCISTCNumericToCharCvt.h" />
     <ClInclude Include="PluginOCISTCCharToBinaryCvt.h" />
