@@ -64,6 +64,11 @@ namespace OracleOCI
         ///         has more rows to be retrieved.
         bool GetNextBuffer(OCIRowSetBuffer*& out_buffer);
 
+        /// @brief Gets error code returned by OCI function, to be used by ResultSet
+        ///
+        /// @return sword value containing the errorcode
+        sword GetErrorCode();
+
         // Protected ===================================================================================
         protected:
             /// @brief Parses rows retrieved from the Oracle database.
@@ -74,6 +79,10 @@ namespace OracleOCI
 
         // Private =====================================================================================
         private:
+            /// @brief Incase OCI function returns error then cleanup Fetchthread
+            ///
+            void ErrorCleanup();
+
             // The data engine context. (NOT OWN)
             OCIContext* m_context;
 
@@ -113,6 +122,9 @@ namespace OracleOCI
 
             // Number of rows in the buffer to allocate for array fetching.
             simba_uint32 m_ociArrayFetchRows;
+
+            // Error code returned by OCI
+            sword m_errorCode;
     };
 }
 }
