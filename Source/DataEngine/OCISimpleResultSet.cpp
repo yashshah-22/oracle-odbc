@@ -137,6 +137,7 @@ bool OCISimpleResultSet::Move(DSIDirection in_direction, simba_signed_native in_
 
         if (!m_fetchThread->GetNextBuffer(m_currentRowContext.m_currentBuffer))
         {
+            CHK_OCI_SUCCESS(m_context->m_errorHandle, m_fetchThread->GetErrorCode());
             return false;
         }
     }
@@ -145,6 +146,7 @@ bool OCISimpleResultSet::Move(DSIDirection in_direction, simba_signed_native in_
         if (!m_fetchThread->GetNextBuffer(m_currentRowContext.m_currentBuffer))
         {
             // No more rows.
+            CHK_OCI_SUCCESS(m_context->m_errorHandle, m_fetchThread->GetErrorCode());
             return false;
         }
 

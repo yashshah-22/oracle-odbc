@@ -450,6 +450,14 @@ namespace OracleOCI
                     static_cast<ub4>(MAX_ERROR_BUFFER_LENGTH),                                     \
                     OCI_HTYPE_ERROR);                                                              \
                                                                                                    \
+                if (OCI_OPERATION_CANCELLED_ERROR == errorCode)                                    \
+                {                                                                                  \
+                    throw Simba::DSI::OperationCanceledException(                                  \
+                        true,                                                                      \
+                        errorCode,                                                                 \
+                        simba_wstring(reinterpret_cast<simba_char*>(errorMsgBuffer)));             \
+                }                                                                                  \
+                                                                                                   \
                 std::vector<simba_wstring> msgParams;                                              \
                 msgParams.push_back(simba_wstring(reinterpret_cast<simba_char*>(errorMsgBuffer))); \
                                                                                                    \
@@ -552,11 +560,13 @@ inline void CheckStmtExecute(
             break;
         }
 
-        throw ErrorException(
-            true,
-            DIAG_GENERAL_ERROR,
-            errorCode,
-            simba_wstring(reinterpret_cast<simba_char*>(errorMsgBuffer)));
+        std::vector<simba_wstring> msgParams;
+        msgParams.push_back(simba_wstring(reinterpret_cast<simba_char*>(errorMsgBuffer)));
+        throw Simba::Support::ErrorException(
+            Simba::Support::DIAG_GENERAL_ERROR,
+            ORACLEOCI_ERROR,
+            "OCIGeneralError",
+            msgParams);
     }
 
     case OCI_INVALID_HANDLE:
@@ -571,4 +581,86 @@ inline void CheckStmtExecute(
     }
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////////////
+/// @brief Validates the result of OCIStmtFetch and check if warning/error can be ignored.
+/// 
+/// @param in_errorHandle       The OCI error handle. (NOT OWN)
+/// @param in_errorCode         The return code from the OCI function call.
+/// @param in_warningListener   The warning listener to log warnings to. If this is NULL,
+///                             warnings are treated as errors instead. (NOT OWN)
+///
+/// @ return   bool value indicating whether warning/error can be ignored. 
+///                       True - can be ignored.
+///                       False - cannot be ignored.
+////////////////////////////////////////////////////////////////////////////////////////////////////
+inline bool CheckStmtFetch(
+    OCIError* in_errorHandle,
+    sword in_errorCode,
+    IWarningListener* in_warningListener = NULL)
+{
+    using namespace Simba::OracleOCI;
+
+    switch (in_errorCode)
+    {
+    case OCI_SUCCESS_WITH_INFO:
+    {
+        if (in_warningListener)
+        {
+            sb4 errorCode = 0;
+            text errorMsgBuffer[MAX_ERROR_BUFFER_LENGTH];
+            OCIErrorGet(
+                reinterpret_cast<void*> (in_errorHandle),
+                1,
+                NULL,
+                &errorCode,
+                errorMsgBuffer,
+                static_cast<ub4>(MAX_ERROR_BUFFER_LENGTH),
+                OCI_HTYPE_ERROR);
+            // Ignore this particular warning, as the InstantClient does.
+            if (OCI_NULL_IN_AGGREGATE != errorCode)
+            {
+                in_warningListener->PostPreformattedWarning(
+                    DIAG_GENERAL_WARNING,
+                    errorCode,
+                    simba_wstring(reinterpret_cast<simba_char*>(errorMsgBuffer)));
+                return true;
+            }
+            break;
+        }
+        // Intentional fall-through for NULL warning listeners.
+    }
+    case OCI_ERROR:
+    {
+        sb4 errorCode = 0;
+        text errorMsgBuffer[MAX_ERROR_BUFFER_LENGTH];
+        OCIErrorGet(
+            reinterpret_cast<void*> (in_errorHandle),
+            1,
+            NULL,
+            &errorCode,
+            errorMsgBuffer,
+            static_cast<ub4>(MAX_ERROR_BUFFER_LENGTH),
+            OCI_HTYPE_ERROR);
+        if (OCI_COLUMN_DATA_TRUNCATION == errorCode)
+        {
+            in_warningListener->PostPreformattedWarning(
+                DIAG_GENERAL_WARNING,
+                errorCode,
+                simba_wstring(reinterpret_cast<simba_char*>(errorMsgBuffer)));
+            return true;
+        }
+        break;
+    }
+    case OCI_INVALID_HANDLE:
+    case OCI_STILL_EXECUTING:
+    {
+        return false;
+    }
+    default:
+    {
+        return true;
+    }
+    }
+    return false;
+}
 #endif
