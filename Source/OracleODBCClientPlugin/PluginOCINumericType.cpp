@@ -18,7 +18,7 @@ PluginOCINumericType::PluginOCINumericType() :
     m_typeID({
     SQL_DECIMAL, /*int16_t SQLType;*/
     OCI_T_NUM, /*uint16_t UserDataType;*/
-    1, /*int16_t DataSourceType;*/
+    0, /*int16_t DataSourceType;*/
     1, /*int16_t TypeVersion;*/
     false/*char IsUnsigned;*/
 }),
@@ -56,13 +56,13 @@ m_descriptorFields(),
 m_typeDescriptor({
     68,/*size_t Size;*/
     0,/*uint8_t Alignment;*/
-    m_descriptorFields,/*const ServerDSIIPluginField* Fields;*/
+    &m_descriptorFields,/*const ServerDSIIPluginField* Fields;*/
     1,/*size_t NumFields;*/
     PluginOCINumericType::ValidationFn/*const ServerDSIIPluginErrorV1* (SSDP_CALLBACK *ValidationFn)(const struct ServerDSIIPluginSQLTypeV1*, const void* / * in_data * /, size_t / * in_length * /);*/
 })
 {
     VTable = &s_vtable;
-    m_descriptorFields[0] = ServerDSIIPluginField({ SERVER_DSII_PLUGIN_FIELD_VAR_BYTES,0,0 });
+    m_descriptorFields = ServerDSIIPluginField({ SERVER_DSII_PLUGIN_FIELD_VAR_BYTES,0,0 });
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
