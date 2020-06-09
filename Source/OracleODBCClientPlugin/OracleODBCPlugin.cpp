@@ -12,6 +12,7 @@
 #include "PluginOCISTCCharToBinaryCvt.h"
 #include "PluginOCISTCNumericToBinaryCvt.h"
 #include "PluginOCINumericType.h"
+#include "PluginOCIIntervalYearToMonthType.h"
 
 #include "SqlTypeMetadata.h"
 
@@ -109,7 +110,8 @@ public:
         m_pluginVersion(_strdup(in_pluginVersion)),
         m_dsiiVersion(_strdup(in_dsiiVersion)),
         m_clientServices(in_clientServices),
-        m_numericType(new PluginOCINumericType())
+        m_numericType(new PluginOCINumericType()),
+        m_intervalYearToMonthType(new PluginOCIIntervalYearToMonthType())
     {
         VTable = &s_vtable;
         //OracleODBCCustomDescFields::InitializeDescFields();
@@ -171,7 +173,10 @@ private:
         switch (in_sqlType)
         {
             case SQL_DECIMAL:
+            case SQL_NUMERIC:
                 return static_cast<const OracleODBCPlugin*>(in_this)->m_numericType;
+            case SQL_INTERVAL_YEAR_TO_MONTH:
+                return static_cast<const OracleODBCPlugin*>(in_this)->m_intervalYearToMonthType;
             default:
                 return NULL;
         }
@@ -220,7 +225,7 @@ private:
         ServerDSIIPluginSQLToCConverterV1** out_created,
         int32_t* out_useDefault)
     {
-         *out_useDefault = 0;
+         *out_useDefault = 1;
 
         OracleODBCPlugin* _this = static_cast<OracleODBCPlugin*>(in_this);
         const ServerDSIIPluginSqlTypeIDV1* sqlTypeId = in_sqlType->VTable->GetType(in_sqlType);
@@ -229,128 +234,52 @@ private:
         const int16_t cType = in_cType->VTable->GetType(in_cType);
         int32_t cTypeEnc = in_cType->VTable->GetEncoding(in_cType);
 
-        const simba_string useTDBinaryConverters = SimbaSettingReader::ReadSetting("UseAlternateBinaryConversions");
+        const bool isCCharacter = (cType == SQL_C_CHAR || cType == SQL_C_WCHAR);
 
-        bool isCCharacter = (cType == SQL_C_CHAR || cType == SQL_C_WCHAR); // TODO: check for this possibility
+        //ServerDSIIPluginEncodingConverterV1* encConverter = NULL;
+        //if (isCCharacter)
+        //{
+        //    if (!_this->m_clientServices->VTable->IsAsciiCompatible(_this->m_clientServices, cTypeEnc))
+        //    {
+        //        const ServerDSIIPluginErrorV1* err = _this->m_clientServices->VTable->CreateEncodingConverter(
+        //            _this->m_clientServices,
+        //            0, /*UTF-8*/
+        //            cTypeEnc,
+        //            true,
+        //            &encConverter);
+        //        if (err)
+        //        {
+        //            return err;
+        //        }
+        //    }
+        //}
 
-        isCCharacter = isCCharacter || (cType == SQL_CHAR || cType == SQL_LONGVARCHAR || cType == SQL_VARCHAR);
-
-        isCCharacter = isCCharacter || (cType == SQL_WCHAR || cType == SQL_WLONGVARCHAR || cType == SQL_WVARCHAR);
-
-        ServerDSIIPluginEncodingConverterV1* encConverter = NULL;
-        if (isCCharacter)
-        {
-            if (!_this->m_clientServices->VTable->IsAsciiCompatible(_this->m_clientServices, cTypeEnc))
-            {
-                const ServerDSIIPluginErrorV1* err = _this->m_clientServices->VTable->CreateEncodingConverter(
-                    _this->m_clientServices,
-                    0, /*UTF-8*/
-                    cTypeEnc,
-                    true,
-                    &encConverter);
-                if (err)
-                {
-                    return err;
-                }
-            }
-        }
-        else
+        // We have only custom SQL->C_Char converters
+        if(!isCCharacter)
         {
             // return early as custom SQL->C converters is not needed.
-            *out_useDefault = 1;
             return NULL;
         }
 
-        // if (in_target.GetMetadata()->IsCharacterType())
-        if (cType == SQL_CHAR || cType == SQL_LONGVARCHAR || cType == SQL_VARCHAR)
+        // SQL->C_Char converters
+        switch (sqlType)
         {
-            // if (sourceMeta->IsExactNumericType())
-            if (sqlType == SQL_DECIMAL || sqlType == SQL_NUMERIC)
+            case SQL_DECIMAL:
+            case SQL_NUMERIC:
             {
                 *out_created = new PluginOCISTCNumericToCharCvt(cTypeEnc);
+                out_useDefault = 0;
+                return NULL;
             }
-
-            if ((SQLT_TIMESTAMP_TZ == sqlType) || (SQLT_TIMESTAMP_LTZ == sqlType))
+            case SQL_TIMESTAMP:
             {
-                //*out_created = new PluginOCISTCTimestampTZToCharCvt(
-                     //                       in_sqlType->VTable->GetPrecision(in_sqlType),
-                       //                     encConverter);
+                // ToDo: Implement Timestamp->C_Char converter
+            }
+            default:
+            {
+                return NULL;
             }
         }
-        // else if (in_target.GetMetadata()->IsWideCharacterType())
-        else if (cType == SQL_WCHAR || cType == SQL_WLONGVARCHAR || cType == SQL_WVARCHAR)
-        {
-            // if (sourceMeta->IsExactNumericType())
-            if (sqlType == SQL_DECIMAL || sqlType == SQL_NUMERIC)
-            {
-                *out_created = new PluginOCISTCNumericToCharCvt(cTypeEnc);
-            }
-
-            if ((SQLT_TIMESTAMP_TZ == sqlType) || (SQLT_TIMESTAMP_LTZ == sqlType))
-            {
-                //return AutoPtr<ISqlToCConverter>(new OCISTCTimestampTZToCharCvt<wchar_t*>());
-                //*out_created = new PluginOCISTCTimestampTZToCharCvt(in_sqlType->VTable->GetPrecision(in_sqlType),
-                    //                        encConverter);
-            }
-        }
-        //else if (m_useTDBinaryConverters && in_target.GetMetadata()->IsBinaryType())
-        else if (useTDBinaryConverters == "1" && (cType == SQL_BINARY || cType == SQL_LONGVARBINARY || cType == SQL_VARBINARY) )
-        {
-            // Only return the TD binary converters if the flag has been set.
-            //if (sourceMeta->IsCharacterType())
-            if (sqlType == SQL_CHAR || sqlType == SQL_LONGVARCHAR || sqlType == SQL_VARCHAR)
-            {
-                //*out_created = new PluginOCISTCCharToBinaryCvt(in_sqlType->VTable->GetPrecision(in_sqlType),
-                  //                                              encConverter);
-            }
-            //else if (sourceMeta->IsExactNumericType())
-            else if (sqlType == SQL_DECIMAL || sqlType == SQL_NUMERIC)
-            {
-                //simba_int16 precision = sourceMeta->GetPrecision();
-                simba_int16 precision = in_sqlType->VTable->GetPrecision(in_sqlType);
-                if (precision <= 2)
-                {
-                    //*out_created = new PluginOCISTCNumericToBinaryCvt<simba_byte>();
-                }
-                else if (precision <= 4)
-                {
-                    //*out_created = new OCISTCNumericToBinaryCvt<simba_int16>();
-                }
-                else if (precision <= 9)
-                {
-                    //*out_created = new OCISTCNumericToBinaryCvt<simba_int32>();
-                }
-                else if (precision <= 18)
-                {
-                    //*out_created = new OCISTCNumericToBinaryCvt<simba_int64>();
-                }
-
-                assert(precision <= 38);
-                //*out_created = new OCISTCNumericToBinaryCvt<simba_byte*>();
-            }
-            else if (TDW_SQL_TYPE_TIMESTAMP == sqlType)
-            {
-                //*out_created = new OCISTCTimestampToBinaryCvt();
-            }
-            else if (TDW_SQL_INTERVAL_DAY_TO_SECOND == sqlType)
-            {
-                //*out_created = new OCISTCDaySecondIntervalToBinaryCvt();
-            }
-            else if (TDW_SQL_INTERVAL_YEAR_TO_MONTH == sqlType)
-            {
-                //*out_created = new OCISTCYearMonthIntervalToBinaryCvt();
-            }
-            else if (TDW_SQL_REAL == sqlType)
-            {
-                //*out_created = new OCISTCRealToBinaryCvt();
-            }
-        }
-        else
-        {
-            *out_useDefault = 1;
-            *out_created = NULL;
-        }
-        
         return NULL;
     }
 
@@ -412,6 +341,7 @@ private:
     const char* m_dsiiVersion;
     const ServerDSIIPluginClientServicesV1* m_clientServices;
     PluginOCINumericType* m_numericType;
+    PluginOCIIntervalYearToMonthType* m_intervalYearToMonthType;
 };
 
 const ServerDSIIPluginV1_VT OracleODBCPlugin::s_vtable = OracleODBCPlugin::CreateVTable();
