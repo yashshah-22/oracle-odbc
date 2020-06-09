@@ -22,6 +22,9 @@ using namespace Simba::OracleOCI;
 using namespace Simba::DSI;
 using namespace Simba::DriverSupport;
 
+#define OFFSET_OF(obj, member) static_cast<simba_uint32>((size_t)&obj.member - (size_t)&obj)
+
+
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIDriver::OCIDriver() :
@@ -148,17 +151,53 @@ AutoPtr<Simba::DSI::ServerSemantics> OCIDriver::CreateServerSemantics()
         {
             switch (in_sqlType.GetTDWType())
             {
-            case TDW_SQL_TYPE_DATE:
-            case TDW_SQL_TYPE_TIME:
-            case TDW_SQL_TYPE_TIMESTAMP:
             case TDW_SQL_DECIMAL:
             case TDW_SQL_NUMERIC:
             case TDW_SQL_DOUBLE:
             {
-                simba_uint32 size =
-                    (EncodingInfo::GetNumBytesInCodeUnit(in_sqlType.GetEncoding()) *
-                        in_sqlType.GetLengthOrIntervalPrecision());
-                return TypeDescriptor(Field(Field::FIELD_VAR_BYTES, 0, size));
+                return TypeDescriptor(Field(Field::FIELD_VAR_BYTES, 0, sizeof(TDWExactNumericType)));
+            }
+            case TDW_SQL_TYPE_DATE:
+            case TDW_SQL_TYPE_TIME:
+            case TDW_SQL_TYPE_TIMESTAMP:
+            {
+                TDWTimestamp tempTimestamp;
+
+                std::vector<Field> fields;
+                fields.push_back(Field(Field::FIELD_U16, OFFSET_OF(tempTimestamp, Year)));
+                fields.push_back(Field(Field::FIELD_U16, OFFSET_OF(tempTimestamp, Month)));
+                fields.push_back(Field(Field::FIELD_U16, OFFSET_OF(tempTimestamp, Day)));
+                fields.push_back(Field(Field::FIELD_U16, OFFSET_OF(tempTimestamp, Hour)));
+                fields.push_back(Field(Field::FIELD_U16, OFFSET_OF(tempTimestamp, Minute)));
+                fields.push_back(Field(Field::FIELD_U16, OFFSET_OF(tempTimestamp, Second)));
+                fields.push_back(Field(Field::FIELD_U32, OFFSET_OF(tempTimestamp, Fraction)));
+
+                return TypeDescriptor(fields, sizeof(TDWTimestamp));
+            }
+            case TDW_SQL_INTERVAL_YEAR_TO_MONTH:
+            {
+                TDWYearMonthInterval tempYMInterval;
+
+                std::vector<Field> fields;
+                fields.push_back(Field(Field::FIELD_U32, OFFSET_OF(tempYMInterval, Year)));
+                fields.push_back(Field(Field::FIELD_U32, OFFSET_OF(tempYMInterval, Month)));
+                fields.push_back(Field(Field::FIELD_U8, OFFSET_OF(tempYMInterval, IsNegative)));
+
+                return TypeDescriptor(fields, sizeof(TDWYearMonthInterval));
+            }
+            case TDW_SQL_INTERVAL_DAY_TO_SECOND:
+            {
+                TDWDaySecondInterval tempDSInterval;
+
+                std::vector<Field> fields;
+                fields.push_back(Field(Field::FIELD_U32, OFFSET_OF(tempDSInterval, Day)));
+                fields.push_back(Field(Field::FIELD_U32, OFFSET_OF(tempDSInterval, Hour)));
+                fields.push_back(Field(Field::FIELD_U32, OFFSET_OF(tempDSInterval, Minute)));
+                fields.push_back(Field(Field::FIELD_U32, OFFSET_OF(tempDSInterval, Second)));
+                fields.push_back(Field(Field::FIELD_U32, OFFSET_OF(tempDSInterval, Fraction)));
+                fields.push_back(Field(Field::FIELD_U8, OFFSET_OF(tempDSInterval, IsNegative)));
+
+                return TypeDescriptor(fields, sizeof(TDWDaySecondInterval));
             }
             default:
             {

@@ -30,6 +30,9 @@
     <ClCompile Include="PluginOCINumericType.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="PluginOCIIntervalYearToMonthType.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="PluginOCISTCTimestampTZToCharCvt.h">
@@ -48,6 +51,9 @@
       <Filter>Source Files</Filter>
     </ClInclude>
     <ClInclude Include="PluginOCINumericType.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginOCIIntervalYearToMonthType.h">
       <Filter>Source Files</Filter>
     </ClInclude>
   </ItemGroup>
