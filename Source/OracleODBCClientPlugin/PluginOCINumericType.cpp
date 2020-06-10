@@ -17,7 +17,7 @@
 PluginOCINumericType::PluginOCINumericType() :
     m_typeID({
     SQL_DECIMAL, /*int16_t SQLType;*/
-    OCI_T_NUM, /*uint16_t UserDataType;*/
+    (OCI_T_NUM- OCI_T_SHIFT_FACTOR), /*uint16_t UserDataType;*/
     0, /*int16_t DataSourceType;*/
     1, /*int16_t TypeVersion;*/
     false/*char IsUnsigned;*/
