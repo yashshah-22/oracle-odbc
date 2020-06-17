@@ -199,6 +199,14 @@ AutoPtr<Simba::DSI::ServerSemantics> OCIDriver::CreateServerSemantics()
 
                 return TypeDescriptor(fields, sizeof(TDWDaySecondInterval));
             }
+            case TDW_SQL_BINARY:
+            case TDW_SQL_VARBINARY:
+            case TDW_SQL_LONGVARBINARY:
+            {
+                simba_uint32 size =
+                    EncodingInfo::GetNumBytesInCodeUnit(in_sqlType.GetEncoding()) * in_sqlType.GetLengthOrIntervalPrecision();
+                return TypeDescriptor(Field(Field::FIELD_VAR_BYTES, 0, size));
+            }
             default:
             {
                 return TypeDescriptor::GetDescriptorForStandardType(in_sqlType);

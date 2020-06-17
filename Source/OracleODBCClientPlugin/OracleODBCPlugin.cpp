@@ -14,6 +14,7 @@
 #include "PluginOCINumericType.h"
 #include "PluginOCIIntervalYearToMonthType.h"
 #include "PluginOCIIntervalDayToSecondType.h"
+#include "PluginOCIBinaryType.h"
 
 #include "SqlTypeMetadata.h"
 
@@ -113,7 +114,8 @@ public:
         m_clientServices(in_clientServices),
         m_numericType(new PluginOCINumericType()),
         m_intervalYearToMonthType(new PluginOCIIntervalYearToMonthType()),
-        m_intervalDayToSecondType(new PluginOCIIntervalDayToSecondType())
+        m_intervalDayToSecondType(new PluginOCIIntervalDayToSecondType()),
+        m_binaryType(new PluginOCIBinaryType())
     {
         VTable = &s_vtable;
         //OracleODBCCustomDescFields::InitializeDescFields();
@@ -123,8 +125,10 @@ public:
     {
         free((void*)m_dsiiVersion);
         free((void*)m_pluginVersion);
-        //delete m_xmTimeType;
-        //delete m_sqlTimeType;
+        delete m_numericType;
+        delete m_intervalYearToMonthType;
+        delete m_intervalDayToSecondType;
+        delete m_binaryType;
     }
 
     static ServerDSIIPluginV1_VT CreateVTable()
@@ -181,6 +185,8 @@ private:
                 return static_cast<const OracleODBCPlugin*>(in_this)->m_intervalYearToMonthType;
             case SQL_INTERVAL_DAY_TO_SECOND:
                 return static_cast<const OracleODBCPlugin*>(in_this)->m_intervalDayToSecondType;
+            case SQL_VARBINARY:
+                return static_cast<const OracleODBCPlugin*>(in_this)->m_binaryType;
             default:
                 return NULL;
         }
@@ -347,6 +353,7 @@ private:
     PluginOCINumericType* m_numericType;
     PluginOCIIntervalYearToMonthType* m_intervalYearToMonthType;
     PluginOCIIntervalDayToSecondType* m_intervalDayToSecondType;
+    PluginOCIBinaryType* m_binaryType;
 };
 
 const ServerDSIIPluginV1_VT OracleODBCPlugin::s_vtable = OracleODBCPlugin::CreateVTable();
