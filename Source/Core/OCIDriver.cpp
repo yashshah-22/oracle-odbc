@@ -153,7 +153,6 @@ AutoPtr<Simba::DSI::ServerSemantics> OCIDriver::CreateServerSemantics()
             {
             case TDW_SQL_DECIMAL:
             case TDW_SQL_NUMERIC:
-            case TDW_SQL_DOUBLE:
             {
                 return TypeDescriptor(Field(Field::FIELD_VAR_BYTES, 0, sizeof(TDWExactNumericType)));
             }
