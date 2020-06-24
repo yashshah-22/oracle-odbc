@@ -80,6 +80,11 @@ OCIDriver::OCIDriver() :
     SetProperty(
         DSI_DRIVER_NATIVE_SQL_BEFORE_PREPARE,
         AttributeData::MakeNewInt32AttributeData(DSI_PROP_TRUE));
+
+    // Keep Fraction zeros as the native driver does the same. [ORCL-630]
+    SetProperty(
+        DSI::DSI_DRIVER_KEEP_TIMESTAMPSTRING_FRACTION_ZERO,
+        Support::AttributeData::MakeNewUInt32AttributeData(DSI::DSI_KTFZ_TRUE));
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

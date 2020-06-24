@@ -25,7 +25,7 @@
     </Row>
     <Row RowNumber="4">
       <Cell><![CDATA[TypicalDate]]></Cell>
-      <Cell><![CDATA[1955-10-11 00:00:00]]></Cell>
+      <Cell><![CDATA[1955-10-11 00:00:00.000000]]></Cell>
     </Row>
     <Row RowNumber="5">
       <Cell><![CDATA[TypicalTime]]></Cell>
@@ -37,7 +37,7 @@
     </Row>
     <Row RowNumber="7">
       <Cell><![CDATA[TypicalTimestamp]]></Cell>
-      <Cell><![CDATA[1955-10-11 11:10:33]]></Cell>
+      <Cell><![CDATA[1955-10-11 11:10:33.000000]]></Cell>
     </Row>
   </RowDescriptions>
 </ResultSet>
