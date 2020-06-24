@@ -15,6 +15,7 @@
 #include "PluginOCIIntervalYearToMonthType.h"
 #include "PluginOCIIntervalDayToSecondType.h"
 #include "PluginOCIBinaryType.h"
+#include "PluginOCITimestampType.h"
 
 #include "SqlTypeMetadata.h"
 
@@ -113,6 +114,7 @@ public:
         m_dsiiVersion(_strdup(in_dsiiVersion)),
         m_clientServices(in_clientServices),
         m_numericType(new PluginOCINumericType()),
+        m_timestampType(new PluginOCITimestampType()),
         m_intervalYearToMonthType(new PluginOCIIntervalYearToMonthType()),
         m_intervalDayToSecondType(new PluginOCIIntervalDayToSecondType()),
         m_binaryType(new PluginOCIBinaryType())
@@ -126,6 +128,7 @@ public:
         free((void*)m_dsiiVersion);
         free((void*)m_pluginVersion);
         delete m_numericType;
+        delete m_timestampType;
         delete m_intervalYearToMonthType;
         delete m_intervalDayToSecondType;
         delete m_binaryType;
@@ -176,17 +179,25 @@ private:
         const uint16_t* in_userDataType,
         const uint16_t* in_dataSourceType)
     {
-        switch (in_sqlType)
+        if (!in_userDataType)
         {
-            case SQL_DECIMAL:
-            case SQL_NUMERIC:
+            return NULL;
+        }
+        switch (*in_userDataType)
+        {
+            case OCI_T_NUM - OCI_T_SHIFT_FACTOR:
                 return static_cast<const OracleODBCPlugin*>(in_this)->m_numericType;
-            case SQL_INTERVAL_YEAR_TO_MONTH:
+            case OCI_T_INTERVAL_YM - OCI_T_SHIFT_FACTOR:
                 return static_cast<const OracleODBCPlugin*>(in_this)->m_intervalYearToMonthType;
-            case SQL_INTERVAL_DAY_TO_SECOND:
+            case OCI_T_INTERVAL_DS - OCI_T_SHIFT_FACTOR:
                 return static_cast<const OracleODBCPlugin*>(in_this)->m_intervalDayToSecondType;
-            case SQL_VARBINARY:
+            case OCI_T_BIN - OCI_T_SHIFT_FACTOR:
                 return static_cast<const OracleODBCPlugin*>(in_this)->m_binaryType;
+            case OCI_T_DATE - OCI_T_SHIFT_FACTOR:
+            case OCI_T_TIMESTAMP - OCI_T_SHIFT_FACTOR:
+            case OCI_T_TIMESTAMP_TZ - OCI_T_SHIFT_FACTOR:
+            case OCI_T_TIMESTAMP_LTZ - OCI_T_SHIFT_FACTOR:
+                return static_cast<const OracleODBCPlugin*>(in_this)->m_timestampType;
             default:
                 return NULL;
         }
@@ -354,6 +365,7 @@ private:
     PluginOCIIntervalYearToMonthType* m_intervalYearToMonthType;
     PluginOCIIntervalDayToSecondType* m_intervalDayToSecondType;
     PluginOCIBinaryType* m_binaryType;
+    PluginOCITimestampType* m_timestampType;
 };
 
 const ServerDSIIPluginV1_VT OracleODBCPlugin::s_vtable = OracleODBCPlugin::CreateVTable();
