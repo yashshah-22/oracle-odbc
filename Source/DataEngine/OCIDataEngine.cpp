@@ -1130,7 +1130,6 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, OCIParam* 
             SqlTypeMetadata* metadata = 
                 SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                     SQL_REAL);
-            metadata->SetUserDataType(SQLT_IBFLOAT);
             metadata->SetTypeName(OCI_TN_BINARYFLOAT);
             metadata->SetColumnSize(REAL_PRECISION);
             return metadata;
