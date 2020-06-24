@@ -149,31 +149,20 @@ AutoPtr<Simba::DSI::ServerSemantics> OCIDriver::CreateServerSemantics()
         /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         TypeDescriptor CreateTypeDescriptor(const SqlTypeMetadata& in_sqlType) const
         {
-            switch (in_sqlType.GetTDWType())
+            switch (in_sqlType.GetUserDataType())
             {
-            case TDW_SQL_DECIMAL:
-            case TDW_SQL_NUMERIC:
+            case SQLT_NUM:
             {
                 return TypeDescriptor(Field(Field::FIELD_VAR_BYTES, 0, sizeof(TDWExactNumericType)));
             }
-            case TDW_SQL_TYPE_DATE:
-            case TDW_SQL_TYPE_TIME:
-            case TDW_SQL_TYPE_TIMESTAMP:
+            case SQLT_DATE:
+            case SQLT_TIMESTAMP:
+            case SQLT_TIMESTAMP_TZ:
+            case SQLT_TIMESTAMP_LTZ:
             {
-                TDWTimestamp tempTimestamp;
-
-                std::vector<Field> fields;
-                fields.push_back(Field(Field::FIELD_U16, OFFSET_OF(tempTimestamp, Year)));
-                fields.push_back(Field(Field::FIELD_U16, OFFSET_OF(tempTimestamp, Month)));
-                fields.push_back(Field(Field::FIELD_U16, OFFSET_OF(tempTimestamp, Day)));
-                fields.push_back(Field(Field::FIELD_U16, OFFSET_OF(tempTimestamp, Hour)));
-                fields.push_back(Field(Field::FIELD_U16, OFFSET_OF(tempTimestamp, Minute)));
-                fields.push_back(Field(Field::FIELD_U16, OFFSET_OF(tempTimestamp, Second)));
-                fields.push_back(Field(Field::FIELD_U32, OFFSET_OF(tempTimestamp, Fraction)));
-
-                return TypeDescriptor(fields, sizeof(TDWTimestamp));
+                return TypeDescriptor(Field(Field::FIELD_VAR_BYTES, 0, sizeof(TDWTimestamp)));
             }
-            case TDW_SQL_INTERVAL_YEAR_TO_MONTH:
+            case SQLT_INTERVAL_YM:
             {
                 TDWYearMonthInterval tempYMInterval;
 
@@ -184,7 +173,7 @@ AutoPtr<Simba::DSI::ServerSemantics> OCIDriver::CreateServerSemantics()
 
                 return TypeDescriptor(fields, sizeof(TDWYearMonthInterval));
             }
-            case TDW_SQL_INTERVAL_DAY_TO_SECOND:
+            case SQLT_INTERVAL_DS:
             {
                 TDWDaySecondInterval tempDSInterval;
 
@@ -198,9 +187,7 @@ AutoPtr<Simba::DSI::ServerSemantics> OCIDriver::CreateServerSemantics()
 
                 return TypeDescriptor(fields, sizeof(TDWDaySecondInterval));
             }
-            case TDW_SQL_BINARY:
-            case TDW_SQL_VARBINARY:
-            case TDW_SQL_LONGVARBINARY:
+            case SQLT_BIN:
             {
                 simba_uint32 size =
                     EncodingInfo::GetNumBytesInCodeUnit(in_sqlType.GetEncoding()) * in_sqlType.GetLengthOrIntervalPrecision();

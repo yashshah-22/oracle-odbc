@@ -32,7 +32,10 @@ OCICustomTimestamp::~OCICustomTimestamp()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void* OCICustomTimestamp::GetBuffer()
 {
-    assert(!IsNull());
+    if (IsNull())
+    {
+        return NULL;
+    }
 
     // Perform the conversion from Oracle TIMESTAMP with timezone to SDK timestamp.
     // NOTE: We assume that if m_buffer is NULL, we're actually getting a buffer for a parameter.
