@@ -193,6 +193,7 @@ AutoPtr<Simba::DSI::ServerSemantics> OCIDriver::CreateServerSemantics()
                 return TypeDescriptor(fields, sizeof(TDWDaySecondInterval));
             }
             case SQLT_BIN:
+            case SQLT_CLOB:
             {
                 simba_uint32 size =
                     EncodingInfo::GetNumBytesInCodeUnit(in_sqlType.GetEncoding()) * in_sqlType.GetLengthOrIntervalPrecision();

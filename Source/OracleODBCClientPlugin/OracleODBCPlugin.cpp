@@ -16,6 +16,8 @@
 #include "PluginOCIIntervalDayToSecondType.h"
 #include "PluginOCIBinaryType.h"
 #include "PluginOCITimestampType.h"
+#include "PluginOCIClobType.h"
+#include "PluginOCINClobType.h"
 
 #include "SqlTypeMetadata.h"
 
@@ -117,7 +119,9 @@ public:
         m_timestampType(new PluginOCITimestampType()),
         m_intervalYearToMonthType(new PluginOCIIntervalYearToMonthType()),
         m_intervalDayToSecondType(new PluginOCIIntervalDayToSecondType()),
-        m_binaryType(new PluginOCIBinaryType())
+        m_binaryType(new PluginOCIBinaryType()),
+        m_clobType(new PluginOCIClobType()),
+        m_nclobType(new PluginOCINClobType())
     {
         VTable = &s_vtable;
         //OracleODBCCustomDescFields::InitializeDescFields();
@@ -132,6 +136,8 @@ public:
         delete m_intervalYearToMonthType;
         delete m_intervalDayToSecondType;
         delete m_binaryType;
+        delete m_clobType;
+        delete m_nclobType;
     }
 
     static ServerDSIIPluginV1_VT CreateVTable()
@@ -193,6 +199,15 @@ private:
                 return static_cast<const OracleODBCPlugin*>(in_this)->m_intervalDayToSecondType;
             case OCI_T_BIN - OCI_T_SHIFT_FACTOR:
                 return static_cast<const OracleODBCPlugin*>(in_this)->m_binaryType;
+            case OCI_T_CLOB - OCI_T_SHIFT_FACTOR:
+            {
+                if(in_sqlType == SQL_LONGVARCHAR)
+                    return static_cast<const OracleODBCPlugin*>(in_this)->m_clobType;
+                else if(in_sqlType == SQL_WLONGVARCHAR)
+                    return static_cast<const OracleODBCPlugin*>(in_this)->m_nclobType;
+
+            }
+                
             case OCI_T_DATE - OCI_T_SHIFT_FACTOR:
             case OCI_T_TIMESTAMP - OCI_T_SHIFT_FACTOR:
             case OCI_T_TIMESTAMP_TZ - OCI_T_SHIFT_FACTOR:
@@ -366,6 +381,9 @@ private:
     PluginOCIIntervalDayToSecondType* m_intervalDayToSecondType;
     PluginOCIBinaryType* m_binaryType;
     PluginOCITimestampType* m_timestampType;
+    PluginOCIClobType* m_clobType;
+    PluginOCINClobType* m_nclobType;
+
 };
 
 const ServerDSIIPluginV1_VT OracleODBCPlugin::s_vtable = OracleODBCPlugin::CreateVTable();
