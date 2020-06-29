@@ -828,19 +828,19 @@
 
 <Test Name="SQL_TO_C_Char" ID="165">
 	<ConversionKey>TypicalDate</ConversionKey>
-	<ExpectedResult>1955-10-11 00:00:00</ExpectedResult>
+	<ExpectedResult>1955-10-11 00:00:00.000000</ExpectedResult>
     <ExpectedResult-Override-SimbaClient>1955-10-11 00:00:00.000000</ExpectedResult-Override-SimbaClient>
 </Test>
 
 <Test Name="SQL_TO_C_Char" ID="166">
 	<ConversionKey>TypicalTime</ConversionKey>
-	<ExpectedResult>2013-05-01 09:30:12</ExpectedResult>
+	<ExpectedResult>2013-05-01 09:30:12.000000</ExpectedResult>
     <ExpectedResult-Override-SimbaClient>2013-05-01 09:30:12.000000</ExpectedResult-Override-SimbaClient>
 </Test>
 
 <Test Name="SQL_TO_C_Char" ID="167">
 	<ConversionKey>TypicalTimeBase24</ConversionKey>
-	<ExpectedResult>2013-05-01 13:59:23</ExpectedResult>
+	<ExpectedResult>2013-05-01 13:59:23.000000</ExpectedResult>
     <ExpectedResult-Override-SimbaClient>2013-05-01 13:59:23.000000</ExpectedResult-Override-SimbaClient>
 </Test>
 
@@ -856,7 +856,7 @@
 
 <Test Name="SQL_TO_C_Char" ID="170">
 	<ConversionKey>TypicalTimestamp</ConversionKey>
-	<ExpectedResult>1955-10-11 11:10:33</ExpectedResult>
+	<ExpectedResult>1955-10-11 11:10:33.000000</ExpectedResult>
     <ExpectedResult-Override-SimbaClient>1955-10-11 11:10:33.000000</ExpectedResult-Override-SimbaClient>
 </Test>
 
@@ -867,7 +867,7 @@
 
 <Test Name="SQL_TO_C_Char" ID="172">
 	<ConversionKey>NegativeTimestamp</ConversionKey>
-	<ExpectedResult>-1955-10-11 11:10:33</ExpectedResult>
+	<ExpectedResult>-1955-10-11 11:10:33.000000</ExpectedResult>
     <ExpectedResult-Override-SimbaClient>-1955-10-11 11:10:33.000000</ExpectedResult-Override-SimbaClient>
 </Test>
 
@@ -877,19 +877,19 @@
 
 <Test Name="SQL_TO_C_Wchar" ID="174">
 	<ConversionKey>TypicalDate</ConversionKey>
-	<ExpectedResult>1955-10-11 00:00:00</ExpectedResult>
+	<ExpectedResult>1955-10-11 00:00:00.000000</ExpectedResult>
     <ExpectedResult-Override-SimbaClient>1955-10-11 00:00:00.000000</ExpectedResult-Override-SimbaClient>
 </Test>
 
 <Test Name="SQL_TO_C_Wchar" ID="175">
 	<ConversionKey>TypicalTime</ConversionKey>
-	<ExpectedResult>2013-05-01 09:30:12</ExpectedResult>
+	<ExpectedResult>2013-05-01 09:30:12.000000</ExpectedResult>
     <ExpectedResult-Override-SimbaClient>2013-05-01 09:30:12.000000</ExpectedResult-Override-SimbaClient>
 </Test>
 
 <Test Name="SQL_TO_C_Wchar" ID="176">
 	<ConversionKey>TypicalTimeBase24</ConversionKey>
-	<ExpectedResult>2013-05-01 13:59:23</ExpectedResult>
+	<ExpectedResult>2013-05-01 13:59:23.000000</ExpectedResult>
     <ExpectedResult-Override-SimbaClient>2013-05-01 13:59:23.000000</ExpectedResult-Override-SimbaClient>
 </Test>
 
@@ -905,7 +905,7 @@
 
 <Test Name="SQL_TO_C_Wchar" ID="179">
 	<ConversionKey>TypicalTimestamp</ConversionKey>
-	<ExpectedResult>1955-10-11 11:10:33</ExpectedResult>
+	<ExpectedResult>1955-10-11 11:10:33.000000</ExpectedResult>
     <ExpectedResult-Override-SimbaClient>1955-10-11 11:10:33.000000</ExpectedResult-Override-SimbaClient>
     
 </Test>
@@ -917,7 +917,7 @@
 
 <Test Name="SQL_TO_C_Wchar" ID="181">
 	<ConversionKey>NegativeTimestamp</ConversionKey>
-	<ExpectedResult>-1955-10-11 11:10:33</ExpectedResult>
+	<ExpectedResult>-1955-10-11 11:10:33.000000</ExpectedResult>
     <ExpectedResult-Override-SimbaClient>-1955-10-11 11:10:33.000000</ExpectedResult-Override-SimbaClient>
 </Test>
 
