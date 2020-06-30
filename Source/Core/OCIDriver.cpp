@@ -194,6 +194,7 @@ AutoPtr<Simba::DSI::ServerSemantics> OCIDriver::CreateServerSemantics()
             }
             case SQLT_BIN:
             case SQLT_CLOB:
+            case SQLT_BLOB:
             {
                 simba_uint32 size =
                     EncodingInfo::GetNumBytesInCodeUnit(in_sqlType.GetEncoding()) * in_sqlType.GetLengthOrIntervalPrecision();
