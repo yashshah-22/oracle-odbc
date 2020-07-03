@@ -51,6 +51,9 @@
     <ClCompile Include="PluginOCIBLOBType.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="PluginOCIRowID.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="PluginOCISTCTimestampTZToCharCvt.h">
@@ -90,6 +93,9 @@
       <Filter>Source Files</Filter>
     </ClInclude>
     <ClInclude Include="PluginOCIBLOBType.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginOCIRowID.h">
       <Filter>Source Files</Filter>
     </ClInclude>
   </ItemGroup>

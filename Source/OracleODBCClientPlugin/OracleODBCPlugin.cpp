@@ -19,6 +19,7 @@
 #include "PluginOCIClobType.h"
 #include "PluginOCINClobType.h"
 #include "PluginOCIBLOBType.h"
+#include "PluginOCIRowID.h"
 
 #include "SqlTypeMetadata.h"
 
@@ -123,7 +124,8 @@ public:
         m_binaryType(new PluginOCIBinaryType()),
         m_clobType(new PluginOCIClobType()),
         m_nclobType(new PluginOCINClobType()),
-        m_blobType(new PluginOCIBLOBType())
+        m_blobType(new PluginOCIBLOBType()),
+        m_rowIDType(new PluginOCIRowID())
     {
         VTable = &s_vtable;
         //OracleODBCCustomDescFields::InitializeDescFields();
@@ -141,6 +143,7 @@ public:
         delete m_clobType;
         delete m_nclobType;
         delete m_blobType;
+        delete m_rowIDType;
     }
 
     static ServerDSIIPluginV1_VT CreateVTable()
@@ -216,6 +219,8 @@ private:
             case OCI_T_TIMESTAMP_TZ - OCI_T_SHIFT_FACTOR:
             case OCI_T_TIMESTAMP_LTZ - OCI_T_SHIFT_FACTOR:
                 return static_cast<const OracleODBCPlugin*>(in_this)->m_timestampType;
+            case OCI_T_RDD - OCI_T_SHIFT_FACTOR:
+                return static_cast<const OracleODBCPlugin*>(in_this)->m_rowIDType;
             default:
                 return NULL;
         }
@@ -387,6 +392,7 @@ private:
     PluginOCIClobType* m_clobType;
     PluginOCINClobType* m_nclobType;
     PluginOCIBLOBType* m_blobType;
+    PluginOCIRowID* m_rowIDType;
 
 };
 
