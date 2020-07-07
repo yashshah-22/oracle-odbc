@@ -217,7 +217,7 @@ ConversionResult* ConvertToChar(
     else
     {
         // Trim off the trailing 0, if it exists, as Oracle only gives even scales.
-        if ('0' == charBuffer[numDigits - 1])
+        if ('0' == charBufferPtr[numDigits - 1])
         {
             --numWholeDigits;
             --numDigits;

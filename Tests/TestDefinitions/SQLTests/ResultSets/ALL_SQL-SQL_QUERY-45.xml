@@ -177,7 +177,7 @@
     </Row>
     <Row RowNumber="42">
       <Cell><![CDATA[OnePlusFraction]]></Cell>
-      <Cell><![CDATA[1.]]></Cell>
+      <Cell><![CDATA[1.000001]]></Cell>
     </Row>
     <Row RowNumber="43">
       <Cell><![CDATA[SmallestDouble]]></Cell>
