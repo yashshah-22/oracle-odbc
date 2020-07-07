@@ -141,7 +141,7 @@ bool OCISimpleResultSet::Move(DSIDirection in_direction, simba_signed_native in_
             return false;
         }
     }
-    else if (++m_currentRowContext.m_currentRowInBuffer >= m_currentRowContext.m_currentBuffer->m_numRows)
+    else if (m_currentRowContext.m_currentBuffer != NULL && (++m_currentRowContext.m_currentRowInBuffer >= m_currentRowContext.m_currentBuffer->m_numRows))
     {
         if (!m_fetchThread->GetNextBuffer(m_currentRowContext.m_currentBuffer))
         {

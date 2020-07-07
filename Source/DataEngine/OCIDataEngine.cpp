@@ -645,7 +645,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
 
             //prepare select query to get the metadata of the table
             selectQuery = "select * from " + insertTableName;
-            sword errCode = OCIStmtPrepare2(
+            errCode = OCIStmtPrepare2(
                 m_context->m_svcHandle,
                 &m_context->m_stmtHandle,
                 m_context->m_errorHandle,
@@ -677,7 +677,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
 
             //prepare select query to get the metadata of the table
             selectQuery = "select * from " + insertTableName;
-            sword errCode = OCIStmtPrepare2(
+            errCode = OCIStmtPrepare2(
                 m_context->m_svcHandle,
                 &m_context->m_stmtHandle,
                 m_context->m_errorHandle,
