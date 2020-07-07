@@ -213,6 +213,7 @@ private:
                     return static_cast<const OracleODBCPlugin*>(in_this)->m_nclobType;
             }
             case OCI_T_BLOB - OCI_T_SHIFT_FACTOR:
+            case OCI_T_LBI - OCI_T_SHIFT_FACTOR:
                 return static_cast<const OracleODBCPlugin*>(in_this)->m_blobType;
             case OCI_T_DATE - OCI_T_SHIFT_FACTOR:
             case OCI_T_TIMESTAMP - OCI_T_SHIFT_FACTOR:
