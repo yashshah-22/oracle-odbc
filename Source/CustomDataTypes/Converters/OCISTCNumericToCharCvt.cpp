@@ -174,7 +174,7 @@ ConversionResult* ConvertToChar(
     }
 
     // Create a temporary buffer for the converted number.
-    simba_char charBuffer[40];
+    simba_char charBuffer[40] = {};
     simba_char* charBufferPtr = charBuffer;
 
     // Convert the Oracle NUMBER to a character string.
