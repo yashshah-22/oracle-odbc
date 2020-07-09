@@ -8,261 +8,271 @@
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="2">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="2">
     <SQL><![CDATA[SELECT * FROM internal_test.urowid_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="3">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="3">
     <SQL><![CDATA[SELECT * FROM internal_test.clob_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="4">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="4">
     <SQL><![CDATA[SELECT * FROM internal_test.nclob_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="5">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="5">
     <SQL><![CDATA[SELECT * FROM internal_test.blob_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="6">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="6">
     <SQL><![CDATA[SELECT * FROM internal_test.binary_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="7">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="7">
     <SQL><![CDATA[SELECT * FROM internal_test.varbinary_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="8">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="8">
     <SQL><![CDATA[SELECT * FROM internal_test.max_varbinary_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="9">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="9">
     <SQL><![CDATA[SELECT * FROM internal_test.interval_day_second_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>false</ValidateColumns> <!-- Touchstone bug: Incorrect precision -->
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="10">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="10">
     <SQL><![CDATA[SELECT * FROM internal_test.interval_year_month_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>false</ValidateColumns> <!-- Touchstone bug: Incorrect precision -->
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="11">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="11">
     <SQL><![CDATA[SELECT * FROM internal_test.interval_year_9_month_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>false</ValidateColumns> <!-- Touchstone bug: Incorrect precision -->
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test> 
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="12">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="12">
     <SQL><![CDATA[SELECT * FROM internal_test.date_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>false</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="13">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="13">
     <SQL><![CDATA[SELECT * FROM internal_test.timestamp_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>false</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="14">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="14">
     <SQL><![CDATA[SELECT * FROM internal_test.timestamp_9_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>false</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="15">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="15">
     <SQL><![CDATA[SELECT * FROM internal_test.timestamp_timezone_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>false</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="16">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="16">
     <SQL><![CDATA[SELECT * FROM internal_test.timestamp_local_timezone_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>false</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="17">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="17">
     <SQL><![CDATA[SELECT * FROM internal_test.char_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="18">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="18">
     <SQL><![CDATA[SELECT * FROM internal_test.nchar_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="19">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="19">
     <SQL><![CDATA[SELECT * FROM internal_test.char_default_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="20">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="20">
     <SQL><![CDATA[SELECT * FROM internal_test.nchar_default_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="21">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="21">
     <SQL><![CDATA[SELECT * FROM internal_test.varchar_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="22">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="22">
     <SQL><![CDATA[SELECT * FROM internal_test.varchar2_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="23">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="23">
     <SQL><![CDATA[SELECT * FROM internal_test.nvarchar2_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>  
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="24">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="24">
     <SQL><![CDATA[SELECT * FROM internal_test.unicode_nchar_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test> 
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="25">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="25">
     <SQL><![CDATA[SELECT * FROM internal_test.unicode_nvarchar2_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="26">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="26">
     <SQL><![CDATA[SELECT * FROM internal_test.max_nchar_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="27">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="27">
     <SQL><![CDATA[SELECT * FROM internal_test.max_char_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="28">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="28">
     <SQL><![CDATA[SELECT * FROM internal_test.max_nvarchar2_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="29">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="29">
     <SQL><![CDATA[SELECT * FROM internal_test.max_varchar2_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="30">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="30">
     <SQL><![CDATA[SELECT * FROM internal_test.binary_double_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="31">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="31">
     <SQL><![CDATA[SELECT * FROM internal_test.bd_max_min ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="32">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="32">
     <SQL><![CDATA[SELECT * FROM internal_test.binary_float_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="33">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="33">
     <SQL><![CDATA[SELECT * FROM internal_test.bf_max_min ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="34">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="34">
     <SQL><![CDATA[SELECT * FROM internal_test.float_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="35">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="35">
     <SQL><![CDATA[SELECT * FROM internal_test.real_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="36">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="36">
     <SQL><![CDATA[SELECT * FROM internal_test.tinyint_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="37">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="37">
     <SQL><![CDATA[SELECT * FROM internal_test.number_smallint_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="38">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="38">
     <SQL><![CDATA[SELECT * FROM internal_test.number_decimal_38_1 ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="39">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="39">
     <SQL><![CDATA[SELECT * FROM internal_test.decimal_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="40">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="40">
     <SQL><![CDATA[SELECT * FROM internal_test.number_decimal_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="41">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="41">
     <SQL><![CDATA[SELECT * FROM internal_test.smallint_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="42">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="42">
     <SQL><![CDATA[SELECT * FROM internal_test.integer_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="43">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="43">
     <SQL><![CDATA[SELECT * FROM internal_test.bigint_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="44">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="44">
     <SQL><![CDATA[SELECT * FROM internal_test.number_10_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="45">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="45">
     <SQL><![CDATA[SELECT * FROM internal_test.number_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="46">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="46">
     <SQL><![CDATA[SELECT * FROM internal_test.numeric_table ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="47">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="47">
     <SQL><![CDATA[SELECT * FROM internal_test.max_number_precision ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="48">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="48">
     <SQL><![CDATA[SELECT * FROM internal_test.max_number_precision_scale ORDER BY KeyColumn]]></SQL>
     <ValidateColumns>true</ValidateColumns>
     <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="49">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="49">
        <SQL><![CDATA[Select internal_test.Timeout_Sleep(15) from DUAL]]>
        </SQL>
        <SQLRETURN>SQL_ERROR</SQLRETURN>
        <SQLState>HY000</SQLState>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="50">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="50">
       <SQL><![CDATA[Select internal_test.Timeout_Sleep(5) from DUAL]]></SQL>
       <ValidateColumns>true</ValidateColumns>
       <ValidateNumericExactly>false</ValidateNumericExactly>
   </Test> 
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="51">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="51">
        <SQL><![CDATA[Select internal_test.Timeout_Sleep(20) from DUAL]]>
        </SQL>
        <SQLRETURN>SQL_ERROR</SQLRETURN>
        <SQLState>HY000</SQLState>
   </Test>
-<Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="52">
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="52">
       <SQL><![CDATA[Select internal_test.Timeout_Sleep(7) from DUAL]]></SQL>
       <ValidateColumns>true</ValidateColumns>
       <ValidateNumericExactly>false</ValidateNumericExactly>
-  </Test>  
+  </Test>
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="53">
+      <SQL><![CDATA[Select * from internal_test.longvarbinary_table]]></SQL>
+      <ValidateColumns>true</ValidateColumns>
+      <ValidateNumericExactly>false</ValidateNumericExactly>
+  </Test> 
+  <Test Name="SQL_QUERY" JavaMethod="testSqlQuery" dotNetMethod="TestSqlQuery" ID="54">
+      <SQL><![CDATA[Select * from internal_test.BFile_table]]></SQL>
+      <ValidateColumns>true</ValidateColumns>
+      <ValidateNumericExactly>false</ValidateNumericExactly>
+  </Test>   
 </TestSet>

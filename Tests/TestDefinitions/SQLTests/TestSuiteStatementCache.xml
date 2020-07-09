@@ -6,24 +6,28 @@
   <TestSet SetFile="SQLTests/TestSets/ALL_SQL.xml">
     <Ignorable type="Bug" StartId="16" EndId="16">SQL timestap timezone beffuer error</Ignorable>
     <Exclusion StartId="20"  EndId="48">Insertion into cache</Exclusion>
+    <Exclusion StartId="54" EndId="54"> OCI Invalid handle error </Exclusion>
     <ValidateColumns>true</ValidateColumns>
   </TestSet>
 
   <TestSet SetFile="SQLTests/TestSets/ALL_SQL.xml">
     <Ignorable type="Bug" StartId="16" EndId="16">SQL timestap timezone beffuer error</Ignorable>
     <Exclusion StartId="20"  EndId="48">Continuous cache hit(best case)</Exclusion>
+    <Exclusion StartId="54" EndId="54"> OCI Invalid handle error </Exclusion>
     <ValidateColumns>true</ValidateColumns>
   </TestSet>
 
   <TestSet SetFile="SQLTests/TestSets/ALL_SQL.xml">
     <Ignorable type="Bug" StartId="16" EndId="16">SQL timestap timezone beffuer error</Ignorable>
     <Exclusion StartId="21"  EndId="48">Insertion, 1 more than cache limit</Exclusion>
+    <Exclusion StartId="54" EndId="54"> OCI Invalid handle error </Exclusion>
     <ValidateColumns>true</ValidateColumns>
   </TestSet>
 
   <TestSet SetFile="SQLTests/TestSets/ALL_SQL.xml">
     <Ignorable type="Bug" StartId="16" EndId="16">SQL timestap timezone beffuer error</Ignorable>
     <Exclusion StartId="20"  EndId="48">Continuous cache miss(worst case)</Exclusion>
+    <Exclusion StartId="54" EndId="54"> OCI Invalid handle error </Exclusion>
     <ValidateColumns>true</ValidateColumns>
   </TestSet>
 
