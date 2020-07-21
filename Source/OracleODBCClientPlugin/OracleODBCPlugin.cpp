@@ -20,6 +20,9 @@
 #include "PluginOCINClobType.h"
 #include "PluginOCIBLOBType.h"
 #include "PluginOCIRowID.h"
+#include "PluginOCIWCharType.h"
+#include "PluginOCIWVarCharType.h"
+#include "PluginOCIWLongVarCharType.h"
 
 #include "SqlTypeMetadata.h"
 
@@ -125,7 +128,10 @@ public:
         m_clobType(new PluginOCIClobType()),
         m_nclobType(new PluginOCINClobType()),
         m_blobType(new PluginOCIBLOBType()),
-        m_rowIDType(new PluginOCIRowID())
+        m_rowIDType(new PluginOCIRowID()),
+        m_wCharType(new PluginOCIWCharType()),
+        m_wVarCharType(new PluginOCIWVarCharType()),
+        m_wLongVarCharType(new PluginOCIWLongVarCharType())
     {
         VTable = &s_vtable;
         //OracleODBCCustomDescFields::InitializeDescFields();
@@ -144,6 +150,9 @@ public:
         delete m_nclobType;
         delete m_blobType;
         delete m_rowIDType;
+        delete m_wCharType;
+        delete m_wVarCharType;
+        delete m_wLongVarCharType;
     }
 
     static ServerDSIIPluginV1_VT CreateVTable()
@@ -191,6 +200,18 @@ private:
         const uint16_t* in_userDataType,
         const uint16_t* in_dataSourceType)
     {
+        // Custom Type Defaults
+        switch (in_sqlType)
+        {
+            case SQL_WCHAR:
+                return static_cast<const OracleODBCPlugin*>(in_this)->m_wCharType;
+            case SQL_WVARCHAR:
+                return static_cast<const OracleODBCPlugin*>(in_this)->m_wVarCharType;
+            case SQL_WLONGVARCHAR:
+                return static_cast<const OracleODBCPlugin*>(in_this)->m_wLongVarCharType;
+        }
+
+        // Custom Metadata
         if (!in_userDataType)
         {
             return NULL;
@@ -394,6 +415,9 @@ private:
     PluginOCINClobType* m_nclobType;
     PluginOCIBLOBType* m_blobType;
     PluginOCIRowID* m_rowIDType;
+    PluginOCIWCharType* m_wCharType;
+    PluginOCIWVarCharType* m_wVarCharType;
+    PluginOCIWLongVarCharType* m_wLongVarCharType;
 
 };
 
