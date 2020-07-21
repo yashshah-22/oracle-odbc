@@ -272,7 +272,7 @@
       <SDLCheck>
       </SDLCheck>
       <AdditionalIncludeDirectories>$(DRV_INCLUDE_LIST);$(SEN_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST);$(P4_ROOT)\Drivers\OracleODBC\Maintenance\1.4\Product\Source\DataEngine\Buffers;$(P4_ROOT)\Drivers\OracleODBC\Maintenance\1.4\Product\Source\CustomDataTypes\DataTypes;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Include\DSI;$(P4_ROOT)\Drivers\OracleODBC\Maintenance\1.4\Product\Source;$(P4_ROOT)\Drivers\OracleODBC\ThirdParty\OracleOCI\19.x\w2012r2\vs2013\release64mt\include;$(P4_ROOT)\SimbaShared\Tools\Maintenance\1.0\source;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Source\ClientServer;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Source\ClientServer\Client\C++;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Include\Support\Exceptions;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Include\Support;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Include\Support\TypedDataWrapper;..\..\Include;..\DataEngine\Include;$(SIMBAENGINE_DIR)\Include\Client;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <DebugInformationFormat>None</DebugInformationFormat>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <PreprocessorDefinitions>UNICODE;_UNICODE;WIN64;_WIN64;_DEBUG;_LIB;SIMBA;_CRT_SECURENO_WARNINGS;PCRE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <MinimalRebuild>false</MinimalRebuild>
@@ -371,20 +371,42 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="OracleODBCPlugin.cpp" />
+    <ClCompile Include="PluginOCIBinaryType.cpp" />
+    <ClCompile Include="PluginOCIBLOBType.cpp" />
+    <ClCompile Include="PluginOCIClobType.cpp" />
+    <ClCompile Include="PluginOCIIntervalDayToSecondType.cpp" />
+    <ClCompile Include="PluginOCIIntervalYearToMonthType.cpp" />
+    <ClCompile Include="PluginOCINClobType.cpp" />
     <ClCompile Include="PluginOCINumericType.cpp" />
+    <ClCompile Include="PluginOCIRowID.cpp" />
     <ClCompile Include="PluginOCISTCTimestampTZToCharCvt.cpp" />
     <ClCompile Include="PluginOCISTCNumericToCharCvt.cpp" />
     <ClCompile Include="PluginOCISTCCharToBinaryCvt.cpp" />
     <ClCompile Include="PluginOCISTCNumericToBinaryCvt.cpp" />
     <ClCompile Include="OracleODBCCustomConverters.cpp" />
+    <ClCompile Include="PluginOCITimestampType.cpp" />
+    <ClCompile Include="PluginOCIWCharType.cpp" />
+    <ClCompile Include="PluginOCIWLongVarCharType.cpp" />
+    <ClCompile Include="PluginOCIWVarCharType.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="PluginOCIBinaryType.h" />
+    <ClInclude Include="PluginOCIBLOBType.h" />
+    <ClInclude Include="PluginOCIClobType.h" />
+    <ClInclude Include="PluginOCIIntervalDayToSecondType.h" />
+    <ClInclude Include="PluginOCIIntervalYearToMonthType.h" />
+    <ClInclude Include="PluginOCINClobType.h" />
     <ClInclude Include="PluginOCINumericType.h" />
+    <ClInclude Include="PluginOCIRowID.h" />
     <ClInclude Include="PluginOCISTCTimestampTZToCharCvt.h" />
     <ClInclude Include="PluginOCISTCNumericToCharCvt.h" />
     <ClInclude Include="PluginOCISTCCharToBinaryCvt.h" />
     <ClInclude Include="PluginOCISTCNumericToBinaryCvt.h" />
     <ClInclude Include="OracleODBCCustomConverters.h" />
+    <ClInclude Include="PluginOCITimestampType.h" />
+    <ClInclude Include="PluginOCIWCharType.h" />
+    <ClInclude Include="PluginOCIWLongVarCharType.h" />
+    <ClInclude Include="PluginOCIWVarCharType.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
