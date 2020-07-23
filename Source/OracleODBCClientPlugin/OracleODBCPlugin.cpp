@@ -371,7 +371,7 @@ private:
         const ServerDSIIPluginSqlTypeIDV1* sqlTypeId = in_sqlType->VTable->GetType(in_sqlType);
         const int16_t sqlType = sqlTypeId->SQLType;
         const int16_t cType = in_cType->VTable->GetType(in_cType);
-        *out_useDefault = 0;
+        *out_useDefault = 1;
         *out_created = NULL;
 
         return NULL;
