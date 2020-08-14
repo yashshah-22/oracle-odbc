@@ -234,6 +234,10 @@ void OCIQueryExecutor::PushParamData(
     simba_unsigned_native zeroBaseParamSetIdx = TO_ZERO_BASED_IDX(in_paramSet);
 
     m_pushedParamSets.m_numParamSets = simba_max(m_pushedParamSets.m_numParamSets, in_paramSet);
+    if (m_pushedParamSets.m_paramArrays.empty())
+    {
+        m_pushedParamSets.m_paramArrays.resize(m_numParams);
+    }
     OCIPushedParamArray*& pushedParamArray = m_pushedParamSets.m_paramArrays[zeroBasedParamNumber];
 
     if (NULL == pushedParamArray)
