@@ -348,7 +348,7 @@ ConversionResult* ConvertToChar(
 
         // Copy the trailing part of the numeric; 
         // eliminating all insignificant zeros to the right of the decimal place.
-        while (*(charBufferPtr + numFractionalDigits) == '0')
+        while (*(charBufferPtr + numWholeDigits + numFractionalDigits - 1) == '0')
         {
             numFractionalDigits--;
         }
