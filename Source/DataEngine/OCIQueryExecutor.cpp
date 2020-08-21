@@ -301,6 +301,17 @@ void OCIQueryExecutor::FinalizePushedParamData()
                     m_pushedParamSets.m_numParamSets, 
                     (*pushedParamArrayIter)->m_maxLen);
             }
+            else
+            {
+                paramArray->Reset(m_pushedParamSets.m_numParamSets, (*pushedParamArrayIter)->m_maxLen);
+            }
+            
+            // CheckOciSqlTypeMismatch() fuction is called to check if there is Mismatch in the
+            // OCI SQL Type with the bound OCI SQL Type
+            if (paramArray->CheckOciSqlTypeMismatch((*pushedParamArrayIter)->m_ociSqlType))
+            {
+                paramArray->SetOciSqlType((*pushedParamArrayIter)->m_ociSqlType);
+            }
 
             // Go through each pushed parameter values for the current parameter and copy them into
             // the parameter array buffer while stitching the pieces of pushed parameter values back
@@ -745,24 +756,50 @@ void OCIQueryExecutor::ExecuteQuery(simba_unsigned_native in_numParamSets)
 void OCIQueryExecutor::BindAllParamSets(simba_uint16 in_zeroBasedParamNum)
 {
     OCIParamArray& paramArray = *m_paramSets[in_zeroBasedParamNum];
-    if (!paramArray.IsBound())
+
+    // If the m_maxValueSize exceeds MAX_UB2 then the m_valueLens might overflow.
+    if (paramArray.GetMaxDataSize() > MAX_UB2)
     {
         sword err = OCIBindByPos(
-            m_context->m_stmtHandle, 
-            &m_bindings[in_zeroBasedParamNum], 
+            m_context->m_stmtHandle,
+            &m_bindings[in_zeroBasedParamNum],
             m_context->m_errorHandle,
-            TO_ONE_BASED_IDX(in_zeroBasedParamNum), 
+            TO_ONE_BASED_IDX(in_zeroBasedParamNum),
+            paramArray.GetValueBuff(0),
+            paramArray.GetMaxDataSize(),
+            paramArray.GetOciSqlType(),
+            GetBufferOf<std::vector<sb2>, sb2>(paramArray.GetNullIndicators()),
+            0,
+            0,
+            0,
+            0,
+            OCI_DEFAULT);
+        CHK_OCI_SUCCESS(m_context->m_errorHandle, err);
+        paramArray.SetUnBound();
+    }
+    else if (!paramArray.IsBound())
+    {
+        sword err = OCIBindByPos(
+            m_context->m_stmtHandle,
+            &m_bindings[in_zeroBasedParamNum],
+            m_context->m_errorHandle,
+            TO_ONE_BASED_IDX(in_zeroBasedParamNum),
             paramArray.GetValueBuff(0),
             paramArray.GetMaxDataSize(),
             paramArray.GetOciSqlType(),
             GetBufferOf<std::vector<sb2>, sb2>(paramArray.GetNullIndicators()),
             GetBufferOf<std::vector<ub2>, ub2>(paramArray.GetValueLens()),
-            0, 
-            0, 
+            0,
+            0,
             0,
             OCI_DEFAULT);
         CHK_OCI_SUCCESS(m_context->m_errorHandle, err);
-        paramArray.SetBound();
+
+        // We will have to re-bind the next data if the current data is NULL.
+        if (paramArray.GetValueBuff(0) != NULL)
+        {
+            paramArray.SetBound();
+        }
     }
 }
 
@@ -772,21 +809,44 @@ void OCIQueryExecutor::BindOneParamSet(
     simba_unsigned_native in_zeroBasedParamSetIdx)
 {
     OCIParamArray& paramArray = *m_paramSets[in_zeroBasedParamNum];
-    sword err = OCIBindByPos(
-        m_context->m_stmtHandle, 
-        &m_bindings[in_zeroBasedParamNum], 
-        m_context->m_errorHandle,
-        TO_ONE_BASED_IDX(in_zeroBasedParamNum), 
-        paramArray.GetValueBuff(in_zeroBasedParamSetIdx),
-        paramArray.GetMaxDataSize(),
-        paramArray.GetOciSqlType(),
-        GetBufferOf<std::vector<sb2>, sb2>(paramArray.GetNullIndicators(), in_zeroBasedParamSetIdx),
-        GetBufferOf<std::vector<ub2>, ub2>(paramArray.GetValueLens(), in_zeroBasedParamSetIdx),
-        0, 
-        0, 
-        0,
-        OCI_DEFAULT);
-    CHK_OCI_SUCCESS(m_context->m_errorHandle, err);
+
+    // If the m_maxValueSize exceeds MAX_UB2 then the m_valueLens might overflow.
+    if (paramArray.GetMaxDataSize() > MAX_UB2)
+    {
+        sword err = OCIBindByPos(
+            m_context->m_stmtHandle,
+            &m_bindings[in_zeroBasedParamNum],
+            m_context->m_errorHandle,
+            TO_ONE_BASED_IDX(in_zeroBasedParamNum),
+            paramArray.GetValueBuff(in_zeroBasedParamSetIdx),
+            paramArray.GetMaxDataSize(),
+            paramArray.GetOciSqlType(),
+            GetBufferOf<std::vector<sb2>, sb2>(paramArray.GetNullIndicators(), in_zeroBasedParamSetIdx),
+            0,
+            0,
+            0,
+            0,
+            OCI_DEFAULT);
+        CHK_OCI_SUCCESS(m_context->m_errorHandle, err);
+    }
+    else
+    {
+        sword err = OCIBindByPos(
+            m_context->m_stmtHandle,
+            &m_bindings[in_zeroBasedParamNum],
+            m_context->m_errorHandle,
+            TO_ONE_BASED_IDX(in_zeroBasedParamNum),
+            paramArray.GetValueBuff(in_zeroBasedParamSetIdx),
+            paramArray.GetMaxDataSize(),
+            paramArray.GetOciSqlType(),
+            GetBufferOf<std::vector<sb2>, sb2>(paramArray.GetNullIndicators(), in_zeroBasedParamSetIdx),
+            GetBufferOf<std::vector<ub2>, ub2>(paramArray.GetValueLens(), in_zeroBasedParamSetIdx),
+            0,
+            0,
+            0,
+            OCI_DEFAULT);
+        CHK_OCI_SUCCESS(m_context->m_errorHandle, err);
+    }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -1112,15 +1172,20 @@ void OCIQueryExecutor::SetupParamArray(
 
     OCIParamArray*& paramArray = m_paramSets[in_zeroBasedParamNum];
 
-    // CheckOciSqlTypeMismatch() fuction is called to check if there is Mismatch in the
-    // OCI SQL Type with the bound OCI SQL Type
-    if (NULL == paramArray || paramArray -> CheckOciSqlTypeMismatch(GetOciSqlType(in_paramSrc)))
+    if (NULL == paramArray)
     {
         paramArray = new OCIParamArray(GetOciSqlType(in_paramSrc), in_numParamSets, maxValueSize);
     }
     else
     {
         paramArray->Reset(in_numParamSets, maxValueSize);
+    }
+
+    // CheckOciSqlTypeMismatch() fuction is called to check if there is Mismatch in the
+    // OCI SQL Type with the bound OCI SQL Type
+    if (paramArray->CheckOciSqlTypeMismatch(GetOciSqlType(in_paramSrc)))
+    {
+        paramArray->SetOciSqlType(GetOciSqlType(in_paramSrc));
     }
 
 }
