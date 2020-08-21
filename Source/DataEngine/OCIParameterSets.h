@@ -228,12 +228,26 @@ namespace OracleOCI
             m_isBound = true;
         }
 
+        /// @brief Set to indicate the parameter array is unbound against OCI.
+        void SetUnBound()
+        {
+            m_isBound = false;
+        }
+
         /// @brief Set the NULL indicator to NOTNULL for the specified value in the parameter array.
         /// 
         /// @param in_zeroBasedParamSetNum  Specify which value in the parameter array to set for.
         void SetNotNull(simba_unsigned_native in_zeroBasedParamSetNum)
         {
             m_nullIndicators[in_zeroBasedParamSetNum] = OCI_IND_NOTNULL;
+        }
+
+        /// @brief Sets the OCI SQL type of the parameter.
+        ///
+        /// @param in_ociSqlType   The OCI SQL type of the parameter.
+        void SetOciSqlType(ub2 in_ociSqlType)
+        {
+            m_ociSqlType = in_ociSqlType;
         }
 
         /// @brief Set the actual length for the specified value in the parameter array.
@@ -290,7 +304,7 @@ namespace OracleOCI
         simba_uint32 m_maxValueSize;
 
         // The OCI SQL type of the parameter.
-        const ub2 m_ociSqlType;
+        ub2 m_ociSqlType;
 
         // Indicate whether the parameter array is bound against OCI.
         bool m_isBound;

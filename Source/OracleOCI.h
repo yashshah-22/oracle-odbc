@@ -110,6 +110,9 @@ namespace OracleOCI
         // Maximum upper bound for statement cache size i.e range of uint16
 #define MAX_STATEMENT_CACHE_SIZE 65535
 
+        // Maximum ub2 size
+#define MAX_UB2 65535
+
         // Minimum lower bound for fetch buffer size
 #define MIN_FETCH_BUFFER_SIZE 32000
 
