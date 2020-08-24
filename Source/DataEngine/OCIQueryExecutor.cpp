@@ -1162,6 +1162,17 @@ void OCIQueryExecutor::SetupParamArray(
             break;
         }
 
+        case SQL_CHAR:
+        case SQL_VARCHAR:
+        case SQL_LONGVARCHAR:
+        case SQL_WCHAR:
+        case SQL_WVARCHAR:
+        case SQL_WLONGVARCHAR:
+        {
+            maxValueSize = in_paramSrc.GetLength() * OCI_MAX_NUM_BYTES_PER_CHAR;
+            break;
+        }
+
         // This should be for variable length data types.
         default:
         {
