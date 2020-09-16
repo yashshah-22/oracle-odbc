@@ -205,7 +205,10 @@ void OCIQueryExecutor::PopulateParameters(IParameterManager* in_paramManager)
             {
                 paramSource->SetIntervalPrecision(metadata->GetLengthOrIntervalPrecision());
             }
-            paramSource->SetLength(column->GetColumnSize());
+            else
+            {
+                paramSource->SetLength(column->GetColumnSize());
+            }
             paramSource->SetPrecision(metadata->GetPrecision());
             paramSource->SetScale(metadata->GetScale());
             paramSource->SetUnsigned(metadata->IsUnsigned());
