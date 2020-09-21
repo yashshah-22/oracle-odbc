@@ -45,7 +45,7 @@ using namespace Simba::DriverSupport;
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIConnection::OCIConnection(OCIEnvironment* in_environment, const simba_uint32 in_connectionID) :
-    DSLockableConnection(in_environment),
+    DSCommonConnection(in_environment),
     m_log(CreateConnectionLog(in_connectionID)),
     m_ociService(NULL),
     m_ociSPool(NULL),
@@ -92,7 +92,7 @@ void OCIConnection::Commit()
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIConnection::Connect(const DSIConnSettingRequestMap& in_connectionSettings)
+void OCIConnection::HandleConnect(const DSIConnSettingRequestMap& in_connectionSettings)
 {
     ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "Connect");
 
@@ -930,7 +930,7 @@ void OCIConnection::ToNativeSQL(const simba_wstring& in_string, simba_wstring& o
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIConnection::UpdateConnectionSettings(
+void OCIConnection::HandleUpdateConnectionSettings(
     const DSIConnSettingRequestMap& in_connectionSettings,
     DSIConnSettingResponseMap& out_connectionSettings)
 {
@@ -1022,7 +1022,7 @@ void OCIConnection::UnregisterAutoCommitListener(IAutoCommitChangedListener* in_
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIConnection::DoReset()
+void OCIConnection::HandleDoReset()
 {
     ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "DoReset");
 
