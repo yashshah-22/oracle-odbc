@@ -101,8 +101,8 @@ namespace OracleOCI
         /// 
         /// @param in_connectionID Connection ID
         ///
-        /// @return ILogger instance. (NOT OWN)
-        virtual ILogger* CreateConnectionLog(const simba_uint32 in_connectionID);
+        /// @return DSLogger instance. (NOT OWN)
+        virtual Simba::DriverSupport::DSLogger* CreateConnectionLog(const simba_uint32 in_connectionID);
 
         /// @brief Retrieve the OCISvcCtx handle.
         /// 
@@ -265,7 +265,16 @@ namespace OracleOCI
             bool in_clientHasPlugins,
             simba_wstring& out_dsiiConfig);
 
-
+    // Protected ===================================================================================
+    protected:
+        /// @brief Gets the DSLogger.
+        ///
+        /// Overriding the default implementation in DSCommonConnection to return a non-NULL
+        /// DSLogger to enable the feature that allows logging to be configured via the connection
+        /// string or DSN.
+        ///
+        /// @return The DSLogger. (NOT OWN)
+        virtual Simba::DriverSupport::DSLogger* GetDSLogger();
 
     // Private =====================================================================================
     private:
@@ -299,7 +308,7 @@ namespace OracleOCI
         void SetConnectionPropertyValues();
 
         // The driver-wide logger. (NOT OWN)
-        ILogger* m_log;
+        Simba::DriverSupport::DSLogger* m_log;
 
         // OCI service handle. (OWN)
         OCISvcCtx* m_ociService;

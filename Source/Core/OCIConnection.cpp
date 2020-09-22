@@ -92,6 +92,12 @@ void OCIConnection::Commit()
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
+DSLogger* OCIConnection::GetDSLogger()
+{
+    return m_log;
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIConnection::HandleConnect(const DSIConnSettingRequestMap& in_connectionSettings)
 {
     ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "Connect");
@@ -763,7 +769,7 @@ ILogger* OCIConnection::GetLog()
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-ILogger* OCIConnection::CreateConnectionLog(const simba_uint32 in_connectionID)
+DSLogger* OCIConnection::CreateConnectionLog(const simba_uint32 in_connectionID)
 {
     // Each connection will create its own log file.  This helps in debugging when you are testing 
     // the driver in a multi-threaded environment.
