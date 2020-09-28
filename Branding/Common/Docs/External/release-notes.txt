@@ -3,33 +3,36 @@ Simba Oracle ODBC Driver Release Notes
 ==============================================================================
 
 The release notes provide details of enhancements, features, known issues, and 
-workflow changes in Simba Oracle ODBC Driver 1.4.4, as well as the version 
+workflow changes in Simba Oracle ODBC Driver 1.4.5, as well as the version 
 history. 
 
 
-1.4.4 ========================================================================
+1.4.5 ========================================================================
 
-Released 2020-08-28
+Released 2020-09-30
+
+Enhancements & New Features
+
+ * [ORCL-666] Updated logging configurations
+ 
+   You can now configure logging for the current connection by setting the
+   logging configuration properties in the DSN or in a connection string. For
+   more information, see the Installation and Configuration Guide.
+   
+ * [ORCL-482] Custom maximum name lengths
+
+   You can now customize the maximum length of the names of catalogs, columns,
+   schemas, and tables. To do this, set the lengths using the connection 
+   properties MaxCatalogNameLen, MaxColumnNameLen, MaxSchemaNameLen, and 
+   MaxTableNameLen. For more information, see the Installation and 
+   Configuration Guide.
+
 
 Resolved Issues
-The following issues have been resolved in Simba Oracle ODBC Driver 1.4.4.
+The following issue has been resolved in Simba Oracle ODBC Driver 1.4.5.
 
- * [ORCL-639] If you use a workflow of PREPARE -> BIND -> EXECUTE -> BIND -> 
-   EXECUTE, the driver terminates unexpectedly.
-
- * [ORCL-640] When retrieving data from a NUMBER column that includes the 
-   value 1.000001, the driver returns "1.".
-
- * [ORCL-654] In some cases, when inserting large BLOB data, the data becomes 
-   truncated or replaced with NULL.
-
- * [ORCL-656] Fetching DECIMAL data truncates the data.
-
- * [ORCL-657] In some cases, non-English text is truncated.
-
-   This issue has been resolved. The driver incorrectly treated the COLUMNSIZE 
-   attribute in SqlBindParameter as a number of bytes rather than a number of 
-   characters. Now, the driver treates COLUMNSIZE as a number of characters.
+ * [ORCL-668] When converting interval types from C to SQL, the driver 
+   terminates unexpectedly.
 
 
 Known Issues
@@ -111,6 +114,31 @@ The following changes may disrupt established workflows for the driver.
 
 
 Version History ==============================================================
+
+1.4.4 ------------------------------------------------------------------------
+
+Released 2020-08-28
+
+Resolved Issues
+The following issues have been resolved in Simba Oracle ODBC Driver 1.4.4.
+
+ * [ORCL-639] If you use a workflow of PREPARE -> BIND -> EXECUTE -> BIND -> 
+   EXECUTE, the driver terminates unexpectedly.
+
+ * [ORCL-640] When retrieving data from a NUMBER column that includes the 
+   value 1.000001, the driver returns "1.".
+
+ * [ORCL-654] In some cases, when inserting large BLOB data, the data becomes 
+   truncated or replaced with NULL.
+
+ * [ORCL-656] Fetching DECIMAL data truncates the data.
+
+ * [ORCL-657] In some cases, non-English text is truncated.
+
+   This issue has been resolved. The driver incorrectly treated the COLUMNSIZE 
+   attribute in SqlBindParameter as a number of bytes rather than a number of 
+   characters. Now, the driver treates COLUMNSIZE as a number of characters.
+   
 
 1.4.3 ------------------------------------------------------------------------
 
