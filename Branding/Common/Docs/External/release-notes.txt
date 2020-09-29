@@ -29,8 +29,8 @@ Enhancements & New Features
    
  * [ORCL-667] Updated OpenSSL version
 
-   The driver now uses OpenSSL version 1.1.0g. Previously, the driver used 
-   OpenSSL version 1.1.0d. 
+   The driver now uses OpenSSL version 1.1.1g. Previously, the driver used 
+   OpenSSL version 1.1.1d. 
 
 
 Resolved Issues
