@@ -9,7 +9,7 @@ history.
 
 1.4.5 ========================================================================
 
-Released 2020-09-30
+Released 2020-10-05
 
 Enhancements & New Features
 
@@ -26,6 +26,11 @@ Enhancements & New Features
    properties MaxCatalogNameLen, MaxColumnNameLen, MaxSchemaNameLen, and 
    MaxTableNameLen. For more information, see the Installation and 
    Configuration Guide.
+   
+ * [ORCL-667] Updated OpenSSL version
+
+   The driver now uses OpenSSL version 1.1.0g. Previously, the driver used 
+   OpenSSL version 1.1.0d. 
 
 
 Resolved Issues
