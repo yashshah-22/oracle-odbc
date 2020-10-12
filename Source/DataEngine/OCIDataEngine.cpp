@@ -216,39 +216,52 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
 //Add for auto IPD support. find the keywords "insert into <table name> values (...)" in order.
 //Then we can match the "?" in bracket with columns in target table and get the metadata by sending
 //a select query.
-#define CHECK_KEYWORD()                                                                 \
-    if (i == keywordStartPos)                                                           \
-    {                                                                                   \
-        keywordStartPos++;                                                              \
-    }                                                                                   \
-    else                                                                                \
-    {                                                                                   \
-        if (!insertFound)                                                               \
-        {                                                                               \
-            if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "insert", 6) == 0)   \
-            {                                                                           \
-                insertFound = true;                                                     \
-            }                                                                           \
-        }                                                                               \
-        else if (!intoFound)                                                            \
-        {                                                                               \
-            if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "into", 4) == 0)     \
-            {                                                                           \
-                intoFound = true;                                                       \
-            }                                                                           \
-        }                                                                               \
-        else if (insertTableName.empty())                                               \
-        {                                                                               \
-            insertTableName = sqlQuery.substr(keywordStartPos, i - keywordStartPos);    \
-        }                                                                               \
-        else if (!valuesFound)                                                          \
-        {                                                                               \
-            if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "values", 6) == 0)   \
-            {                                                                           \
-                valuesFound = true;                                                     \
-            }                                                                           \
-        }                                                                               \
-        keywordStartPos = i + 1;                                                        \
+#define CHECK_KEYWORD()                                                                         \
+    if (i == keywordStartPos)                                                                   \
+    {                                                                                           \
+        keywordStartPos++;                                                                      \
+    }                                                                                           \
+    else                                                                                        \
+    {                                                                                           \
+        if (!insertFound)                                                                       \
+        {                                                                                       \
+            if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "insert", 6) == 0)           \
+            {                                                                                   \
+                insertFound = true;                                                             \
+            }                                                                                   \
+        }                                                                                       \
+        else if (!intoFound)                                                                    \
+        {                                                                                       \
+            if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "into", 4) == 0)             \
+            {                                                                                   \
+                intoFound = true;                                                               \
+            }                                                                                   \
+        }                                                                                       \
+        else if (insertTableName.empty())                                                       \
+        {                                                                                       \
+            if (sqlQuery[keywordStartPos] == '\"')                                              \
+            {                                                                                   \
+                int end = sqlQuery.find_first_of('\"', keywordStartPos + 1);                    \
+                insertTableName = sqlQuery.substr(keywordStartPos, end - keywordStartPos + 1 ); \
+                keywordStartPos = end + 1;                                                      \
+                if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "values", 6) == 0)       \
+                {                                                                               \
+                    valuesFound = true;                                                         \
+                }                                                                               \
+            }                                                                                   \
+            else                                                                                \
+            {                                                                                   \
+                insertTableName = sqlQuery.substr(keywordStartPos, i - keywordStartPos);        \
+            }                                                                                   \
+        }                                                                                       \
+        else if (!valuesFound)                                                                  \
+        {                                                                                       \
+            if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "values", 6) == 0)           \
+            {                                                                                   \
+                valuesFound = true;                                                             \
+            }                                                                                   \
+        }                                                                                       \
+        keywordStartPos = i + 1;                                                                \
     }
 
 IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
