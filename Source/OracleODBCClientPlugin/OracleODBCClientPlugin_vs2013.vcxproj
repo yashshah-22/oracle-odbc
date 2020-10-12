@@ -271,7 +271,7 @@
       <Optimization>Disabled</Optimization>
       <SDLCheck>
       </SDLCheck>
-      <AdditionalIncludeDirectories>$(DRV_INCLUDE_LIST);$(SEN_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST);$(P4_ROOT)\Drivers\OracleODBC\Maintenance\1.4\Product\Source\DataEngine\Buffers;$(P4_ROOT)\Drivers\OracleODBC\Maintenance\1.4\Product\Source\CustomDataTypes\DataTypes;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Include\DSI;$(P4_ROOT)\Drivers\OracleODBC\Maintenance\1.4\Product\Source;$(P4_ROOT)\Drivers\OracleODBC\ThirdParty\OracleOCI\19.x\w2012r2\vs2013\release64mt\include;$(P4_ROOT)\SimbaShared\Tools\Maintenance\1.0\source;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Source\ClientServer;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Source\ClientServer\Client\C++;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Include\Support\Exceptions;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Include\Support;$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Include\Support\TypedDataWrapper;..\..\Include;..\DataEngine\Include;$(SIMBAENGINE_DIR)\Include\Client;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(DRV_INCLUDE_LIST);$(SEN_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST);$(SIMBAENGINE_DIR)\Include\Client;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <PreprocessorDefinitions>UNICODE;_UNICODE;WIN64;_WIN64;_DEBUG;_LIB;SIMBA;_CRT_SECURENO_WARNINGS;PCRE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
