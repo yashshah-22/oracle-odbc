@@ -394,6 +394,7 @@
       <Filter>Core\Include</Filter>
     </ClInclude>
     <ClInclude Include="OCICustomTypes.h" />
+    <ClInclude Include="OracleOCIDefinitions.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="exports.def" />

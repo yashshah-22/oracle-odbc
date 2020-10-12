@@ -14,7 +14,8 @@
 
 #include <vector>
 
-#include "OracleOCI.h"
+#include "OracleOCIDefinitions.h"
+#include "Simba.h"
 
 class PluginOCISTCNumericToCharCvt : public ServerDSIIPluginSQLToCConverterV1
 {

@@ -10,8 +10,6 @@
 
 #include "OracleODBCCustomConverters.h"
 
-#include "OCICustomNumeric.h"
-
 #include "EncodingInfo.h"
 
 #include "IWStringConverter.h"

@@ -1142,6 +1142,7 @@ $(XCOPY)
     <ClInclude Include="Core\OCIStatementCache.h" />
     <ClInclude Include="OCICustomTypes.h" />
     <ClInclude Include="OracleOCI.h" />
+    <ClInclude Include="OracleOCIDefinitions.h" />
     <ClInclude Include="OracleODBCUtils.h" />
     <ClInclude Include="Resources\OracleODBCProductVersion.h" />
     <ClInclude Include="Resources\resource.h" />
