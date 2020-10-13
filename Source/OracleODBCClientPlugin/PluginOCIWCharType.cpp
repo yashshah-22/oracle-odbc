@@ -8,12 +8,10 @@
 
 #include "PluginOCIWCharType.h"
 #include "TypedDataWrapperDefns.h"
-#include "OracleODBCCustomConverters.h"
 #include "TypeDefines.h"
 #include "OracleOCIDefinitions.h"
 #include "EncodingInfo.h"
 
-#define OFFSET_OF(obj, member) static_cast<uint32_t>((size_t)&obj.member - (size_t)&obj)
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 PluginOCIWCharType::PluginOCIWCharType() :
     m_typeID({

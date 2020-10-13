@@ -8,9 +8,6 @@
 #include "OCICustomTypes.h"
 
 #include "PluginOCISTCNumericToCharCvt.h"
-#include "PluginOCISTCTimestampTZToCharCvt.h"
-#include "PluginOCISTCCharToBinaryCvt.h"
-#include "PluginOCISTCNumericToBinaryCvt.h"
 #include "PluginOCINumericType.h"
 #include "PluginOCIIntervalYearToMonthType.h"
 #include "PluginOCIIntervalDayToSecondType.h"
@@ -302,24 +299,6 @@ private:
 
         const bool isCCharacter = (cType == SQL_C_CHAR || cType == SQL_C_WCHAR);
 
-        //ServerDSIIPluginEncodingConverterV1* encConverter = NULL;
-        //if (isCCharacter)
-        //{
-        //    if (!_this->m_clientServices->VTable->IsAsciiCompatible(_this->m_clientServices, cTypeEnc))
-        //    {
-        //        const ServerDSIIPluginErrorV1* err = _this->m_clientServices->VTable->CreateEncodingConverter(
-        //            _this->m_clientServices,
-        //            0, /*UTF-8*/
-        //            cTypeEnc,
-        //            true,
-        //            &encConverter);
-        //        if (err)
-        //        {
-        //            return err;
-        //        }
-        //    }
-        //}
-
         // We have only custom SQL->C_Char converters
         if(!isCCharacter)
         {
@@ -336,10 +315,6 @@ private:
                 *out_created = new PluginOCISTCNumericToCharCvt(cTypeEnc);
                 out_useDefault = 0;
                 return NULL;
-            }
-            case SQL_TIMESTAMP:
-            {
-                // ToDo: Implement Timestamp->C_Char converter
             }
             default:
             {

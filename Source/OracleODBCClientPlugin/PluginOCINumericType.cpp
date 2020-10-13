@@ -8,11 +8,9 @@
 
 #include "PluginOCINumericType.h"
 #include "TypedDataWrapperDefns.h"
-#include "OracleODBCCustomConverters.h"
 #include "TypeDefines.h"
 #include "OracleOCIDefinitions.h"
 
-#define OFFSET_OF(obj, member) static_cast<uint32_t>((size_t)&obj.member - (size_t)&obj)
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 PluginOCINumericType::PluginOCINumericType() :
     m_typeID({
