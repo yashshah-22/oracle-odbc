@@ -379,11 +379,7 @@
     <ClCompile Include="PluginOCINClobType.cpp" />
     <ClCompile Include="PluginOCINumericType.cpp" />
     <ClCompile Include="PluginOCIRowID.cpp" />
-    <ClCompile Include="PluginOCISTCTimestampTZToCharCvt.cpp" />
     <ClCompile Include="PluginOCISTCNumericToCharCvt.cpp" />
-    <ClCompile Include="PluginOCISTCCharToBinaryCvt.cpp" />
-    <ClCompile Include="PluginOCISTCNumericToBinaryCvt.cpp" />
-    <ClCompile Include="OracleODBCCustomConverters.cpp" />
     <ClCompile Include="PluginOCITimestampType.cpp" />
     <ClCompile Include="PluginOCIWCharType.cpp" />
     <ClCompile Include="PluginOCIWLongVarCharType.cpp" />
@@ -398,11 +394,7 @@
     <ClInclude Include="PluginOCINClobType.h" />
     <ClInclude Include="PluginOCINumericType.h" />
     <ClInclude Include="PluginOCIRowID.h" />
-    <ClInclude Include="PluginOCISTCTimestampTZToCharCvt.h" />
     <ClInclude Include="PluginOCISTCNumericToCharCvt.h" />
-    <ClInclude Include="PluginOCISTCCharToBinaryCvt.h" />
-    <ClInclude Include="PluginOCISTCNumericToBinaryCvt.h" />
-    <ClInclude Include="OracleODBCCustomConverters.h" />
     <ClInclude Include="PluginOCITimestampType.h" />
     <ClInclude Include="PluginOCIWCharType.h" />
     <ClInclude Include="PluginOCIWLongVarCharType.h" />

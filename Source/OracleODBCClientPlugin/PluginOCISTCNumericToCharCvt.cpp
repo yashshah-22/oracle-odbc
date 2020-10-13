@@ -7,17 +7,10 @@
 // =================================================================================================
 
 #include "PluginOCISTCNumericToCharCvt.h"
-
-#include "OracleODBCCustomConverters.h"
-
 #include "EncodingInfo.h"
-
 #include "IWStringConverter.h"
-
 #include "Platform.h"
-
 #include "SingleRowConversionListener.h"
-
 #include "NumericTypesConversion.h"
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////

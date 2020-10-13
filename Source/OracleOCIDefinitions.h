@@ -91,6 +91,10 @@ namespace Simba
         // Default the stable buffer limit for 32bit windows. 
 #define MAX_WIN32_MEM_LIMIT 500000000
 
+        // Determine offset for members in an obj
+#define OFFSET_OF(obj, member) static_cast<uint32_t>((size_t)&obj.member - (size_t)&obj)
+
+
 
         /* DEFINES for OCI types that have been shifted to comply with ODBC spec  for user types
         * and not overlap any SQL type definitions (user types should be >4000).
