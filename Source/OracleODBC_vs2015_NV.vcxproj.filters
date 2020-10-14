@@ -121,6 +121,7 @@
     <ClInclude Include="Setup\OCIMainDialog.h" />
     <ClInclude Include="Setup\ODBCConnection.h" />
     <ClInclude Include="OracleOCIDefinitions.h" />
+    <ClInclude Include="OCICustomTypes.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Resources\OracleOCI.rc" />
