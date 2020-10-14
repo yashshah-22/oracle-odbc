@@ -7,48 +7,99 @@
     <Filter Include="Shared">
       <UniqueIdentifier>{6de7a185-bcd2-4068-9569-bd543aaa5428}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\CustomDataTypes">
+      <UniqueIdentifier>{bb03ee01-71ab-45a7-8b01-4132e8ba1780}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\CustomDataTypes\Converters">
+      <UniqueIdentifier>{53162481-5d8c-4c7d-aec1-b21c78ccfbdd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\CustomDataTypes\DataTypes">
+      <UniqueIdentifier>{03d42ac7-a07b-4e6f-8953-d86172fafbf6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="OracleODBCPlugin.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="PluginOCISTCTimestampTZToCharCvt.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="PluginOCIBinaryType.cpp">
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
     </ClCompile>
-    <ClCompile Include="PluginOCISTCNumericToCharCvt.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="PluginOCIBLOBType.cpp">
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
     </ClCompile>
-    <ClCompile Include="PluginOCISTCCharToBinaryCvt.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="PluginOCIClobType.cpp">
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
     </ClCompile>
-    <ClCompile Include="PluginOCISTCNumericToBinaryCvt.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="PluginOCIIntervalDayToSecondType.cpp">
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
     </ClCompile>
-    <ClCompile Include="OracleODBCCustomConverters.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="PluginOCIIntervalYearToMonthType.cpp">
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginOCINClobType.cpp">
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
     </ClCompile>
     <ClCompile Include="PluginOCINumericType.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginOCIRowID.cpp">
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginOCITimestampType.cpp">
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginOCIWCharType.cpp">
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginOCIWLongVarCharType.cpp">
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginOCIWVarCharType.cpp">
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
+    </ClCompile>
+    <ClCompile Include="PluginOCISTCNumericToCharCvt.cpp">
+      <Filter>Source Files\CustomDataTypes\Converters</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="PluginOCISTCTimestampTZToCharCvt.h">
-      <Filter>Source Files</Filter>
+    <ClInclude Include="PluginOCIBinaryType.h">
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
     </ClInclude>
-    <ClInclude Include="PluginOCISTCNumericToCharCvt.h">
-      <Filter>Source Files</Filter>
+    <ClInclude Include="PluginOCIBLOBType.h">
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
     </ClInclude>
-    <ClInclude Include="PluginOCISTCCharToBinaryCvt.h">
-      <Filter>Source Files</Filter>
+    <ClInclude Include="PluginOCIClobType.h">
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
     </ClInclude>
-    <ClInclude Include="PluginOCISTCNumericToBinaryCvt.h">
-      <Filter>Source Files</Filter>
+    <ClInclude Include="PluginOCIIntervalDayToSecondType.h">
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
     </ClInclude>
-    <ClInclude Include="OracleODBCCustomConverters.h">
-      <Filter>Source Files</Filter>
+    <ClInclude Include="PluginOCIIntervalYearToMonthType.h">
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginOCINClobType.h">
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
     </ClInclude>
     <ClInclude Include="PluginOCINumericType.h">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginOCIRowID.h">
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginOCITimestampType.h">
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginOCIWCharType.h">
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginOCIWLongVarCharType.h">
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginOCIWVarCharType.h">
+      <Filter>Source Files\CustomDataTypes\DataTypes</Filter>
+    </ClInclude>
+    <ClInclude Include="PluginOCISTCNumericToCharCvt.h">
+      <Filter>Source Files\CustomDataTypes\Converters</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
