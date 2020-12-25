@@ -3,41 +3,19 @@ Simba Oracle ODBC Driver Release Notes
 ==============================================================================
 
 The release notes provide details of enhancements, features, known issues, and 
-workflow changes in Simba Oracle ODBC Driver 1.4.5, as well as the version 
+workflow changes in Simba Oracle ODBC Driver 1.4.6, as well as the version 
 history. 
 
 
-1.4.5 ========================================================================
+1.4.6 ========================================================================
 
-Released 2020-10-05
-
-Enhancements & New Features
-
- * [ORCL-666] Updated logging configurations
- 
-   You can now configure logging for the current connection by setting the
-   logging configuration properties in the DSN or in a connection string. For
-   more information, see the Installation and Configuration Guide.
-   
- * [ORCL-482] Custom maximum name lengths
-
-   You can now customize the maximum length of the names of catalogs, columns,
-   schemas, and tables. To do this, set the lengths using the connection 
-   properties MaxCatalogNameLen, MaxColumnNameLen, MaxSchemaNameLen, and 
-   MaxTableNameLen. For more information, see the Installation and 
-   Configuration Guide.
-   
- * [ORCL-667] Updated OpenSSL version
-
-   The driver now uses OpenSSL version 1.1.1g. Previously, the driver used 
-   OpenSSL version 1.1.1d. 
-
+Released 2020-12-31
 
 Resolved Issues
-The following issue has been resolved in Simba Oracle ODBC Driver 1.4.5.
+The following issue has been resolved in Simba Oracle ODBC Driver 1.4.6.
 
- * [ORCL-668] When converting interval types from C to SQL, the driver 
-   terminates unexpectedly.
+ * [ORCL-672] If a table contains double quotations ("), the driver does not
+   properly parse the query. 
 
 
 Known Issues
@@ -119,6 +97,39 @@ The following changes may disrupt established workflows for the driver.
 
 
 Version History ==============================================================
+
+1.4.5 ------------------------------------------------------------------------
+
+Released 2020-10-05
+
+Enhancements & New Features
+
+ * [ORCL-666] Updated logging configurations
+ 
+   You can now configure logging for the current connection by setting the
+   logging configuration properties in the DSN or in a connection string. For
+   more information, see the Installation and Configuration Guide.
+   
+ * [ORCL-482] Custom maximum name lengths
+
+   You can now customize the maximum length of the names of catalogs, columns,
+   schemas, and tables. To do this, set the lengths using the connection 
+   properties MaxCatalogNameLen, MaxColumnNameLen, MaxSchemaNameLen, and 
+   MaxTableNameLen. For more information, see the Installation and 
+   Configuration Guide.
+   
+ * [ORCL-667] Updated OpenSSL version
+
+   The driver now uses OpenSSL version 1.1.1g. Previously, the driver used 
+   OpenSSL version 1.1.1d. 
+
+
+Resolved Issues
+The following issue has been resolved in Simba Oracle ODBC Driver 1.4.5.
+
+ * [ORCL-668] When converting interval types from C to SQL, the driver 
+   terminates unexpectedly.
+
 
 1.4.4 ------------------------------------------------------------------------
 
