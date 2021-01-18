@@ -721,6 +721,7 @@ $(XCOPY)</Command>
       <LinkTimeCodeGeneration>Default</LinkTimeCodeGeneration>
       <OptimizeReferences>true</OptimizeReferences>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <GenerateDebugInformation>debug</GenerateDebugInformation>
     </Link>
     <PostBuildEvent>
       <Message>Copying ICU DLLs and Error Messages...</Message>
@@ -898,8 +899,7 @@ $(XCOPY)</Command>
       <IgnoreAllDefaultLibraries>
       </IgnoreAllDefaultLibraries>
       <ShowProgress>NotSet</ShowProgress>
-      <GeneratedebugInformation>
-      </GeneratedebugInformation>
+      <GeneratedebugInformation>debug</GeneratedebugInformation>
     </Link>
     <PostBuildEvent>
       <Message>Copying ICU DLLs and Error Messages...</Message>
