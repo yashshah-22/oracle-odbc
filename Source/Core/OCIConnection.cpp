@@ -371,16 +371,20 @@ void OCIConnection::HandleConnect(const DSIConnSettingRequestMap& in_connectionS
     }
 
 
-    // set OCI's statment cahing limit
-    // by default m_stmtCacheSize is set to 0
-    errorCode = OCIAttrSet(
-        m_ociService,
-        OCI_HTYPE_SVCCTX,
-        (dvoid *)&m_settings.m_stmtCacheSize,
-        static_cast<ub4>(sizeof(m_settings.m_stmtCacheSize)),
-        OCI_ATTR_STMTCACHESIZE,
-        m_ociError);
-    CHK_OCI_SUCCESS(m_ociError, errorCode);
+    // set OCI's statment caching limit if statement caching 
+    // is enabled
+    // by default m_stmtCacheSize is set to 20
+    if (m_settings.m_isStmtCacheEnabled)
+    {
+        errorCode = OCIAttrSet(
+            m_ociService,
+            OCI_HTYPE_SVCCTX,
+            (dvoid *)&m_settings.m_stmtCacheSize,
+            static_cast<ub4>(sizeof(m_settings.m_stmtCacheSize)),
+            OCI_ATTR_STMTCACHESIZE,
+            m_ociError);
+        CHK_OCI_SUCCESS(m_ociError, errorCode);
+    }
 
     // Create and register a transaction handle.
     
