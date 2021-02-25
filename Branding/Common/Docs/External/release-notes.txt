@@ -3,19 +3,20 @@ Simba Oracle ODBC Driver Release Notes
 ==============================================================================
 
 The release notes provide details of enhancements, features, known issues, and 
-workflow changes in Simba Oracle ODBC Driver 1.4.6, as well as the version 
+workflow changes in Simba Oracle ODBC Driver 1.4.7, as well as the version 
 history. 
 
 
-1.4.6 ========================================================================
+1.4.7 ========================================================================
 
-Released 2020-12-31
+Released 2021-02-26
 
 Resolved Issues
-The following issue has been resolved in Simba Oracle ODBC Driver 1.4.6.
+The following issue has been resolved in Simba Oracle ODBC Driver 1.4.7.
 
- * [ORCL-672] If a table contains double quotations ("), the driver does not
-   properly parse the query. 
+ * [ORCL-672] In some cases, when you disable statement caching, alter the 
+   metadata, and then run a query, an error message is displayed or invalid 
+   data is returned because the driver incorrectly caches the queries.
 
 
 Known Issues
@@ -97,6 +98,17 @@ The following changes may disrupt established workflows for the driver.
 
 
 Version History ==============================================================
+
+1.4.6 ------------------------------------------------------------------------
+
+Released 2020-12-31
+
+Resolved Issues
+The following issue has been resolved in Simba Oracle ODBC Driver 1.4.6.
+
+ * [ORCL-672] If a table contains double quotations ("), the driver does not
+   properly parse the query. 
+
 
 1.4.5 ------------------------------------------------------------------------
 
