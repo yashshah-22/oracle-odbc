@@ -271,7 +271,7 @@ void OCIFetchThread::DoStop()
 void OCIFetchThread::ErrorCleanup(const simba_string& fnName, sword rc)
 {
     m_logger->LogFunctionEntrance(LOG_NAMESPACE, "OCIFetchThread", "ErrorCleanup");
-    m_logger->LogTrace(LOG_NAMESPACE, "OCIFetchThread", "ErrorCleanup", "FnName = %s and rc = %d", fnName, rc);
+    m_logger->LogTrace(LOG_NAMESPACE, "OCIFetchThread", "ErrorCleanup", "FnName = %s and rc = %d", fnName.c_str(), rc);
     m_currentNumFetchedRows = 0;
     m_cachedBuffers[m_bufferCacheIndex].m_numRows = m_currentNumFetchedRows;
     m_cachedBuffers[m_bufferCacheIndex].m_serverHasMoreRows = false;
