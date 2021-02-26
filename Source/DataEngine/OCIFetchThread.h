@@ -81,7 +81,7 @@ namespace OracleOCI
         private:
             /// @brief Incase OCI function returns error then cleanup Fetchthread
             ///
-            void ErrorCleanup();
+            void ErrorCleanup(const simba_string& fnName,sword rc);
 
             // The data engine context. (NOT OWN)
             OCIContext* m_context;

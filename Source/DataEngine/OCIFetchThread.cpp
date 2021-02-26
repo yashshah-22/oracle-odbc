@@ -132,7 +132,7 @@ void OCIFetchThread::DoExecute()
                 OCI_DEFAULT);
             if (m_errorCode != OCI_SUCCESS)
             {
-                ErrorCleanup();
+                ErrorCleanup("OCIDefineByPos", m_errorCode);
                 return;
             }
 
@@ -150,7 +150,7 @@ void OCIFetchThread::DoExecute()
                     m_context->m_errorHandle);
                 if (m_errorCode != OCI_SUCCESS)
                 {
-                    ErrorCleanup();
+                    ErrorCleanup("OCIAttrSet-ID", m_errorCode);
                     return;
                 }
 
@@ -164,7 +164,7 @@ void OCIFetchThread::DoExecute()
                     m_context->m_errorHandle);
                 if (m_errorCode != OCI_SUCCESS)
                 {
-                    ErrorCleanup();
+                    ErrorCleanup("OCIAttrSet-Form", m_errorCode);
                     return;
                 }
             }
@@ -201,7 +201,7 @@ void OCIFetchThread::DoExecute()
                     OCI_DEFAULT);
                 if (!CheckStmtFetch(m_context->m_errorHandle, m_errorCode, m_statement->GetWarningListener()))
                 {
-                    ErrorCleanup();
+                    ErrorCleanup("OCIStmtFetch2", m_errorCode);
                     return;
                 }
 
@@ -214,7 +214,7 @@ void OCIFetchThread::DoExecute()
                     m_context->m_errorHandle);
                 if (m_errorCode != OCI_SUCCESS)
                 {
-                    ErrorCleanup();
+                    ErrorCleanup("OCIAttrGet", m_errorCode);
                     return;
                 }
                 
@@ -268,9 +268,10 @@ void OCIFetchThread::DoStop()
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIFetchThread::ErrorCleanup()
+void OCIFetchThread::ErrorCleanup(const simba_string& fnName, sword rc)
 {
     m_logger->LogFunctionEntrance(LOG_NAMESPACE, "OCIFetchThread", "ErrorCleanup");
+    m_logger->LogTrace(LOG_NAMESPACE, "OCIFetchThread", "ErrorCleanup", "FnName = %s and rc = %d", fnName, rc);
     m_currentNumFetchedRows = 0;
     m_cachedBuffers[m_bufferCacheIndex].m_numRows = m_currentNumFetchedRows;
     m_cachedBuffers[m_bufferCacheIndex].m_serverHasMoreRows = false;
