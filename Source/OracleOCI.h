@@ -454,9 +454,10 @@ inline void CheckStmtExecute(
 /// @param in_warningListener   The warning listener to log warnings to. If this is NULL,
 ///                             warnings are treated as errors instead. (NOT OWN)
 ///
-/// @ return   bool value indicating whether warning/error can be ignored. 
-///                       True - can be ignored.
-///                       False - cannot be ignored.
+/// @ return   bool value indicating whether warning/error can be ignored i.e. the fetch thread
+///            should be throw an error.
+///                       True - can be ignored and fetch thread doesn't throw an error
+///                       False - cannot be ignored and fetch thread throws an error
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 inline bool CheckStmtFetch(
     OCIError* in_errorHandle,
@@ -488,9 +489,8 @@ inline bool CheckStmtFetch(
                     DIAG_GENERAL_WARNING,
                     errorCode,
                     simba_wstring(reinterpret_cast<simba_char*>(errorMsgBuffer)));
-                return true;
             }
-            break;
+            return true;
         }
         // Intentional fall-through for NULL warning listeners.
     }
