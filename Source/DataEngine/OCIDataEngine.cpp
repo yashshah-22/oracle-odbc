@@ -1468,28 +1468,19 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
                 CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
 
-                if (-127 == scale)
+                if (-127 == scale || 0 == precision)
                 {
-                    if (0 == precision)
-                    {
-                        // scale = -127 and precision = 0 from Oracle indicate that it is a NUMBER 
-                        // column defined with out p and s. In that case we map it to a DECIMAL 
-                        // column with p = 38 and scale = 0.
-                        precision = 38;
-                        scale = 0;
-                    }
-                    else
-                    {
-                        // scale = -127 and precision != 0 indicate that the column is a FLOAT type.
-                        // In that case we map it to SQL_DOUBLE.
-                        typeMeta.Attach(NULL);
-                        typeMeta.Attach(
-                            SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                                SQL_FLOAT));
-                        typeMeta->SetTypeName(OCI_TN_FLOAT);
-                        typeMeta->SetColumnSize(DOUBLE_FLOAT_PRECISION);
-                        break;
-                    }
+                    // precision = 0 from Oracle indicate that it is a NUMBER 
+                    // column defined with out p and s which is mapped to FLOAT type.
+                    // scale = -127 and precision != 0 indicate that the column is a FLOAT type.
+                    // In that case we map it to SQL_DOUBLE.
+                    typeMeta.Attach(NULL);
+                    typeMeta.Attach(
+                        SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                            SQL_FLOAT));
+                    typeMeta->SetTypeName(OCI_TN_FLOAT);
+                    typeMeta->SetColumnSize(DOUBLE_FLOAT_PRECISION);
+                    break;
                 }
                 else if ((38 != precision) &&
                          (scale > precision))

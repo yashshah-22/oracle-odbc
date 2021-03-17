@@ -203,12 +203,12 @@
     <Test Name="T-FULL-API-20.29" ID="29">
 		<NumRows>3</NumRows>
 		
-		<RealInsertVal1>4.5</RealInsertVal1>
-		<RealInsertVal2>0</RealInsertVal2>
+		<RealInsertVal1>0</RealInsertVal1>
+		<RealInsertVal2>4.5</RealInsertVal2>
 		<RealInsertVal3>12.6</RealInsertVal3>
 		
-		<RealInsertInd1>-3</RealInsertInd1>
-		<RealInsertInd2>-1</RealInsertInd2>
+		<RealInsertInd1>-1</RealInsertInd1>
+		<RealInsertInd2>-3</RealInsertInd2>
 		<RealInsertInd3>-3</RealInsertInd3>
 		
 		<IntegerInsertVal1>900</IntegerInsertVal1>
