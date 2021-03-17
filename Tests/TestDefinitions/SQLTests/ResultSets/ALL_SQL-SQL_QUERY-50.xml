@@ -3,7 +3,7 @@
   <ColumnDescriptions>
     <Column>
       <Name><![CDATA[INTERNAL_TEST.TIMEOUT_SLEEP(5)]]></Name>
-      <SQLType Type="SQL_DECIMAL" Precision = "38" DisplaySize="40" />
+      <SQLType Type="SQL_FLOAT" Precision = "53" DisplaySize="24" />
     </Column>
   </ColumnDescriptions>
   <RowDescriptions RowCount="1">                     

@@ -4507,5 +4507,76 @@
     <Attribute>SQL_DESC_LITERAL_PREFIX</Attribute>
     <ExpectedValue>''</ExpectedValue>
   </Test>
+
+  <!-- Verifiy Concise type for aggregate functions -->
+  <Test Name="SQLCOLATTRIBUTE_NUMERIC" ID="505">
+    <Description>SQLColAttribute(SQL_DESC_CONCISE_TYPE) for Numeric column</Description>
+    <SQLType>SQL_NUMERIC</SQLType>
+    <QueryParameter>AggregateFnQuery</QueryParameter>
+    <AggregateFnQuery>SELECT SUM(COLUMN1) FROM INTERNAL_TEST.DECIMAL_TABLE</AggregateFnQuery>
+    <Attribute>SQL_DESC_CONCISE_TYPE</Attribute>
+    <ExpectedValue>6</ExpectedValue>
+    <ODBCVersion>SQL_OV_ODBC3</ODBCVersion>
+  </Test>
   
+  <Test Name="SQLCOLATTRIBUTE_NUMERIC" ID="506">
+    <Description>SQLColAttribute(SQL_DESC_CONCISE_TYPE) for Numeric column</Description>
+    <SQLType>SQL_NUMERIC</SQLType>
+    <QueryParameter>AggregateFnQuery</QueryParameter>
+    <AggregateFnQuery>SELECT SUM(COLUMN1) FROM INTERNAL_TEST.NUMERIC_TABLE</AggregateFnQuery>
+    <Attribute>SQL_DESC_CONCISE_TYPE</Attribute>
+    <ExpectedValue>6</ExpectedValue>
+    <ODBCVersion>SQL_OV_ODBC3</ODBCVersion>
+  </Test>
+
+  <Test Name="SQLCOLATTRIBUTE_NUMERIC" ID="507">
+    <Description>SQLColAttribute(SQL_DESC_CONCISE_TYPE) for Numeric column</Description>
+    <SQLType>SQL_NUMERIC</SQLType>
+    <QueryParameter>AggregateFnQuery</QueryParameter>
+    <AggregateFnQuery>SELECT SUM(COLUMN1) FROM INTERNAL_TEST.NUMBER_TABLE</AggregateFnQuery>
+    <Attribute>SQL_DESC_CONCISE_TYPE</Attribute>
+    <ExpectedValue>6</ExpectedValue>
+    <ODBCVersion>SQL_OV_ODBC3</ODBCVersion>
+  </Test>
+
+  <Test Name="SQLCOLATTRIBUTE_NUMERIC" ID="508">
+    <Description>SQLColAttribute(SQL_DESC_CONCISE_TYPE) for Numeric column</Description>
+    <SQLType>SQL_NUMERIC</SQLType>
+    <QueryParameter>AggregateFnQuery</QueryParameter>
+    <AggregateFnQuery>SELECT SUM(COLUMN1) FROM INTERNAL_TEST.INTEGER_TABLE</AggregateFnQuery>
+    <Attribute>SQL_DESC_CONCISE_TYPE</Attribute>
+    <ExpectedValue>6</ExpectedValue>
+    <ODBCVersion>SQL_OV_ODBC3</ODBCVersion>
+  </Test>
+
+  <Test Name="SQLCOLATTRIBUTE_NUMERIC" ID="509">
+    <Description>SQLColAttribute(SQL_DESC_CONCISE_TYPE) for Numeric column</Description>
+    <SQLType>SQL_NUMERIC</SQLType>
+    <QueryParameter>AggregateFnQuery</QueryParameter>
+    <AggregateFnQuery>SELECT SUM(COLUMN1) FROM INTERNAL_TEST.SMALLINT_TABLE</AggregateFnQuery>
+    <Attribute>SQL_DESC_CONCISE_TYPE</Attribute>
+    <ExpectedValue>6</ExpectedValue>
+    <ODBCVersion>SQL_OV_ODBC3</ODBCVersion>
+  </Test>
+
+  <Test Name="SQLCOLATTRIBUTE_NUMERIC" ID="510">
+    <Description>SQLColAttribute(SQL_DESC_CONCISE_TYPE) for Numeric column</Description>
+    <SQLType>SQL_NUMERIC</SQLType>
+    <QueryParameter>AggregateFnQuery</QueryParameter>
+    <AggregateFnQuery>SELECT SUM(COLUMN1) FROM INTERNAL_TEST.FLOAT_TABLE</AggregateFnQuery>
+    <Attribute>SQL_DESC_CONCISE_TYPE</Attribute>
+    <ExpectedValue>6</ExpectedValue>
+    <ODBCVersion>SQL_OV_ODBC3</ODBCVersion>
+  </Test>
+
+  <Test Name="SQLCOLATTRIBUTE_NUMERIC" ID="511">
+    <Description>SQLColAttribute(SQL_DESC_CONCISE_TYPE) for Numeric column</Description>
+    <SQLType>SQL_NUMERIC</SQLType>
+    <QueryParameter>AggregateFnQuery</QueryParameter>
+    <AggregateFnQuery>SELECT SUM(COLUMN1) FROM INTERNAL_TEST.REAL_TABLE</AggregateFnQuery>
+    <Attribute>SQL_DESC_CONCISE_TYPE</Attribute>
+    <ExpectedValue>6</ExpectedValue>
+    <ODBCVersion>SQL_OV_ODBC3</ODBCVersion>
+  </Test>
+
  </TestSet>

@@ -116,7 +116,8 @@ namespace OracleOCI
         /// @return Pointer to the beginning of the parameter value buffer. (NOT OWN)
         simba_byte* GetValueBuff(simba_unsigned_native in_zeroBasedParamSetNum)
         {
-            if (OCI_IND_NULL == m_nullIndicators[in_zeroBasedParamSetNum])
+            // m_dataBuff.size() = 0 indicates all data being inputted is NULL.
+            if (m_dataBuff.size() == 0)
             {
                 return NULL;
             }

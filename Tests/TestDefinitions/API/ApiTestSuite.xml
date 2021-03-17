@@ -917,7 +917,7 @@
     </TestSet>
 
   <TestSet SetFile="API/TestSets/InputParamArrays.xml">
-    <Exclusion StartID="29" EndID="32">internal.param_test table and TouchstoneDir not defined and clarified.</Exclusion>
+    <Exclusion StartID="30" EndID="32">internal.param_test table and TouchstoneDir not defined and clarified.</Exclusion>
     <!-- The working table containing the following columns. The content of the table will be deleted before running the test. -->
     <WorkingTable>internal_test.InputParamArrays_Test_Table</WorkingTable>
 
