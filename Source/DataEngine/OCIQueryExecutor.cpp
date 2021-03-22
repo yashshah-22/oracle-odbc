@@ -372,6 +372,8 @@ void OCIQueryExecutor::FinalizePushedParamData()
                     paramArray->SetValueLen(
                         zeroBasedParamSetIdx, 
                         (*pushedParamValIter)->m_totalLen);
+
+                    paramArray->SetNotNull(zeroBasedParamSetIdx);
                 }
             }
         }
