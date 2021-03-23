@@ -1,15 +1,15 @@
 <?xml version="1.0"?>
 <Dependencies>
 <File>
-<Source>..\Common\icu\58.2.x\vs2013\release64mt\lib\sbicudt58_64.dll</Source>
+<Source>..\Common\icu\58.3.x\vs2013\release64mt\lib\sbicudt58_64.dll</Source>
 <Target>lib\sbicudt58_64.dll</Target>
 </File>
 <File>
-<Source>..\Common\icu\58.2.x\vs2013\release64mt\lib\sbicuin58_64.dll</Source>
+<Source>..\Common\icu\58.3.x\vs2013\release64mt\lib\sbicuin58_64.dll</Source>
 <Target>lib\sbicuin58_64.dll</Target>
 </File>
 <File>
-<Source>..\Common\icu\58.2.x\vs2013\release64mt\lib\sbicuuc58_64.dll</Source>
+<Source>..\Common\icu\58.3.x\vs2013\release64mt\lib\sbicuuc58_64.dll</Source>
 <Target>lib\sbicuuc58_64.dll</Target>
 </File>
 <File>
