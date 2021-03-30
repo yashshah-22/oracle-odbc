@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?> <!--debug-->
+<TestSuite Name="API Tests">
+
+    <GenerateResults>false</GenerateResults>
+    <GenerateMode>false</GenerateMode>
+
+    <TestSet Name="CatalogFunctionsDSSpecificADW" SetFile="API/TestSets/CatalogFunctionsDSSpecific.xml" >
+        <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=$(UID);PWD=$(PWD);SVC=ORCL.simba.ad;MEMLIM=1000000</ConnectionString>
+        <ResultSetBaseDir>API/ResultSets/ADW</ResultSetBaseDir>
+        <BaselineDirectory>API/ResultSets/ADW</BaselineDirectory>
+        <Exclusion StartId="3" EndId="3">SQLTablePrivileges known bug</Exclusion>
+    </TestSet>
+
+    <TestSet Name="UserFilteredCatalogFunctionsDSSpecificADW" SetFile="API/TestSets/CatalogFunctionsDSSpecific.xml" >
+        <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=$(UID);PWD=$(PWD);SVC=ORCL.simba.ad;MEMLIM=1000000;ENABLEUSERFILTRATION=1</ConnectionString>
+        <ResultSetBaseDir>API/ResultSets/ADW/UserFiltration</ResultSetBaseDir>
+        <BaselineDirectory>API/ResultSets/ADW/UserFiltration</BaselineDirectory>
+        <Exclusion StartId="3" EndId="3">SQLTablePrivileges known bug</Exclusion>
+        <Exclusion StartId="6" EndId="7">Not required (Since it's already run in CatalogFunctions)</Exclusion>
+    </TestSet>
+
+   
+</TestSuite>

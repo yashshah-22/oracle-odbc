@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?> <!--debug-->
 <TestSuite Name="API Tests">
-    <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=ssltest;PWD=Sunshine4u;SVC=ORCL.simba.ad;MEMLIM=1000000</ConnectionString>
+    <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=$(UID);PWD=$(PWD);SVC=ORCL.simba.ad;MEMLIM=1000000</ConnectionString>
     <ResultSetBaseDir>API/ResultSets</ResultSetBaseDir>
     <BaselineDirectory>API/ResultSets</BaselineDirectory>
     <LengthForCharCol>255</LengthForCharCol>
@@ -262,23 +262,23 @@
         <IncompleteDSN>Bamboo DSN</IncompleteDSN>
 
         <DSN>Bamboo DSN</DSN>
-        <UserName>ssltest</UserName>
-        <Password>Sunshine4u</Password>
+        <UserName>$(UID)</UserName>
+        <Password>$(PWD)</Password>
 
         <!-- A working connection string. -->
-        <DriverConnectionString>DSN=Bamboo DSN;UID=ssltest;PWD=Sunshine4u</DriverConnectionString>
+        <DriverConnectionString>DSN=Bamboo DSN;UID=$(UID);PWD=$(PWD)</DriverConnectionString>
 
         <!-- Two sets of DSNs and their usernames and passwords to be used sequentially. -->
         <DSN1>Bamboo DSN</DSN1>
-        <Username1>ssltest</Username1>
-        <Password1>Sunshine4u</Password1>
+        <Username1>$(UID)</Username1>
+        <Password1>$(PWD)</Password1>
         <DSN2>Bamboo DSN</DSN2>
-        <Username2>ssltest</Username2>
-        <Password2>Sunshine4u</Password2>
+        <Username2>$(UID)</Username2>
+        <Password2>$(PWD)</Password2>
 
         <!-- Two connection strings to be used sequentially. The first data source should have the following catalog name. -->
-        <DriverConnectionString1>DSN=Bamboo DSN;UID=ssltest;PWD=Sunshine4u</DriverConnectionString1>
-        <DriverConnectionString2>DSN=Bamboo DSN;UID=ssltest;PWD=Sunshine4u</DriverConnectionString2>
+        <DriverConnectionString1>DSN=Bamboo DSN;UID=$(UID);PWD=$(PWD)</DriverConnectionString1>
+        <DriverConnectionString2>DSN=Bamboo DSN;UID=$(UID);PWD=$(PWD)</DriverConnectionString2>
         <CatalogName>postgres</CatalogName>
     </TestSet>
 
@@ -382,7 +382,7 @@
 
 
     <TestSet Name="UserFilteredCatalogFunctions" SetFile="API/TestSets/CatalogFunctions.xml" >
-        <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=ssltest;PWD=Sunshine4u;SVC=ORCL.simba.ad;MEMLIM=1000000;ENABLEUSERFILTRATION=1</ConnectionString>
+        <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=$(UID);PWD=$(PWD);SVC=ORCL.simba.ad;MEMLIM=1000000;ENABLEUSERFILTRATION=1</ConnectionString>
         <ResultSetBaseDir>API/ResultSets/UserFiltration</ResultSetBaseDir>
         <BaselineDirectory>API/ResultSets/UserFiltration</BaselineDirectory>
         <Exclusion StartId="6"  EndId="6">Same behavior as Oracle's driver</Exclusion>
@@ -493,6 +493,9 @@
         <Exclusion StartId="36"  EndId="36">GUID type not supported.</Exclusion>
         <Exclusion StartId="37"  EndId="37">Image type not supported.</Exclusion>
         <Exclusion StartId="38"  EndId="39">Text, Ntext type not supported.</Exclusion>
+
+        <Exclusion StartId="41" EndId="41"> Long RAW reached EOL </Exclusion>
+        <Exclusion StartId="98" EndId="98"> Long RAW reached EOL </Exclusion>
 
         <SimpleSelectQuery>SELECT Column1 FROM internal_test.varchar_table WHERE KeyColumn LIKE 'Fake%'</SimpleSelectQuery>
 
@@ -794,6 +797,20 @@
         <Ignorable type="Bug" StartId="1" EndId="4" driverManager="SimbaDM">[ODBC1376]. Maybe a DM issue</Ignorable>
         <Ignorable type="Bug" StartId="467" EndId="467">Touchstone issue</Ignorable>
 
+		<Exclusion StartId="21" EndId="21"> Long RAW reached EOL </Exclusion>
+		<Exclusion StartId="44" EndId="44"> Long RAW reached EOL </Exclusion>
+		<Exclusion StartId="67" EndId="67"> Long RAW reached EOL </Exclusion>
+		<Exclusion StartId="92" EndId="92"> Long RAW reached EOL </Exclusion>
+		<Exclusion StartId="168" EndId="168"> Long RAW reached EOL </Exclusion>
+		<Exclusion StartId="208" EndId="208"> Long RAW reached EOL </Exclusion>
+		<Exclusion StartId="248" EndId="248"> Long RAW reached EOL </Exclusion>
+		<Exclusion StartId="291" EndId="291"> Long RAW reached EOL </Exclusion>
+		<Exclusion StartId="331" EndId="331"> Long RAW reached EOL </Exclusion>
+		<Exclusion StartId="371" EndId="371"> Long RAW reached EOL </Exclusion>
+		<Exclusion StartId="414" EndId="414"> Long RAW reached EOL </Exclusion>
+        <Exclusion StartId="479" EndId="479"> Long RAW reached EOL </Exclusion>
+        <Exclusion StartId="492" EndId="492"> Long RAW reached EOL </Exclusion>
+
         <SimpleDMLStatement>UPDATE internal_test.bigint_table SET KeyColumn = KeyColumn</SimpleDMLStatement>
 
     </TestSet>
@@ -801,6 +818,7 @@
     <TestSet SetFile="API/TestSets/SQLDescribeCol.xml" >
         <Exclusion StartId="8" EndId="8">SQL_BIT not supported.</Exclusion>
         <Exclusion StartId="21" EndId="21">SQL_TIME not supported.</Exclusion>
+        <Exclusion StartId="6" EndId="6"> Long RAW reached EOL </Exclusion>
     </TestSet>
 
     <TestSet SetFile="API/TestSets/SQLGetInfo.xml">
@@ -1427,8 +1445,8 @@
 
         <!--connection information for testcases-->
         <DSN>Bamboo DSN</DSN>
-        <UID>ssltest</UID>
-        <PWD>Sunshine4u</PWD>
+        <UID>$(UID)</UID>
+        <PWD>$(PWD)</PWD>
 
         <Schema>internal_test</Schema>
         <PKTable>internal_test.varchar_table</PKTable>
@@ -1461,11 +1479,11 @@
         <Rows>2</Rows>
 
         <!-- Connection string with a different DSN (but the same driver) -->
-        <DSN2ConnectionString>DSN=Bamboo DSN;UID=ssltest;PWD=Sunshine4u</DSN2ConnectionString>
+        <DSN2ConnectionString>DSN=Bamboo DSN;UID=$(UID);PWD=$(PWD)</DSN2ConnectionString>
 
         <!-- Expected value of SQL_DATASOURCE_NAME and SQL_USER_NAME when a connection with above connection string is made -->
         <DSN2>Bamboo DSN</DSN2>
-        <UserName2>ssltest</UserName2>
+        <UserName2>$(UID)</UserName2>
     </TestSet>
 
     <TestSet SetFile="API/TestSets/DiagnosticsTests.xml">
@@ -1515,12 +1533,12 @@
         <Ignorable type="Bug" StartId="14" EndId="15">wrong error code</Ignorable>
 
         <DSN>Bamboo DSN</DSN>
-        <UID>ssltest</UID>
-        <PWD>Sunshine4u</PWD>
+        <UID>$(UID)</UID>
+        <PWD>$(PWD)</PWD>
         <UnauthorizedUID>UnauthorizedUID</UnauthorizedUID>
-        <DriverConnectionString>DSN=Bamboo DSN;UID=ssltest;PWD=Sunshine4u</DriverConnectionString>
-        <InvalidAttributeConnectionString>DSN=Bamboo DSN;UID=ssltest;PWD=Sunshine4u;InvalidAtt=XYZ</InvalidAttributeConnectionString>
-        <UnauthorizedConnectionString>DSN=Bamboo DSN;UID=ssltest;PWD=abc</UnauthorizedConnectionString>
+        <DriverConnectionString>DSN=Bamboo DSN;UID=$(UID);PWD=$(PWD)</DriverConnectionString>
+        <InvalidAttributeConnectionString>DSN=Bamboo DSN;UID=$(UID);PWD=$(PWD);InvalidAtt=XYZ</InvalidAttributeConnectionString>
+        <UnauthorizedConnectionString>DSN=Bamboo DSN;UID=$(UID);PWD=abc</UnauthorizedConnectionString>
         <needsUIDOrPWD>true</needsUIDOrPWD>
     </TestSet>
 
@@ -1578,10 +1596,10 @@
         <Exclusion StartId="8" EndId="9">Procedure MultipleStatements_SP not set in test data</Exclusion>
         <Exclusion StartId="12" EndId="12">Procedure MultipleStatements_SP not set in test data</Exclusion>
 
-        <DriverConnectionDriver>DSN=Bamboo DSN;UID=ssltest;PWD=Sunshine4u</DriverConnectionDriver>
+        <DriverConnectionDriver>DSN=Bamboo DSN;UID=$(UID);PWD=$(PWD)</DriverConnectionDriver>
         <DSN>Bamboo DSN</DSN>
-        <UID>ssltest</UID>
-        <PWD>Sunshine4u</PWD>
+        <UID>$(UID)</UID>
+        <PWD>$(PWD)</PWD>
         
         <!--simple select queries used in the test cases-->
         <SimpleSelectQuery>select Column1 from internal_test.NVarchar2_Table where 'Hello'=Column1</SimpleSelectQuery>

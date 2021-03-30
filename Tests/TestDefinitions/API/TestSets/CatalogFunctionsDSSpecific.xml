@@ -31,7 +31,7 @@
         <ProcColFilter></ProcColFilter>
     </Test>
         <Test Name="T-FULL-API-12.204"   ID="6" >
-    <ConnectionString>DSN=Bamboo DSN;UID=ssltest;PWD=Sunshine4u;SVC=ORCL.simba.ad;MEMLIM=1000000;EnableTableTypes=1;</ConnectionString>
+    <ConnectionString>DSN=Bamboo DSN;SVC=ORCL.simba.ad;MEMLIM=1000000;EnableTableTypes=1;</ConnectionString>
     <ResultFileName>T-FULL-API-12.204(SYSTEMTABLES)-6</ResultFileName>
     <TableTypeFilter>SYSTEM TABLE</TableTypeFilter>
     <CatalogFilter></CatalogFilter>
@@ -40,7 +40,7 @@
     </Test>
     <!-- To test if UserFiltration takes precedence over EnableTableTypes -->
     <Test Name="T-FULL-API-12.204"   ID="7" >
-        <ConnectionString>DSN=Bamboo DSN;UID=ssltest;PWD=Sunshine4u;SVC=orcl.simba.ad;EnableTableTypes=1;ENABLEUSERFILTRATION=1</ConnectionString>
+        <ConnectionString>DSN=Bamboo DSN;SVC=orcl.simba.ad;EnableTableTypes=1;ENABLEUSERFILTRATION=1</ConnectionString>
         <ResultFileName>T-FULL-API-12.204(UserFiltration)-7</ResultFileName>
         <TableTypeFilter>SYSTEM TABLE</TableTypeFilter>
         <CatalogFilter></CatalogFilter>
