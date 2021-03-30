@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?> 
 <TestSuite Name="SQL Tests">
-    <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=ssltest;PWD=Sunshine4u;SVC=orcl.simba.ad;QUERYTIMEOUT=10</ConnectionString>
+    <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=$(UID);PWD=$(PWD);SVC=orcl.simba.ad;QUERYTIMEOUT=20</ConnectionString>
     <BaselineDirectory>SQLTests/ResultSets</BaselineDirectory>
   <TestSet SetFile="SQLTests/TestSets/ALL_SQL.xml">
         <ValidateColumns>true</ValidateColumns>
         <Ignorable type="Bug" StartId="16" EndId="16">SQL timestap timezone beffuer error</Ignorable>
-        <Exclusion StartId="54" EndId="54"> OCI Invalid handle error </Exclusion>
+        <Exclusion StartId="51" EndId="51"> OCI Invalid handle error </Exclusion>
+        <Exclusion StartId="52" EndId="52"> Long RAW reached EOL </Exclusion>
   </TestSet>
 </TestSuite>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <TestSuite Name="API Tests">
-    <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=ssltest;PWD=Sunshine4u;SVC=orcl.simba.ad;MEMLIM=1000000;ENABLESTMTCACHE=true;STMTCACHESIZE=20;</ConnectionString>
+    <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=$(UID);PWD=$(PWD);SVC=orcl.simba.ad;MEMLIM=1000000;ENABLESTMTCACHE=true;STMTCACHESIZE=20;</ConnectionString>
     <ResultSetBaseDir>API/ResultSets</ResultSetBaseDir>
     <BaselineDirectory>API/ResultSets</BaselineDirectory>
     <LengthForCharCol>255</LengthForCharCol>
@@ -249,23 +249,23 @@
         <IncompleteDSN>Bamboo DSN</IncompleteDSN>
 
         <DSN>Bamboo DSN</DSN>
-        <UserName>ssltest</UserName>
-        <Password>Sunshine4u</Password>
+        <UserName>$(UID)</UserName>
+        <Password>$(PWD)</Password>
 
         <!-- A working connection string. -->
-        <DriverConnectionString>DSN=Bamboo DSN;UID=ssltest;PWD=Sunshine4u</DriverConnectionString>
+        <DriverConnectionString>DSN=Bamboo DSN;UID=$(UID);PWD=$(PWD)</DriverConnectionString>
 
         <!-- Two sets of DSNs and their usernames and passwords to be used sequentially. -->
         <DSN1>Bamboo DSN</DSN1>
-        <Username1>ssltest</Username1>
-        <Password1>Sunshine4u</Password1>
+        <Username1>$(UID)</Username1>
+        <Password1>$(PWD)</Password1>
         <DSN2>Bamboo DSN</DSN2>
-        <Username2>ssltest</Username2>
-        <Password2>Sunshine4u</Password2>
+        <Username2>$(UID)</Username2>
+        <Password2>$(PWD)</Password2>
 
         <!-- Two connection strings to be used sequentially. The first data source should have the following catalog name. -->
-        <DriverConnectionString1>DSN=Bamboo DSN;UID=ssltest;PWD=Sunshine4u</DriverConnectionString1>
-        <DriverConnectionString2>DSN=Bamboo DSN;UID=ssltest;PWD=Sunshine4u</DriverConnectionString2>
+        <DriverConnectionString1>DSN=Bamboo DSN;UID=$(UID);PWD=$(PWD)</DriverConnectionString1>
+        <DriverConnectionString2>DSN=Bamboo DSN;UID=$(UID);PWD=$(PWD)</DriverConnectionString2>
         <CatalogName>postgres</CatalogName>
     </TestSet>
 

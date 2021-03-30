@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?> 
 <TestSuite Name="Data Conversion"> 
-  <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=ssltest;PWD=Sunshine4u;SVC=orcl.simba.ad</ConnectionString>
+  <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=$(UID);PWD=$(PWD);SVC=orcl.simba.ad</ConnectionString>
   <TestSet SetFile="DataConversion/TestSets/Sql_Interval_Year_Month.xml" />
   <TestSet SetFile="DataConversion/TestSets/Sql_Interval_Day_Second.xml" />
   <TestSet SetFile="DataConversion/TestSets/Sql_Binary.xml" />
