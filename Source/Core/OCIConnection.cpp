@@ -1003,10 +1003,10 @@ void OCIConnection::HandleUpdateConnectionSettings(
     {
         VerifyRequiredSetting(UID_KEY, in_connectionSettings, out_connectionSettings);
 
-        VerifyOptionalSetting(PWD_KEY, in_connectionSettings, out_connectionSettings);
-        if (!(DSConnectionUtils::ReadUTF8StringSetting(PWD_KEY, in_connectionSettings, m_settings.m_password, DS_OPTIONAL_SETTING, *m_log)))
+        VerifyOptionalSetting(PWDE_KEY, in_connectionSettings, out_connectionSettings);
+        if (!(DSConnectionUtils::ReadUTF8StringSetting(PWDE_KEY, in_connectionSettings, m_settings.m_password, DS_OPTIONAL_SETTING, *m_log)))
         {
-            VerifyRequiredSetting(PWDE_KEY, in_connectionSettings, out_connectionSettings);
+            VerifyRequiredSetting(PWD_KEY, in_connectionSettings, out_connectionSettings);
         }
     }
 
