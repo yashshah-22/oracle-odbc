@@ -4093,4 +4093,10 @@
 	<SQLState>01S07</SQLState>
 </Test>
 
+<!-- Double Round off error test ORCL-713 -->
+<Test Name="SQL_TO_C_Double" ID="804">
+	<ConversionKey>DoubleRoundingOffTest</ConversionKey>
+	<ExpectedResult>12345678901234.568</ExpectedResult>
+</Test>
+
 </TestSet>
