@@ -52,6 +52,10 @@ OCIDriver::OCIDriver() :
         AttributeData::MakeNewInt16AttributeData(DSI_RETRIEVE_DATA_ANY_ORDER));
 
     SetProperty(
+        DSI_DRIVER_USE_STDLIB_STRTOD,
+        AttributeData::MakeNewUInt32AttributeData(DSI_USTLSTRD_TRUE));
+
+    SetProperty(
         DSI_DRIVER_VER, 
         AttributeData::MakeNewWStringAttributeData(DSProductHelper::GetVersionNumber()));
 
