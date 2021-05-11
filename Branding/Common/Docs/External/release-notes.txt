@@ -3,39 +3,19 @@ Magnitude Simba Oracle ODBC Data Connector Release Notes
 ==============================================================================
 
 The release notes provide details of enhancements, features, known issues, and 
-workflow changes in Simba Oracle ODBC Connector 1.4.8, as well as the version 
+workflow changes in Simba Oracle ODBC Connector 1.4.9, as well as the version 
 history. 
 
 
-1.4.8 ========================================================================
+1.4.9 ========================================================================
 
-Released 2021-03-31
-
-Enhancements & New Features
-
- * [ORCL-664] Autonomous data source support
-
-   The connector now supports autonomous data sources within documents.
-
- * [ORCL-709] Upgraded third-party libraries 
-
-   The connector has been updated to use the following libraries:
-   - OpenSSL version 1.1.1i (previously 1.1.1g)
-   - ICU version 58.3.x (previously 58.2.x) 
+Released 2021-05-14
    
-
 Resolved Issues
-The following issues have been resolved in Simba Oracle ODBC Connector 1.4.8.
+The following issues has been resolved in Simba Oracle ODBC Connector 1.4.9.
 
- * [ORCL-695] When inserting data using multiple parameter sets, and the first
-   parameter set is NULL, only the NULL data is inserted (all of the parameter 
-   sets are considered NULL).
-
- * [ORCL-695] Aggregate function columns and Oracle NUMBER data type without
-   scale and precision are not mapped correctly.
- 
- * [ORCL-696] When using NULL columns in an aggregate function, the connector
-   returns an error.
+ * [ORCL-713] When converting numeric types to double, the connector rounds
+   the result incorrectly. 
 
 
 Known Issues
@@ -117,6 +97,37 @@ The following changes may disrupt established workflows for the connector.
 
 
 Version History ==============================================================
+
+1.4.8 ------------------------------------------------------------------------
+
+Released 2021-03-31
+
+Enhancements & New Features
+
+ * [ORCL-664] Autonomous data source support
+
+   The connector now supports autonomous data sources within documents.
+
+ * [ORCL-709] Upgraded third-party libraries 
+
+   The connector has been updated to use the following libraries:
+   - OpenSSL version 1.1.1i (previously 1.1.1g)
+   - ICU version 58.3.x (previously 58.2.x) 
+   
+
+Resolved Issues
+The following issues have been resolved in Simba Oracle ODBC Connector 1.4.8.
+
+ * [ORCL-695] When inserting data using multiple parameter sets, and the first
+   parameter set is NULL, only the NULL data is inserted (all of the parameter 
+   sets are considered NULL).
+
+ * [ORCL-695] Aggregate function columns and Oracle NUMBER data type without
+   scale and precision are not mapped correctly.
+ 
+ * [ORCL-696] When using NULL columns in an aggregate function, the connector
+   returns an error.
+
 
 1.4.7 ------------------------------------------------------------------------
 
