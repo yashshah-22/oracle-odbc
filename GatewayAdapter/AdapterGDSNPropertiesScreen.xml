@@ -6,26 +6,12 @@
                 <div>
                     <NameDescription id="__NameDescription__" :isCreate="isCreate" :isShared="isShared" :notify="toggleNotify" :sharedGdsns="sharedGdsns" :userGdsns="userGdsns" :uuid="uuid" @input="update()" />
                     
-                    <TabSet label="Oracle TNS" id="USETNS" default="True" @input="update()">
-                        <Tab label="Enabled" value="True">
-                            <TextField id="TNS" label="Oracel TNS Name" :isRequired= true description="TNS Name as defined in your tnsnames.ora file." @input="update()" />
-                        </Tab>
-                        <Tab label="Disable" value="False">
-                            <TextField id="HOST" label="Server" :isRequired=true description="Host name or IP address of the Oracle server." @input="update()"/>
-                            <NumberField id="PORT" label="Port" :isRequired=true description="The TCP port the Oracle server uses to listen for connections."  min=1 max=65535 @input="update()" />
-                            <Checkbox id="USETCPS" description="TCP/IP with Secure Socket Layer" label="TCP/IP with Secure Socket Layer" :options="[{text: 'Enabled', value: 'True'}, {text: 'Disabled', value: 'False'}]" default="False" @input="update()" />
-                            <TextField id="SVC" label="Service Name" :isRequired=true description="Service Name of the Oracle database." @input="update()" />
-                        </Tab>
-                    </TabSet>
+                    <TextField id="HOST" label="Server" :isRequired=true description="Host name or IP address of the Oracle server." @input="update()"/>
+                    <NumberField id="PORT" label="Port" :isRequired=true description="The TCP port the Oracle server uses to listen for connections."  min=1 max=65535 @input="update()" />
+                    <TextField id="SVC" label="Service Name" :isRequired=true description="Service Name of the Oracle database." @input="update()" />
+                    <TextField id="UID" label="User" :isRequired=false description="User name used to access the Oracle server." @input="update()" />
+                    <PasswordField id="PWD" label="Password" :isRequired=false description="Password for the user name used to access the Oracle server." @input="update()" />
 
-                    <TabSet label="Authentication Method" id="USEEXTERNALCREDENTIALS" default="False" @input="update()">
-                        <Tab label="User" value="False">
-                            <TextField id="UID" label="User" :isRequired=true description="User name used to access the Oracle server." @input="update()" />
-                            <PasswordField id="PWD" label="Password" :isRequired=true description="Password for the user name used to access the Oracle server." @input="update()" />
-                        </Tab>
-                        <Tab label="Use External Credentials" value="True">
-                        </Tab>
-                    </TabSet>
                 </div>
             ]]>
         </Markup>
@@ -44,7 +30,8 @@
                         </Tab>
                     </Tabset>
                     
-                    <NumberField id="MEMLIM" label="Fetch Buffer Size" :isRequired=true default= "104857600" description="The size of the buffer that will be used for data retrieval, in bytes."  min=1 max=4294967259 @input="update()" />   
+                    <NumberField id="MEMLIM" label="Fetch Buffer Size" :isRequired=true default= "104857600" description="The size of the buffer that will be used for data retrieval, in bytes."  min=1 max=4294967259 @input="update()" />
+                    <NumberField id="QUERYTIMEOUT" label="Query Timeout" :isRequired=true default= "0" description="The length of time, in seconds, that the driver waits for a round-trip call between the connector and the data source to complete."  min=-1 max=2147483 @input="update()" />   
 
                 </div>
             ]]>
@@ -56,7 +43,9 @@
         <Markup>
             <![CDATA[
                 <div>
-                    <Checkbox id="EnableTableTypes" description="Enable to recognize tables as type TABLE, SYSTME TABLE or GLOBAL TEMPORARY." label="Table Types" :options="[{text: 'Enabled', value: 'True'}, {text: 'Disabled', value: 'False'}]" default="False" @input="update()" />
+                    <Checkbox id="EnableTableTypes" description="Recognize tables type as TABLE, SYSTEM TABLE, or GLOBAL TEMPORARY." label="Table Types" :options="[{text: 'Enabled', value: 'True'}, {text: 'Disabled', value: 'False'}]" default="False" @input="update()" />
+                    <Checkbox id="DISABLEDEFAULTAUTOIPD" description="Populate Automatic Implementation Parameter Database (IPD)." label="Automatic IPD" :options="[{text: 'Enabled', value: 'False'}, {text: 'Disabled', value: 'True'}]" default="False" @input="update()" />
+                    <Checkbox id="ENABLEUSERFILTRATION" description="Limit catalog functions to returning details of user defined tables only." label="Catalog Details" :options="[{text: 'User Defined Tables', value: 'True'}, {text: 'All Tables', value: 'False'}]" default="False" @input="update()" />
                 </div>
             ]]>
         </Markup>
