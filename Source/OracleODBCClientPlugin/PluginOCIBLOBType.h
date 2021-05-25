@@ -9,7 +9,7 @@
 #ifndef _PLUGINOCIBLOBTYPE_H_
 #define _PLUGINOCIBLOBTYPE_H_
 
-#include "ServerDSIIPlugin\Metadata.h"
+#include "ServerDSIIPlugin/Metadata.h"
 
 class PluginOCIBLOBType : public ServerDSIIPluginSQLTypeV1
 {

@@ -9,7 +9,7 @@
 #ifndef _PLUGINOCIROWID_H_
 #define _PLUGINOCIROWID_H_
 
-#include "ServerDSIIPlugin\Metadata.h"
+#include "ServerDSIIPlugin/Metadata.h"
 
 class PluginOCIRowID : public ServerDSIIPluginSQLTypeV1
 {

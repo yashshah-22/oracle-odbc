@@ -9,7 +9,7 @@
 #ifndef _PLUGINOCIINTERVALYEARTOMONTHTYPE_H_
 #define _PLUGINOCIINTERVALYEARTOMONTHTYPE_H_
 
-#include "ServerDSIIPlugin\Metadata.h"
+#include "ServerDSIIPlugin/Metadata.h"
 
 class PluginOCIIntervalYearToMonthType : public ServerDSIIPluginSQLTypeV1
 {

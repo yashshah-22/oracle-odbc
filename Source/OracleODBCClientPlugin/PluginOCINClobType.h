@@ -9,7 +9,7 @@
 #ifndef _PLUGINOCINCLOBTYPE_H_
 #define _PLUGINOCINCLOBTYPE_H_
 
-#include "ServerDSIIPlugin\Metadata.h"
+#include "ServerDSIIPlugin/Metadata.h"
 
 class PluginOCINClobType : public ServerDSIIPluginSQLTypeV1
 {

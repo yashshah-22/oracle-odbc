@@ -11,60 +11,91 @@
 #include "TypeDefines.h"
 #include "OracleOCIDefinitions.h"
 
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+namespace {
+    // Helper function to return Custom Metadata Fields for OCI Interval Year to Month type
+    const ServerDSIIPluginMetadataFields GetCustomMetadataFields()
+    {
+        const ServerDSIIPluginMetadataFields metadataFields = { NULL,0 };
+        return metadataFields;
+    }
+    // Helper function to return Type ID for OCI Interval Year to Month type
+    const ServerDSIIPluginSqlTypeIDV1 GetOCIIntervalYMTypeID()
+    {
+        const ServerDSIIPluginSqlTypeIDV1 typeID = { SQL_INTERVAL_YEAR_TO_MONTH, /*int16_t SQLType;*/
+            (OCI_T_INTERVAL_YM - OCI_T_SHIFT_FACTOR), /*uint16_t UserDataType;*/
+            0, /*int16_t DataSourceType;*/
+            1, /*int16_t TypeVersion;*/
+            true/*char IsUnsigned;*/
+        };
+        return typeID;
+    }
+    // Helper function to return Type Defaults for OCI Interval Year to Month type
+    const ServerDSIIPluginSqlTypeParamsV1 GetOCIIntervalYMTypeDefaults()
+    {
+        const ServerDSIIPluginSqlTypeParamsV1 typeDefaults = { "precision",/*const char* CreateParams;*/
+            "",/*const char* LiteralPrefix;*/
+            "",/*const char* LiteralSuffix;*/
+            "INTERVAL_YEAR_TO_MONTH",/*const char* LocalTypeName;*/
+            "INTERVAL_YEAR_TO_MONTH",/*const char* TypeName;*/
+            INTERVAL_OCTET_LENGTH,/*intptr_t OctetLength;*/ // 0 for variable length types, when returned from ServerDSIIPluginSQLTypeV1_VT.GetDefaults()
+            2,/*uintptr_t LengthOrIntervalPrecision;*/
+            ENC_UTF8,/*int32_t Encoding;*/ // Value from EncodingType enum.
+            TDW_SQL_INTERVAL_YEAR_TO_MONTH,/*int32_t TDWType;*/ // Value from TDWType enum.
+            INTERVAL_YEAR_TO_MONTH_COLUMN_SIZE/*Possibly corrected from XM*/,/*uint32_t ColumnSize;*/ // 0 for variable length types, when returned from ServerDSIIPluginSQLTypeV1_VT.GetDefaults()
+            INTERVAL_YEAR_TO_MONTH_DISPLAY_SIZE/*Possibly corrected from XM*/,/*uint32_t DisplaySize;*/ // 0 for variable length types, when returned from ServerDSIIPluginSQLTypeV1_VT.GetDefaults()
+            SQL_INTERVAL_YEAR_TO_MONTH,/*int16_t VerboseType;*/
+            SQL_CODE_YEAR_TO_MONTH,/*int16_t IntervalCode;*/
+            0,/*int16_t Scale;*/
+            INTERVAL_NO_SECONDS_PRECISION,/*int16_t Precision;*/
+            NUMPREC_NOTAPPLICABLE,/*char NumPrecRadix;*/ // Value from NumericPrecisionRadix enum.
+            false,/*char IsApproxNum;*/
+            false,/*char IsBinary;*/
+            false,/*char IsChar;*/
+            false,/*char IsDateTime;*/
+            false,/*char IsExactNumeric;*/
+            false,/*char IsInteger;*/
+            true,/*char IsInterval;*/
+            false,/*char IsLOB;*/
+            false,/*char IsTime;*/
+            false,/*char IsWideChar;*/
+            false/*char IsFixedPrecScale; */
+        };
+        return typeDefaults;
+    }
+    // Helper function to return Type Descriptor for OCI Interval Year to Month Type type
+    const ServerDSIIPluginTypeDescriptor GetOCIIntervalYMTypeDescriptor(ServerDSIIPluginField* descriptorFields)
+    {
+        const ServerDSIIPluginTypeDescriptor typeDescriptor = { 12,/*size_t Size;*/
+            0,/*uint8_t Alignment;*/
+            descriptorFields,/*const ServerDSIIPluginField* Fields;*/
+            3,/*size_t NumFields;*/
+            PluginOCIIntervalYearToMonthType::ValidationFn/*const ServerDSIIPluginErrorV1* (SSDP_CALLBACK *ValidationFn)(const struct ServerDSIIPluginSQLTypeV1*, const void* / * in_data * /, size_t / * in_length * /);*/
+        };
+        return typeDescriptor;
+    }
+}
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 PluginOCIIntervalYearToMonthType::PluginOCIIntervalYearToMonthType() :
-    m_typeID({
-    SQL_INTERVAL_YEAR_TO_MONTH, /*int16_t SQLType;*/
-    (OCI_T_INTERVAL_YM- OCI_T_SHIFT_FACTOR), /*uint16_t UserDataType;*/
-    0, /*int16_t DataSourceType;*/
-    1, /*int16_t TypeVersion;*/
-    true/*char IsUnsigned;*/
-}),
-m_metadataFields({ NULL,0 }),
-m_typeDefaults({
-    "precision",/*const char* CreateParams;*/
-    "",/*const char* LiteralPrefix;*/
-    "",/*const char* LiteralSuffix;*/
-    "INTERVAL_YEAR_TO_MONTH",/*const char* LocalTypeName;*/
-    "INTERVAL_YEAR_TO_MONTH",/*const char* TypeName;*/
-    INTERVAL_OCTET_LENGTH,/*intptr_t OctetLength;*/ // 0 for variable length types, when returned from ServerDSIIPluginSQLTypeV1_VT.GetDefaults()
-    2,/*uintptr_t LengthOrIntervalPrecision;*/
-    ENC_UTF8,/*int32_t Encoding;*/ // Value from EncodingType enum.
-    TDW_SQL_INTERVAL_YEAR_TO_MONTH,/*int32_t TDWType;*/ // Value from TDWType enum.
-    INTERVAL_YEAR_TO_MONTH_COLUMN_SIZE/*Possibly corrected from XM*/,/*uint32_t ColumnSize;*/ // 0 for variable length types, when returned from ServerDSIIPluginSQLTypeV1_VT.GetDefaults()
-    INTERVAL_YEAR_TO_MONTH_DISPLAY_SIZE/*Possibly corrected from XM*/,/*uint32_t DisplaySize;*/ // 0 for variable length types, when returned from ServerDSIIPluginSQLTypeV1_VT.GetDefaults()
-    SQL_INTERVAL_YEAR_TO_MONTH,/*int16_t VerboseType;*/
-    SQL_CODE_YEAR_TO_MONTH,/*int16_t IntervalCode;*/
-    0,/*int16_t Scale;*/
-    INTERVAL_NO_SECONDS_PRECISION,/*int16_t Precision;*/
-    NUMPREC_NOTAPPLICABLE,/*char NumPrecRadix;*/ // Value from NumericPrecisionRadix enum.
-    false,/*char IsApproxNum;*/
-    false,/*char IsBinary;*/
-    false,/*char IsChar;*/
-    false,/*char IsDateTime;*/
-    false,/*char IsExactNumeric;*/
-    false,/*char IsInteger;*/
-    true,/*char IsInterval;*/
-    false,/*char IsLOB;*/
-    false,/*char IsTime;*/
-    false,/*char IsWideChar;*/
-    false/*char IsFixedPrecScale; */
-}),
-m_descriptorFields(),
-m_typeDescriptor({
-    12,/*size_t Size;*/
-    0,/*uint8_t Alignment;*/
-    m_descriptorFields,/*const ServerDSIIPluginField* Fields;*/
-    3,/*size_t NumFields;*/
-    PluginOCIIntervalYearToMonthType::ValidationFn/*const ServerDSIIPluginErrorV1* (SSDP_CALLBACK *ValidationFn)(const struct ServerDSIIPluginSQLTypeV1*, const void* / * in_data * /, size_t / * in_length * /);*/
-})
+    m_typeID(GetOCIIntervalYMTypeID()),
+    m_metadataFields(GetCustomMetadataFields()),
+    m_typeDefaults(GetOCIIntervalYMTypeDefaults()),
+    m_descriptorFields(),
+    m_typeDescriptor(GetOCIIntervalYMTypeDescriptor(m_descriptorFields))
 {
     VTable = &s_vtable;
 
     TDWYearMonthInterval temp;
-    m_descriptorFields[0] = ServerDSIIPluginField({ SERVER_DSII_PLUGIN_FIELD_U32,OFFSET_OF(temp, Year) });
-    m_descriptorFields[1] = ServerDSIIPluginField({ SERVER_DSII_PLUGIN_FIELD_U32,OFFSET_OF(temp, Month) });
-    m_descriptorFields[2] = ServerDSIIPluginField({ SERVER_DSII_PLUGIN_FIELD_U8,OFFSET_OF(temp, IsNegative) });
+
+    m_descriptorFields[0].Type = SERVER_DSII_PLUGIN_FIELD_U32;
+    m_descriptorFields[0].Offset = OFFSET_OF(temp, Year);
+
+    m_descriptorFields[1].Type = SERVER_DSII_PLUGIN_FIELD_U32;
+    m_descriptorFields[1].Offset = OFFSET_OF(temp, Month);
+
+    m_descriptorFields[2].Type = SERVER_DSII_PLUGIN_FIELD_U8;
+    m_descriptorFields[2].Offset = OFFSET_OF(temp, IsNegative);
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////

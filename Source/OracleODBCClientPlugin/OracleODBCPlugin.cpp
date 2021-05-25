@@ -440,7 +440,21 @@ class OracleODBCPluginFactory : public ServerDSIIPluginFactoryV1
         /// @brief Get the DSII type associated with this plugin.
         static const ServerDSIITypeGuid* SSDP_CALLBACK GetType(const struct ServerDSIIPluginFactoryV1* in_this)
         {
-            return new ServerDSIITypeGuid(OCI_PLUGIN_GUID);
+           ServerDSIITypeGuid* OCICustomPluginGuid = new ServerDSIITypeGuid();
+
+            if (!OCICustomPluginGuid)
+            {
+                return NULL;
+            }
+
+            OCICustomPluginGuid->Data1 = _OCI_DRIVER_GUID_DATA1;
+            OCICustomPluginGuid->Data2 = _OCI_DRIVER_GUID_DATA2;
+            OCICustomPluginGuid->Data3 = _OCI_DRIVER_GUID_DATA3;
+
+            const unsigned char data4[] = _OCI_DRIVER_GUID_DATA4;
+            memcpy(OCICustomPluginGuid->Data4, data4, sizeof(data4));
+
+            return OCICustomPluginGuid;
         }
 
         /// @brief Create an instance of the plugin to associate with a connection.
