@@ -11,56 +11,85 @@
 #include "TypeDefines.h"
 #include "OracleOCIDefinitions.h"
 
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+namespace {
+    // Helper function to return Custom Metadata Fields for OCI Numeric type
+    const ServerDSIIPluginMetadataFields GetCustomMetadataFields()
+    {
+        const ServerDSIIPluginMetadataFields metadataFields = { NULL,0 };
+        return metadataFields;
+    }
+    // Helper function to return Type ID for OCI Numeric type
+    const ServerDSIIPluginSqlTypeIDV1 GetOCIBumericTypeID()
+    {
+        const ServerDSIIPluginSqlTypeIDV1 typeID = { SQL_DECIMAL, /*int16_t SQLType;*/
+            (OCI_T_NUM - OCI_T_SHIFT_FACTOR), /*uint16_t UserDataType;*/
+            0, /*int16_t DataSourceType;*/
+            1, /*int16_t TypeVersion;*/
+            false/*char IsUnsigned;*/
+        };
+        return typeID;
+    }
+    // Helper function to return Type Defaults for OCI Numeric type
+    const ServerDSIIPluginSqlTypeParamsV1 GetOCINumericTypeDefaults()
+    {
+        const ServerDSIIPluginSqlTypeParamsV1 typeDefaults = { "precision,scale",/*const char* CreateParams;*/
+            "",/*const char* LiteralPrefix;*/
+            "",/*const char* LiteralSuffix;*/
+            "NUMBER",/*const char* LocalTypeName;*/
+            "NUMBER",/*const char* TypeName;*/
+            (NUMERIC_PRECISION + 2),/*intptr_t OctetLength;*/ // 0 for variable length types, when returned from ServerDSIIPluginSQLTypeV1_VT.GetDefaults()
+            NUMERIC_PRECISION,/*uintptr_t LengthOrIntervalPrecision;*/
+            ENC_UTF8,/*int32_t Encoding;*/ // Value from EncodingType enum.
+            TDW_SQL_DECIMAL,/*int32_t TDWType;*/ // Value from TDWType enum.
+            0/*Possibly corrected from XM*/,/*uint32_t ColumnSize;*/ // 0 for variable length types, when returned from ServerDSIIPluginSQLTypeV1_VT.GetDefaults()
+            0/*Possibly corrected from XM*/,/*uint32_t DisplaySize;*/ // 0 for variable length types, when returned from ServerDSIIPluginSQLTypeV1_VT.GetDefaults()
+            SQL_DECIMAL,/*int16_t VerboseType;*/
+            0,/*int16_t IntervalCode;*/
+            0,/*int16_t Scale;*/
+            NUMERIC_PRECISION,/*int16_t Precision;*/
+            NUMPREC_EXACT,/*char NumPrecRadix;*/ // Value from NumericPrecisionRadix enum.
+            false,/*char IsApproxNum;*/
+            false,/*char IsBinary;*/
+            false,/*char IsChar;*/
+            false,/*char IsDateTime;*/
+            true,/*char IsExactNumeric;*/
+            false,/*char IsInteger;*/
+            false,/*char IsInterval;*/
+            false,/*char IsLOB;*/
+            false,/*char IsTime;*/
+            false,/*char IsWideChar;*/
+            false/*char IsFixedPrecScale; */
+        };
+        return typeDefaults;
+    }
+    // Helper function to return Type Descriptor for OCI Numeric Type type
+    const ServerDSIIPluginTypeDescriptor GetOCINumericTypeDescriptor(ServerDSIIPluginField* descriptorFields)
+    {
+        const ServerDSIIPluginTypeDescriptor typeDescriptor = { 68,/*size_t Size;*/
+            0,/*uint8_t Alignment;*/
+            descriptorFields,/*const ServerDSIIPluginField* Fields;*/
+            1,/*size_t NumFields;*/
+            PluginOCINumericType::ValidationFn/*const ServerDSIIPluginErrorV1* (SSDP_CALLBACK *ValidationFn)(const struct ServerDSIIPluginSQLTypeV1*, const void* / * in_data * /, size_t / * in_length * /);*/
+        };
+        return typeDescriptor;
+    }
+}
+
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 PluginOCINumericType::PluginOCINumericType() :
-    m_typeID({
-    SQL_DECIMAL, /*int16_t SQLType;*/
-    (OCI_T_NUM- OCI_T_SHIFT_FACTOR), /*uint16_t UserDataType;*/
-    0, /*int16_t DataSourceType;*/
-    1, /*int16_t TypeVersion;*/
-    false/*char IsUnsigned;*/
-}),
-m_metadataFields({ NULL,0 }),
-m_typeDefaults({
-    "precision,scale",/*const char* CreateParams;*/
-    "",/*const char* LiteralPrefix;*/
-    "",/*const char* LiteralSuffix;*/
-    "NUMBER",/*const char* LocalTypeName;*/
-    "NUMBER",/*const char* TypeName;*/
-    (NUMERIC_PRECISION + 2),/*intptr_t OctetLength;*/ // 0 for variable length types, when returned from ServerDSIIPluginSQLTypeV1_VT.GetDefaults()
-    NUMERIC_PRECISION,/*uintptr_t LengthOrIntervalPrecision;*/
-    ENC_UTF8,/*int32_t Encoding;*/ // Value from EncodingType enum.
-    TDW_SQL_DECIMAL,/*int32_t TDWType;*/ // Value from TDWType enum.
-    0/*Possibly corrected from XM*/,/*uint32_t ColumnSize;*/ // 0 for variable length types, when returned from ServerDSIIPluginSQLTypeV1_VT.GetDefaults()
-    0/*Possibly corrected from XM*/,/*uint32_t DisplaySize;*/ // 0 for variable length types, when returned from ServerDSIIPluginSQLTypeV1_VT.GetDefaults()
-    SQL_DECIMAL,/*int16_t VerboseType;*/
-    0,/*int16_t IntervalCode;*/
-    0,/*int16_t Scale;*/
-    NUMERIC_PRECISION,/*int16_t Precision;*/
-    NUMPREC_EXACT,/*char NumPrecRadix;*/ // Value from NumericPrecisionRadix enum.
-    false,/*char IsApproxNum;*/
-    false,/*char IsBinary;*/
-    false,/*char IsChar;*/
-    false,/*char IsDateTime;*/
-    true,/*char IsExactNumeric;*/
-    false,/*char IsInteger;*/
-    false,/*char IsInterval;*/
-    false,/*char IsLOB;*/
-    false,/*char IsTime;*/
-    false,/*char IsWideChar;*/
-    false/*char IsFixedPrecScale; */
-}),
-m_descriptorFields(),
-m_typeDescriptor({
-    68,/*size_t Size;*/
-    0,/*uint8_t Alignment;*/
-    &m_descriptorFields,/*const ServerDSIIPluginField* Fields;*/
-    1,/*size_t NumFields;*/
-    PluginOCINumericType::ValidationFn/*const ServerDSIIPluginErrorV1* (SSDP_CALLBACK *ValidationFn)(const struct ServerDSIIPluginSQLTypeV1*, const void* / * in_data * /, size_t / * in_length * /);*/
-})
+    m_typeID(GetOCIBumericTypeID()),
+    m_metadataFields(GetCustomMetadataFields()),
+    m_typeDefaults(GetOCINumericTypeDefaults()),
+    m_descriptorFields(),
+    m_typeDescriptor(GetOCINumericTypeDescriptor(&m_descriptorFields))
 {
     VTable = &s_vtable;
-    m_descriptorFields = ServerDSIIPluginField({ SERVER_DSII_PLUGIN_FIELD_VAR_BYTES,0,0 });
+
+    m_descriptorFields.Type = SERVER_DSII_PLUGIN_FIELD_VAR_BYTES;
+    m_descriptorFields.Offset = 0;
+    m_descriptorFields.Size = 0;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////

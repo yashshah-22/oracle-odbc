@@ -9,7 +9,7 @@
 #ifndef _PLUGINOCIINTERVALDAYTOSECONDTYPE_H_
 #define _PLUGINOCIINTERVALDAYTOSECONDTYPE_H_
 
-#include "ServerDSIIPlugin\Metadata.h"
+#include "ServerDSIIPlugin/Metadata.h"
 
 class PluginOCIIntervalDayToSecondType : public ServerDSIIPluginSQLTypeV1
 {

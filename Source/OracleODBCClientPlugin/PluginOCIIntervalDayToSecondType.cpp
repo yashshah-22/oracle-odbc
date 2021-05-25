@@ -11,63 +11,101 @@
 #include "TypeDefines.h"
 #include "OracleOCIDefinitions.h"
 
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+namespace {
+    // Helper function to return Custom Metadata Fields for OCI Interval Day to Second type
+    const ServerDSIIPluginMetadataFields GetCustomMetadataFields()
+    {
+        const ServerDSIIPluginMetadataFields metadataFields = { NULL,0 };
+        return metadataFields;
+    }
+    // Helper function to return Type ID for OCI Interval Day to Second type
+    const ServerDSIIPluginSqlTypeIDV1 GetOCIIntervalDSTypeID()
+    {
+        const ServerDSIIPluginSqlTypeIDV1 typeID = { SQL_INTERVAL_DAY_TO_SECOND, /*int16_t SQLType;*/
+            (OCI_T_INTERVAL_DS - OCI_T_SHIFT_FACTOR), /*uint16_t UserDataType;*/
+            0, /*int16_t DataSourceType;*/
+            1, /*int16_t TypeVersion;*/
+            true/*char IsUnsigned;*/
+        };
+        return typeID;
+    }
+    // Helper function to return Type Defaults for OCI Interval Day to Second type
+    const ServerDSIIPluginSqlTypeParamsV1 GetOCIIntervalDSTypeDefaults()
+    {
+        const ServerDSIIPluginSqlTypeParamsV1 typeDefaults = { "precision",/*const char* CreateParams;*/
+            "",/*const char* LiteralPrefix;*/
+            "",/*const char* LiteralSuffix;*/
+            "INTERVAL_DAY_TO_SECOND",/*const char* LocalTypeName;*/
+            "INTERVAL_DAY_TO_SECOND",/*const char* TypeName;*/
+            INTERVAL_OCTET_LENGTH,/*intptr_t OctetLength;*/ // 0 for variable length types, when returned from ServerDSIIPluginSQLTypeV1_VT.GetDefaults()
+            2,/*uintptr_t LengthOrIntervalPrecision;*/
+            ENC_UTF8,/*int32_t Encoding;*/ // Value from EncodingType enum.
+            TDW_SQL_INTERVAL_DAY_TO_SECOND,/*int32_t TDWType;*/ // Value from TDWType enum.
+            INTERVAL_DAY_TO_SECOND_COLUMN_SIZE/*Possibly corrected from XM*/,/*uint32_t ColumnSize;*/ // 0 for variable length types, when returned from ServerDSIIPluginSQLTypeV1_VT.GetDefaults()
+            INTERVAL_DAY_TO_SECOND_DISPLAY_SIZE/*Possibly corrected from XM*/,/*uint32_t DisplaySize;*/ // 0 for variable length types, when returned from ServerDSIIPluginSQLTypeV1_VT.GetDefaults()
+            SQL_INTERVAL_DAY_TO_SECOND,/*int16_t VerboseType;*/
+            SQL_CODE_DAY_TO_SECOND,/*int16_t IntervalCode;*/
+            0,/*int16_t Scale;*/
+            INTERVAL_WITH_SECONDS_PRECISION,/*int16_t Precision;*/
+            NUMPREC_NOTAPPLICABLE,/*char NumPrecRadix;*/ // Value from NumericPrecisionRadix enum.
+            false,/*char IsApproxNum;*/
+            false,/*char IsBinary;*/
+            false,/*char IsChar;*/
+            false,/*char IsDateTime;*/
+            false,/*char IsExactNumeric;*/
+            false,/*char IsInteger;*/
+            true,/*char IsInterval;*/
+            false,/*char IsLOB;*/
+            false,/*char IsTime;*/
+            false,/*char IsWideChar;*/
+            false/*char IsFixedPrecScale; */
+        };
+        return typeDefaults;
+    }
+    // Helper function to return Type Descriptor for OCI Interval Day to Second Type type
+    const ServerDSIIPluginTypeDescriptor GetOCIIntervalDSTypeDescriptor(ServerDSIIPluginField* descriptorFields)
+    {
+        const ServerDSIIPluginTypeDescriptor typeDescriptor = { 24,/*size_t Size;*/
+            0,/*uint8_t Alignment;*/
+            descriptorFields,/*const ServerDSIIPluginField* Fields;*/
+            6,/*size_t NumFields;*/
+            PluginOCIIntervalDayToSecondType::ValidationFn/*const ServerDSIIPluginErrorV1* (SSDP_CALLBACK *ValidationFn)(const struct ServerDSIIPluginSQLTypeV1*, const void* / * in_data * /, size_t / * in_length * /);*/
+        };
+        return typeDescriptor;
+    }
+}
+
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 PluginOCIIntervalDayToSecondType::PluginOCIIntervalDayToSecondType() :
-    m_typeID({
-    SQL_INTERVAL_DAY_TO_SECOND, /*int16_t SQLType;*/
-    (OCI_T_INTERVAL_DS- OCI_T_SHIFT_FACTOR), /*uint16_t UserDataType;*/
-    0, /*int16_t DataSourceType;*/
-    1, /*int16_t TypeVersion;*/
-    true/*char IsUnsigned;*/
-}),
-m_metadataFields({ NULL,0 }),
-m_typeDefaults({
-    "precision",/*const char* CreateParams;*/
-    "",/*const char* LiteralPrefix;*/
-    "",/*const char* LiteralSuffix;*/
-    "INTERVAL_DAY_TO_SECOND",/*const char* LocalTypeName;*/
-    "INTERVAL_DAY_TO_SECOND",/*const char* TypeName;*/
-    INTERVAL_OCTET_LENGTH,/*intptr_t OctetLength;*/ // 0 for variable length types, when returned from ServerDSIIPluginSQLTypeV1_VT.GetDefaults()
-    2,/*uintptr_t LengthOrIntervalPrecision;*/
-    ENC_UTF8,/*int32_t Encoding;*/ // Value from EncodingType enum.
-    TDW_SQL_INTERVAL_DAY_TO_SECOND,/*int32_t TDWType;*/ // Value from TDWType enum.
-    INTERVAL_DAY_TO_SECOND_COLUMN_SIZE/*Possibly corrected from XM*/,/*uint32_t ColumnSize;*/ // 0 for variable length types, when returned from ServerDSIIPluginSQLTypeV1_VT.GetDefaults()
-    INTERVAL_DAY_TO_SECOND_DISPLAY_SIZE/*Possibly corrected from XM*/,/*uint32_t DisplaySize;*/ // 0 for variable length types, when returned from ServerDSIIPluginSQLTypeV1_VT.GetDefaults()
-    SQL_INTERVAL_DAY_TO_SECOND,/*int16_t VerboseType;*/
-    SQL_CODE_DAY_TO_SECOND,/*int16_t IntervalCode;*/
-    0,/*int16_t Scale;*/
-    INTERVAL_WITH_SECONDS_PRECISION,/*int16_t Precision;*/
-    NUMPREC_NOTAPPLICABLE,/*char NumPrecRadix;*/ // Value from NumericPrecisionRadix enum.
-    false,/*char IsApproxNum;*/
-    false,/*char IsBinary;*/
-    false,/*char IsChar;*/
-    false,/*char IsDateTime;*/
-    false,/*char IsExactNumeric;*/
-    false,/*char IsInteger;*/
-    true,/*char IsInterval;*/
-    false,/*char IsLOB;*/
-    false,/*char IsTime;*/
-    false,/*char IsWideChar;*/
-    false/*char IsFixedPrecScale; */
-}), 
-m_descriptorFields(),
-m_typeDescriptor({
-    24,/*size_t Size;*/
-    0,/*uint8_t Alignment;*/
-    m_descriptorFields,/*const ServerDSIIPluginField* Fields;*/
-    6,/*size_t NumFields;*/
-    PluginOCIIntervalDayToSecondType::ValidationFn/*const ServerDSIIPluginErrorV1* (SSDP_CALLBACK *ValidationFn)(const struct ServerDSIIPluginSQLTypeV1*, const void* / * in_data * /, size_t / * in_length * /);*/
-})
+    m_typeID(GetOCIIntervalDSTypeID()),
+    m_metadataFields(GetCustomMetadataFields()),
+    m_typeDefaults(GetOCIIntervalDSTypeDefaults()),
+    m_descriptorFields(),
+    m_typeDescriptor(GetOCIIntervalDSTypeDescriptor(m_descriptorFields))
 {
     VTable = &s_vtable;
 
     TDWDaySecondInterval temp;
-    m_descriptorFields[0] = ServerDSIIPluginField({ SERVER_DSII_PLUGIN_FIELD_U32,OFFSET_OF(temp, Day) });
-    m_descriptorFields[1] = ServerDSIIPluginField({ SERVER_DSII_PLUGIN_FIELD_U32,OFFSET_OF(temp, Hour) });
-    m_descriptorFields[2] = ServerDSIIPluginField({ SERVER_DSII_PLUGIN_FIELD_U32,OFFSET_OF(temp, Minute) });
-    m_descriptorFields[3] = ServerDSIIPluginField({ SERVER_DSII_PLUGIN_FIELD_U32,OFFSET_OF(temp, Second) });
-    m_descriptorFields[4] = ServerDSIIPluginField({ SERVER_DSII_PLUGIN_FIELD_U32,OFFSET_OF(temp, Fraction) });
-    m_descriptorFields[5] = ServerDSIIPluginField({ SERVER_DSII_PLUGIN_FIELD_U8,OFFSET_OF(temp, IsNegative) });
+
+    m_descriptorFields[0].Type = SERVER_DSII_PLUGIN_FIELD_U32;
+    m_descriptorFields[0].Offset = OFFSET_OF(temp, Day);
+
+    m_descriptorFields[1].Type = SERVER_DSII_PLUGIN_FIELD_U32;
+    m_descriptorFields[1].Offset = OFFSET_OF(temp, Hour);
+
+    m_descriptorFields[2].Type = SERVER_DSII_PLUGIN_FIELD_U32;
+    m_descriptorFields[2].Offset = OFFSET_OF(temp, Minute);
+
+    m_descriptorFields[3].Type = SERVER_DSII_PLUGIN_FIELD_U32;
+    m_descriptorFields[3].Offset = OFFSET_OF(temp, Second);
+
+    m_descriptorFields[4].Type = SERVER_DSII_PLUGIN_FIELD_U32;
+    m_descriptorFields[4].Offset = OFFSET_OF(temp, Fraction);
+
+    m_descriptorFields[5].Type = SERVER_DSII_PLUGIN_FIELD_U8;
+    m_descriptorFields[5].Offset = OFFSET_OF(temp, IsNegative);
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////

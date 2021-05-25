@@ -9,7 +9,7 @@
 #ifndef _PLUGINOCIBINARYTYPE_H_
 #define _PLUGINOCIBINARYTYPE_H_
 
-#include "ServerDSIIPlugin\Metadata.h"
+#include "ServerDSIIPlugin/Metadata.h"
 
 class PluginOCIBinaryType : public ServerDSIIPluginSQLTypeV1
 {

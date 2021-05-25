@@ -9,7 +9,7 @@
 #ifndef _PLUGINOCIWLONGVARCHARTYPE_H_
 #define _PLUGINOCIWLONGVARCHARTYPE_H_
 
-#include "ServerDSIIPlugin\Metadata.h"
+#include "ServerDSIIPlugin/Metadata.h"
 
 class PluginOCIWLongVarCharType : public ServerDSIIPluginSQLTypeV1
 {
