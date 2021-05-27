@@ -323,6 +323,7 @@
       <ModuleDefinitionFile>exports_win.def</ModuleDefinitionFile>
       <AdditionalLibraryDirectories>$(DRV_LIBRARY_DIRS);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>$(DRV_LIBRARY_LIST);%(AdditionalDependencies)</AdditionalDependencies>
+      <LinkTimeCodeGeneration>Default</LinkTimeCodeGeneration>
     </Link>
     <ProjectReference>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
@@ -360,6 +361,7 @@
       <ModuleDefinitionFile>exports_win.def</ModuleDefinitionFile>
       <AdditionalLibraryDirectories>$(DRV_LIBRARY_DIRS);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>$(DRV_LIBRARY_LIST);%(AdditionalDependencies)</AdditionalDependencies>
+      <LinkTimeCodeGeneration>Default</LinkTimeCodeGeneration>
     </Link>
     <ProjectReference>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
