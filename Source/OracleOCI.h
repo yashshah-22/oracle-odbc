@@ -119,6 +119,9 @@ namespace OracleOCI
         // The flag is used set the Query Timeout
         static const simba_wstring QUERY_TIMEOUT_KEY(L"QUERYTIMEOUT");
 
+        //The flag is used to determine if UseVirtualViews is enabled or not.
+        static const simba_wstring USE_VIRTUAL_VIEWS_KEY(L"UseVirtualViews");
+
         // Custom data types - Type Name values.
         static const simba_string OCI_TN_BINARYDOUBLE("BINARY_DOUBLE");
         static const simba_string OCI_TN_BINARYFLOAT("BINARY_FLOAT");

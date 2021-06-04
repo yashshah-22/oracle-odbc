@@ -184,6 +184,22 @@ void OCIConnection::HandleConnect(const DSIConnSettingRequestMap& in_connectionS
         "m_isUserFiltrationEnabled set to %d",
         m_settings.m_isUserFiltrationEnabled);
 
+    // Log whether virtual views is enabled or not.
+    bool useVirtualviews = false;
+    DSConnectionUtils::ReadBooleanSetting(
+        USE_VIRTUAL_VIEWS_KEY,
+        in_connectionSettings,
+        useVirtualviews,
+        DS_OPTIONAL_SETTING,
+        *m_log);
+
+    DEBUG_LOG(m_log,
+        LOG_NAMESPACE,
+        "OCIConnection",
+        "Connect",
+        "useVirutalViews set to %d",
+        useVirtualviews);
+
     DSConnectionUtils::ReadBooleanSetting(
         ENABLE_TABLE_TYPE_KEY,
         in_connectionSettings,
