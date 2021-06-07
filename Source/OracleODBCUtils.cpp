@@ -74,6 +74,47 @@ void OracleODBCUtils::ValidateTnsName(simba_wstring in_tnsName)
         }
     }
 }
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+CatalogDetails OracleODBCUtils::ParseCatalogDetails(
+    simba_wstring& in_catalogDetails,
+    IWarningListener* in_warningListener)
+{
+    try
+    {
+        simba_int16 catalogDetails = NumberConverter::ConvertWStringToInt16(in_catalogDetails);
+        switch (catalogDetails)
+        {
+            case 0:
+                return ALL_TABLES;
+            case 1:
+                return USER_DEFINED_TABLES;
+        }
+    }
+    catch (...)
+    {
+        if (in_catalogDetails.IsEqual(CATALOG_DETAAILS_LITERAL[0], false))
+            return  ALL_TABLES;
+        else if (in_catalogDetails.IsEqual(CATALOG_DETAAILS_LITERAL[1], false))
+            return USER_DEFINED_TABLES;
+    }
+
+    if (in_warningListener != NULL)
+    {
+        // If the value the user set is out of bound
+        // we will log a warning message and use default settings
+        std::vector<simba_wstring> messageParams;
+        messageParams.push_back(CATALOG_DETAILS_KEY);
+        messageParams.push_back(in_catalogDetails);
+
+        in_warningListener->PostWarning(
+            DIAG_OPT_VAL_CHANGED,
+            ORACLEOCI_ERROR,
+            "OracleConnectionStringOptionChanged",
+            messageParams);
+    }
+
+    return ALL_TABLES;
+}
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 void OracleODBCUtils::EncryptProperty(

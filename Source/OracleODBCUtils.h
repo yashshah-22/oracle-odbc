@@ -42,6 +42,16 @@ namespace OracleOCI
         /// @Throw exception when validation failed.
         static void ValidateTnsName(simba_wstring in_tnsName);
 
+        /// @brief Parse Catalog Details.
+        ///
+        /// @param in_catalogDetails    CatalogDetails to be parsed.
+        /// @param in_warningListener   The warning listener to post config changes to (NOT OWN)
+        ///
+        /// @return CatalogDetails enum.
+        static CatalogDetails ParseCatalogDetails(
+            simba_wstring& in_catalogDetails,
+            IWarningListener* in_warningListener = NULL);
+
         /// @brief Encrypts a property value. If the encryption method is not NONE, then the
         ///        encrypted value is encoded with Base64 for registry storage.
         ///

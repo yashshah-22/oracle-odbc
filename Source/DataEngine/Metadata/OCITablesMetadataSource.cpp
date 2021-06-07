@@ -301,7 +301,7 @@ void OCITablesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restrict
     {
         m_query += SQLTABLES_QUERY_UNKNOWN_TYPE;
     }
-    if (m_isUserFiltrationEnabled)
+    if (USER_DEFINED_TABLES == m_catalogDetails)
     {
         m_query += SQLTABLES_USERFILTERED_ENDQUERY;
     }

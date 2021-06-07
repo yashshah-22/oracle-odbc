@@ -592,6 +592,15 @@ void OCIMainDialog::Initialize(HWND in_dialogHandle, LPARAM in_lParam)
     SetMaxLength(hwndDriverTab, IDC_EDIT_DSN, DSDialogConsts::MaxDsnLength);
     SetMaxLength(hwndDriverTab, IDC_EDIT_DESC, DSDialogConsts::MaxDescLength);
 
+    // Initialize Catalog Details Combo Box
+    for (simba_size_t i = 0; i < (sizeof(CATALOG_DETAAILS_LITERAL) / sizeof(CATALOG_DETAAILS_LITERAL[0])); i++)
+    {
+        AddComboItem(hwndMetadataTab, IDC_COMBO_CATALOG_DETAILS, CATALOG_DETAAILS_LITERAL[i]);
+    }
+
+    // Intialize checked by default check-boxes
+    CheckDlgButton(hwndMetadataTab, IDC_AUTO_IPD, BST_CHECKED);
+
     LoadSettings(in_dialogHandle);
 
     if (CONFIG_CONNECTION == config->GetConfigType())
@@ -839,8 +848,8 @@ void OCIMainDialog::SaveSettings(HWND in_dialogHandle)
     // Metadata Tab
     hwnd = GetHwndFromResID(IDD_DIALOG_TAB_MTDT);
     config->SetAttributeCheckbox(ENABLE_TABLE_TYPE_KEY, IsDlgButtonChecked(hwnd, IDC_ENABLE_TABLE_TYPE));
-    config->SetAttributeCheckbox(DISABLE_DEFAULT_AUTO_IPD, IsDlgButtonChecked(hwnd, IDC_DISABLE_DEFAULT_AUTO_IPD));
-    config->SetAttributeCheckbox(ENABLE_USER_FILTRATION, IsDlgButtonChecked(hwnd, IDC_ENABLE_USER_FILTRATION));
+    config->SetAttributeCheckbox(AUTOMATIC_IPD_KEY, IsDlgButtonChecked(hwnd, IDC_AUTO_IPD));
+    config->SetAttribute(CATALOG_DETAILS_KEY, CATALOG_DETAAILS_LITERAL[GetSelectedComboIndex(hwnd, IDC_COMBO_CATALOG_DETAILS)]);
 
     config->UpdateConfigurationMap();
 }
@@ -900,8 +909,9 @@ void OCIMainDialog::LoadSettings(HWND in_dialogHandle)
     // Metadata Tab
     hwnd = GetHwndFromResID(IDD_DIALOG_TAB_MTDT);
     SetValueToCheckBox(hwnd, IDC_ENABLE_TABLE_TYPE, config->GetAttribute(ENABLE_TABLE_TYPE_KEY));
-    SetValueToCheckBox(hwnd, IDC_DISABLE_DEFAULT_AUTO_IPD, config->GetAttribute(DISABLE_DEFAULT_AUTO_IPD));
-    SetValueToCheckBox(hwnd, IDC_ENABLE_USER_FILTRATION, config->GetAttribute(ENABLE_USER_FILTRATION));
+    SetValueToCheckBox(hwnd, IDC_AUTO_IPD, config->GetAttribute(AUTOMATIC_IPD_KEY));
+    simba_wstring catalogDetails = config->GetAttribute(CATALOG_DETAILS_KEY);
+    SendDlgItemMessage(hwnd, IDC_COMBO_CATALOG_DETAILS, CB_SETCURSEL, OracleODBCUtils::ParseCatalogDetails(catalogDetails), 0);
 
 }
 
