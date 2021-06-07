@@ -170,19 +170,22 @@ void OCIConnection::HandleConnect(const DSIConnSettingRequestMap& in_connectionS
             *m_log);
     }
 
-    DSConnectionUtils::ReadBooleanSetting(
-        ENABLE_USER_FILTRATION,
+    simba_string catalogDetails;
+    DSConnectionUtils::ReadUTF8StringSetting(
+        CATALOG_DETAILS_KEY,
         in_connectionSettings,
-        m_settings.m_isUserFiltrationEnabled,
+        catalogDetails,
         DS_OPTIONAL_SETTING,
         *m_log);
+
+    m_settings.m_catalogDetails = OracleODBCUtils::ParseCatalogDetails(simba_wstring::CreateFromUTF8(catalogDetails), GetWarningListener());
 
     DEBUG_LOG(m_log,
         LOG_NAMESPACE,
         "OCIConnection",
         "Connect",
-        "m_isUserFiltrationEnabled set to %d",
-        m_settings.m_isUserFiltrationEnabled);
+        "m_isUserFiltrationEnabled set to %s",
+        CATALOG_DETAAILS_LITERAL[m_settings.m_catalogDetails].GetAsPlatformString().c_str());
 
     // Log whether virtual views is enabled or not.
     bool useVirtualviews = false;
@@ -207,15 +210,15 @@ void OCIConnection::HandleConnect(const DSIConnSettingRequestMap& in_connectionS
         DS_OPTIONAL_SETTING,
         *m_log);
 
-    if (m_settings.m_isUserFiltrationEnabled && m_settings.m_isTableTypeEnabled)
+    if ((USER_DEFINED_TABLES == m_settings.m_catalogDetails) && m_settings.m_isTableTypeEnabled)
     {
         m_settings.m_isTableTypeEnabled = 0;
         WARNING_LOG(m_log,
             LOG_NAMESPACE,
             "OCIConnection",
             "Connect",
-            "Since m_isUserFiltrationEnabled is set to %d, m_isTableTypeEnabled is set to %d",
-            m_settings.m_isUserFiltrationEnabled,
+            "Since m_catalogDetails is set to %s, m_isTableTypeEnabled is set to %d",
+            CATALOG_DETAAILS_LITERAL[m_settings.m_catalogDetails].GetAsPlatformString().c_str(),
             m_settings.m_isTableTypeEnabled);
     }
     else
@@ -320,15 +323,15 @@ void OCIConnection::HandleConnect(const DSIConnSettingRequestMap& in_connectionS
         m_stmtCacheMode = OCI_LOGON2_STMTCACHE;
     }
 
-    bool disableDefaultAutoIPD = false;
+    bool autoIPD = true;
     if (DSConnectionUtils::ReadBooleanSetting(
-        DISABLE_DEFAULT_AUTO_IPD,
+        AUTOMATIC_IPD_KEY,
         in_connectionSettings,
-        disableDefaultAutoIPD,
+        autoIPD,
         DS_OPTIONAL_SETTING,
         *m_log))
     {
-        if (disableDefaultAutoIPD)
+        if (!autoIPD)
         {
             SetProperty(
                 DSI_CONN_AUTO_IPD,
@@ -1028,7 +1031,9 @@ void OCIConnection::HandleUpdateConnectionSettings(
 
     VerifyOptionalSetting(ENABLE_TABLE_TYPE_KEY, in_connectionSettings, out_connectionSettings);
 
-    VerifyOptionalSetting(ENABLE_USER_FILTRATION, in_connectionSettings, out_connectionSettings);
+    VerifyOptionalSetting(CATALOG_DETAILS_KEY, in_connectionSettings, out_connectionSettings);
+
+    VerifyOptionalSetting(AUTOMATIC_IPD_KEY, in_connectionSettings, out_connectionSettings);
 
     VerifyOptionalSetting(QUERY_TIMEOUT_KEY, in_connectionSettings, out_connectionSettings);
 }

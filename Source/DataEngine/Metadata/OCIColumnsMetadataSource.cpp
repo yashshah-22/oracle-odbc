@@ -447,7 +447,7 @@ void OCIColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restric
         }
     }
     
-    if (m_isUserFiltrationEnabled)
+    if (USER_DEFINED_TABLES == m_catalogDetails)
     {
         whereClause += SQLTABLES_QUERY_USER_OBJECTS;
     }

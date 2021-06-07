@@ -62,6 +62,13 @@ namespace OracleOCI
             ENCRYPT_DPAPI_LOCALMACHINE, // DPAPI encryption with LOCAL_MACHINE flag set.
         };
 
+        /// @brief CatalogDetails values.
+        enum CatalogDetails
+        {
+            ALL_TABLES,
+            USER_DEFINED_TABLES
+        };
+
         const simba_int32 ORACLEOCI_ERROR = 101;
 
         // Defines the maximum buffer length for OCI error messages.
@@ -110,11 +117,14 @@ namespace OracleOCI
         // Enable or disable extra system table types 
         static const simba_wstring ENABLE_TABLE_TYPE_KEY(L"EnableTableTypes");
 
-        // Enable or disable extra system table types 
-        static const simba_wstring ENABLE_USER_FILTRATION(L"ENABLEUSERFILTRATION");
+        // The flag is used to filter user defined tables. 
+        static const simba_wstring CATALOG_DETAILS_KEY(L"CatalogDetails");
+
+        // Catalog Details Literal.
+        static const simba_wstring CATALOG_DETAAILS_LITERAL[] = { L"AllTables", L"UserDefinedTables" };
 
         // The flag is used to determine if AUTO_IPD should be switched on or off by default
-        static const simba_wstring DISABLE_DEFAULT_AUTO_IPD(L"DISABLEDEFAULTAUTOIPD");
+        static const simba_wstring AUTOMATIC_IPD_KEY(L"AutomaticIPD");
 
         // The flag is used set the Query Timeout
         static const simba_wstring QUERY_TIMEOUT_KEY(L"QUERYTIMEOUT");
@@ -160,8 +170,8 @@ namespace OracleOCI
             // Flag to check is sys/system tables are enabled
             bool m_isTableTypeEnabled;
 
-            // Flag to disable all system tables
-            bool m_isUserFiltrationEnabled;
+            // Flag to set CatalogDetails
+            CatalogDetails m_catalogDetails;
 
             // Indicated if Statement Caching  enabled on this connection.
             bool m_isStmtCacheEnabled;
@@ -203,7 +213,7 @@ namespace OracleOCI
             OCISettings() :
                 m_bufferMemoryLimit(DEFAULT_MEM_LIMIT),
                 m_isTableTypeEnabled(false),
-                m_isUserFiltrationEnabled(false),
+                m_catalogDetails(ALL_TABLES),
                 m_isStmtCacheEnabled(false),
                 m_useExternalCredentials(false),
                 m_useTcps(false),

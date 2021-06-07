@@ -104,6 +104,9 @@
       <!-- Error thrown when Query Timeout connection is not reset correctly -->
       <Error Key="OCITimeoutLostConnection"  NativeErrorCode="2150">Connection was lost after timeout operation. Please discard current connection and re-connect.</Error>
 
+      <!-- Error thrown when driver failed to parse/understand a connectionString variable -->
+      <Error Key="OracleConnectionStringOptionChanged" Params="2" NativeErrorCode="2160">Error occurred during processing connection option: %1% with value: %2%. Default used instead.</Error>
+
       <!-- Error thrown for general oci errors -->
       <Error Key="OCIGeneralError" NativeErrorCode="3000">Oracle Caller Interface: %1%</Error>
 

@@ -97,13 +97,14 @@
 #define IDC_STATIC_ROUND_TRIP_TIMEOUT   1048
 #define IDC_STATIC_STATEMENT_CACHING    1049
 #define IDC_CHECK_USEEXTERNALCREDENTIALS 1050
-#define IDC_STATIC_QUERY_TIMEOUT        1052
 #define IDC_CHECK_USETCPS               1051
-#define IDC_DISABLE_DEFAULT_AUTO_IPD    1054
-#define IDC_ENABLE_USER_FILTRATION      1055
+#define IDC_STATIC_QUERY_TIMEOUT        1052
+#define IDC_AUTO_IPD                    1054
+#define IDC_COMBO_CATALOG_DETAILS       1055
 #define IDC_TAB                         1056
 #define IDC_ENABLE_AUTO_ENCODING        1057
 #define IDC_EDIT_QUERY_TIMEOUT          1058
+#define IDC_STATIC_CATALOG_DETAILS      1059
 #define ID_BUTTON2                      40001
 
 // Next default values for new objects
@@ -112,7 +113,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        161
 #define _APS_NEXT_COMMAND_VALUE         40002
-#define _APS_NEXT_CONTROL_VALUE         1059
+#define _APS_NEXT_CONTROL_VALUE         1060
 #define _APS_NEXT_SYMED_VALUE           102
 #endif
 #endif

@@ -299,8 +299,8 @@ namespace OracleOCI
         // Total number of actual restrictions given by the user
         ub4 m_restrictionCount;
 
-        // User Filtration flag
-        bool m_isUserFiltrationEnabled;
+        // Flag to set CatalogDetails 
+        CatalogDetails m_catalogDetails;
 
         // Store the restrictions and its SQL type
         std::vector<std::pair<simba_string, ub4> > m_restrictionsMap;
