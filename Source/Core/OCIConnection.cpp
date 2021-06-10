@@ -171,14 +171,15 @@ void OCIConnection::HandleConnect(const DSIConnSettingRequestMap& in_connectionS
     }
 
     simba_string catalogDetails;
-    DSConnectionUtils::ReadUTF8StringSetting(
+    if (DSConnectionUtils::ReadUTF8StringSetting(
         CATALOG_DETAILS_KEY,
         in_connectionSettings,
         catalogDetails,
         DS_OPTIONAL_SETTING,
-        *m_log);
-
-    m_settings.m_catalogDetails = OracleODBCUtils::ParseCatalogDetails(simba_wstring::CreateFromUTF8(catalogDetails), GetWarningListener());
+        *m_log))
+    {
+        m_settings.m_catalogDetails = OracleODBCUtils::ParseCatalogDetails(simba_wstring::CreateFromUTF8(catalogDetails), GetWarningListener());
+    }
 
     DEBUG_LOG(m_log,
         LOG_NAMESPACE,
@@ -323,7 +324,7 @@ void OCIConnection::HandleConnect(const DSIConnSettingRequestMap& in_connectionS
         m_stmtCacheMode = OCI_LOGON2_STMTCACHE;
     }
 
-    bool autoIPD = true;
+    bool autoIPD = false;
     if (DSConnectionUtils::ReadBooleanSetting(
         AUTOMATIC_IPD_KEY,
         in_connectionSettings,
