@@ -44,8 +44,8 @@
             <![CDATA[
                 <div>
                     <Checkbox id="EnableTableTypes" description="Recognize tables type as TABLE, SYSTEM TABLE, or GLOBAL TEMPORARY." label="Table Types" :options="[{text: 'Enabled', value: 'True'}, {text: 'Disabled', value: 'False'}]" default="False" @input="update()" />
-                    <Checkbox id="DISABLEDEFAULTAUTOIPD" description="Populate Automatic Implementation Parameter Database (IPD)." label="Automatic IPD" :options="[{text: 'Enabled', value: 'False'}, {text: 'Disabled', value: 'True'}]" default="False" @input="update()" />
-                    <Checkbox id="ENABLEUSERFILTRATION" description="Limit catalog functions to returning details of user defined tables only." label="Catalog Details" :options="[{text: 'User Defined Tables', value: 'True'}, {text: 'All Tables', value: 'False'}]" default="False" @input="update()" />
+                    <Checkbox id="AutomaticIPD" description="Populate Automatic Implementation Parameter Database (IPD)." label="Automatic IPD" :options="[{text: 'Enabled', value: 'True'}, {text: 'Disabled', value: 'False'}]" default="True" @input="update()" />
+                    <Checkbox id="CatalogDetails" description="Limit catalog functions to returning details of user defined tables only." label="Catalog Details" :options="[{text: 'User Defined Tables', value: 'UserDefinedTables'}, {text: 'All Tables', value: 'AllTables'}]" default="AllTables" @input="update()" />
                 </div>
             ]]>
         </Markup>

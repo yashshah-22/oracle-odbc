@@ -283,7 +283,7 @@
 
     <!-- To test if UserFiltration takes precedence over EnableTableTypes -->
     <Test Name="T-FULL-API-12.204"   ID="208" >
-        <ConnectionString>DSN=Bamboo DSN;SVC=orcl.simba.ad;EnableTableTypes=1;ENABLEUSERFILTRATION=1</ConnectionString>
+        <ConnectionString>DSN=Bamboo DSN;SVC=orcl.simba.ad;EnableTableTypes=1;CatalogDetails=UserDefinedTables</ConnectionString>
         <ResultFileName>T-FULL-API-12.204(UserFiltration)-208</ResultFileName>
         <TableTypeFilter>SYSTEM TABLE</TableTypeFilter>
         <CatalogFilter></CatalogFilter>

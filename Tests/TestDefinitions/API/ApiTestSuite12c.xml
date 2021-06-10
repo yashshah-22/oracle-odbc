@@ -12,7 +12,7 @@
     </TestSet>
 
     <TestSet Name="UserFilteredCatalogFunctionsDSSpecific12c" SetFile="API/TestSets/CatalogFunctionsDSSpecific.xml" >
-        <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=$(UID);PWD=$(PWD);SVC=ORCL.simba.ad;MEMLIM=1000000;ENABLEUSERFILTRATION=1</ConnectionString>
+        <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=$(UID);PWD=$(PWD);SVC=ORCL.simba.ad;MEMLIM=1000000;CatalogDetails=UserDefinedTables</ConnectionString>
         <ResultSetBaseDir>API/ResultSets/12c/UserFiltration</ResultSetBaseDir>
         <BaselineDirectory>API/ResultSets/12c/UserFiltration</BaselineDirectory>
         <Exclusion StartId="3" EndId="3">SQLTablePrivileges known bug</Exclusion>
