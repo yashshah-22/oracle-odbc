@@ -49,7 +49,7 @@ namespace OracleOCI
         ///
         /// @return CatalogDetails enum.
         static CatalogDetails ParseCatalogDetails(
-            simba_wstring& in_catalogDetails,
+            const simba_wstring& in_catalogDetails,
             IWarningListener* in_warningListener = NULL);
 
         /// @brief Encrypts a property value. If the encryption method is not NONE, then the

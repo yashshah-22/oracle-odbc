@@ -76,7 +76,7 @@ void OracleODBCUtils::ValidateTnsName(simba_wstring in_tnsName)
 }
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 CatalogDetails OracleODBCUtils::ParseCatalogDetails(
-    simba_wstring& in_catalogDetails,
+    const simba_wstring& in_catalogDetails,
     IWarningListener* in_warningListener)
 {
     try
