@@ -160,9 +160,10 @@ namespace OracleOCI
         static const simba_string OCI_TN_XMLTYPE("XMLTYPE");
         static const simba_string OCI_TN_ROWID("ROWID");
         static const simba_string OCI_TN_UROWID("UROWID");
-
         static const simba_string OCI_TN_UNKNOWN("UNKNOWN");
 
+        // Oracle version from when object name size was increased from 30 to 128
+        static const simba_string ORACLE_DB_VERSION_12_2("12.2.0.1.0");
 
         /// @brief Settings structure for the driver.
         struct OCISettings

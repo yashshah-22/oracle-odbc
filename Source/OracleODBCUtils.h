@@ -52,6 +52,30 @@ namespace OracleOCI
             const simba_wstring& in_catalogDetails,
             IWarningListener* in_warningListener = NULL);
 
+        /// @brief Helper function to compare DB versions
+        ///
+        /// @param in_version1      Version being compared
+        /// @param in_version2      Version compared to
+        /// @param in_log           The driver-wide logger. (NOT OWN)
+        ///
+        /// @return whether in_version1 is greater than in_version2
+        static int DBVersionCompare(
+            const simba_string& in_version1,
+            const simba_string& in_version2,
+            Simba::DriverSupport::DSLogger* in_log);
+
+        /// @brief Converts the given substring to a uint16.
+        ///
+        /// @param in_string        The string to take a substring of.
+        /// @param in_startIndex    The start index.
+        /// @param in_endIndex      The one-past-end index, or simba_string::npos.
+        ///
+        /// @return The converted number.
+        static simba_uint16 ConvertSubstring(
+            const simba_string& in_string,
+            simba_string::size_type in_startIndex,
+            simba_string::size_type in_endIndex);
+
         /// @brief Encrypts a property value. If the encryption method is not NONE, then the
         ///        encrypted value is encoded with Base64 for registry storage.
         ///

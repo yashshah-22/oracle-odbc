@@ -1158,6 +1158,24 @@ void OCIConnection::SetConnectedPropertyValues(
     serverVersion.erase(0, serverVersion.find("Release ") + 8);
     serverVersion.erase(serverVersion.find(" - "));
 
+    // Set object length based on DBMS version.
+    // Object name size in oracle has been increased from 30 to 128 from 12.2.0.1.0 version.
+    simba_uint16 objLength;
+    if ((OracleODBCUtils::DBVersionCompare(serverVersion, ORACLE_DB_VERSION_12_2, m_log)) < 0)
+    {
+        objLength = 30;
+    }
+    else
+    {
+        objLength = 128;
+    }
+    SetProperty(DSI_CONN_MAX_COLUMN_NAME_LEN, AttributeData::MakeNewUInt16AttributeData(objLength));
+    SetProperty(DSI_CONN_MAX_CURSOR_NAME_LEN, AttributeData::MakeNewUInt16AttributeData(objLength));
+    SetProperty(DSI_CONN_MAX_IDENTIFIER_LEN, AttributeData::MakeNewUInt16AttributeData(objLength));
+    SetProperty(DSI_CONN_MAX_SCHEMA_NAME_LEN, AttributeData::MakeNewUInt16AttributeData(objLength));
+    SetProperty(DSI_CONN_MAX_TABLE_NAME_LEN, AttributeData::MakeNewUInt16AttributeData(objLength));
+    SetProperty(DSI_CONN_MAX_USER_NAME_LEN, AttributeData::MakeNewUInt16AttributeData(objLength));
+
     // Remove all trailing version sections.
     while (4 < count_if(serverVersion.begin(), serverVersion.end(), bind1st(equal_to<simba_char>(), '.')))
     {
@@ -1275,16 +1293,10 @@ void OCIConnection::SetConnectionPropertyValues()
     SetProperty(
         DSI_CONN_KEYWORDS,
         AttributeData::MakeNewWStringAttributeData("ACCESS,AUDIT,BLOB,BFILE,CLOB,NCLOB,CLUSTER,COMMENT,COMPRESS,EXCLUSIVE,FILE,IDENTIFIED,INCREMENT,INITIAL,LOCK,LONG,MAXEXTENTS,MINUS,MODE,MODIFY,NOAUDIT,NOCOMPRESS,NOWAIT,NUMBER,OFFLINE,ONLINE,PCTFREE,RAW,RENAME,RESOURCE,ROW,ROWID,ROWLABEL,ROWNUM,SHARE,START,SUCCESSFUL,SYNONYM,SYSDATE,TRIGGER,UID,VAL"));
-    SetProperty(DSI_CONN_MAX_COLUMN_NAME_LEN, AttributeData::MakeNewUInt16AttributeData(30));
     SetProperty(DSI_CONN_MAX_COLUMNS_IN_SELECT, AttributeData::MakeNewUInt16AttributeData(1000));
     SetProperty(DSI_CONN_MAX_COLUMNS_IN_TABLE, AttributeData::MakeNewUInt16AttributeData(1000));
-    SetProperty(DSI_CONN_MAX_CURSOR_NAME_LEN, AttributeData::MakeNewUInt16AttributeData(30));
-    SetProperty(DSI_CONN_MAX_IDENTIFIER_LEN, AttributeData::MakeNewUInt16AttributeData(30));
     SetProperty(DSI_CONN_MAX_INDEX_SIZE, AttributeData::MakeNewUInt32AttributeData(123));
     SetProperty(DSI_CONN_MAX_PROCEDURE_NAME_LEN, AttributeData::MakeNewUInt16AttributeData(92));
-    SetProperty(DSI_CONN_MAX_SCHEMA_NAME_LEN, AttributeData::MakeNewUInt16AttributeData(30));
-    SetProperty(DSI_CONN_MAX_TABLE_NAME_LEN, AttributeData::MakeNewUInt16AttributeData(30));
-    SetProperty(DSI_CONN_MAX_USER_NAME_LEN, AttributeData::MakeNewUInt16AttributeData(30));
     SetProperty(DSI_CONN_MULT_RESULT_SETS, AttributeData::MakeNewWStringAttributeData("Y"));
     SetProperty(
         DSI_CONN_NON_NULLABLE_COLUMNS,

@@ -117,6 +117,65 @@ CatalogDetails OracleODBCUtils::ParseCatalogDetails(
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+int OracleODBCUtils::DBVersionCompare(
+    const simba_string& in_version1,
+    const simba_string& in_version2,
+    Simba::DriverSupport::DSLogger* m_log)
+{
+    simba_string::size_type version1Start = 0;
+    simba_string::size_type version1End = 0;
+    simba_string::size_type version2Start = 0;
+    simba_string::size_type version2End = 0;
+    while (simba_string::npos != version1End && simba_string::npos != version2End)
+    {
+        version1End = in_version1.find('.', version1Start);
+        version2End = in_version1.find('.', version2Start);
+        try
+        {
+            simba_uint16 version1 = ConvertSubstring(in_version1, version1Start, version1End);
+            simba_uint16 version2 = ConvertSubstring(in_version2, version2Start, version2End);
+            if (version1 > version2)
+                return 1;
+            else if (version1 < version2)
+                return -1;
+        }
+        catch (const ErrorException&)
+        {
+            m_log->LogError(LOG_NAMESPACE, "OracleODBCUtils", "DBVersionCompare", "Conversion of sub-version to int failed");
+        }
+        version1Start = version1End + 1;
+        version2Start = version2End + 1;
+    }
+
+    if (simba_string::npos == version1End && simba_string::npos == version2End)
+    {
+        return 0;
+    }
+
+    // Added as a precaution. 
+    else if (simba_string::npos == version1End)
+    {
+        return -1;
+    }
+    else if (simba_string::npos == version2End)
+    {
+        return 1;
+    }
+    
+}
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+simba_uint16 OracleODBCUtils::ConvertSubstring(
+    const simba_string& in_string,
+    simba_string::size_type in_startIndex,
+    simba_string::size_type in_endIndex)
+{
+    simba_string::size_type length = (in_endIndex == simba_string::npos) ?
+        simba_string::npos : (in_endIndex - in_startIndex);
+
+    return NumberConverter::ConvertStringToUInt16(in_string.substr(in_startIndex, length));
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 void OracleODBCUtils::EncryptProperty(
     const simba_string& in_value,
     EncryptionMethod in_method,
