@@ -59,6 +59,7 @@
 #define IDC_EDIT_DESC                   1003
 #define IDC_STATIC_DESC                 1004
 #define IDC_BUTTON_BROWSE_1             1006
+#define IDC_CHECK_USE_DYNAMIC_BIND_BUFFER 1006
 #define IDC_BUTTON_TEST                 1008
 #define IDC_BUTTON_LOGGING              1009
 #define IDC_STATIC_VERSION              1011
@@ -105,6 +106,7 @@
 #define IDC_ENABLE_AUTO_ENCODING        1057
 #define IDC_EDIT_QUERY_TIMEOUT          1058
 #define IDC_STATIC_CATALOG_DETAILS      1059
+#define IDC_CHECK1                      1060
 #define ID_BUTTON2                      40001
 
 // Next default values for new objects
@@ -113,7 +115,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        161
 #define _APS_NEXT_COMMAND_VALUE         40002
-#define _APS_NEXT_CONTROL_VALUE         1060
+#define _APS_NEXT_CONTROL_VALUE         1061
 #define _APS_NEXT_SYMED_VALUE           102
 #endif
 #endif

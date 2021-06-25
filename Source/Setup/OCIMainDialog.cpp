@@ -844,6 +844,7 @@ void OCIMainDialog::SaveSettings(HWND in_dialogHandle)
             NumberConverter::ConvertInt32ToWString(MIN_QUERY_TIMEOUT),
             NumberConverter::ConvertInt32ToWString(MAX_QUERY_TIMEOUT));
     }
+    config->SetAttributeCheckbox(USE_DYNAMIC_BIND_BUFFER_KEY, IsDlgButtonChecked(hwnd, IDC_CHECK_USE_DYNAMIC_BIND_BUFFER));
 
     // Metadata Tab
     hwnd = GetHwndFromResID(IDD_DIALOG_TAB_MTDT);
@@ -905,6 +906,7 @@ void OCIMainDialog::LoadSettings(HWND in_dialogHandle)
     SetEditText(hwnd, IDC_EDIT_STMT_CACHE_SIZE, config->GetAttribute(STMT_CACHE_SIZE_KEY));
     SetEditText(hwnd, IDC_EDIT_MEMLIM, config->GetAttribute(MEM_LIMIT_KEY));
     SetEditText(hwnd, IDC_EDIT_QUERY_TIMEOUT, config->GetAttribute(QUERY_TIMEOUT_KEY));
+    SetValueToCheckBox(hwnd, IDC_CHECK_USE_DYNAMIC_BIND_BUFFER, config->GetAttribute(USE_DYNAMIC_BIND_BUFFER_KEY));
 
     // Metadata Tab
     hwnd = GetHwndFromResID(IDD_DIALOG_TAB_MTDT);

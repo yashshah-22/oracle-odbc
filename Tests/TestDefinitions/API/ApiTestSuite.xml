@@ -1154,6 +1154,329 @@
 
   </TestSet>
 
+  <!-- Input Param tests with enabling useDynamicBindBuffer -->
+  <TestSet SetFile="API/TestSets/SimpleInputParams.xml">
+        <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=$(UID);PWD=$(PWD);SVC=ORCL.simba.ad;MEMLIM=1000000;UseDynamicBindBuffer=1;</ConnectionString>
+        <Exclusion StartId="9" EndId="10">Touchstone Bug?</Exclusion>
+        <Exclusion StartId="48" EndId="49">Touchstone Bug?</Exclusion>
+
+        <!-- Select queries against tables containing all supported SQL types. The expected results in the test set should be present in the table.  -->
+        <CharParamQuery>SELECT Column1 FROM internal_test.Char_table WHERE ? = Column1</CharParamQuery>
+        <TwoCharParamQuery>SELECT Column1, KeyColumn FROM internal_test.Char_table WHERE ? = Column1 AND ? = KeyColumn</TwoCharParamQuery>
+        <VarCharParamQuery>SELECT Column1 FROM internal_test.VarChar_table WHERE ? = Column1</VarCharParamQuery>
+        <LongVarCharParamQuery>SELECT Column1 FROM internal_test.VarChar_table WHERE ? = Column1</LongVarCharParamQuery>
+        <WCharParamQuery>SELECT Column1 FROM internal_test.Char_table WHERE ? = Column1</WCharParamQuery>
+        <WVarCharParamQuery>SELECT Column1 FROM internal_test.VarChar_table WHERE ? = Column1</WVarCharParamQuery>
+        <WLongVarCharParamQuery>SELECT Column1 FROM internal_test.VarChar_table WHERE ? = Column1</WLongVarCharParamQuery>
+        <DecimalParamQuery>SELECT Column1 FROM internal_test.Decimal_table WHERE ? = Column1</DecimalParamQuery>
+        <NumericParamQuery>SELECT Column1 FROM internal_test.Number_Decimal_Table WHERE ? = Column1</NumericParamQuery>
+        <SignedSmallIntParamQuery>SELECT Column1 FROM internal_test.SmallInt_table WHERE ? = Column1</SignedSmallIntParamQuery>
+        <UnsignedSmallIntParamQuery>SELECT Column1 FROM internal_test.SmallInt_table WHERE ? = Column1</UnsignedSmallIntParamQuery>
+        <SignedIntegerParamQuery>SELECT Column1 FROM internal_test.Integer_table WHERE ? = Column1</SignedIntegerParamQuery>
+        <UnsignedIntegerParamQuery>SELECT Column1 FROM internal_test.Integer_table WHERE ? = Column1</UnsignedIntegerParamQuery>
+        <RealParamQuery>SELECT Column1 FROM internal_test.Real_table WHERE ? = Column1</RealParamQuery>
+        <FloatParamQuery>SELECT Column1 FROM internal_test.Float_table WHERE ? = Column1</FloatParamQuery>
+        <DoubleParamQuery>SELECT Column1 FROM internal_test.Binary_Double_table WHERE ? = Column1</DoubleParamQuery>
+        <BitParamQuery>SELECT Column1 FROM internal_test.Boolean_table WHERE ? = Column1</BitParamQuery>
+        <SignedTinyIntParamQuery>SELECT Column1 FROM internal_test.TinyInt_table WHERE ? = Column1</SignedTinyIntParamQuery>
+        <UnsignedTinyIntParamQuery>SELECT Column1 FROM internal_test.TinyInt_table WHERE ? = Column1</UnsignedTinyIntParamQuery>
+        <SignedBigIntParamQuery>SELECT Column1 FROM internal_test.BigInt_table WHERE ? = Column1</SignedBigIntParamQuery>
+        <UnsignedBigIntParamQuery>SELECT Column1 FROM internal_test.BigInt_table WHERE ? = Column1</UnsignedBigIntParamQuery>
+        <BinaryParamQuery>SELECT Column1 FROM internal_test.Binary_table WHERE ? = Column1</BinaryParamQuery>
+        <VarBinaryParamQuery>SELECT Column1 FROM internal_test.Binary_table WHERE ? = Column1</VarBinaryParamQuery>
+        <LongVarBinaryParamQuery>SELECT Column1 FROM internal_test.LongVarBinary_table WHERE ? = Column1</LongVarBinaryParamQuery>
+        <DateParamQuery>SELECT Column1 FROM internal_test.Date_table WHERE ? = Column1</DateParamQuery>
+        <TimeParamQuery>SELECT Column1 FROM internal_test.Time_table WHERE ? = Column1</TimeParamQuery>
+        <TimestampParamQuery>SELECT Column1 FROM internal_test.Timestamp_table WHERE ? = Column1</TimestampParamQuery>
+        <GUIDParamQuery>SELECT Column1 FROM internal_test.Guid_Table WHERE ? = Column1</GUIDParamQuery>
+
+        <!-- Insert queries against three sample tables. The table should not already contain the test data.  -->
+        <CharInsertParamQuery>INSERT INTO internal_test.Char_table(Column1) VALUES(?)</CharInsertParamQuery>
+        <SignedIntegerInsertParamQuery>INSERT INTO internal_test.Integer_table(Column1) VALUES(?)</SignedIntegerInsertParamQuery>
+        <UnsignedTinyIntInsertParamQuery>INSERT INTO internal_test.TinyInt_table(Column1) VALUES(?)</UnsignedTinyIntInsertParamQuery>
+
+        <!-- Binary tables -->
+        <BinaryTable>internal_test.Binary_table</BinaryTable>
+        <VarBinaryTable>internal_test.Binary_table</VarBinaryTable>
+        <Exclusion StartId="1" EndId="1">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="4" EndId="4">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="40" EndId="40">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="43" EndId="43">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="79" EndId="79">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="82" EndId="82">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="86" EndId="86">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="98" EndId="98">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="101" EndId="101">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="137" EndId="137">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="140" EndId="140">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="176" EndId="176">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="179" EndId="179">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="183" EndId="183">bug ORCL-91.</Exclusion>
+        <Exclusion StartId="7" EndId="8">bug ORCL-92.</Exclusion>
+        <Exclusion StartId="46" EndId="46">bug ORCL-92.</Exclusion>
+        <Exclusion StartId="47" EndId="47">SQL TDW type not supported???</Exclusion>
+        <Exclusion StartId="144" EndId="144">SQL TDW type not supported???</Exclusion>
+        <Exclusion StartId="16" EndId="16">Bit type not supported.</Exclusion>
+        <Exclusion StartId="55" EndId="55">Bit type not supported.</Exclusion>
+        <Exclusion StartId="113" EndId="113">Bit type not supported.</Exclusion>
+        <Exclusion StartId="152" EndId="152">Bit type not supported.</Exclusion>
+        <Exclusion StartId="17" EndId="18">Comparing tinyint types not supported.</Exclusion>
+        <Exclusion StartId="56" EndId="57">Comparing tinyint types not supported.</Exclusion>
+        <Exclusion StartId="114" EndId="115">Comparing tinyint types not supported.</Exclusion>
+        <Exclusion StartId="153" EndId="154">Comparing tinyint types not supported.</Exclusion>
+        <Exclusion StartId="21" EndId="23">Comparing binary types not supported.</Exclusion>
+        <Exclusion StartID="27" EndID="39">Interval not supported.</Exclusion>
+        <Exclusion StartId="60" EndId="62">Comparing binary types not supported.</Exclusion>
+        <Exclusion StartID="66" EndID="78">Interval not supported.</Exclusion>
+        <Exclusion StartId="118" EndId="120">SimbaEngine does not support Binary comparisons currently.</Exclusion>
+        <Exclusion StartID="124" EndID="136">Interval not supported.</Exclusion>
+        <Exclusion StartId="157" EndId="159">SimbaEngine does not support Binary comparisons currently.</Exclusion>
+        <Exclusion StartID="163" EndID="175">Interval not supported.</Exclusion>
+
+        <Exclusion StartID="24" EndID="25">SQLDate, SQLTime not supported.</Exclusion>
+        <Exclusion StartID="63" EndID="64">SQLDate, SQLTime not supported.</Exclusion>
+        <Exclusion StartID="121" EndID="122">SQLDate, SQLTime not supported.</Exclusion>
+        <Exclusion StartID="160" EndID="161">SQLDate, SQLTime not supported.</Exclusion>
+
+        <Exclusion StartID="81" EndID="81">Unsigned number not supported.</Exclusion>
+        <Exclusion StartID="84" EndID="84">Unsigned number not supported.</Exclusion>
+        <Exclusion StartID="96" EndID="97">Unsigned number not supported.</Exclusion>
+        <Exclusion StartID="178" EndID="178">Unsigned number not supported.</Exclusion>
+        <Exclusion StartID="181" EndID="181">Unsigned number not supported.</Exclusion>
+        <Exclusion StartID="193" EndID="194">Unsigned number not supported.</Exclusion>
+        <Exclusion StartID="199" EndID="200">Binary/Varbinary table NULL-length fetch issue.</Exclusion>
+
+        <Exclusion StartID="87" EndID="92">Blocking these tests because insertion won't work if we have _id as integer type.</Exclusion>
+        <Exclusion StartID="184" EndID="189">Blocking these tests because insertion won't work if we have _id as integer type.</Exclusion>
+
+        <Ignorable StartID="26" EndID="26">Row missing from Timestamp table because its precision is too high for DateTime type.</Ignorable>
+        <Ignorable StartID="65" EndID="65">Row missing from Timestamp table because its precision is too high for DateTime type.</Ignorable>
+        <Ignorable StartID="123" EndID="123">Row missing from Timestamp table because its precision is too high for DateTime type.</Ignorable>
+        <Ignorable StartID="162" EndID="162">Row missing from Timestamp table because its precision is too high for DateTime type.</Ignorable>
+
+    </TestSet>
+
+  <TestSet SetFile="API/TestSets/InputParamArrays.xml">
+    <ConnectionString>DSN=Bamboo DSN;HOST=$(HOST);PORT=$(PORT);UID=$(UID);PWD=$(PWD);SVC=ORCL.simba.ad;MEMLIM=1000000;UseDynamicBindBuffer=1;</ConnectionString>
+    <Exclusion StartID="30" EndID="32">internal.param_test table and TouchstoneDir not defined and clarified.</Exclusion>
+    <!-- The working table containing the following columns. The content of the table will be deleted before running the test. -->
+    <WorkingTable>internal_test.InputParamArrays_Test_Table</WorkingTable>
+
+    <!-- The SQL_WVARCHAR column containing the key column data. -->
+    <KeyParamColumn>KeyColumn</KeyParamColumn>
+
+    <!-- Different Columns in the working table. The table should allow duplicate rows to be inserted. -->
+    <CharParamColumn>CharColumn</CharParamColumn>
+    <IntegerParamColumn>IntegerColumn</IntegerParamColumn>
+    <VarCharParamColumn>VarCharColumn</VarCharParamColumn>
+    <LongVarCharParamColumn>LongVarCharColumn</LongVarCharParamColumn>
+    <WCharParamColumn>WCharColumn</WCharParamColumn>
+    <WVarCharParamColumn>WVarCharColumn</WVarCharParamColumn>
+
+    <ParamTestTable>internal_test.param_test</ParamTestTable>
+
+    <GenerateResults>False</GenerateResults>
+
+    <SimpleDeleteTestParameters>
+      <CleanupQuery>delete from internal_test.Temp_table</CleanupQuery>
+      <SetupQuery>insert into internal_test.Temp_table (KeyColumn, VarCharColumn) values ('Key1', 'Hello'), ('Key2', 'World'), ('Key3', '!')</SetupQuery>
+      <DMLQuery>delete from internal_test.Temp_table where KeyColumn = ?</DMLQuery>
+      <VerificationQuery>select KeyColumn, VarCharColumn from internal_test.Temp_table</VerificationQuery>
+
+      <NumParameters>1</NumParameters>
+      <NumParameterSets>3</NumParameterSets>
+
+      <ParameterBindings>
+        <Binding ID="1">
+          <SQLType>SQL_WVARCHAR</SQLType>
+          <ColumnSize>255</ColumnSize>
+        </Binding>
+      </ParameterBindings>
+
+      <ParameterValues>
+        <Parameter ID="1">
+          <Value ID="1">Key1</Value>
+          <!-- Intentionally skipping ID="2" to indicate that it's NULL -->
+          <Value ID="3">Key3</Value>
+        </Parameter>
+      </ParameterValues>
+
+      <ExpectedRowCounts>
+        <RowCount ID="1">1</RowCount>
+        <RowCount ID="2">0</RowCount>
+        <RowCount ID="3">1</RowCount>
+      </ExpectedRowCounts>
+    </SimpleDeleteTestParameters>
+
+    <DeleteWithSubqueryTestParameters>
+      <CleanupQuery>delete from internal_test.Temp_table</CleanupQuery>
+      <SetupQuery>insert into internal_test.Temp_table (KeyColumn, IntegerColumn) values ('Key1', 1), ('Key2', 2), ('Key3', 3)</SetupQuery>
+      <DMLQuery>delete from internal_test.Temp_table where IntegerColumn in (select C1 from (select 1 union select 2 union select 3 union select 4) as SQ(C1) where C1 = ?)</DMLQuery>
+      <VerificationQuery>select KeyColumn, IntegerColumn from internal_test.Temp_table</VerificationQuery>
+
+      <NumParameters>1</NumParameters>
+      <NumParameterSets>4</NumParameterSets>
+
+      <ParameterBindings>
+        <Binding ID="1">
+          <SQLType>SQL_INTEGER</SQLType>
+        </Binding>
+      </ParameterBindings>
+
+      <ParameterValues>
+        <Parameter ID="1">
+          <Value ID="1">1</Value>
+          <Value ID="2">4</Value>
+          <Value ID="3">5</Value>
+          <Value ID="4">2</Value>
+        </Parameter>
+      </ParameterValues>
+
+      <ExpectedRowCounts>
+        <RowCount ID="1">1</RowCount>
+        <RowCount ID="2">0</RowCount>
+        <RowCount ID="3">0</RowCount>
+        <RowCount ID="4">1</RowCount>
+      </ExpectedRowCounts>
+    </DeleteWithSubqueryTestParameters>
+
+    <SimpleUpdateTestParameters>
+      <CleanupQuery>delete from internal_test.Temp_table</CleanupQuery>
+      <SetupQuery>insert into internal_test.Temp_table (KeyColumn, VarCharColumn) values ('Key1', 'Hello'), ('Key2', 'World'), ('Key3', '!')</SetupQuery>
+      <DMLQuery>update internal_test.Temp_table set VarCharColumn = ? where KeyColumn = ?</DMLQuery>
+      <VerificationQuery>select KeyColumn, VarCharColumn from internal_test.Temp_table</VerificationQuery>
+
+      <NumParameters>2</NumParameters>
+      <NumParameterSets>3</NumParameterSets>
+
+      <ParameterBindings>
+        <Binding ID="1">
+          <SQLType>SQL_WVARCHAR</SQLType>
+          <ColumnSize>255</ColumnSize>
+        </Binding>
+
+        <Binding ID="2">
+          <SQLType>SQL_WVARCHAR</SQLType>
+          <ColumnSize>255</ColumnSize>
+        </Binding>
+      </ParameterBindings>
+
+      <ParameterValues>
+        <Parameter ID="1">
+          <Value ID="1">Hi</Value>
+          <Value ID="2">Everyone</Value>
+          <!-- Intentionally skipping ID="3" to indicate that it's NULL -->
+        </Parameter>
+
+        <Parameter ID="2">
+          <Value ID="1">Key1</Value>
+          <!-- Intentionally skipping ID="2" to indicate that it's NULL -->
+          <Value ID="3">Key3</Value>
+        </Parameter>
+      </ParameterValues>
+
+      <ExpectedRowCounts>
+        <RowCount ID="1">1</RowCount>
+        <RowCount ID="2">0</RowCount>
+        <RowCount ID="3">1</RowCount>
+      </ExpectedRowCounts>
+    </SimpleUpdateTestParameters>
+
+    <UpdateWithSubqueryTestParameters>
+      <CleanupQuery>delete from internal_test.Temp_table</CleanupQuery>
+      <SetupQuery>insert into internal_test.Temp_table (KeyColumn, IntegerColumn) values ('Key1', 1), ('Key2', 2), ('Key3', 3)</SetupQuery>
+      <DMLQuery>update internal_test.Temp_table set IntegerColumn = ? where IntegerColumn in (select C1 from (select 1 union select 2 union select 3 union select 4) as SQ(C1) where C1 = ?)</DMLQuery>
+      <VerificationQuery>select KeyColumn, IntegerColumn from internal_test.Temp_table</VerificationQuery>
+
+      <NumParameters>2</NumParameters>
+      <NumParameterSets>4</NumParameterSets>
+
+      <ParameterBindings>
+        <Binding ID="1">
+          <SQLType>SQL_INTEGER</SQLType>
+        </Binding>
+        <Binding ID="2">
+          <SQLType>SQL_INTEGER</SQLType>
+        </Binding>
+      </ParameterBindings>
+
+      <ParameterValues>
+        <Parameter ID="1">
+          <Value ID="1">10</Value>
+          <Value ID="2">40</Value>
+          <Value ID="3">50</Value>
+          <Value ID="4">20</Value>
+        </Parameter>
+        <Parameter ID="2">
+          <Value ID="1">1</Value>
+          <Value ID="2">4</Value>
+          <Value ID="3">5</Value>
+          <Value ID="4">2</Value>
+        </Parameter>
+      </ParameterValues>
+
+      <ExpectedRowCounts>
+        <RowCount ID="1">1</RowCount>
+        <RowCount ID="2">0</RowCount>
+        <RowCount ID="3">0</RowCount>
+        <RowCount ID="4">1</RowCount>
+      </ExpectedRowCounts>
+    </UpdateWithSubqueryTestParameters>
+
+    <InsertAndReExecuteTestParameters>
+      <CleanupQuery>delete from internal_test.Temp_table</CleanupQuery>
+      <DMLQuery>insert into internal_test.Temp_table (KeyColumn, IntegerColumn) values (?, ?)</DMLQuery>
+      <VerificationQuery>select KeyColumn, IntegerColumn from internal_test.Temp_table</VerificationQuery>
+
+      <NumParameters>2</NumParameters>
+      <NumParameterSets>2</NumParameterSets>
+
+      <ParameterBindings>
+        <Binding ID="1">
+          <SQLType>SQL_INTEGER</SQLType>
+        </Binding>
+        <Binding ID="2">
+          <SQLType>SQL_INTEGER</SQLType>
+        </Binding>
+      </ParameterBindings>
+
+      <ParameterValues>
+        <Parameter ID="1">
+          <Value ID="1">Key1</Value>
+          <Value ID="2">Key2</Value>
+        </Parameter>
+        <Parameter ID="2">
+          <Value ID="1">1</Value>
+          <Value ID="2">2</Value>
+        </Parameter>
+      </ParameterValues>
+
+      <ExpectedRowCounts>
+        <RowCount ID="1">1</RowCount>
+        <RowCount ID="2">1</RowCount>
+      </ExpectedRowCounts>
+
+      <SecondExecutionValues>
+        <ParameterValues>
+          <Parameter ID="1">
+            <Value ID="1">Key3</Value>
+            <Value ID="2">Key4</Value>
+          </Parameter>
+          <Parameter ID="2">
+            <Value ID="1">3</Value>
+            <Value ID="2">4</Value>
+          </Parameter>
+        </ParameterValues>
+
+        <ExpectedRowCounts>
+          <RowCount ID="1">1</RowCount>
+          <RowCount ID="2">1</RowCount>
+        </ExpectedRowCounts>
+      </SecondExecutionValues>
+    </InsertAndReExecuteTestParameters>
+
+  </TestSet>
+
     <TestSet Name="BasicDescriptor" SetFile="API/TestSets/BasicDescriptor.xml">
       <Exclusion StartId="144" EndId="144">SQL_DESC_ROWVER is not supported.</Exclusion>
       <Exclusion StartId="178" EndId="178">SQL_DESC_ROWVER is not supported.</Exclusion>
