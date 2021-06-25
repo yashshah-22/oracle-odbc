@@ -132,6 +132,9 @@ namespace OracleOCI
         //The flag is used to determine if UseVirtualViews is enabled or not.
         static const simba_wstring USE_VIRTUAL_VIEWS_KEY(L"UseVirtualViews");
 
+        // The flag is used to determine how the bind buffer is allocated memory.
+        static const simba_wstring USE_DYNAMIC_BIND_BUFFER_KEY(L"UseDynamicBindBuffer");
+
         // Custom data types - Type Name values.
         static const simba_string OCI_TN_BINARYDOUBLE("BINARY_DOUBLE");
         static const simba_string OCI_TN_BINARYFLOAT("BINARY_FLOAT");
@@ -188,6 +191,9 @@ namespace OracleOCI
             // Flag of using TNS name or not
             bool m_useTNS;
 
+            // Flag to determine how bind buffer is allocated memory
+            bool m_useDynamicBindBuffer;
+
             // TNS Name (OWN)
             simba_string m_TNS;
 
@@ -219,7 +225,8 @@ namespace OracleOCI
                 m_useTcps(false),
                 m_useTNS(false),
                 m_queryTimeout(0),
-                m_stmtCacheSize(DEFAULT_STATEMENT_CACHE_SIZE)
+                m_stmtCacheSize(DEFAULT_STATEMENT_CACHE_SIZE),
+                m_useDynamicBindBuffer(false)
             {
             }
         };

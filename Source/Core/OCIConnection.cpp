@@ -205,6 +205,13 @@ void OCIConnection::HandleConnect(const DSIConnSettingRequestMap& in_connectionS
         useVirtualviews);
 
     DSConnectionUtils::ReadBooleanSetting(
+        USE_DYNAMIC_BIND_BUFFER_KEY,
+        in_connectionSettings,
+        m_settings.m_useDynamicBindBuffer,
+        DS_OPTIONAL_SETTING,
+        *m_log);
+
+    DSConnectionUtils::ReadBooleanSetting(
         ENABLE_TABLE_TYPE_KEY,
         in_connectionSettings,
         m_settings.m_isTableTypeEnabled,
@@ -1037,6 +1044,8 @@ void OCIConnection::HandleUpdateConnectionSettings(
     VerifyOptionalSetting(AUTOMATIC_IPD_KEY, in_connectionSettings, out_connectionSettings);
 
     VerifyOptionalSetting(QUERY_TIMEOUT_KEY, in_connectionSettings, out_connectionSettings);
+
+    VerifyOptionalSetting(USE_DYNAMIC_BIND_BUFFER_KEY, in_connectionSettings, out_connectionSettings);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

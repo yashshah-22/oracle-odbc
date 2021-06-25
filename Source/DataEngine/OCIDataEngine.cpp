@@ -850,7 +850,8 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
         stmtType,
         paramCount,
         insertParamColumn,
-        insertTableColumns);
+        insertTableColumns,
+        m_settings.m_useDynamicBindBuffer);
 }
 
 // Private =========================================================================================

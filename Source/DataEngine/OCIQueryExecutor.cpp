@@ -132,7 +132,8 @@ OCIQueryExecutor::OCIQueryExecutor(
     ub4 in_stmtType,
     simba_uint16 in_numParams,
     std::map<simba_uint16,simba_uint16>& in_paramColumnMap,
-    AutoPtr<DSIResultSetColumns>& in_insertTableColumns):
+    AutoPtr<DSIResultSetColumns>& in_insertTableColumns,
+    bool in_useDynamicBindBuffer):
         m_log(in_statement->GetLog()),
         m_statement(in_statement),
         m_context(in_context),
@@ -143,7 +144,8 @@ OCIQueryExecutor::OCIQueryExecutor(
         m_executeMode(OCI_DEFAULT),
         m_stmtType(in_stmtType),
         m_paramColumnMap(in_paramColumnMap),
-        m_insertTableColumns(in_insertTableColumns)
+        m_insertTableColumns(in_insertTableColumns),
+        m_useDynamicBindBuffer(in_useDynamicBindBuffer)
 {
     OCIConnection* parentConnection = 
         reinterpret_cast<OCIConnection*> (in_statement->GetParentConnection());
@@ -302,11 +304,12 @@ void OCIQueryExecutor::FinalizePushedParamData()
                 paramArray = new OCIParamArray(
                     (*pushedParamArrayIter)->m_ociSqlType, 
                     m_pushedParamSets.m_numParamSets, 
-                    (*pushedParamArrayIter)->m_maxLen);
+                    (*pushedParamArrayIter)->m_maxLen,
+                    false);
             }
             else
             {
-                paramArray->Reset(m_pushedParamSets.m_numParamSets, (*pushedParamArrayIter)->m_maxLen);
+                paramArray->Reset(m_pushedParamSets.m_numParamSets, (*pushedParamArrayIter)->m_maxLen, false);
             }
             
             // CheckOciSqlTypeMismatch() fuction is called to check if there is Mismatch in the
@@ -451,27 +454,38 @@ void OCIQueryExecutor::Execute(
                 simba_uint16 zeroBasedParamNum = TO_ZERO_BASED_IDX(inputSrc->GetParameterNumber());
                 if (!inputSrc->IsPushedValue())
                 {
-                    if (0 == zeroBasedParamSetIndex)
-                    {
-                        // Only need to setup the parameter array buffer once, the rest of the
-                        // parameter sets use the same buffer.
-                        SetupParamArray(*inputSrc, numParamSets, zeroBasedParamNum);
-                    }
-
                     simba_uint32 dataLen = 0;
                     const simba_byte* data = reinterpret_cast<const simba_byte*>(
                         inputSrc->GetInputData(dataLen));
                     SqlData* srcData = inputSrc->GetInputSqlData();
 
-                    CopyInputParamToParamArrayBuffer(
-                        inputSrc->GetSqlType(),
-                        zeroBasedParamSetIndex,
-                        zeroBasedParamNum,
-                        data,
-                        dataLen,
-                        *m_paramSets[zeroBasedParamNum],
-                        inputSrc->IsUnsigned(),
-                        srcData->GetMetadata()->GetPrecision());
+                    if (0 == zeroBasedParamSetIndex)
+                    {
+                        // Only need to setup the parameter array buffer once, the rest of the
+                        // parameter sets use the same buffer.
+                        SetupParamArray(*inputSrc, numParamSets, zeroBasedParamNum, dataLen, m_useDynamicBindBuffer);
+                    }
+
+                    if (m_paramSets[zeroBasedParamNum]->IsCharBinary() && m_useDynamicBindBuffer)
+                    {
+                        m_paramSets[zeroBasedParamNum]->InsertCharBinaryValue(
+                            data,
+                            dataLen,
+                            zeroBasedParamSetIndex
+                        );
+                    }
+                    else
+                    {
+                        CopyInputParamToParamArrayBuffer(
+                            inputSrc->GetSqlType(),
+                            zeroBasedParamSetIndex,
+                            numParamSets,
+                            data,
+                            dataLen,
+                            *m_paramSets[zeroBasedParamNum],
+                            inputSrc->IsUnsigned(),
+                            srcData->GetMetadata()->GetPrecision());
+                    }
                 }
             }
 
@@ -492,7 +506,8 @@ void OCIQueryExecutor::Execute(
 
                     if (0 == zeroBasedParamSetIndex)
                     {
-                        SetupParamArray(*outputSrc, numParamSets, zeroBasedParamNum);
+                        // Output buffer cannot be set dynamically.
+                        SetupParamArray(*outputSrc, numParamSets, zeroBasedParamNum, 0, false);
                     }
 
                     SqlData* destData = outputSrc->GetSqlDataForOutput();
@@ -542,6 +557,29 @@ void OCIQueryExecutor::Execute(
                         outputSrc, 
                         zeroBasedParamSetIndex, 
                         zeroBasedParamNum);
+                }
+            }
+        }
+
+        // Insert char/binary param values in m_paramSets
+        for (int paramsetIndex = 0; paramsetIndex < m_paramSets.size(); paramsetIndex++)
+        {
+            if (m_paramSets[paramsetIndex]->IsCharBinary() && m_useDynamicBindBuffer)
+            {
+                m_paramSets[paramsetIndex]->InitValueBuffOffsets();
+
+                std::vector< std::vector<simba_byte> > charBinaryData =  m_paramSets[paramsetIndex]->GetCharBinaryDataBuffer();
+                for (int charBinaryDataIndex = 0; charBinaryDataIndex < charBinaryData.size(); charBinaryDataIndex++)
+                {
+                    CopyInputParamToParamArrayBuffer(
+                        SQL_CHAR,                                   // Any char/binary type will do
+                        charBinaryDataIndex,
+                        numParamSets,
+                        charBinaryData[charBinaryDataIndex].data(),
+                        charBinaryData[charBinaryDataIndex].size(),
+                        *m_paramSets[paramsetIndex],
+                        0,                                          // Not applicable
+                        0);                                         // Not applicable
                 }
             }
         }
@@ -858,7 +896,7 @@ void OCIQueryExecutor::BindOneParamSet(
 void OCIQueryExecutor::CopyInputParamToParamArrayBuffer(
     simba_int16 in_sqlType,
     simba_unsigned_native in_zeroBasedParamSetIndex, 
-    simba_uint16 in_zeroBasedParamNum,
+    simba_unsigned_native in_numParamSets,
     const simba_byte* in_data,
     simba_uint32 in_dataLen,
     OCIParamArray& in_paramArray,
@@ -883,7 +921,8 @@ void OCIQueryExecutor::CopyInputParamToParamArrayBuffer(
                 in_paramArray.InsertValue(
                     reinterpret_cast<simba_byte*>(numericStr), 
                     length, 
-                    in_zeroBasedParamSetIndex);
+                    in_zeroBasedParamSetIndex,
+                    in_numParamSets);
                 break;
             }
 
@@ -913,7 +952,8 @@ void OCIQueryExecutor::CopyInputParamToParamArrayBuffer(
                 in_paramArray.InsertValue(
                     reinterpret_cast<simba_byte*>(ociDate->GetBuffer()), 
                     sizeof(OCIDateTime*), 
-                    in_zeroBasedParamSetIndex);
+                    in_zeroBasedParamSetIndex,
+                    in_numParamSets);
 
                 m_dateTimes.push_back(ociDate.Detach());
                 break;
@@ -942,7 +982,8 @@ void OCIQueryExecutor::CopyInputParamToParamArrayBuffer(
                 in_paramArray.InsertValue(
                     reinterpret_cast<simba_byte*>(ociDate->GetBuffer()), 
                     sizeof(OCIDateTime*), 
-                    in_zeroBasedParamSetIndex);
+                    in_zeroBasedParamSetIndex,
+                    in_numParamSets);
 
                 m_dateTimes.push_back(ociDate.Detach());
                 break;
@@ -957,7 +998,8 @@ void OCIQueryExecutor::CopyInputParamToParamArrayBuffer(
                 in_paramArray.InsertValue(
                     reinterpret_cast<simba_byte*>(ociDate->GetBuffer()), 
                     sizeof(OCIDateTime*), 
-                    in_zeroBasedParamSetIndex);
+                    in_zeroBasedParamSetIndex,
+                    in_numParamSets);
 
                 m_dateTimes.push_back(ociDate.Detach());
                 break;
@@ -976,7 +1018,8 @@ void OCIQueryExecutor::CopyInputParamToParamArrayBuffer(
                 in_paramArray.InsertValue(
                     reinterpret_cast<const simba_byte*>(intervalStr.c_str()), 
                     intervalStr.length(), 
-                    in_zeroBasedParamSetIndex);
+                    in_zeroBasedParamSetIndex,
+                    in_numParamSets);
 
                 break;
             }
@@ -989,7 +1032,8 @@ void OCIQueryExecutor::CopyInputParamToParamArrayBuffer(
                 in_paramArray.InsertValue(
                     reinterpret_cast<const simba_byte*>(intervalStr.c_str()), 
                     intervalStr.length(), 
-                    in_zeroBasedParamSetIndex);
+                    in_zeroBasedParamSetIndex,
+                    in_numParamSets);
 
                 break;
             }
@@ -1002,7 +1046,8 @@ void OCIQueryExecutor::CopyInputParamToParamArrayBuffer(
                 in_paramArray.InsertValue(
                     reinterpret_cast<const simba_byte*>(intervalStr.c_str()), 
                     intervalStr.length(), 
-                    in_zeroBasedParamSetIndex);
+                    in_zeroBasedParamSetIndex,
+                    in_numParamSets);
 
                 break;
             }
@@ -1015,7 +1060,8 @@ void OCIQueryExecutor::CopyInputParamToParamArrayBuffer(
                 in_paramArray.InsertValue(
                     reinterpret_cast<const simba_byte*>(intervalStr.c_str()), 
                     intervalStr.length(), 
-                    in_zeroBasedParamSetIndex);
+                    in_zeroBasedParamSetIndex,
+                    in_numParamSets);
 
                 break;
             }
@@ -1028,7 +1074,8 @@ void OCIQueryExecutor::CopyInputParamToParamArrayBuffer(
                 in_paramArray.InsertValue(
                     reinterpret_cast<const simba_byte*>(intervalStr.c_str()), 
                     intervalStr.length(), 
-                    in_zeroBasedParamSetIndex);
+                    in_zeroBasedParamSetIndex,
+                    in_numParamSets);
 
                 break;
             }
@@ -1041,7 +1088,8 @@ void OCIQueryExecutor::CopyInputParamToParamArrayBuffer(
                 in_paramArray.InsertValue(
                     reinterpret_cast<const simba_byte*>(intervalStr.c_str()), 
                     intervalStr.length(), 
-                    in_zeroBasedParamSetIndex);
+                    in_zeroBasedParamSetIndex,
+                    in_numParamSets);
 
                 break;
             }
@@ -1054,7 +1102,8 @@ void OCIQueryExecutor::CopyInputParamToParamArrayBuffer(
                 in_paramArray.InsertValue(
                     reinterpret_cast<const simba_byte*>(intervalStr.c_str()), 
                     intervalStr.length(), 
-                    in_zeroBasedParamSetIndex);
+                    in_zeroBasedParamSetIndex,
+                    in_numParamSets);
 
                 break;
             }
@@ -1067,7 +1116,8 @@ void OCIQueryExecutor::CopyInputParamToParamArrayBuffer(
                 in_paramArray.InsertValue(
                     reinterpret_cast<const simba_byte*>(intervalStr.c_str()), 
                     intervalStr.length(), 
-                    in_zeroBasedParamSetIndex);
+                    in_zeroBasedParamSetIndex,
+                    in_numParamSets);
 
                 break;
             }
@@ -1088,14 +1138,15 @@ void OCIQueryExecutor::CopyInputParamToParamArrayBuffer(
                 in_paramArray.InsertValue(
                     reinterpret_cast<simba_byte*>(&ociNumber), 
                     sizeof(OCINumber), 
-                    in_zeroBasedParamSetIndex);
+                    in_zeroBasedParamSetIndex,
+                    in_numParamSets);
 
                 break;
             }
 
             default:
             {
-                in_paramArray.InsertValue(in_data, in_dataLen, in_zeroBasedParamSetIndex);
+                in_paramArray.InsertValue(in_data, in_dataLen, in_zeroBasedParamSetIndex, in_numParamSets);
                 break;
             }
         }
@@ -1106,7 +1157,9 @@ void OCIQueryExecutor::CopyInputParamToParamArrayBuffer(
 void OCIQueryExecutor::SetupParamArray(
     IParameterSource& in_paramSrc, 
     simba_unsigned_native in_numParamSets,
-    simba_uint16 in_zeroBasedParamNum)
+    simba_uint16 in_zeroBasedParamNum,
+    simba_uint32 in_dataLen,
+    bool in_useDynamicBindBuffer)
 {
     simba_uint32 maxValueSize = 0;
 
@@ -1173,8 +1226,14 @@ void OCIQueryExecutor::SetupParamArray(
         case SQL_WCHAR:
         case SQL_WVARCHAR:
         case SQL_WLONGVARCHAR:
+        case SQL_BINARY:
+        case SQL_VARBINARY:
+        case SQL_LONGVARBINARY:
         {
-            maxValueSize = in_paramSrc.GetLength() * OCI_MAX_NUM_BYTES_PER_CHAR;
+            if (in_useDynamicBindBuffer)
+                maxValueSize = in_dataLen;
+            else
+                maxValueSize = in_paramSrc.GetLength() * OCI_MAX_NUM_BYTES_PER_CHAR;
             break;
         }
 
@@ -1190,11 +1249,11 @@ void OCIQueryExecutor::SetupParamArray(
 
     if (NULL == paramArray)
     {
-        paramArray = new OCIParamArray(GetOciSqlType(in_paramSrc), in_numParamSets, maxValueSize);
+        paramArray = new OCIParamArray(GetOciSqlType(in_paramSrc), in_numParamSets, maxValueSize, (in_paramSrc.GetMetadata().IsAnyCharacterType() && in_useDynamicBindBuffer));
     }
     else
     {
-        paramArray->Reset(in_numParamSets, maxValueSize);
+        paramArray->Reset(in_numParamSets, maxValueSize, (in_paramSrc.GetMetadata().IsAnyCharacterType() && in_useDynamicBindBuffer));
     }
 
     // CheckOciSqlTypeMismatch() fuction is called to check if there is Mismatch in the
