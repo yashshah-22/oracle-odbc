@@ -9,6 +9,7 @@
     <OS>Windows</OS>
     <Bitness>32</Bitness>
     <Version>1.4.10.1010</Version>
+    <SaaS>False</SaaS>
     <MinimumMagnitudeGatewayVersion>2.6.0.1000</MinimumMagnitudeGatewayVersion>
     <AdapterExecutable>OracleODBC_sb32.exe</AdapterExecutable>
     <LicenseFileName>GatewayOracleAdapter.lic</LicenseFileName>
@@ -26,7 +27,7 @@
     <SensitiveKeys>
         <Key>UID</Key>
         <Key>PWD</Key>
-    </SensitiveKeys>    
+    </SensitiveKeys>
     <PackageFiles>
         <File>Metadata\AdapterManifest.xml</File>
         <File>Metadata\AdapterETW.xml</File>
