@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- valid gateway, invalid gateway uuid -->
+<TestEnvironment>
+    <SqlWCharEncoding>UTF-16</SqlWCharEncoding>
+    <ConnectionString>driver={Simba Universal ODBC Driver};adapter=oracle;adapter_uuid=INVALIDUUID;HOST=$(HOST);PORT=$(PORT);UID=$(UID);PWD=$(PWD);SVC=orcl.simba.ad;</ConnectionString>
+</TestEnvironment>
