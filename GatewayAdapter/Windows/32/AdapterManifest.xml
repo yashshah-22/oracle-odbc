@@ -4,7 +4,7 @@
     <Name>
         <ShortName>oracle</ShortName>
         <LongName>Oracle</LongName>
-        <ProductName>Gateway Oracle Connector</ProductName>
+        <ProductName>Simba Oracle Connector</ProductName>
     </Name>
     <OS>Windows</OS>
     <Bitness>32</Bitness>
@@ -52,7 +52,7 @@
         <File>Adapter\sbicuuc58_32.dll</File>
         <File>Plugin\32\ClientPluginManifest.xml</File>
         <File>Plugin\32\SSDPlugin.dll</File>
-        <File>Misc\Simba Oracle ODBC Connector Install and Configuration Guide.pdf</File>
+        <File>Misc\Simba Oracle Connector User Guide.pdf</File>
         <File>Misc\release-notes.txt</File>
     </PackageFiles>
 </AdapterManifest>
