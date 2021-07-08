@@ -1,0 +1,21 @@
+CompoundStatements:
+    Test set for SQL statements. Only for un-SQL data sources.
+
+CustomAttributes:
+    No custom attribute.
+
+CustomErrorCodes:
+    No custom error code.
+
+DataRetrievalIntervalTypes:
+    Interval types already tested in DataRetrieval test set.
+
+RowSets:
+    Test for how fetch works with different row sets. Only for un-SQL data source.
+
+SqlDriverConnect:
+    Already tested in ConnectionFunctions test set.
+
+TransactionCallbacks:
+    Transcation control via SQL statements not supported.
+    

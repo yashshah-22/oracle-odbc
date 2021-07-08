@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<AdapterManifest>
+    <Uuid>7721DCECF4F3434694D488D7A62508B3</Uuid>
+	<Name>
+		<ShortName>Oracle</ShortName>
+		<LongName>OracleODBC</LongName>
+		<ProductName>Gateway Oracle Adapter</ProductName>
+	</Name>
+	<OS>Linux</OS>
+	<Bitness>64</Bitness>
+	<Version>1.2.8.1045</Version>
+	<SaaS>False</SaaS>
+	<MinimumMagnitudeGatewayVersion>1.0.0.1000</MinimumMagnitudeGatewayVersion>
+	<AdapterExecutable>OracleODBC_sb64</AdapterExecutable>
+    <LicenseFileName>GatewayOracleAdapter.lic</LicenseFileName>
+    <SourceApplicationCode>ORCL</SourceApplicationCode>
+    <AdapterType>Standard</AdapterType>
+    <PackageFiles>
+    	<File>Metadata\AdapterManifest.xml</File>
+        <File>Metadata\AdapterETW.xml</File>
+        <File>Metadata\AdapterRegistrySettings.xml</File>
+        <File>Metadata\AdapterGDSNPropertiesScreen.xml</File>
+		<File>Metadata\AdapterPropertiesScreen.xml</File>
+		<File>Adapter\OracleODBC.did</File>
+		<File>Adapter\OracleODBC_sb64</File>
+		<File>Adapter\libclntshcore.so.12.1</File>
+        <File>Adapter\libclntsh.so</File>
+        <File>Adapter\libclntsh.so.12.1</File>
+        <File>Adapter\libipc1.so</File>
+        <File>Adapter\libmql1.so</File>
+        <File>Adapter\libnnz12.so</File>
+        <File>Adapter\libocci.so</File>
+        <File>Adapter\libocci.so.12.1</File>
+        <File>Adapter\libociei.so</File>
+        <File>Adapter\libons.so</File>
+		<File>Adapter\ErrorMessages\en-US\OCIMessages.xml</File>
+		<File>Adapter\ErrorMessages\en-US\ODBCMessages.xml</File>
+		<File>Adapter\ErrorMessages\en-US\ServerMessages.xml</File>
+		<File>Adapter\ErrorMessages\en-US\CSCommonMessages.xml</File>
+		<File>Adapter\ErrorMessages\en-US\DSMessages.xml</File>
+		<File>Adapter\ErrorMessages\en-US\SQLEngineMessages.xml</File>
+    </PackageFiles>
+</AdapterManifest>

@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestSet Name="CatalogFunctions">
+    <Test Name="T-FULL-API-12.1"   ID="1" />
+    <Test Name="T-FULL-API-12.2"   ID="2" />
+    <Test Name="T-FULL-API-12.3"   ID="3" />
+    <Test Name="T-FULL-API-12.4"   ID="4" />
+    <Test Name="T-FULL-API-12.5"   ID="5" />
+
+    <Test Name="T-FULL-API-12.6"   ID="6" /> 
+    <Test Name="T-FULL-API-12.7"   ID="7" />
+    <Test Name="T-FULL-API-12.8"   ID="8" />
+    <Test Name="T-FULL-API-12.9"   ID="9" />
+    <Test Name="T-FULL-API-12.10"   ID="10" />
+    <Test Name="T-FULL-API-12.11"   ID="11" />
+    <Test Name="T-FULL-API-12.12"   ID="12" />
+    <Test Name="T-FULL-API-12.13"   ID="13" />
+    <Test Name="T-FULL-API-12.14"   ID="14" />
+    <Test Name="T-FULL-API-12.15"   ID="15" />
+    <Test Name="T-FULL-API-12.16"   ID="16" />
+    <Test Name="T-FULL-API-12.17"   ID="17" />
+
+    <Test Name="T-FULL-API-12.18"   ID="18" />
+    
+    <Test Name="T-FULL-API-12.19"   ID="19" />
+    <Test Name="T-FULL-API-12.20"   ID="20" />
+    <Test Name="T-FULL-API-12.21"   ID="21" />
+    <Test Name="T-FULL-API-12.22"   ID="22" />
+    <Test Name="T-FULL-API-12.23"   ID="23" />
+    <Test Name="T-FULL-API-12.24"   ID="24" />
+    <Test Name="T-FULL-API-12.25"   ID="25" />
+    <Test Name="T-FULL-API-12.26"   ID="26" />
+    <Test Name="T-FULL-API-12.27"   ID="27" />
+    <Test Name="T-FULL-API-12.28"   ID="28" />
+    <Test Name="T-FULL-API-12.29"   ID="29" />
+    <Test Name="T-FULL-API-12.30"   ID="30" />
+    <Test Name="T-FULL-API-12.31"   ID="31" />
+    <Test Name="T-FULL-API-12.32"   ID="32" />
+    <Test Name="T-FULL-API-12.33"   ID="33" />
+    <Test Name="T-FULL-API-12.34"   ID="34" />
+    <Test Name="T-FULL-API-12.35"   ID="35" />
+    <Test Name="T-FULL-API-12.36"   ID="36" />
+    <Test Name="T-FULL-API-12.37"   ID="37" />
+    <Test Name="T-FULL-API-12.38"   ID="38" />
+    <Test Name="T-FULL-API-12.39"   ID="39" />
+    <Test Name="T-FULL-API-12.40"   ID="40" />
+    <Test Name="T-FULL-API-12.41"   ID="41" />
+    <Test Name="T-FULL-API-12.42"   ID="42" />
+    <Test Name="T-FULL-API-12.43"   ID="43" />
+    <Test Name="T-FULL-API-12.44"   ID="44" />
+    <Test Name="T-FULL-API-12.45"   ID="45" />
+    <Test Name="T-FULL-API-12.46"   ID="46" />
+    <Test Name="T-FULL-API-12.47"   ID="47" />
+    <Test Name="T-FULL-API-12.48"   ID="48" />
+    <Test Name="T-FULL-API-12.49"   ID="49" />
+
+    <Test Name="T-FULL-API-12.50"   ID="50" />
+
+    <Test Name="T-FULL-API-12.51"   ID="51" />
+    <Test Name="T-FULL-API-12.52"   ID="52" />
+    <Test Name="T-FULL-API-12.53"   ID="53" />
+    <Test Name="T-FULL-API-12.54"   ID="54" />
+    <Test Name="T-FULL-API-12.55"   ID="55" />
+    <Test Name="T-FULL-API-12.56"   ID="56" />
+    <Test Name="T-FULL-API-12.57"   ID="57" />
+
+    <Test Name="T-FULL-API-12.58"   ID="58" />
+
+    <Test Name="T-FULL-API-12.59"   ID="59" />
+    <Test Name="T-FULL-API-12.60"   ID="60" />
+
+    <Test Name="T-FULL-API-12.61"   ID="61" />
+
+    <Test Name="T-FULL-API-12.62"   ID="62" />
+    <Test Name="T-FULL-API-12.63"   ID="63" />
+
+    <Test Name="T-FULL-API-12.64"   ID="64" />
+    <Test Name="T-FULL-API-12.65"   ID="65" />
+    <Test Name="T-FULL-API-12.66"   ID="66" />
+    <Test Name="T-FULL-API-12.67"   ID="67" />
+    <Test Name="T-FULL-API-12.68"   ID="68" />
+    <Test Name="T-FULL-API-12.69"   ID="69" />
+    <Test Name="T-FULL-API-12.70"   ID="70" />
+    <Test Name="T-FULL-API-12.71"   ID="71" />
+    <Test Name="T-FULL-API-12.72"   ID="72" />
+    <Test Name="T-FULL-API-12.73"   ID="73" />
+    <Test Name="T-FULL-API-12.74"   ID="74" />
+
+
+    <Test Name="T-FULL-API-12.75"   ID="75" />
+    <Test Name="T-FULL-API-12.76"   ID="76" />
+    <Test Name="T-FULL-API-12.77"   ID="77" />
+    <Test Name="T-FULL-API-12.78"   ID="78" />
+    <Test Name="T-FULL-API-12.79"   ID="79" />
+    <Test Name="T-FULL-API-12.80"   ID="80" />
+    <Test Name="T-FULL-API-12.81"   ID="81" />
+    <Test Name="T-FULL-API-12.82"   ID="82" />
+    <Test Name="T-FULL-API-12.83"   ID="83" />
+
+
+    <Test Name="T-FULL-API-12.84"   ID="84" />
+    <Test Name="T-FULL-API-12.85"   ID="85" />
+    <Test Name="T-FULL-API-12.86"   ID="86" />
+    <Test Name="T-FULL-API-12.87"   ID="87" />
+    <Test Name="T-FULL-API-12.88"   ID="88" />
+    <Test Name="T-FULL-API-12.89"   ID="89" />
+    <Test Name="T-FULL-API-12.90"   ID="90" />
+    <Test Name="T-FULL-API-12.91"   ID="91" />
+    <Test Name="T-FULL-API-12.92"   ID="92" />
+    <Test Name="T-FULL-API-12.93"   ID="93" />
+    <Test Name="T-FULL-API-12.94"   ID="94" />
+    <Test Name="T-FULL-API-12.95"   ID="95" />
+
+    <Test Name="T-FULL-API-12.96"   ID="96" />
+    <Test Name="T-FULL-API-12.97"   ID="97" />
+    <Test Name="T-FULL-API-12.98"   ID="98" />
+    <Test Name="T-FULL-API-12.99"   ID="99" />
+
+    <Test Name="T-FULL-API-12.100"   ID="100" />
+    <Test Name="T-FULL-API-12.101"   ID="101" />
+    <Test Name="T-FULL-API-12.102"   ID="102" />
+    <Test Name="T-FULL-API-12.103"   ID="103" />
+    <Test Name="T-FULL-API-12.104"   ID="104" />
+    <Test Name="T-FULL-API-12.105"   ID="105" />
+    <Test Name="T-FULL-API-12.106"   ID="106" />
+    <Test Name="T-FULL-API-12.107"   ID="107" />
+    <Test Name="T-FULL-API-12.108"   ID="108" />
+    <Test Name="T-FULL-API-12.109"   ID="109" />
+    <Test Name="T-FULL-API-12.110"   ID="110" />
+    <Test Name="T-FULL-API-12.111"   ID="111" />
+    <Test Name="T-FULL-API-12.112"   ID="112" />
+    <Test Name="T-FULL-API-12.113"   ID="113" />
+    <Test Name="T-FULL-API-12.114"   ID="114" />
+    <Test Name="T-FULL-API-12.115"   ID="115" />
+    <Test Name="T-FULL-API-12.116"   ID="116" />
+    <Test Name="T-FULL-API-12.117"   ID="117" />
+    <Test Name="T-FULL-API-12.118"   ID="118" />
+    <Test Name="T-FULL-API-12.119"   ID="119" />
+    <Test Name="T-FULL-API-12.120"   ID="120" />
+    <Test Name="T-FULL-API-12.121"   ID="121" />
+    <Test Name="T-FULL-API-12.122"   ID="122" />
+    <Test Name="T-FULL-API-12.123"   ID="123" />
+    <Test Name="T-FULL-API-12.124"   ID="124" />
+    <Test Name="T-FULL-API-12.125"   ID="125" />
+    <Test Name="T-FULL-API-12.126"   ID="126" />
+    <Test Name="T-FULL-API-12.127"   ID="127" />
+    <Test Name="T-FULL-API-12.128"   ID="128" />
+    <Test Name="T-FULL-API-12.129"   ID="129" />
+    <Test Name="T-FULL-API-12.130"   ID="130" />
+    <Test Name="T-FULL-API-12.131"   ID="131" />
+    <Test Name="T-FULL-API-12.132"   ID="132" />
+    <Test Name="T-FULL-API-12.133"   ID="133" />
+    <Test Name="T-FULL-API-12.134"   ID="134" />
+    <Test Name="T-FULL-API-12.135"   ID="135" />
+    <Test Name="T-FULL-API-12.136"   ID="136" />
+    <Test Name="T-FULL-API-12.137"   ID="137" >
+        <ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
+    </Test>
+    <Test Name="T-FULL-API-12.138"   ID="138" >
+        <ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
+    </Test>
+    <Test Name="T-FULL-API-12.139"   ID="139" >
+        <ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
+    </Test>
+    <Test Name="T-FULL-API-12.140"   ID="140" >
+        <ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
+    </Test>
+    <Test Name="T-FULL-API-12.141"   ID="141" >
+        <ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
+    </Test>
+    <Test Name="T-FULL-API-12.142"   ID="142" >
+        <ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
+    </Test>
+    <Test Name="T-FULL-API-12.143"   ID="143" >
+        <ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
+    </Test>
+    <Test Name="T-FULL-API-12.144"   ID="144" >
+        <ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
+    </Test>
+    <Test Name="T-FULL-API-12.145"   ID="145" >
+        <ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
+    </Test>
+    <Test Name="T-FULL-API-12.146"   ID="146" >
+        <ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
+    </Test>
+    <Test Name="T-FULL-API-12.147"   ID="147" >
+        <ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
+    </Test>
+
+    <Test Name="T-FULL-API-12.148"   ID="148" />
+    <Test Name="T-FULL-API-12.149"   ID="149" >
+        <ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
+    </Test>
+    <Test Name="T-FULL-API-12.150"   ID="150" />
+    <Test Name="T-FULL-API-12.151"   ID="151" />
+    <Test Name="T-FULL-API-12.152"   ID="152" />
+    <Test Name="T-FULL-API-12.153"   ID="153" />
+    <Test Name="T-FULL-API-12.154"   ID="154" />
+    <Test Name="T-FULL-API-12.155"   ID="155" />
+    <Test Name="T-FULL-API-12.156"   ID="156" />
+    <Test Name="T-FULL-API-12.157"   ID="157" />
+    <Test Name="T-FULL-API-12.158"   ID="158" />
+    <Test Name="T-FULL-API-12.159"   ID="159" />
+    <Test Name="T-FULL-API-12.160"   ID="160" />
+    <Test Name="T-FULL-API-12.161"   ID="161" />
+    <Test Name="T-FULL-API-12.162"   ID="162" />
+    <Test Name="T-FULL-API-12.163"   ID="163" />
+    <Test Name="T-FULL-API-12.164"   ID="164" />
+    <Test Name="T-FULL-API-12.165"   ID="165" />
+    <Test Name="T-FULL-API-12.166"   ID="166" />
+    <Test Name="T-FULL-API-12.167"   ID="167" />
+    <Test Name="T-FULL-API-12.168"   ID="168" />
+    <Test Name="T-FULL-API-12.169"   ID="169" />
+    <Test Name="T-FULL-API-12.170"   ID="170" />
+    <Test Name="T-FULL-API-12.171"   ID="171" />
+    <Test Name="T-FULL-API-12.172"   ID="172" />
+    <Test Name="T-FULL-API-12.173"   ID="173" />
+    <Test Name="T-FULL-API-12.174"   ID="174" />
+    <Test Name="T-FULL-API-12.175"   ID="175" />
+    <Test Name="T-FULL-API-12.176"   ID="176" />
+    <Test Name="T-FULL-API-12.177"   ID="177" />
+    <Test Name="T-FULL-API-12.178"   ID="178" />
+    <Test Name="T-FULL-API-12.179"   ID="179" />
+    <Test Name="T-FULL-API-12.180"   ID="180" />
+    <Test Name="T-FULL-API-12.181"   ID="181" />
+    <Test Name="T-FULL-API-12.182"   ID="182" />
+    <Test Name="T-FULL-API-12.183"   ID="183" />
+    <Test Name="T-FULL-API-12.184"   ID="184" />
+    <Test Name="T-FULL-API-12.185"   ID="185" />
+    <Test Name="T-FULL-API-12.186"   ID="186" />
+    <Test Name="T-FULL-API-12.187"   ID="187" />
+    <Test Name="T-FULL-API-12.188"   ID="188" />
+    <Test Name="T-FULL-API-12.189"   ID="189" />
+    <Test Name="T-FULL-API-12.190"   ID="190" />
+    <Test Name="T-FULL-API-12.191"   ID="191" />
+    <Test Name="T-FULL-API-12.192"   ID="192" />
+    <Test Name="T-FULL-API-12.193"   ID="193" />
+    <Test Name="T-FULL-API-12.194"   ID="194" />
+    <Test Name="T-FULL-API-12.195"   ID="195" />
+    <Test Name="T-FULL-API-12.196"   ID="196" />
+    <Test Name="T-FULL-API-12.197"   ID="197" />
+    <Test Name="T-FULL-API-12.198"   ID="198" />
+    <Test Name="T-FULL-API-12.199"   ID="199" />
+    <Test Name="T-FULL-API-12.200"   ID="200" />
+    <!-- Custom SQLTables for Escaped Wildcards -->
+    <Test Name="T-FULL-API-12.204"    ID="202">
+        <ResultFileName>T-FULL-API-12.204(EscapedWildcards)-202</ResultFileName>
+        <SchemaFilter>INTERNAL\_TEST</SchemaFilter>
+        <TableFilter>METADATA\_ESCAPE\_WILDCARDS</TableFilter>
+    </Test>
+    <!-- Custom SQLColumns for Escaped Wildcards -->
+    <Test Name="T-FULL-API-12.205"    ID="203">
+        <ResultFileName>T-FULL-API-12.205(EscapedWildcards)-203</ResultFileName>
+        <SchemaFilter>INTERNAL\_TEST</SchemaFilter>
+        <TableFilter>METADATA\_ESCAPE\_WILDCARDS</TableFilter>
+        <ColumnFilter>COLUMN\_ESCAPE\_WILDCARDS</ColumnFilter>
+    </Test>
+    <!-- Custom SQLTablePriviledges for Escaped Wildcards -->
+    <Test Name="T-FULL-API-12.208"    ID="204">
+        <ResultFileName>T-FULL-API-12.208(EscapedWildcards)-204</ResultFileName>
+        <SchemaFilter>INTERNAL\_TEST</SchemaFilter>
+        <TableFilter>METADATA\_ESCAPE\_WILDCARDS</TableFilter>
+    </Test>
+    <!-- Custom SQLColumnsPriviledges for Escaped Wildcards -->
+    <Test Name="T-FULL-API-12.207"    ID="205">
+        <ResultFileName>T-FULL-API-12.207(EscapedWildcards)-205</ResultFileName>
+        <SchemaFilter>INTERNAL\_TEST</SchemaFilter>
+        <TableFilter>METADATA\_ESCAPE\_WILDCARDS</TableFilter>
+        <ColumnFilter>COLUMN\_ESCAPE\_WILDCARDS</ColumnFilter>
+    </Test>
+   <!-- Custom SQLProcedures for Escaped Wildcards -->
+   <Test Name="T-FULL-API-12.211"    ID="206">
+        <ResultFileName>T-FULL-API-12.211(EscapedWildcards)-206</ResultFileName>
+        <SchemaFilter>INTERNAL\_TEST</SchemaFilter>
+        <ProcFilter>TIMEOUT\_SLEEP</ProcFilter>
+    </Test>
+    <!-- Custom SQLProcedureColumns for Escaped Wildcards -->
+   <Test Name="T-FULL-API-12.212"    ID="207">
+        <ResultFileName>T-FULL-API-12.212(EscapedWildcards)-207</ResultFileName>
+        <SchemaFilter>INTERNAL\_TEST</SchemaFilter>
+        <ProcFilter>TIMEOUT\_SLEEP</ProcFilter>
+        <ProcColFilter>TIME\_</ProcColFilter>
+    </Test>
+
+    <!-- To test if UserFiltration takes precedence over EnableTableTypes -->
+    <Test Name="T-FULL-API-12.204"   ID="208" >
+        <ConnectionString>DSN=Bamboo DSN;SVC=orcl.simba.ad;EnableTableTypes=1;CatalogDetails=UserDefinedTables</ConnectionString>
+        <ResultFileName>T-FULL-API-12.204(UserFiltration)-208</ResultFileName>
+        <TableTypeFilter>SYSTEM TABLE</TableTypeFilter>
+        <CatalogFilter></CatalogFilter>
+        <TableFilter></TableFilter>
+        <SchemaFilter></SchemaFilter>
+    </Test>
+</TestSet>

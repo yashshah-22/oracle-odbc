@@ -1,0 +1,26 @@
+============================================================================== 
+Magnitude Simba Oracle Data Connector Release Notes 
+============================================================================== 
+
+The release notes provide details of enhancements, features, known issues, and
+workflow changes in Simba Oracle Connector 1.4.10, as well as the version 
+history. 
+
+
+1.4.10 ======================================================================== 
+
+Released 2021-06-30
+
+ * Version 1.4.10 is the initial release of the Simba Oracle Connector. 
+ 
+
+Known Issues 
+The following are known issues that you may encounter due to limitations in 
+the data source, the connector, or an application. 
+
+ * [ORCL-684] The connector becomes unresponsive when closing the statement
+   after executing catalog functions.
+
+   This is a limitation of Oracle Call Interface.
+ 
+============================================================================== 

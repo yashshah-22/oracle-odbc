@@ -1,0 +1,7 @@
+C:\Perforce\Drivers\OracleDSII\Maintenance\1.0\Product\Installer\WiX\ImpalaODBCInstaller\bin\x86\Release\SimbaOracleODBC.msi
+C:\Perforce\Drivers\OracleDSII\Maintenance\1.0\Product\Installer\WiX\OracleDSIIInstaller\bin\x86\Release\SimbaOracleODBC.msi
+obj\Release\DialogSequence.wixobj
+obj\Release\ImpalaODBC.wixobj
+obj\Release\OracleDSIIInstaller_VS2010.wixproj.BindContentsFileListnull.txt
+obj\Release\OracleDSIIInstaller_VS2010.wixproj.BindOutputsFileListnull.txt
+obj\Release\OracleDSIIInstaller_VS2010.wixproj.BindBuiltOutputsFileListnull.txt

@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[TABLE_CAT]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TABLE_SCHEM]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TABLE_NAME]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN_NAME]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[DATA_TYPE]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TYPE_NAME]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="106" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN_SIZE]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[BUFFER_LENGTH]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[DECIMAL_DIGITS]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[NUM_PREC_RADIX]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[NULLABLE]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[REMARKS]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN_DEF]]></Name>
+      <JDBCType Type="-1" TypeName="LONG" Precision="2147483647" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[SQL_DATA_TYPE]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[SQL_DATETIME_SUB]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[CHAR_OCTET_LENGTH]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[ORDINAL_POSITION]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[IS_NULLABLE]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="3" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[SCOPE_CATALOG]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[SCOPE_SCHEMA]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[SCOPE_TABLE]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[SOURCE_DATA_TYPE]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[IS_AUTOINCREMENT]]></Name>
+      <JDBCType Type="1" TypeName="CHAR" Precision="2" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions>
+    <Row RowNumber="1">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[BIGINT_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[255]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="2">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[BIGINT_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[3]]></Cell><Cell><![CDATA[NUMBER]]></Cell><Cell><![CDATA[19]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[22]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="3">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[BINARY_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="4">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[BINARY_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[-3]]></Cell><Cell><![CDATA[RAW]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="5">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[BLOB_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="6">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[BLOB_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[2004]]></Cell><Cell><![CDATA[BLOB]]></Cell><Cell><![CDATA[4000]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[4000]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="7">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[CHAR_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="8">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[CHAR_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[CHAR]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="9">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[CLOB_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="10">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[CLOB_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[2005]]></Cell><Cell><![CDATA[CLOB]]></Cell><Cell><![CDATA[4000]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[4000]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="11">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[DATE_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="12">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[DATE_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[93]]></Cell><Cell><![CDATA[DATE]]></Cell><Cell><![CDATA[7]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[7]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="13">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[DECIMAL_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="14">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[DECIMAL_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[3]]></Cell><Cell><![CDATA[NUMBER]]></Cell><Cell><![CDATA[38]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[22]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="15">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[DECIMAL_TABLE_2]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="16">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[DECIMAL_TABLE_2]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[3]]></Cell><Cell><![CDATA[NUMBER]]></Cell><Cell><![CDATA[11]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[48]]></Cell><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[22]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="17">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[DECIMAL_TABLE_3]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="18">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[DECIMAL_TABLE_3]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[3]]></Cell><Cell><![CDATA[NUMBER]]></Cell><Cell><![CDATA[38]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[10]]></Cell><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[22]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="19">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[DECIMAL_TABLE_4]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="20">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[DECIMAL_TABLE_4]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[3]]></Cell><Cell><![CDATA[NUMBER]]></Cell><Cell><![CDATA[38]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[10]]></Cell><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[22]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="21">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[DOUBLE_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="22">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[DOUBLE_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[101]]></Cell><Cell><![CDATA[BINARY_DOUBLE]]></Cell><Cell><![CDATA[8]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[8]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="23">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[EMP]]></Cell><Cell><![CDATA[FIRST_NAME]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="24">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[EMP]]></Cell><Cell><![CDATA[LAST_NAME]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="25">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[EMP]]></Cell><Cell><![CDATA[EMP_ID]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[3]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="26">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[EMP]]></Cell><Cell><![CDATA[DATE_HIRE]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[4]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="27">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[EMP]]></Cell><Cell><![CDATA[NUM_SALARY]]></Cell><Cell><![CDATA[3]]></Cell><Cell><![CDATA[NUMBER]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[-127]]></Cell><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[22]]></Cell><Cell><![CDATA[5]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="28">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[EMP]]></Cell><Cell><![CDATA[DEPT]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[6]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="29">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[EMP]]></Cell><Cell><![CDATA[LOG_EXEMPT]]></Cell><Cell><![CDATA[3]]></Cell><Cell><![CDATA[NUMBER]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[-127]]></Cell><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[22]]></Cell><Cell><![CDATA[7]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="30">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[EMP]]></Cell><Cell><![CDATA[INTERESTS]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[8]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="31">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[FLOAT_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="32">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[FLOAT_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[6]]></Cell><Cell><![CDATA[FLOAT]]></Cell><Cell><![CDATA[126]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[22]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="33">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[INTEGER_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="34">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[INTEGER_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[3]]></Cell><Cell><![CDATA[NUMBER]]></Cell><Cell><![CDATA[38]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[22]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="35">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[INTERVAL_DAY_SECOND_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="36">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[INTERVAL_DAY_SECOND_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[-104]]></Cell><Cell><![CDATA[INTERVAL DAY(9) TO SECOND(6)]]></Cell><Cell><![CDATA[9]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[6]]></Cell><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[11]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="37">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[INTERVAL_YEAR_MONTH_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="38">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[INTERVAL_YEAR_MONTH_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[-103]]></Cell><Cell><![CDATA[INTERVAL YEAR(9) TO MONTH]]></Cell><Cell><![CDATA[9]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[5]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="39">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[LONGVARBINARY_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="40">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[LONGVARBINARY_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[-4]]></Cell><Cell><![CDATA[LONG RAW]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="41">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[NCLOB_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="42">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[NCLOB_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[2011]]></Cell><Cell><![CDATA[NCLOB]]></Cell><Cell><![CDATA[4000]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[4000]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="43">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[NUMBER_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="44">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[NUMBER_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[3]]></Cell><Cell><![CDATA[NUMBER]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[-127]]></Cell><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[22]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="45">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[NUMERIC_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="46">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[NUMERIC_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[3]]></Cell><Cell><![CDATA[NUMBER]]></Cell><Cell><![CDATA[38]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[22]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="47">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[REAL_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="48">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[REAL_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[100]]></Cell><Cell><![CDATA[BINARY_FLOAT]]></Cell><Cell><![CDATA[4]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[4]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="49">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[SMALLINT_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="50">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[SMALLINT_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[3]]></Cell><Cell><![CDATA[NUMBER]]></Cell><Cell><![CDATA[5]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[22]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="51">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[TIMESTAMP_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="52">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[TIMESTAMP_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[93]]></Cell><Cell><![CDATA[TIMESTAMP(6)]]></Cell><Cell><![CDATA[11]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[6]]></Cell><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[11]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="53">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[TINYINT_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="54">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[TINYINT_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[3]]></Cell><Cell><![CDATA[NUMBER]]></Cell><Cell><![CDATA[3]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[22]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="55">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[VARBINARY_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="56">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[VARBINARY_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[-3]]></Cell><Cell><![CDATA[RAW]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="57">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[VARCHAR_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="58">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[VARCHAR_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[510]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[510]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="59">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[WCHAR_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="60">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[WCHAR_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[-15]]></Cell><Cell><![CDATA[NCHAR]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[510]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="61">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[WVARCHAR_TABLE]]></Cell><Cell><![CDATA[KEYCOLUMN]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="62">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[WVARCHAR_TABLE]]></Cell><Cell><![CDATA[COLUMN1]]></Cell><Cell><![CDATA[-9]]></Cell><Cell><![CDATA[NVARCHAR2]]></Cell><Cell><![CDATA[510]]></Cell><Cell><![CDATA[0]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[1020]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>

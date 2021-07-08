@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestSet Name="Insert_DML">
+<Test Name="DML_TEST" ID="1">
+    <SourceTable>internal_test.Insert_Update_Delete_Table</SourceTable>
+    <WorkingTable>internal_test.Insert_Update_Delete_Table_w</WorkingTable>
+    <SQL><![CDATA[INSERT INTO internal_test.Insert_Update_Delete_Table_w VALUES ('Insert_DML',6041234567,'British Columbia','Canada',12.54,19,'4-11','4 5:12:10.222',to_timestamp('31-01-97 09:26:50.124000000 AM','DD-MM-RR HH12:MI:SS.FF AM'));]]></SQL>
+    <SQLRowCount>1</SQLRowCount>
+    <ValidateColumns>false</ValidateColumns>
+  </Test>
+</TestSet>

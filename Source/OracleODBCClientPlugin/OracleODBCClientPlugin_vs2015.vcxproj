@@ -1,0 +1,422 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug_MTDLL|Win32">
+      <Configuration>Debug_MTDLL</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug_MTDLL|x64">
+      <Configuration>Debug_MTDLL</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release_MTDLL|Win32">
+      <Configuration>Release_MTDLL</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release_MTDLL|x64">
+      <Configuration>Release_MTDLL</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{7A9B440A-DCD5-4EF7-99A2-5C94283E9AA7}</ProjectGuid>
+    <RootNamespace>OracleODBCClientPlugin</RootNamespace>
+    <WindowsTargetPlatformVersion>8.1</WindowsTargetPlatformVersion>
+    <ProjectName>OracleODBCClientPlugin</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v140</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug_MTDLL|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v140</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v140</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release_MTDLL|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v140</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v140</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug_MTDLL|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v140</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v140</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release_MTDLL|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v140</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <!-- Start of autonaming -->
+  <!--Import Project="../driver.props" /-->
+  <PropertyGroup Condition="'$(Platform)'=='x64'" Label="Configuration">
+    <C_BITNESS>64</C_BITNESS>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Platform)'=='Win32'" Label="Configuration">
+    <C_BITNESS>32</C_BITNESS>
+  </PropertyGroup>
+  <!-- Calculate compiler name -->
+  <PropertyGroup Condition="'$(PlatformToolset)'=='v140'" Label="Configuration">
+    <C_COMPILER>vs2015</C_COMPILER>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PlatformToolset)'=='v120'" Label="Configuration">
+    <C_COMPILER>vs2013</C_COMPILER>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PlatformToolset)'=='v110'" Label="Configuration">
+    <C_COMPILER>vs2012</C_COMPILER>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PlatformToolset)'=='v100'" Label="Configuration">
+    <C_COMPILER>vs2010</C_COMPILER>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(ToolsVersion)'==''" Label="Configuration">
+    <C_COMPILER2>vs2011</C_COMPILER2>
+  </PropertyGroup>
+  <!-- Set config variables to reduce repetition of paths and files -->
+  <PropertyGroup Condition="'$(Configuration)'=='debug'" Label="Configuration">
+    <C_BLD_DIR>w2012r2\$(C_COMPILER)\debug$(C_BITNESS)mt</C_BLD_DIR>
+    <C_BLD_RELDIR>w2012r2\$(C_COMPILER)\release$(C_BITNESS)mt</C_BLD_RELDIR>
+    <C_BLD_OUTDIR>w2012r2\$(C_COMPILER)\debug$(C_BITNESS)mt</C_BLD_OUTDIR>
+    <C_BLD_NAME>w2012r2_$(C_COMPILER)_debug$(C_BITNESS)mt</C_BLD_NAME>
+    <C_RTU_EXT>
+    </C_RTU_EXT>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='debug_RTU'" Label="Configuration">
+    <C_BLD_DIR>w2012r2\$(C_COMPILER)\debug$(C_BITNESS)mt</C_BLD_DIR>
+    <C_BLD_RELDIR>w2012r2\$(C_COMPILER)\release$(C_BITNESS)mt</C_BLD_RELDIR>
+    <C_BLD_OUTDIR>w2012r2\$(C_COMPILER)\debug$(C_BITNESS)mt_RTU</C_BLD_OUTDIR>
+    <C_BLD_NAME>w2012r2_$(C_COMPILER)_debug$(C_BITNESS)mt</C_BLD_NAME>
+    <C_RTU_EXT>_RTU</C_RTU_EXT>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='release'" Label="Configuration">
+    <C_BLD_DIR>w2012r2\$(C_COMPILER)\release$(C_BITNESS)mt</C_BLD_DIR>
+    <C_BLD_RELDIR>w2012r2\$(C_COMPILER)\release$(C_BITNESS)mt</C_BLD_RELDIR>
+    <C_BLD_OUTDIR>w2012r2\$(C_COMPILER)\release$(C_BITNESS)mt</C_BLD_OUTDIR>
+    <C_BLD_NAME>w2012r2_$(C_COMPILER)_release$(C_BITNESS)mt</C_BLD_NAME>
+    <C_RTU_EXT>
+    </C_RTU_EXT>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='release_RTU'" Label="Configuration">
+    <C_BLD_DIR>w2012r2\$(C_COMPILER)\release$(C_BITNESS)mt</C_BLD_DIR>
+    <C_BLD_RELDIR>w2012r2\$(C_COMPILER)\release$(C_BITNESS)mt</C_BLD_RELDIR>
+    <C_BLD_OUTDIR>w2012r2\$(C_COMPILER)\release$(C_BITNESS)mt_RTU</C_BLD_OUTDIR>
+    <C_BLD_NAME>w2012r2_$(C_COMPILER)_release$(C_BITNESS)mt</C_BLD_NAME>
+    <C_RTU_EXT>_RTU</C_RTU_EXT>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Generate CBName Parser|x64'">
+    <PlatformToolset>v140</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Generate CBName Parser|Win32'">
+    <PlatformToolset>v140</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="driver.props" />
+  <!-- End of autonaming -->
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug_MTDLL|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release_MTDLL|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug_MTDLL|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release_MTDLL|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <TargetName>SSDPlugin</TargetName>
+    <TargetExt>.dll</TargetExt>
+    <OutDir>..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <IntDir>$(C_BLD_DIR)\</IntDir>
+    <LinkIncremental />
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug_MTDLL|x64'">
+    <TargetName>OracleODBCPlugin</TargetName>
+    <TargetExt>.dll</TargetExt>
+    <OutDir>..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <IntDir>$(C_BLD_OUTDIR)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <OutDir>..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <IntDir>$(C_BLD_DIR)\</IntDir>
+    <TargetName>SSDPlugin</TargetName>
+    <TargetExt>.dll</TargetExt>
+    <LinkIncremental />
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug_MTDLL|Win32'">
+    <OutDir>..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <IntDir>$(C_BLD_OUTDIR)\</IntDir>
+    <TargetName>OracleODBCPlugin</TargetName>
+    <TargetExt>.dll</TargetExt>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <IntDir>$(C_BLD_DIR)\</IntDir>
+    <TargetName>SSDPlugin</TargetName>
+    <TargetExt>.dll</TargetExt>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release_MTDLL|Win32'">
+    <OutDir>..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <IntDir>$(C_BLD_OUTDIR)\</IntDir>
+    <TargetName>OracleODBCPlugin</TargetName>
+    <TargetExt>.dll</TargetExt>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <IntDir>$(C_BLD_DIR)\</IntDir>
+    <TargetName>SSDPlugin</TargetName>
+    <TargetExt>.dll</TargetExt>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release_MTDLL|x64'">
+    <OutDir>..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <IntDir>$(C_BLD_OUTDIR)\</IntDir>
+    <TargetName>OracleODBCPlugin</TargetName>
+    <TargetExt>.dll</TargetExt>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>
+      </SDLCheck>
+      <AdditionalIncludeDirectories>$(DRV_INCLUDE_LIST);$(SEN_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <ModuleDefinitionFile>exports_win.def</ModuleDefinitionFile>
+      <AdditionalDependencies>$(DRV_LIBRARY_LIST)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(DRV_LIBRARY_DIRS)</AdditionalLibraryDirectories>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug_MTDLL|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>$(DRV_INCLUDE_LIST);$(SEN_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <ModuleDefinitionFile>exports_win.def</ModuleDefinitionFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>
+      </SDLCheck>
+      <AdditionalIncludeDirectories>$(DRV_INCLUDE_LIST);$(SEN_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PreprocessorDefinitions>UNICODE;_UNICODE;WIN64;_WIN64;_DEBUG;_LIB;SIMBA;_CRT_SECURENO_WARNINGS;PCRE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <MinimalRebuild>false</MinimalRebuild>
+      <ControlFlowGuard>Guard</ControlFlowGuard>
+      <FloatingPointModel>Strict</FloatingPointModel>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <DisableSpecificWarnings>4245;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <AdditionalOptions>/Gs  %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <ModuleDefinitionFile>exports_win.def</ModuleDefinitionFile>
+      <AdditionalLibraryDirectories>$(DRV_LIBRARY_DIRS)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>$(DRV_LIBRARY_LIST)</AdditionalDependencies>
+      <IgnoreAllDefaultLibraries>false</IgnoreAllDefaultLibraries>
+      <IgnoreSpecificDefaultLibraries>LIBCMT;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug_MTDLL|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>$(DRV_INCLUDE_LIST);$(SEN_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <ModuleDefinitionFile>exports_win.def</ModuleDefinitionFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>$(DRV_INCLUDE_LIST);$(SEN_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ControlFlowGuard>Guard</ControlFlowGuard>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <ModuleDefinitionFile>exports_win.def</ModuleDefinitionFile>
+      <AdditionalLibraryDirectories>$(DRV_LIBRARY_DIRS);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>$(DRV_LIBRARY_LIST);%(AdditionalDependencies)</AdditionalDependencies>
+      <LinkTimeCodeGeneration>Default</LinkTimeCodeGeneration>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release_MTDLL|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>$(DRV_INCLUDE_LIST);$(SEN_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <ModuleDefinitionFile>exports_win.def</ModuleDefinitionFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>$(DRV_INCLUDE_LIST);$(SEN_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ControlFlowGuard>Guard</ControlFlowGuard>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <ModuleDefinitionFile>exports_win.def</ModuleDefinitionFile>
+      <AdditionalLibraryDirectories>$(DRV_LIBRARY_DIRS);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>$(DRV_LIBRARY_LIST);%(AdditionalDependencies)</AdditionalDependencies>
+      <LinkTimeCodeGeneration>Default</LinkTimeCodeGeneration>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release_MTDLL|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>$(DRV_INCLUDE_LIST);$(SEN_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <ModuleDefinitionFile>exports_win.def</ModuleDefinitionFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <None Include="exports_win.def" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="OracleODBCPlugin.cpp" />
+    <ClCompile Include="PluginOCIBinaryType.cpp" />
+    <ClCompile Include="PluginOCIBLOBType.cpp" />
+    <ClCompile Include="PluginOCIClobType.cpp" />
+    <ClCompile Include="PluginOCIIntervalDayToSecondType.cpp" />
+    <ClCompile Include="PluginOCIIntervalYearToMonthType.cpp" />
+    <ClCompile Include="PluginOCINClobType.cpp" />
+    <ClCompile Include="PluginOCINumericType.cpp" />
+    <ClCompile Include="PluginOCIRowID.cpp" />
+    <ClCompile Include="PluginOCISTCNumericToCharCvt.cpp" />
+    <ClCompile Include="PluginOCITimestampType.cpp" />
+    <ClCompile Include="PluginOCIWCharType.cpp" />
+    <ClCompile Include="PluginOCIWLongVarCharType.cpp" />
+    <ClCompile Include="PluginOCIWVarCharType.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="PluginOCIBinaryType.h" />
+    <ClInclude Include="PluginOCIBLOBType.h" />
+    <ClInclude Include="PluginOCIClobType.h" />
+    <ClInclude Include="PluginOCIIntervalDayToSecondType.h" />
+    <ClInclude Include="PluginOCIIntervalYearToMonthType.h" />
+    <ClInclude Include="PluginOCINClobType.h" />
+    <ClInclude Include="PluginOCINumericType.h" />
+    <ClInclude Include="PluginOCIRowID.h" />
+    <ClInclude Include="PluginOCISTCNumericToCharCvt.h" />
+    <ClInclude Include="PluginOCITimestampType.h" />
+    <ClInclude Include="PluginOCIWCharType.h" />
+    <ClInclude Include="PluginOCIWLongVarCharType.h" />
+    <ClInclude Include="PluginOCIWVarCharType.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

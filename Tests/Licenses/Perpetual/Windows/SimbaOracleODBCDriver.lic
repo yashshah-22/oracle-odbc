@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<License xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="urn:simba-com:SimbaLicenseSchema">
+  <Info version="1">
+    <ProductSKU>0100101112</ProductSKU>
+    <Product>Simba Oracle ODBC Driver</Product>
+    <Platform>Windows</Platform>
+    <ProductVersion>1</ProductVersion>
+    <LicenseType>Subscription</LicenseType>
+    <LicenseCount>1</LicenseCount>
+    <CustomerID>BChandrasekar@magnitude.com</CustomerID>
+    <Timestamp>2019-09-25T09:43:08.276151-07:00</Timestamp>
+    <Expiry>2020-09-30</Expiry>
+  </Info>
+  <Key>Quj8AJAAigC5AMIA1wByAEIrllaxwLOy6HVK6XOL/pI3ksY3oH0xcVmcF0tAFO7SZngjsV2g9qt9COCtjyTf5lI5T+s30nuflxMUqm4dYAHhhII/RgciSay/tIpxcmBLdvNF3wkZYRwE1GXjeMSIsoDirwVIIsjrUQo5JonKukLsICbHtg13aqKIvLDMNcCr9VYu8wKeKwi1AORMottTqYowKCpXd6EyNIk/LDaGTruVp9v9QplohYJXI0+hapyFpMXctqB7ivHTcjm54daZ6VwnsZ2NPvvm0pFeMaq1wt5Gq9s7CvIAco4rzNQweCb84g2TnZbPLkXDsK6l8IonbKmkwSq/Tnav</Key>
+</License>

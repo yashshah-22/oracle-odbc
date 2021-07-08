@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestSet Name="Connection" JavaClass="com.simba.testframework.testcases.jdbc.connection.ConnectivityTests">
+    <Test JavaMethod="testConnection" ID="1" />
+    <Test JavaMethod="testConnectionWithIncompleteUrl" ID="2" />
+    <Test JavaMethod="testConnectionWithCompleteUrlAndEmptyProperties" ID="3" />
+    <Test JavaMethod="testConnectionWithCompleteUrlAndNullProperties" ID="4" />
+    <Test JavaMethod="testConnectionWithRedefinedKeys" ID="5" />
+    <Test JavaMethod="testConnectionWithBadAuthInURL" ID="6" />
+    <Test JavaMethod="testConnectionWithNullUserAndPassword" ID="7" />
+    <Test JavaMethod="testGetDriver" ID="8" />
+    <Test JavaMethod="testCloseConnection" ID="9" />
+    <Test JavaMethod="testMultipleConnections" ID="10" />
+
+
+    
+</TestSet>

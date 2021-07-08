@@ -1,0 +1,54 @@
+<Tabs>
+    <Tab>
+        <Name>Primary</Name>
+        <Markup>
+            <![CDATA[
+                <div>
+                    <NameDescription id="__NameDescription__" :isCreate="isCreate" :isShared="isShared" :notify="toggleNotify" :sharedGdsns="sharedGdsns" :userGdsns="userGdsns" :uuid="uuid" @input="update()" />
+                    
+                    <TextField id="HOST" label="Server" :isRequired=true description="Host name or IP address of the Oracle server." @input="update()"/>
+                    <NumberField id="PORT" label="Port" :isRequired=true description="The TCP port the Oracle server uses to listen for connections."  min=1 max=65535 @input="update()" />
+                    <TextField id="SVC" label="Service Name" :isRequired=true description="Service Name of the Oracle database." @input="update()" />
+                    <TextField id="UID" label="User" :isRequired=false description="User name used to access the Oracle server." @input="update()" />
+                    <PasswordField id="PWD" label="Password" :isRequired=false description="Password for the user name used to access the Oracle server." @input="update()" />
+
+                </div>
+            ]]>
+        </Markup>
+        <TabOrder>1</TabOrder>
+    </Tab>
+    <Tab>
+        <Name>Optimizations</Name>
+        <Markup>
+            <![CDATA[
+                <div>
+                    <TabSet label="Statement Caching" id="ENABLESTMTCACHE" default="False" @input="update()">
+                        <Tab label="Enabled" value="True">
+                            <NumberField id="STMTCACHESIZE" label="Cache Size" :isRequired=true default= "20" description="TMaximum number of statements the cahce can contain (higher value consumes more memory). Note that setting the cache size to a value higher than the maximum number of open cursors allowed for the database may cause an error."  min=1 max=4294967259 @input="update()" />   
+                        </Tab>
+                        <Tab label="Disabled" value="False">
+                        </Tab>
+                    </Tabset>
+                    
+                    <NumberField id="MEMLIM" label="Fetch Buffer Size" :isRequired=true default= "104857600" description="The size of the buffer that will be used for data retrieval, in bytes."  min=1 max=4294967259 @input="update()" />
+                    <NumberField id="QUERYTIMEOUT" label="Query Timeout" :isRequired=true default= "0" description="The length of time, in seconds, that the driver waits for a round-trip call between the connector and the data source to complete."  min=-1 max=2147483 @input="update()" />   
+
+                </div>
+            ]]>
+        </Markup>
+        <TabOrder>2</TabOrder>
+    </Tab>
+    <Tab>
+        <Name>Metadata</Name>
+        <Markup>
+            <![CDATA[
+                <div>
+                    <Checkbox id="EnableTableTypes" description="Recognize tables type as TABLE, SYSTEM TABLE, or GLOBAL TEMPORARY." label="Table Types" :options="[{text: 'Enabled', value: 'True'}, {text: 'Disabled', value: 'False'}]" default="False" @input="update()" />
+                    <Checkbox id="AutomaticIPD" description="Populate Automatic Implementation Parameter Database (IPD)." label="Automatic IPD" :options="[{text: 'Enabled', value: 'True'}, {text: 'Disabled', value: 'False'}]" default="True" @input="update()" />
+                    <Checkbox id="CatalogDetails" description="Limit catalog functions to returning details of user defined tables only." label="Catalog Details" :options="[{text: 'User Defined Tables', value: 'UserDefinedTables'}, {text: 'All Tables', value: 'AllTables'}]" default="AllTables" @input="update()" />
+                </div>
+            ]]>
+        </Markup>
+    <TabOrder>3</TabOrder>
+    </Tab>
+</Tabs>
