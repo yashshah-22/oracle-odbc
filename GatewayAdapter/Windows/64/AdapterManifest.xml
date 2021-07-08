@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<AdapterManifest>
+    <Uuid>7721DCECF4F3434694D488D7A62508B3</Uuid>
+    <Name>
+        <ShortName>oracle</ShortName>
+        <LongName>Oracle</LongName>
+        <ProductName>Simba Oracle Connector</ProductName>
+    </Name>
+    <OS>Windows</OS>
+    <Bitness>64</Bitness>
+    <Version>1.4.10.1010</Version>
+    <SaaS>False</SaaS>
+    <MinimumMagnitudeGatewayVersion>2.6.0.1000</MinimumMagnitudeGatewayVersion>
+    <AdapterExecutable>OracleODBC_sb64.exe</AdapterExecutable>
+    <LicenseFileName>GatewayOracleAdapter.lic</LicenseFileName>
+    <PluginUUID>02af2520-5c2c-4ae8-be08-a1ed21739b91</PluginUUID>
+    <PluginVersion>1.0</PluginVersion>
+    <SourceApplicationCode>ORCL</SourceApplicationCode>
+    <AdapterType>Standard</AdapterType>
+    <FeatureRequirements>
+        <Feature>
+            <UUID>E81C3838-C959-4867-8529-795903B84404</UUID>
+            <Name>ODBC Custom Data Types</Name>
+            <GatewayComponent>Universal ODBC Connector</GatewayComponent>
+        </Feature>
+    </FeatureRequirements>
+    <SensitiveKeys>
+        <Key>UID</Key>
+        <Key>PWD</Key>
+    </SensitiveKeys>
+    <PackageFiles>
+        <File>Metadata\AdapterManifest.xml</File>
+        <File>Metadata\AdapterETW.xml</File>
+        <File>Metadata\AdapterRegistrySettings.xml</File>
+        <File>Metadata\AdapterGDSNPropertiesScreen.xml</File>
+        <File>Metadata\AdapterPropertiesScreen.xml</File>
+        <File>Adapter\OracleODBC.did</File>
+        <File>Adapter\OracleODBC_sb64.exe</File>
+        <File>Adapter\oraons.dll</File>
+        <File>Adapter\oraociei19.dll</File>
+        <File>Adapter\oci.dll</File>
+        <File>Adapter\ErrorMessages\en-US\OCIMessages.xml</File>
+        <File>Adapter\ErrorMessages\en-US\ODBCMessages.xml</File>
+        <File>Adapter\ErrorMessages\en-US\ServerMessages.xml</File>
+        <File>Adapter\ErrorMessages\en-US\CSCommonMessages.xml</File>
+        <File>Adapter\ErrorMessages\en-US\DSMessages.xml</File>
+        <File>Adapter\ErrorMessages\en-US\SQLEngineMessages.xml</File>
+        <File>Adapter\libcrypto-1_1-x64.dll</File>
+        <File>Adapter\libssl-1_1-x64.dll</File>
+        <File>Adapter\sbicudt58_64.dll</File>
+        <File>Adapter\sbicuin58_64.dll</File>
+        <File>Adapter\sbicuuc58_64.dll</File>
+        <File>Plugin\64\ClientPluginManifest.xml</File>
+        <File>Plugin\64\SSDPlugin.dll</File>
+        <File>Plugin\32\ClientPluginManifest.xml</File>
+        <File>Plugin\32\SSDPlugin.dll</File>
+        <File>Misc\Simba Oracle Connector User Guide.pdf</File>
+        <File>Misc\release-notes.txt</File>
+    </PackageFiles>
+</AdapterManifest>

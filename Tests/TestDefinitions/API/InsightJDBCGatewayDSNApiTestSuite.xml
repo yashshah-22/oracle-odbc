@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?> 
+<TestSuite Name="Insight GatewayDSN API Tests"> 
+    <BaselineDirectory>./TestDefinitions/API/ResultSets/InsightGatewayDSN/</BaselineDirectory>
+    <TestSet SetFile="TestDefinitions/API/TestSets/Insight_JDBC_Connection.xml" />
+    <!--TestSet SetFile="TestDefinitions/API/TestSets/Insight_JDBC_CatalogFunctions.xml" /-->
+</TestSuite> 

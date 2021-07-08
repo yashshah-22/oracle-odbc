@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[TABLE_CAT]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "1024" DisplaySize="1024" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TABLE_SCHEM]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "30" DisplaySize="30" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TABLE_NAME]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "30" DisplaySize="30" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN_NAME]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "30" DisplaySize="30" />
+    </Column>
+    <Column>
+      <Name><![CDATA[KEY_SEQ]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision = "5" DisplaySize="6" />
+    </Column>
+    <Column>
+      <Name><![CDATA[PK_NAME]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision = "30" DisplaySize="30" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="0">                     
+  </RowDescriptions>
+</ResultSet>

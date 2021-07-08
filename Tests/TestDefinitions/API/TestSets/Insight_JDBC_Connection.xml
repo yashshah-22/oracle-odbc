@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestSet Name="Connection" JavaClass="com.simba.testframework.testcases.jdbc.connection.ConnectivityTests">
+ <!--    ************************    testGetCatalogs    ************************    -->
+    <Test JavaMethod="testConnection" ID="1" />
+</TestSet>

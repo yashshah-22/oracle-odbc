@@ -1,0 +1,7 @@
+SQLTests/TestSuite
+SQLTests/TestSuiteStatementCache
+DataConversion/BambooTestSuite
+API/ApiTestSuite
+API/ApiTestSuiteADW
+API/ApiTestSuiteStatementCache
+DML/TestSuite

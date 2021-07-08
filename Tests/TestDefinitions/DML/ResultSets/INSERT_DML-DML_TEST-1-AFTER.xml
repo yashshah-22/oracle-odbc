@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[NAME]]></Name>
+      <SQLType Type="SQL_WCHAR" Precision="20" Scale="0" />
+      <CType Type="SQL_C_WCHAR" BufferSize="1000" />
+    </Column>
+    <Column>
+      <Name><![CDATA[PHONE]]></Name>
+      <SQLType Type="SQL_DECIMAL" Precision="38" Scale="0" />
+      <CType Type="SQL_C_WCHAR" BufferSize="1000" />
+    </Column>
+    <Column>
+      <Name><![CDATA[PROVINCE]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision="255" Scale="0" />
+      <CType Type="SQL_C_WCHAR" BufferSize="1000" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COUNTRY]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision="255" Scale="0" />
+      <CType Type="SQL_C_WCHAR" BufferSize="1000" />
+    </Column>
+    <Column>
+      <Name><![CDATA[GDP]]></Name>
+      <SQLType Type="SQL_FLOAT" Precision="53" Scale="0" />
+      <CType Type="SQL_C_WCHAR" BufferSize="1000" />
+    </Column>
+    <Column>
+      <Name><![CDATA[AVGAGE]]></Name>
+      <SQLType Type="SQL_FLOAT" Precision="53" Scale="0" />
+      <CType Type="SQL_C_WCHAR" BufferSize="1000" />
+    </Column>
+    <Column>
+      <Name><![CDATA[YEARTOMONTH]]></Name>
+      <SQLType Type="SQL_INTERVAL_YEAR_TO_MONTH" Precision="5" Scale="0" />
+      <CType Type="SQL_C_WCHAR" BufferSize="1000" />
+    </Column>
+    <Column>
+      <Name><![CDATA[DAYTOSECONDS]]></Name>
+      <SQLType Type="SQL_INTERVAL_DAY_TO_SECOND" Precision="18" Scale="6" />
+      <CType Type="SQL_C_WCHAR" BufferSize="1000" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TIMESTMP]]></Name>
+      <SQLType Type="SQL_TYPE_TIMESTAMP" Precision="26" Scale="6" />
+      <CType Type="SQL_C_WCHAR" BufferSize="1000" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="3">
+    <Row RowNumber="1">
+		<Cell><![CDATA[Updated_DML         ]]></Cell>
+		<Cell><![CDATA[6041234567]]></Cell>
+		<Cell><![CDATA[British Columbia]]></Cell>
+		<Cell><![CDATA[Canada]]></Cell>
+		<Cell><![CDATA[12.54]]></Cell>
+		<Cell><![CDATA[19]]></Cell>
+		<Cell><![CDATA[4-11]]></Cell>
+		<Cell><![CDATA[4 05:12:10.222000]]></Cell>
+		<Cell><![CDATA[1997-01-31 09:26:50.124000]]></Cell>
+    </Row>
+    <Row RowNumber="2">
+		<Cell><![CDATA[Delete_DML          ]]></Cell>
+		<Cell><![CDATA[6041234567]]></Cell>
+		<Cell><![CDATA[British Columbia]]></Cell>
+		<Cell><![CDATA[Canada]]></Cell>
+		<Cell><![CDATA[12.54]]></Cell>
+		<Cell><![CDATA[19]]></Cell>
+		<Cell><![CDATA[4-11]]></Cell>
+		<Cell><![CDATA[4 05:12:10.222000]]></Cell>
+		<Cell><![CDATA[1997-01-31 09:26:50.124000]]></Cell>
+    </Row>
+    <Row RowNumber="3">
+		<Cell><![CDATA[Insert_DML          ]]></Cell>
+		<Cell><![CDATA[6041234567]]></Cell>
+		<Cell><![CDATA[British Columbia]]></Cell>
+		<Cell><![CDATA[Canada]]></Cell>
+		<Cell><![CDATA[12.54]]></Cell>
+		<Cell><![CDATA[19]]></Cell>
+		<Cell><![CDATA[4-11]]></Cell>
+		<Cell><![CDATA[4 05:12:10.222000]]></Cell>
+		<Cell><![CDATA[1997-01-31 09:26:50.124000]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>

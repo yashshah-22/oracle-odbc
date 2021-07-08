@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[COL1]]></Name>
+      <SQLType Type="SQL_FLOAT" Precision = "53" DisplaySize="24" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COL2]]></Name>
+      <SQLType Type="SQL_DECIMAL" Precision = "38" DisplaySize="40" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="3">                     
+    <Row RowNumber="1">
+      <Cell IsNull="true" />
+      <Cell><![CDATA[900]]></Cell>
+    </Row>
+    <Row RowNumber="2">
+      <Cell><![CDATA[4.5]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+    </Row>
+    <Row RowNumber="3">
+      <Cell><![CDATA[12.6000003814697]]></Cell>
+      <Cell><![CDATA[43]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>

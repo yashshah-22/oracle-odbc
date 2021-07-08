@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<branding>
+  <vendor-name>Simba</vendor-name>
+  <driver-name>Simba Oracle Connector</driver-name>
+  <product-name>Simba Oracle Connector</product-name>
+  <licensee-name>Simba Technologies Inc.</licensee-name>
+  <contract-reference>none</contract-reference>
+  <access-mode>rw</access-mode>
+  <LicenseFileName><![CDATA[GatewayOracleAdapter.lic]]></LicenseFileName>
+</branding>

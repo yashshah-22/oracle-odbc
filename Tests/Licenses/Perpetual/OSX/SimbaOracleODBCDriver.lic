@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<License xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="urn:simba-com:SimbaLicenseSchema">
+  <Info version="1">
+    <ProductSKU>1311</ProductSKU>
+    <Product>Simba Oracle ODBC Driver</Product>
+    <Platform>Macintosh</Platform>
+    <ProductVersion>1</ProductVersion>
+    <LicenseType>Subscription</LicenseType>
+    <LicenseCount>1</LicenseCount>
+    <CustomerID>BChandrasekar@magnitude.com</CustomerID>
+    <Timestamp>2019-09-25T09:42:32.244901-07:00</Timestamp>
+    <Expiry>2020-09-30</Expiry>
+  </Info>
+  <Key>BejCABUAZgB5AOgAwgDKANlkM/S//g5KuVrh/xg+wuJUKk+RUBYGMbqCwsXJbhK4MYdaO00js0etB7e3wpeePvCQiUb/f0LJexFEK3w48b55tF7UiUbrzbkKLPVZEN3DFAunjBx58NZlcidB51UJGz21R8duQB65sA1t/HOUtj0iBtr/7f2kaV2+87b/QDKiR9WfefvC0GtQRajGY4wgx11gtQkUPUVvgySIGF4bt6KGbEKIDz3ZgkwvZu0xXeGVH4IgZJ7AU4iAozoygFaK9G3SgnRJ6Nl8EHYbE236Q5+a+rEzqyrNKwQPyxrWs2IvHz8E76apBxtmF7rMcBQTzyCLOvwwLolS</Key>
+</License>
