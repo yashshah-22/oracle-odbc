@@ -11,10 +11,11 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "NCAViews", "NCAViews_vs2019
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Transview", "..\..\..\..\..\..\..\SimbaShared\Transview\Trunk\source\Transview_vs2019.vcxproj", "{DD113241-214B-4ED9-8C4E-4E179F62D440}"
 	ProjectSection(ProjectDependencies) = postProject
+		{8D6D9D11-3CFE-49AC-B2B3-8008F7A7205F} = {8D6D9D11-3CFE-49AC-B2B3-8008F7A7205F}
 		{227D4E9A-7785-4181-A538-DE13AE8A344D} = {227D4E9A-7785-4181-A538-DE13AE8A344D}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SimbaSupport", "..\..\Support\SimbaSupport_vs2019.vcxproj", "{227D4E9A-7785-4181-A538-DE13AE8A344D}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SimbaSupport", "..\..\..\..\..\..\..\SimbaEngine\Maintenance\10.1\Product\Source\Support\SimbaSupport_vs2019.vcxproj", "{227D4E9A-7785-4181-A538-DE13AE8A344D}"
 	ProjectSection(ProjectDependencies) = postProject
 		{8D6D9D11-3CFE-49AC-B2B3-8008F7A7205F} = {8D6D9D11-3CFE-49AC-B2B3-8008F7A7205F}
 	EndProjectSection
