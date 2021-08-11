@@ -95,8 +95,11 @@
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <!-- Start of autonaming -->
-  <Import Project="..\..\..\Solutions\SEN_settings.props" />
-  <Import Project="$(SIMBASHARED_DIR)\Transview\Trunk\source\dependencies.props" />
+  <Import Project="$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Solutions\SEN_settings.props"/>
+  <PropertyGroup Label="UserMacros">
+    <SIMBASHARED_DIR>$(P4_ROOT)\SimbaShared</SIMBASHARED_DIR>
+  </PropertyGroup>
+  <Import Project="$(P4_ROOT)\SimbaShared\Transview\Trunk\source\dependencies.props" />
   <PropertyGroup>
     <S_RAPIDJSON_V>20160518</S_RAPIDJSON_V>
   </PropertyGroup>
