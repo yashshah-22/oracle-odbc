@@ -1877,7 +1877,7 @@ namespace
             {
                 std::vector<simba_string> options;
                 options.reserve(g_numSupportedCoonnectionSettings);
-
+                in_log->LogInfo(LOG_NAMESPACE, "NCAViews", "Create", "connsettings: %s", in_connectionSettings);
                 ssize_t passwordIndex(-1);
                 for (size_t i = 0; i < g_numSupportedCoonnectionSettings; ++i)
                 {
@@ -1886,6 +1886,8 @@ namespace
                         in_connectionSettings,
                         in_defaultTransviewConfig,
                         options);
+                    in_log->LogInfo(LOG_NAMESPACE, "NCAViews", "Create", "g_suppConnSetting[%d]: %s", i, g_supportedConnectionSettings[i].c_str());
+
 
                     if (&g_passwordProp == &g_supportedConnectionSettings[i])
                     {
@@ -1896,7 +1898,9 @@ namespace
 
                 std::vector<const char*> cStrings(options.size() + 1);
                 std::transform(options.begin(), options.end(), cStrings.begin(), std::mem_fun_ref(&std::string::c_str));
-
+                for (int s = = 0; cStrings[s] != NULL; s++)
+                    in_log->LogInfo(LOG_NAMESPACE, "NCAViews", "Create", "cStrings[%d]: %s", s, cStrings[s]);
+            
                 TRANSVIEW* result;
                 if (const int error = transview_create(&cStrings[0], &result))
                 {
