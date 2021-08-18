@@ -21,10 +21,12 @@ the data source, the connector, or an application.
  * [ORCL-684] The connector becomes unresponsive when closing the statement
    after executing catalog functions.
 
-   This is a limitation of Oracle Call Interface. 
+   This is a limitation of Oracle Call Interface and has been logged with
+   Oracle for remediation. 
    
-   As a workaround, after running the catalog function, wait up to 10-15 
-   seconds for the connector to respond. The wait time depends on the amount 
-   of data the catalog function is retrieving.
+   As a workaround, after running the catalog function, wait for the connector
+   to respond before closing the statement. If the connector becomes 
+   unresponsive, restart the application using the connector to re-enable 
+   access.
  
 ============================================================================== 
