@@ -138,6 +138,7 @@ namespace
         DEFINE_SETTING(REQUIRED, INSENSITIVE, KEY_PREFIX "User", LONG_NAME " user ID"),
         DEFINE_SETTING(REQUIRED, SENSITIVE, PASS_KEY, LONG_NAME " password"),
         DEFINE_SETTING(OPTIONAL, INSENSITIVE, KEY_PREFIX "Store", LONG_NAME " local cache directory"),
+        DEFINE_SETTING(OPTIONAL, INSENSITIVE, KEY_PREFIX "Schema", LONG_NAME "virtual schema"),
         DEFINE_SETTING(OPTIONAL, INSENSITIVE, KEY_PREFIX "LifeSecs", LONG_NAME " local cache lifetime, in seconds (0 for no caching)")
 #undef DEFINE_SETTING
     };
@@ -248,6 +249,7 @@ namespace
             std::vector<simba_string> utf8Schemas;
             if (const int error = transview_schemas(&in_transview, utf8Schemas))
             {
+#if ZZZ
                 SIMBATHROW(
                     std::runtime_error(
                         FormatString(
@@ -255,6 +257,9 @@ namespace
                             &in_transview,
                             error,
                             tvsname(error))));
+#else
+                return std::vector<simba_wstring>();
+#endif
             }
 
             return ReverseAndConvertFromUTF8(utf8Schemas);
@@ -325,6 +330,7 @@ namespace
             std::vector<simba_string> utf8Views;
             if (const int error = transview_views(&m_transview, schemaToPassIn, utf8Views))
             {
+#if ZZZ
                 SIMBATHROW(
                     std::runtime_error(
                         FormatString(
@@ -333,6 +339,9 @@ namespace
                             schemaToPassIn,
                             error,
                             tvsname(error))));
+#else
+                return std::vector<simba_wstring>();
+#endif
             }
 
             return ReverseAndConvertFromUTF8(utf8Views);
@@ -1877,7 +1886,7 @@ namespace
             {
                 std::vector<simba_string> options;
                 options.reserve(g_numSupportedCoonnectionSettings);
-                in_log->LogInfo(LOG_NAMESPACE, "NCAViews", "Create", "connsettings: %s", in_connectionSettings);
+                in_log.LogInfo("mischa", "NCAViews", "Create", "connsettings: %s", in_connectionSettings);
                 ssize_t passwordIndex(-1);
                 for (size_t i = 0; i < g_numSupportedCoonnectionSettings; ++i)
                 {
@@ -1886,8 +1895,6 @@ namespace
                         in_connectionSettings,
                         in_defaultTransviewConfig,
                         options);
-                    in_log->LogInfo(LOG_NAMESPACE, "NCAViews", "Create", "g_suppConnSetting[%d]: %s", i, g_supportedConnectionSettings[i].c_str());
-
 
                     if (&g_passwordProp == &g_supportedConnectionSettings[i])
                     {
@@ -1898,8 +1905,8 @@ namespace
 
                 std::vector<const char*> cStrings(options.size() + 1);
                 std::transform(options.begin(), options.end(), cStrings.begin(), std::mem_fun_ref(&std::string::c_str));
-                for (int s = = 0; cStrings[s] != NULL; s++)
-                    in_log->LogInfo(LOG_NAMESPACE, "NCAViews", "Create", "cStrings[%d]: %s", s, cStrings[s]);
+                for (int s = 0; cStrings[s] != NULL; s++)
+                    in_log.LogInfo("mischa", "NCAViews", "Create", "cStrings[%d]: %s", s, cStrings[s]);
             
                 TRANSVIEW* result;
                 if (const int error = transview_create(&cStrings[0], &result))
