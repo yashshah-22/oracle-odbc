@@ -1,0 +1,34 @@
+============================================================================== 
+Magnitude Angles for Oracle Data Connector Release Notes 
+============================================================================== 
+
+The release notes provide details of enhancements, features, known issues, and
+workflow changes in Angles for Oracle Connector 2.0.0, as well as the version 
+history. 
+
+
+2.0.0 ========================================================================
+
+Released 2021-08-10
+
+ * Version 2.0.0 is the initial release of the Angles for Oracle Connector. 
+ 
+
+Known Issues 
+The following are known issues that you may encounter due to limitations in 
+the data source, the connector, or an application. 
+
+ * [ORCL-684] The connector becomes unresponsive when closing the statement
+   after executing catalog functions.
+
+   This is a limitation of Oracle Call Interface and has been logged with
+   Oracle for remediation. 
+   
+   As a workaround, after running the catalog function, wait for the connector
+   to respond before closing the statement. If the connector becomes 
+   unresponsive, restart the application using the connector to re-enable 
+   access.
+
+ 
+ 
+==============================================================================
