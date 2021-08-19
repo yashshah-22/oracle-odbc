@@ -223,6 +223,7 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
     }                                                                                           \
     else                                                                                        \
     {                                                                                           \
+        int jumpToNextChar = 1;                                                                 \
         if (!insertFound)                                                                       \
         {                                                                                       \
             if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "insert", 6) == 0)           \
@@ -253,6 +254,47 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
             {                                                                                   \
                 insertTableName = sqlQuery.substr(keywordStartPos, i - keywordStartPos);        \
             }                                                                                   \
+            /* Checking if column names are specified for the insert table */                                                                            \
+            while(i<len)                                                                        \
+            {                                                                                   \
+                if (sqlQuery[i] == '(')                                                         \
+                {                                                                               \
+                    break;                                                                      \
+                }                                                                               \
+                else if (sqlQuery[i] != ' ')                                                    \
+                {                                                                               \
+                    jumpToNextChar = 0;                                                         \
+                    insertColumns = "*";                                                        \
+                    break;                                                                      \
+                }                                                                               \
+                modifiedQuery.append(1, sqlQuery[i]);                                           \
+                i++;                                                                            \
+            }                                                                                   \
+            curChar = sqlQuery[i];                                                              \
+        }                                                                                       \
+        else if (insertColumns.empty())                                                         \
+        {                                                                                       \
+            while (i<len)                                                                       \
+            {                                                                                   \
+                /* Obtain the column names */                                                   \
+                if (sqlQuery[i] == ',')                                                         \
+                {                                                                               \
+                    int end = sqlQuery.find_first_of(')', keywordStartPos);                     \
+                    insertColumns = sqlQuery.substr(keywordStartPos, end - keywordStartPos);    \
+                    modifiedQuery.append(sqlQuery.substr(i,end - i));                           \
+                    i = end;                                                                    \
+                    break;                                                                      \
+                }                                                                               \
+                /* Handling insert into select case */                                          \
+                else if (sqlQuery[i] != ' ')                                                    \
+                {                                                                               \
+                    insertColumns = "*";                                                        \
+                    break;                                                                      \
+                }                                                                               \
+                modifiedQuery.append(1, sqlQuery[i]);                                           \
+                i++;                                                                            \
+            }                                                                                   \
+            curChar = sqlQuery[i];                                                              \
         }                                                                                       \
         else if (!valuesFound)                                                                  \
         {                                                                                       \
@@ -261,8 +303,8 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
                 valuesFound = true;                                                             \
             }                                                                                   \
         }                                                                                       \
-        keywordStartPos = i + 1;                                                                \
-    }
+        keywordStartPos = i + jumpToNextChar;                                                   \
+    }                                                                                           \
 
 IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
 {
@@ -309,6 +351,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
     simba_string selectQuery;
     AutoPtr<DSIResultSetColumns> insertTableColumns;
     ub4 stmtType = 0;
+    simba_string insertColumns;
     sword errCode;
         for (simba_size_t i = 0; i < len; ++i)
         {
@@ -582,6 +625,8 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
 
             case ',':
             {
+                if (!insertTableName.empty() && insertColumns.empty())
+                    CHECK_KEYWORD();
                 if (!inSingleQuotes && !inDoubleQuotes && startColumnCounting && (1 == bracketDeep))
                 {
                     columnCounter++;
@@ -657,7 +702,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
             m_connection->UpdateCacheAndRelease(m_context);
 
             //prepare select query to get the metadata of the table
-            selectQuery = "select * from " + insertTableName;
+            selectQuery = "select " + insertColumns + " from " + insertTableName;
             errCode = OCIStmtPrepare2(
                 m_context->m_svcHandle,
                 &m_context->m_stmtHandle,
@@ -689,7 +734,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
             m_context->m_stmtHandle = NULL;
 
             //prepare select query to get the metadata of the table
-            selectQuery = "select * from " + insertTableName;
+            selectQuery = "select " + insertColumns + " from " + insertTableName;
             errCode = OCIStmtPrepare2(
                 m_context->m_svcHandle,
                 &m_context->m_stmtHandle,
