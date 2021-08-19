@@ -1,0 +1,555 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="debug_MTDLL|Win32">
+      <Configuration>debug_MTDLL</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="debug|Win32">
+      <Configuration>debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="debug|x64">
+      <Configuration>debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="release_MTDLL|Win32">
+      <Configuration>release_MTDLL</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="debug_MTDLL|x64">
+      <Configuration>debug_MTDLL</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="release_MTDLL|x64">
+      <Configuration>release_MTDLL</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="release|Win32">
+      <Configuration>release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="release|x64">
+      <Configuration>release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{18C6E898-690F-4DB0-B13B-ED1C46C0170C}</ProjectGuid>
+    <RootNamespace>NCAViews</RootNamespace>
+    <ProjectName>NCAViews</ProjectName>
+    <WindowsTargetPlatformVersion>8.1</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='debug_MTDLL|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v140</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v140</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='release_MTDLL|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v140</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v140</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='debug_MTDLL|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v140</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v140</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='release_MTDLL|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v140</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v140</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <!-- Start of autonaming -->
+  <Import Project="$(P4_ROOT)\SimbaEngine\Maintenance\10.1\Product\Solutions\SEN_settings.props" />
+  <PropertyGroup Label="UserMacros">
+    <SIMBASHARED_DIR>$(P4_ROOT)\SimbaShared</SIMBASHARED_DIR>
+  </PropertyGroup>
+  <Import Project="$(P4_ROOT)\SimbaShared\Transview\Trunk\source\dependencies.props" />
+  <PropertyGroup>
+    <S_RAPIDJSON_V>20160518</S_RAPIDJSON_V>
+  </PropertyGroup>
+  <!-- End of autonaming -->
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='debug_MTDLL|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='debug|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='release_MTDLL|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='release|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='debug_MTDLL|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='debug|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='release_MTDLL|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='release|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <OutDir>..\..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <IntDir>$(C_BLD_OUTDIR)\</IntDir>
+    <TargetName>NCAViews</TargetName>
+    <TargetExt>.dll</TargetExt>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>..\..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <IntDir>$(C_BLD_OUTDIR)\</IntDir>
+    <TargetName>NCAViews</TargetName>
+    <TargetExt>.dll</TargetExt>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release_MTDLL|Win32'">
+    <OutDir>..\..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <IntDir>$(C_BLD_OUTDIR)\</IntDir>
+    <TargetName>NCAViews</TargetName>
+    <TargetExt>.dll</TargetExt>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>..\..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <IntDir>$(C_BLD_OUTDIR)\</IntDir>
+    <TargetName>NCAViews</TargetName>
+    <TargetExt>.dll</TargetExt>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>..\..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <IntDir>$(C_BLD_OUTDIR)\</IntDir>
+    <TargetName>NCAViews</TargetName>
+    <TargetExt>.dll</TargetExt>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release_MTDLL|x64'">
+    <OutDir>..\..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <IntDir>$(C_BLD_OUTDIR)\</IntDir>
+    <TargetName>NCAViews</TargetName>
+    <TargetExt>.dll</TargetExt>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='debug_MTDLL|Win32'">
+    <OutDir>..\..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <IntDir>$(C_BLD_OUTDIR)\</IntDir>
+    <TargetName>NCAViews</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='debug_MTDLL|x64'">
+    <OutDir>..\..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <IntDir>$(C_BLD_OUTDIR)\</IntDir>
+    <TargetName>NCAViews</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>true</SDLCheck>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <AdditionalIncludeDirectories>$(SIMBAENGINE_DIR)\Include\SENPlugin;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBASHARED_DIR)\Transview\Trunk\source;$(SIMBASHARED_DIR)\Tools\Maintenance\1.0\source;$(THIRDPARTY_DIR)\rapidjson\$(S_RAPIDJSON_V)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>CURL_DLL_VERSION=$(S_CURL_VERSION_NUMBER).0;OPENSSL_DLL_VERSION=$(S_OPENSSL_VERSION_NUMBER).0;ZLIB_DLL_VERSION=$(S_ZLIB_VERSION_NUMBER).0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ModuleDefinitionFile>exports_win.def</ModuleDefinitionFile>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(C_BLD_DIR);$(SIMBASHARED_DIR)\Transview\Trunk\$(C_BLD_DIR)\Lib;$(S_ZLIB_DIR)\lib;$(S_CURL_DIR)\lib</AdditionalLibraryDirectories>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;SimbaSupport.lib;Transview.lib;libcurl.lib;zlibwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>set OPENSSL_MANIFEST_ROOT=OpenSSL$(C_BITNESS).DllA
+set OPENSSL_MANIFEST_DIR="$(TargetDir)\%OPENSSL_MANIFEST_ROOT%\"
+set CURL_MANIFEST_ROOT=LibCurl$(C_BITNESS).DllA
+set CURL_MANIFEST_DIR="$(TargetDir)\%CURL_MANIFEST_ROOT%\"
+set COPY=xcopy /Y /D
+set EXIT_ON_ERROR=if %errorlevel% neq 0 exit /b %errorlevel%
+
+%COPY% "$(S_CURL_DIR)\lib\*.dll" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_CURL_DIR)\lib\*.pdb" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_CURL_BASE_DIR)\Manifests\%CURL_MANIFEST_ROOT%.manifest" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_ZLIB_DIR)\lib\*.dll" "$(TargetDir)"
+%EXIT_ON_ERROR%
+%COPY% "$(S_ZLIB_DIR)\lib\*.pdb" "$(TargetDir)"
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_DIR)\bin\*.dll" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_DIR)\bin\*.pdb" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_BASE_DIR)\Manifests\%OPENSSL_MANIFEST_ROOT%.manifest" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(TargetDir)\%OPENSSL_MANIFEST_ROOT%\*" %CURL_MANIFEST_DIR%\%OPENSSL_MANIFEST_ROOT%\
+%EXIT_ON_ERROR%
+</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug_MTDLL|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>$(SIMBAENGINE_DIR)\Include\SENPlugin;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBASHARED_DIR)\Transview\Trunk\source;$(SIMBASHARED_DIR)\Tools\Maintenance\1.0\source;$(THIRDPARTY_DIR)\rapidjson\$(S_RAPIDJSON_V)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>CURL_DLL_VERSION=$(S_CURL_VERSION_NUMBER).0;OPENSSL_DLL_VERSION=$(S_OPENSSL_VERSION_NUMBER).0;ZLIB_DLL_VERSION=$(S_ZLIB_VERSION_NUMBER).0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ModuleDefinitionFile>exports_win.def</ModuleDefinitionFile>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(C_BLD_DIR);$(SIMBASHARED_DIR)\Transview\Trunk\$(C_BLD_DIR)\Lib;$(S_ZLIB_DIR)\lib;$(S_CURL_DIR)\lib</AdditionalLibraryDirectories>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;SimbaSupport.lib;Transview.lib;libcurl.lib;zlibwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>set OPENSSL_MANIFEST_ROOT=OpenSSL$(C_BITNESS).DllA
+set OPENSSL_MANIFEST_DIR="$(TargetDir)\%OPENSSL_MANIFEST_ROOT%\"
+set CURL_MANIFEST_ROOT=LibCurl$(C_BITNESS).DllA
+set CURL_MANIFEST_DIR="$(TargetDir)\%CURL_MANIFEST_ROOT%\"
+set COPY=xcopy /Y /D
+set EXIT_ON_ERROR=if %errorlevel% neq 0 exit /b %errorlevel%
+
+%COPY% "$(S_CURL_DIR)\lib\*.dll" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_CURL_DIR)\lib\*.pdb" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_CURL_BASE_DIR)\Manifests\%CURL_MANIFEST_ROOT%.manifest" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_ZLIB_DIR)\lib\*.dll" "$(TargetDir)"
+%EXIT_ON_ERROR%
+%COPY% "$(S_ZLIB_DIR)\lib\*.pdb" "$(TargetDir)"
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_DIR)\bin\*.dll" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_DIR)\bin\*.pdb" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_BASE_DIR)\Manifests\%OPENSSL_MANIFEST_ROOT%.manifest" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(TargetDir)\%OPENSSL_MANIFEST_ROOT%\*" %CURL_MANIFEST_DIR%\%OPENSSL_MANIFEST_ROOT%\
+%EXIT_ON_ERROR%
+</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>true</SDLCheck>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <AdditionalIncludeDirectories>$(SIMBAENGINE_DIR)\Include\SENPlugin;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBASHARED_DIR)\Transview\Trunk\source;$(SIMBASHARED_DIR)\Tools\Maintenance\1.0\source;$(THIRDPARTY_DIR)\rapidjson\$(S_RAPIDJSON_V)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>CURL_DLL_VERSION=$(S_CURL_VERSION_NUMBER).0;OPENSSL_DLL_VERSION=$(S_OPENSSL_VERSION_NUMBER).0;ZLIB_DLL_VERSION=$(S_ZLIB_VERSION_NUMBER).0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ModuleDefinitionFile>exports_win.def</ModuleDefinitionFile>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(C_BLD_DIR);$(SIMBASHARED_DIR)\Transview\Trunk\$(C_BLD_DIR)\Lib;$(S_ZLIB_DIR)\lib;$(S_CURL_DIR)\lib</AdditionalLibraryDirectories>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;SimbaSupport.lib;Transview.lib;libcurl.lib;zlibwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>set OPENSSL_MANIFEST_ROOT=OpenSSL$(C_BITNESS).DllA
+set OPENSSL_MANIFEST_DIR="$(TargetDir)\%OPENSSL_MANIFEST_ROOT%\"
+set CURL_MANIFEST_ROOT=LibCurl$(C_BITNESS).DllA
+set CURL_MANIFEST_DIR="$(TargetDir)\%CURL_MANIFEST_ROOT%\"
+set COPY=xcopy /Y /D
+set EXIT_ON_ERROR=if %errorlevel% neq 0 exit /b %errorlevel%
+
+%COPY% "$(S_CURL_DIR)\lib\*.dll" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_CURL_DIR)\lib\*.pdb" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_CURL_BASE_DIR)\Manifests\%CURL_MANIFEST_ROOT%.manifest" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_ZLIB_DIR)\lib\*.dll" "$(TargetDir)"
+%EXIT_ON_ERROR%
+%COPY% "$(S_ZLIB_DIR)\lib\*.pdb" "$(TargetDir)"
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_DIR)\bin\*.dll" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_DIR)\bin\*.pdb" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_BASE_DIR)\Manifests\%OPENSSL_MANIFEST_ROOT%.manifest" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(TargetDir)\%OPENSSL_MANIFEST_ROOT%\*" %CURL_MANIFEST_DIR%\%OPENSSL_MANIFEST_ROOT%\
+%EXIT_ON_ERROR%
+</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug_MTDLL|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>$(SIMBAENGINE_DIR)\Include\SENPlugin;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBASHARED_DIR)\Transview\Trunk\source;$(SIMBASHARED_DIR)\Tools\Maintenance\1.0\source;$(THIRDPARTY_DIR)\rapidjson\$(S_RAPIDJSON_V)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>CURL_DLL_VERSION=$(S_CURL_VERSION_NUMBER).0;OPENSSL_DLL_VERSION=$(S_OPENSSL_VERSION_NUMBER).0;ZLIB_DLL_VERSION=$(S_ZLIB_VERSION_NUMBER).0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ModuleDefinitionFile>exports_win.def</ModuleDefinitionFile>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(C_BLD_DIR);$(SIMBASHARED_DIR)\Transview\Trunk\$(C_BLD_DIR)\Lib;$(S_ZLIB_DIR)\lib;$(S_CURL_DIR)\lib</AdditionalLibraryDirectories>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;SimbaSupport.lib;Transview.lib;libcurl.lib;zlibwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>set OPENSSL_MANIFEST_ROOT=OpenSSL$(C_BITNESS).DllA
+set OPENSSL_MANIFEST_DIR="$(TargetDir)\%OPENSSL_MANIFEST_ROOT%\"
+set CURL_MANIFEST_ROOT=LibCurl$(C_BITNESS).DllA
+set CURL_MANIFEST_DIR="$(TargetDir)\%CURL_MANIFEST_ROOT%\"
+set COPY=xcopy /Y /D
+set EXIT_ON_ERROR=if %errorlevel% neq 0 exit /b %errorlevel%
+
+%COPY% "$(S_CURL_DIR)\lib\*.dll" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_CURL_DIR)\lib\*.pdb" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_CURL_BASE_DIR)\Manifests\%CURL_MANIFEST_ROOT%.manifest" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_ZLIB_DIR)\lib\*.dll" "$(TargetDir)"
+%EXIT_ON_ERROR%
+%COPY% "$(S_ZLIB_DIR)\lib\*.pdb" "$(TargetDir)"
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_DIR)\bin\*.dll" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_DIR)\bin\*.pdb" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_BASE_DIR)\Manifests\%OPENSSL_MANIFEST_ROOT%.manifest" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(TargetDir)\%OPENSSL_MANIFEST_ROOT%\*" %CURL_MANIFEST_DIR%\%OPENSSL_MANIFEST_ROOT%\
+%EXIT_ON_ERROR%
+</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <AdditionalIncludeDirectories>$(SIMBAENGINE_DIR)\Include\SENPlugin;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBASHARED_DIR)\Transview\Trunk\source;$(SIMBASHARED_DIR)\Tools\Maintenance\1.0\source;$(THIRDPARTY_DIR)\rapidjson\$(S_RAPIDJSON_V)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>CURL_DLL_VERSION=$(S_CURL_VERSION_NUMBER).0;OPENSSL_DLL_VERSION=$(S_OPENSSL_VERSION_NUMBER).0;ZLIB_DLL_VERSION=$(S_ZLIB_VERSION_NUMBER).0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <ModuleDefinitionFile>exports_win.def</ModuleDefinitionFile>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(C_BLD_DIR);$(SIMBASHARED_DIR)\Transview\Trunk\$(C_BLD_DIR)\Lib;$(S_ZLIB_DIR)\lib;$(S_CURL_DIR)\lib</AdditionalLibraryDirectories>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;SimbaSupport.lib;Transview.lib;libcurl.lib;zlibwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>set OPENSSL_MANIFEST_ROOT=OpenSSL$(C_BITNESS).DllA
+set OPENSSL_MANIFEST_DIR="$(TargetDir)\%OPENSSL_MANIFEST_ROOT%\"
+set CURL_MANIFEST_ROOT=LibCurl$(C_BITNESS).DllA
+set CURL_MANIFEST_DIR="$(TargetDir)\%CURL_MANIFEST_ROOT%\"
+set COPY=xcopy /Y /D
+set EXIT_ON_ERROR=if %errorlevel% neq 0 exit /b %errorlevel%
+
+%COPY% "$(S_CURL_DIR)\lib\*.dll" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_CURL_DIR)\lib\*.pdb" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_CURL_BASE_DIR)\Manifests\%CURL_MANIFEST_ROOT%.manifest" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_ZLIB_DIR)\lib\*.dll" "$(TargetDir)"
+%EXIT_ON_ERROR%
+%COPY% "$(S_ZLIB_DIR)\lib\*.pdb" "$(TargetDir)"
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_DIR)\bin\*.dll" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_DIR)\bin\*.pdb" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_BASE_DIR)\Manifests\%OPENSSL_MANIFEST_ROOT%.manifest" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(TargetDir)\%OPENSSL_MANIFEST_ROOT%\*" %CURL_MANIFEST_DIR%\%OPENSSL_MANIFEST_ROOT%\
+%EXIT_ON_ERROR%
+</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release_MTDLL|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>$(SIMBAENGINE_DIR)\Include\SENPlugin;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBASHARED_DIR)\Transview\Trunk\source;$(SIMBASHARED_DIR)\Tools\Maintenance\1.0\source;$(THIRDPARTY_DIR)\rapidjson\$(S_RAPIDJSON_V)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>CURL_DLL_VERSION=$(S_CURL_VERSION_NUMBER).0;OPENSSL_DLL_VERSION=$(S_OPENSSL_VERSION_NUMBER).0;ZLIB_DLL_VERSION=$(S_ZLIB_VERSION_NUMBER).0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <ModuleDefinitionFile>exports_win.def</ModuleDefinitionFile>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(C_BLD_DIR);$(SIMBASHARED_DIR)\Transview\Trunk\$(C_BLD_DIR)\Lib;$(S_ZLIB_DIR)\lib;$(S_CURL_DIR)\lib</AdditionalLibraryDirectories>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;SimbaSupport.lib;Transview.lib;libcurl.lib;zlibwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>set OPENSSL_MANIFEST_ROOT=OpenSSL$(C_BITNESS).DllA
+set OPENSSL_MANIFEST_DIR="$(TargetDir)\%OPENSSL_MANIFEST_ROOT%\"
+set CURL_MANIFEST_ROOT=LibCurl$(C_BITNESS).DllA
+set CURL_MANIFEST_DIR="$(TargetDir)\%CURL_MANIFEST_ROOT%\"
+set COPY=xcopy /Y /D
+set EXIT_ON_ERROR=if %errorlevel% neq 0 exit /b %errorlevel%
+
+%COPY% "$(S_CURL_DIR)\lib\*.dll" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_CURL_DIR)\lib\*.pdb" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_CURL_BASE_DIR)\Manifests\%CURL_MANIFEST_ROOT%.manifest" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_ZLIB_DIR)\lib\*.dll" "$(TargetDir)"
+%EXIT_ON_ERROR%
+%COPY% "$(S_ZLIB_DIR)\lib\*.pdb" "$(TargetDir)"
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_DIR)\bin\*.dll" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_DIR)\bin\*.pdb" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_BASE_DIR)\Manifests\%OPENSSL_MANIFEST_ROOT%.manifest" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(TargetDir)\%OPENSSL_MANIFEST_ROOT%\*" %CURL_MANIFEST_DIR%\%OPENSSL_MANIFEST_ROOT%\
+%EXIT_ON_ERROR%
+</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <AdditionalIncludeDirectories>$(SIMBAENGINE_DIR)\Include\SENPlugin;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBASHARED_DIR)\Transview\Trunk\source;$(SIMBASHARED_DIR)\Tools\Maintenance\1.0\source;$(THIRDPARTY_DIR)\rapidjson\$(S_RAPIDJSON_V)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>CURL_DLL_VERSION=$(S_CURL_VERSION_NUMBER).0;OPENSSL_DLL_VERSION=$(S_OPENSSL_VERSION_NUMBER).0;ZLIB_DLL_VERSION=$(S_ZLIB_VERSION_NUMBER).0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <ModuleDefinitionFile>exports_win.def</ModuleDefinitionFile>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(C_BLD_DIR);$(SIMBASHARED_DIR)\Transview\Trunk\$(C_BLD_DIR)\Lib;$(S_ZLIB_DIR)\lib;$(S_CURL_DIR)\lib</AdditionalLibraryDirectories>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;SimbaSupport.lib;Transview.lib;libcurl.lib;zlibwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>set OPENSSL_MANIFEST_ROOT=OpenSSL$(C_BITNESS).DllA
+set OPENSSL_MANIFEST_DIR="$(TargetDir)\%OPENSSL_MANIFEST_ROOT%\"
+set CURL_MANIFEST_ROOT=LibCurl$(C_BITNESS).DllA
+set CURL_MANIFEST_DIR="$(TargetDir)\%CURL_MANIFEST_ROOT%\"
+set COPY=xcopy /Y /D
+set EXIT_ON_ERROR=if %errorlevel% neq 0 exit /b %errorlevel%
+
+%COPY% "$(S_CURL_DIR)\lib\*.dll" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_CURL_DIR)\lib\*.pdb" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_CURL_BASE_DIR)\Manifests\%CURL_MANIFEST_ROOT%.manifest" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_ZLIB_DIR)\lib\*.dll" "$(TargetDir)"
+%EXIT_ON_ERROR%
+%COPY% "$(S_ZLIB_DIR)\lib\*.pdb" "$(TargetDir)"
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_DIR)\bin\*.dll" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_DIR)\bin\*.pdb" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_BASE_DIR)\Manifests\%OPENSSL_MANIFEST_ROOT%.manifest" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(TargetDir)\%OPENSSL_MANIFEST_ROOT%\*" %CURL_MANIFEST_DIR%\%OPENSSL_MANIFEST_ROOT%\
+%EXIT_ON_ERROR%
+</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release_MTDLL|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>$(SIMBAENGINE_DIR)\Include\SENPlugin;$(SIMBAENGINE_DIR)\Include\Support;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBASHARED_DIR)\Transview\Trunk\source;$(SIMBASHARED_DIR)\Tools\Maintenance\1.0\source;$(THIRDPARTY_DIR)\rapidjson\$(S_RAPIDJSON_V)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>CURL_DLL_VERSION=$(S_CURL_VERSION_NUMBER).0;OPENSSL_DLL_VERSION=$(S_OPENSSL_VERSION_NUMBER).0;ZLIB_DLL_VERSION=$(S_ZLIB_VERSION_NUMBER).0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <ModuleDefinitionFile>exports_win.def</ModuleDefinitionFile>
+      <AdditionalLibraryDirectories>$(SIMBAENGINE_DIR)\Lib\$(C_BLD_DIR);$(SIMBASHARED_DIR)\Transview\Trunk\$(C_BLD_DIR)\Lib;$(S_ZLIB_DIR)\lib;$(S_CURL_DIR)\lib</AdditionalLibraryDirectories>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;SimbaSupport.lib;Transview.lib;libcurl.lib;zlibwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>set OPENSSL_MANIFEST_ROOT=OpenSSL$(C_BITNESS).DllA
+set OPENSSL_MANIFEST_DIR="$(TargetDir)\%OPENSSL_MANIFEST_ROOT%\"
+set CURL_MANIFEST_ROOT=LibCurl$(C_BITNESS).DllA
+set CURL_MANIFEST_DIR="$(TargetDir)\%CURL_MANIFEST_ROOT%\"
+set COPY=xcopy /Y /D
+set EXIT_ON_ERROR=if %errorlevel% neq 0 exit /b %errorlevel%
+
+%COPY% "$(S_CURL_DIR)\lib\*.dll" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_CURL_DIR)\lib\*.pdb" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_CURL_BASE_DIR)\Manifests\%CURL_MANIFEST_ROOT%.manifest" %CURL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_ZLIB_DIR)\lib\*.dll" "$(TargetDir)"
+%EXIT_ON_ERROR%
+%COPY% "$(S_ZLIB_DIR)\lib\*.pdb" "$(TargetDir)"
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_DIR)\bin\*.dll" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_DIR)\bin\*.pdb" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(S_OPENSSL_BASE_DIR)\Manifests\%OPENSSL_MANIFEST_ROOT%.manifest" %OPENSSL_MANIFEST_DIR%
+%EXIT_ON_ERROR%
+%COPY% "$(TargetDir)\%OPENSSL_MANIFEST_ROOT%\*" %CURL_MANIFEST_DIR%\%OPENSSL_MANIFEST_ROOT%\
+%EXIT_ON_ERROR%
+</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="NCAViews.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NCAViews.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
