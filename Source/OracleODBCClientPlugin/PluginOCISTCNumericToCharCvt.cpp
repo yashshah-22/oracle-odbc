@@ -85,7 +85,9 @@ const ServerDSIIPluginErrorV1* SSDP_CALLBACK PluginOCISTCNumericToCharCvt::Conve
                         in_sourceValues->Length,
                         static_cast<simba_char*>(in_targetDataBuffer),
                         capacity,
-                        listener);
+                        listener,
+                        false,
+                        true);
 
                     // Trim off the trailing 0, if it exists
                     if (buffer->GetScale() > 0)
@@ -111,7 +113,9 @@ const ServerDSIIPluginErrorV1* SSDP_CALLBACK PluginOCISTCNumericToCharCvt::Conve
                         static_cast<simba_char*>(in_targetDataBuffer),
                         capacity,
                         static_cast<EncodingType>(_this->m_cTypeEnc),
-                        listener);
+                        listener,
+                        false,
+                        true);
 
                     Platform::UninitializePlatform();
 
