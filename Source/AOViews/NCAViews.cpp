@@ -1285,7 +1285,7 @@ namespace
     private:
         static std::string CensorPluginParams(const char* in_pluginParams)
         {
-            if (!in_pluginParams)
+            if (!(in_pluginParams && *in_pluginParams))
             {
                 return "<NULL>";
             }
