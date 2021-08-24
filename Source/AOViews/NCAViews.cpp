@@ -1339,7 +1339,7 @@ namespace
                     in_config.APIType,
                     in_config.APIVersion);
 
-                VTable = &s_vTable;
+                VTable = &s_vTable.VTable_V1;
             }
 
             ~Context()
@@ -1878,7 +1878,7 @@ namespace
             {
                 std::vector<simba_string> options;
                 options.reserve(g_numSupportedCoonnectionSettings);
-                in_log.LogInfo(LOG_NAMESPACE, "NCAViews", "Create", "connsettings: %s", in_connectionSettings);
+                in_log.LogInfo("mischa", "NCAViews", "Create", "connsettings: %s", in_connectionSettings);
                 ssize_t passwordIndex(-1);
                 for (size_t i = 0; i < g_numSupportedCoonnectionSettings; ++i)
                 {
@@ -1899,7 +1899,7 @@ namespace
                 std::transform(options.begin(), options.end(), cStrings.begin(), std::mem_fun_ref(&std::string::c_str));
                 for (int s = 0; cStrings[s] != NULL; s++)
                     if (s != passwordIndex)
-                        in_log.LogInfo(LOG_NAMESPACE, "NCAViews", "Create", "cStrings[%d]: %s", s, cStrings[s]);
+                        in_log.LogInfo("mischa", "NCAViews", "Create", "cStrings[%d]: %s", s, cStrings[s]);
             
                 TRANSVIEW* result;
                 if (const int error = transview_create(&cStrings[0], &result))
@@ -2034,21 +2034,45 @@ namespace
                 free((void*)in_toFree);
             }
 
-            static SimbaServerQueryTranslationContextV1_VT CreateVTable()
+            static int SEN_PLUGIN_CALLBACK CatalogFunctionNeedsTranslation(
+                struct ::SimbaServerQueryTranslationContextV1*,
+                int in_functionID)
             {
-                const SimbaServerQueryTranslationContextV1_VT result =
+                switch (in_functionID)
                 {
-                    SIMBASERVER_QUERY_TRANSLATION_CONTEXT_V1,
-                    &Free,
-                    &FreeTranslatedQuery,
-                    &Translate,
-                    &TranslateCatalogFunctionResult
+                    case SIMBASERVER_TABLES_METADATA:
+                    case SIMBASERVER_SCHEMAONLY_METADATA:
+                    case SIMBASERVER_COLUMNS_METADATA:
+                    case SIMBASERVER_CATALOGSCHEMAONLY_METADATA:
+                    {
+                        return true;
+                    }
+
+                    default:
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            static SimbaServerQueryTranslationContextV2_VT CreateVTable()
+            {
+                const SimbaServerQueryTranslationContextV2_VT result =
+                {
+                    {
+                        SIMBASERVER_QUERY_TRANSLATION_CONTEXT_V2,
+                        &Free,
+                        &FreeTranslatedQuery,
+                        &Translate,
+                        &TranslateCatalogFunctionResult
+                    },
+                    &CatalogFunctionNeedsTranslation
                 };
 
                 return result;
             }
 
-            static const ::SimbaServerQueryTranslationContextV1_VT s_vTable;
+            static const ::SimbaServerQueryTranslationContextV2_VT s_vTable;
         };
 
         static std::map<const ConnectionSettingDescriptor*, std::string> ParsePluginParams(const char* in_pluginParams)
@@ -2194,7 +2218,7 @@ namespace
     };
 
     const ::SimbaServerQueryTranslationV2_VT Plugin::s_vTable(Plugin::CreateVTable());
-    const ::SimbaServerQueryTranslationContextV1_VT Plugin::Context::s_vTable(Plugin::Context::CreateVTable());
+    const ::SimbaServerQueryTranslationContextV2_VT Plugin::Context::s_vTable(Plugin::Context::CreateVTable());
 } // namespace
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
