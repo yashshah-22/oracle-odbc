@@ -1249,7 +1249,7 @@ namespace
 
             DEBUG_LOG_SWALLOW_EXCEPTIONS(
                 m_log,
-                "<ANONYMOUS NAMESPACE>",
+                LOG_NAMESPACE,
                 "Plugin",
                 "Plugin",
                 "Creating virtual view plugin instance %p with parameters PluginDirectory=\"%s\", PluginParams=\"%s\", Locale=\"%s\"",
@@ -1265,7 +1265,7 @@ namespace
         {
             DEBUG_LOG_SWALLOW_EXCEPTIONS(
                 m_log,
-                "<ANONYMOUS NAMESPACE>",
+                LOG_NAMESPACE,
                 "~Plugin",
                 "~Plugin",
                 "Destroying plugin instance %p",
@@ -1331,7 +1331,7 @@ namespace
             {
                 DEBUG_LOG_SWALLOW_EXCEPTIONS(
                     m_log,
-                    "<ANONYMOUS NAMESPACE>",
+                    LOG_NAMESPACE,
                     "Plugin::Context",
                     "Context",
                     "Created Context instance %p for APIType=%d & APIVersion=%d",
@@ -1346,7 +1346,7 @@ namespace
             {
                 DEBUG_LOG_SWALLOW_EXCEPTIONS(
                     m_log,
-                    "<ANONYMOUS NAMESPACE>",
+                    LOG_NAMESPACE,
                     "Plugin::Context",
                     "~Context",
                     "Destroying Context instance %p",
@@ -1878,7 +1878,7 @@ namespace
             {
                 std::vector<simba_string> options;
                 options.reserve(g_numSupportedCoonnectionSettings);
-                in_log.LogInfo("mischa", "NCAViews", "Create", "connsettings: %s", in_connectionSettings);
+                in_log.LogInfo(LOG_NAMESPACE, "NCAViews", "Create", "connsettings: %s", in_connectionSettings);
                 ssize_t passwordIndex(-1);
                 for (size_t i = 0; i < g_numSupportedCoonnectionSettings; ++i)
                 {
@@ -1899,7 +1899,7 @@ namespace
                 std::transform(options.begin(), options.end(), cStrings.begin(), std::mem_fun_ref(&std::string::c_str));
                 for (int s = 0; cStrings[s] != NULL; s++)
                     if (s != passwordIndex)
-                        in_log.LogInfo("mischa", "NCAViews", "Create", "cStrings[%d]: %s", s, cStrings[s]);
+                        in_log.LogInfo(LOG_NAMESPACE, "NCAViews", "Create", "cStrings[%d]: %s", s, cStrings[s]);
             
                 TRANSVIEW* result;
                 if (const int error = transview_create(&cStrings[0], &result))
