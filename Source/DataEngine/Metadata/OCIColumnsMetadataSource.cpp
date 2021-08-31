@@ -82,7 +82,7 @@ bool OCIColumnsMetadataSource::GetMetadata(
 
         case DSI_DATA_TYPE_NAME_COLUMN_TAG:
         {
-            return ConvertASCIIToUnicode(m_dataTypeName, in_maxSize, in_data);
+            return CopyVarLenData(m_dataTypeName.c_str(), m_dataTypeName.size(), *in_data, in_offset, in_maxSize);
         }
 
         case DSI_COLUMN_SIZE_COLUMN_TAG:
