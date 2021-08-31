@@ -46,39 +46,41 @@ bool OCIAbstractColumnMetadataSource::Move(
     if (OCIMetadataSource::Move(in_direction, in_offset))
     {
         // Now convert the data type name to the corresponding SQL type id and cache it.
-        m_dataTypeName = m_dataTypeCell.GetString();
+        simba_string dataTypeName = m_dataTypeCell.GetString();
         OracleDataTypesItr dataTypeItr = 
-            OCIDataTypesSingleton::GetInstance()->GetTypeInfo(m_dataTypeName);
+            OCIDataTypesSingleton::GetInstance()->GetTypeInfo(dataTypeName);
         m_dataType = dataTypeItr->second.m_sqlType;
         m_userDataType = dataTypeItr->second.m_userDataType;
 
         // Modify the type names to remove the precision.
         if ((SQL_TYPE_TIMESTAMP == m_dataType) && 
-            (0 == m_dataTypeName.find(OCI_TN_TIMESTAMP)))
+            (0 == dataTypeName.find(OCI_TN_TIMESTAMP)))
         {
-            if (simba_string::npos != m_dataTypeName.find("WITH TIME ZONE"))
+            if (simba_string::npos != dataTypeName.find("WITH TIME ZONE"))
             {
-                m_dataTypeName = OCI_TN_TIMESTAMP_WTZ;
+                dataTypeName = OCI_TN_TIMESTAMP_WTZ;
             }
-            else if (simba_string::npos != m_dataTypeName.find("WITH LOCAL TIME ZONE"))
+            else if (simba_string::npos != dataTypeName.find("WITH LOCAL TIME ZONE"))
             {
-                m_dataTypeName = OCI_TN_TIMESTAMP_WLTZ;
+                dataTypeName = OCI_TN_TIMESTAMP_WLTZ;
             }
             else
             {
-                m_dataTypeName = OCI_TN_TIMESTAMP;
+                dataTypeName = OCI_TN_TIMESTAMP;
             }
         }
         else if (SQL_INTERVAL_YEAR_TO_MONTH == m_dataType)
         {
-            assert(0 == m_dataTypeName.find(OCI_TN_INTERVALYEAR));
-            m_dataTypeName = OCI_TN_INTERVALYEAR;
+            assert(0 == dataTypeName.find(OCI_TN_INTERVALYEAR));
+            dataTypeName = OCI_TN_INTERVALYEAR;
         }
         else if (SQL_INTERVAL_DAY_TO_SECOND == m_dataType)
         {
-            assert(0 == m_dataTypeName.find(OCI_TN_INTERVALDAY));
-            m_dataTypeName = OCI_TN_INTERVALDAY;
+            assert(0 == dataTypeName.find(OCI_TN_INTERVALDAY));
+            dataTypeName = OCI_TN_INTERVALDAY;
         }
+
+        m_dataTypeName = ConvertASCIIToTargetEncoding(dataTypeName.c_str());
 
         memset(&m_isTypeFlags[0], 0, NUM_TYPE_FLAGS);
 

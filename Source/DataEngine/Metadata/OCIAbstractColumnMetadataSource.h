@@ -85,7 +85,7 @@ namespace OracleOCI
         // It is the responsibility of the subclass to bind this buffer to the appropriate column.
         OCIStringColumn m_dataTypeCell;
 
-        // Cache the data type name.
+        // Cache the data type name (Already converted to the target encoding)
         simba_string m_dataTypeName;
 
         // Cache the data type.

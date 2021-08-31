@@ -109,6 +109,30 @@ namespace OracleOCI
         /// @param in_colNumber         The column number to bind to.
         void BindIntColumn(IntCell& in_number, ub4 in_colNumber);
 
+        inline simba_string ConvertASCIIToTargetEncoding(const char* in_data)
+        {
+            const simba_uint32 length(static_cast<simba_uint32>(strlen(in_data)));
+            if (!length)
+            {
+                return simba_string();
+            }
+
+            const simba_uint32 bufferLength((length + 1) * m_targetCodeUnitSize);
+
+            simba_string result(bufferLength, '\0');
+            const bool succeeded(
+                m_wStringCvt->ConvertFromASCIIString(
+                    in_data,
+                    length,
+                    &result[0],
+                    bufferLength,
+                    m_targetEncoding,
+                    false));
+            SIMBASSERT(succeeded);
+
+            return result;
+        }
+
         /// @brief Inline helper function to convert an ASCII string to a NUL-terminated unicode
         /// string.
         ///
@@ -257,20 +281,29 @@ namespace OracleOCI
                 return false;
             }
 
+            return CopyVarLenData(in_source.m_cellBinding, in_source.m_cellLength, *in_dest, in_offset, in_maxSize);
+        }
+
+        inline bool CopyVarLenData(
+            const void* in_source,
+            simba_size_t in_sourceLength,
+            SqlData& in_dest,
+            simba_signed_native in_offset,
+            simba_signed_native in_maxSize)
+        {
             bool isTruncated = false;
-            simba_size_t length = in_source.m_cellLength - static_cast<simba_unsigned_native>(in_offset);
+            simba_size_t length = in_sourceLength - static_cast<simba_unsigned_native>(in_offset);
             if ((Simba::DSI::RETRIEVE_ALL_DATA != in_maxSize) && (static_cast<simba_unsigned_native>(in_maxSize) < length))
             {
                 length = in_maxSize;
                 isTruncated = true;
             }
 
-            in_dest->SetLength(static_cast<simba_uint32>(length));
-            memcpy(in_dest->GetBuffer(), in_source.m_cellBinding + in_offset, length);
+            in_dest.SetLength(static_cast<simba_uint32>(length));
+            memcpy(in_dest.GetBuffer(), static_cast<const char*>(in_source) + in_offset, length);
 
             return isTruncated;
         }
-
 
         /// @brief Inline helper function to copy character (wide or non-wide) from the given
         /// source buffer to the given destination buffer.
