@@ -134,48 +134,48 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
-    <OutDir>..\..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <OutDir>..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
     <IntDir>$(C_BLD_OUTDIR)\</IntDir>
     <TargetName>NCAViews</TargetName>
     <TargetExt>.dll</TargetExt>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
-    <OutDir>..\..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <OutDir>..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
     <IntDir>$(C_BLD_OUTDIR)\</IntDir>
     <TargetName>NCAViews</TargetName>
     <TargetExt>.dll</TargetExt>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release_MTDLL|Win32'">
-    <OutDir>..\..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <OutDir>..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
     <IntDir>$(C_BLD_OUTDIR)\</IntDir>
     <TargetName>NCAViews</TargetName>
     <TargetExt>.dll</TargetExt>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <OutDir>..\..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <OutDir>..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
     <IntDir>$(C_BLD_OUTDIR)\</IntDir>
     <TargetName>NCAViews</TargetName>
     <TargetExt>.dll</TargetExt>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <OutDir>..\..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <OutDir>..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
     <IntDir>$(C_BLD_OUTDIR)\</IntDir>
     <TargetName>NCAViews</TargetName>
     <TargetExt>.dll</TargetExt>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release_MTDLL|x64'">
-    <OutDir>..\..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <OutDir>..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
     <IntDir>$(C_BLD_OUTDIR)\</IntDir>
     <TargetName>NCAViews</TargetName>
     <TargetExt>.dll</TargetExt>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='debug_MTDLL|Win32'">
-    <OutDir>..\..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <OutDir>..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
     <IntDir>$(C_BLD_OUTDIR)\</IntDir>
     <TargetName>NCAViews</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='debug_MTDLL|x64'">
-    <OutDir>..\..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
+    <OutDir>..\..\Bin\$(C_BLD_OUTDIR)\</OutDir>
     <IntDir>$(C_BLD_OUTDIR)\</IntDir>
     <TargetName>NCAViews</TargetName>
   </PropertyGroup>

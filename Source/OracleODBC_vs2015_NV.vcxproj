@@ -258,7 +258,25 @@
   <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Generate CBName Parser|Win32'">
     <PlatformToolset>v140</PlatformToolset>
   </PropertyGroup>
-  <Import Project="driver.props" />
+    <Choose>
+    <When Condition="'$(DRV_PRODUCT)'=='SIMBA_ORCL'">
+      <PropertyGroup Label="Configuration">
+        <C_DRV_PROPS_TYPE>driver.props</C_DRV_PROPS_TYPE>
+      </PropertyGroup>
+    </When>
+    <When Condition="'$(DRV_PRODUCT)'=='SIMBA_AORC'">
+      <PropertyGroup Label="Configuration">
+        <C_DRV_PROPS_TYPE>aorc_driver.props</C_DRV_PROPS_TYPE>
+      </PropertyGroup>
+    </When>
+    <Otherwise>
+      <PropertyGroup Label="Configuration">
+        <C_DRV_PROPS_TYPE>driver.props</C_DRV_PROPS_TYPE>
+        <DRV_PRODUCT>SIMBA_ORCL</DRV_PRODUCT>
+      </PropertyGroup>
+    </Otherwise>
+  </Choose>
+  <Import Project="$(C_DRV_PROPS_TYPE)" />
   <!-- End of autonaming -->
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
@@ -289,16 +307,16 @@
     <IntDir Condition="'$(Configuration)|$(Platform)'=='release_server|x64'">$(C_BLD_DIR)\</IntDir>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='debug|Win32'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='debug_RTU|Win32'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
-    <TargetName Condition="'$(Configuration)|$(Platform)'=='debug_server|Win32'">OracleODBC_sb$(C_BITNESS)</TargetName>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='debug_server|Win32'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='debug|x64'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='debug_RTU|x64'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
-    <TargetName Condition="'$(Configuration)|$(Platform)'=='debug_server|x64'">OracleODBC_sb$(C_BITNESS)</TargetName>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='debug_server|x64'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='release|x64'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='release_RTU|x64'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
-    <TargetName Condition="'$(Configuration)|$(Platform)'=='release_server|x64'">OracleODBC_sb$(C_BITNESS)</TargetName>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='release_server|x64'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='release|Win32'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='release_RTU|Win32'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
-    <TargetName Condition="'$(Configuration)|$(Platform)'=='release_server|Win32'">OracleODBC_sb$(C_BITNESS)</TargetName>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='release_server|Win32'">$(S_WINDOWS_NAME)$(C_BITNESS)</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='debug|x64'">
     <CodeAnalysisRuleSet>C:\Program Files (x86)\Microsoft Visual Studio 14.0\Team Tools\Static Analysis Tools\Rule Sets\NativeRecommendedRules.ruleset</CodeAnalysisRuleSet>
@@ -403,7 +421,7 @@ $(XCOPY)</Command>
       <AdditionalOptions>/Gs  %(AdditionalOptions)</AdditionalOptions>
       <Optimization>Disabled</Optimization>
       <AdditionalIncludeDirectories>$(SEN_INCLUDE_LIST);$(DRV_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>SERVER_TARGET;UNICODE;_UNICODE;WIN32;_debug;_LIB;SIMBA;_CRT_SECURE_NO_WARNINGS;PCRE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>SERVER_TARGET;UNICODE;_UNICODE;WIN32;_debug;_LIB;SIMBA;_CRT_SECURE_NO_WARNINGS;PCRE_STATIC;%(PreprocessorDefinitions);$(DRV_PRODUCT)</PreprocessorDefinitions>
       <MinimalRebuild>false</MinimalRebuild>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <RuntimeLibrary>MultiThreadeddebug</RuntimeLibrary>
@@ -566,7 +584,7 @@ $(XCOPY)</Command>
       <AdditionalOptions>/Gs  %(AdditionalOptions)</AdditionalOptions>
       <Optimization>Disabled</Optimization>
       <AdditionalIncludeDirectories>$(SEN_INCLUDE_LIST);$(DRV_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST);</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>SERVER_TARGET;UNICODE;_UNICODE;WIN32;_debug;_LIB;SIMBA;_CRT_SECURE_NO_WARNINGS;PCRE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>SERVER_TARGET;UNICODE;_UNICODE;WIN32;_debug;_LIB;SIMBA;_CRT_SECURE_NO_WARNINGS;PCRE_STATIC;%(PreprocessorDefinitions);$(DRV_PRODUCT)</PreprocessorDefinitions>
       <MinimalRebuild>false</MinimalRebuild>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <RuntimeLibrary>MultiThreadeddebug</RuntimeLibrary>
@@ -732,7 +750,7 @@ $(XCOPY)</Command>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='release_server|Win32'">
     <ClCompile>
       <AdditionalIncludeDirectories>$(SEN_INCLUDE_LIST);$(DRV_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST);</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>SERVER_TARGET;UNICODE;_UNICODE;WIN32;Ndebug;_LIB;SIMBA;_CRT_SECURE_NO_WARNINGS;PCRE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>SERVER_TARGET;UNICODE;_UNICODE;WIN32;Ndebug;_LIB;SIMBA;_CRT_SECURE_NO_WARNINGS;PCRE_STATIC;%(PreprocessorDefinitions);$(DRV_PRODUCT)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <MinimalRebuild>false</MinimalRebuild>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
@@ -913,7 +931,7 @@ $(XCOPY)</Command>
     </Midl>
     <ClCompile>
       <AdditionalIncludeDirectories>$(SEN_INCLUDE_LIST);$(DRV_INCLUDE_LIST);$(DRV_EXT_INCLUDE_LIST);</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>SERVER_TARGET;UNICODE;_UNICODE;WIN64;_WIN64;NDEBUG;_LIB;SIMBA;_CRT_SECURE_NO_WARNINGS;PCRE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>SERVER_TARGET;UNICODE;_UNICODE;WIN64;_WIN64;NDEBUG;_LIB;SIMBA;_CRT_SECURE_NO_WARNINGS;PCRE_STATIC;%(PreprocessorDefinitions);$(DRV_PRODUCT)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <MinimalRebuild>false</MinimalRebuild>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
