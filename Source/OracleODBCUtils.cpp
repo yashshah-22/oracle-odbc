@@ -38,14 +38,25 @@ void OracleODBCUtils::SetProductInfo()
     CriticalSectionLock lock(PRODUCT_INFO_CRITICAL_SECTION);
     if (!s_isProductInfoInitialized)
     {
+        simba_string componentName;
+#ifdef SIMBA_ORCL
+        componentName = "Oracle";
+#elif defined SIMBA_AORC
+        componentName = "AnglesForOracle";
+#else
+        componentName = "Oracle";
+#endif
+        simba_wstring customUnixConfigEnvVarPostfix("_" + simba_wstring(componentName).ToUpper() + "_ODBC_INI");
+        simba_wstring customUnixIniFileSuffix("." + simba_wstring(componentName).ToLower() + "odbc.ini");
+
         DSProductHelper::SetProductInfo(
-            L"OracleODBC.did",
-            "SimbaOracleODBCDriver.lic",
-            "Simba Oracle ODBC Driver",
+            componentName + "ODBC.did",
+            "Simba" + componentName + "ODBCDriver.lic",
+            "Simba " + componentName + " ODBC Driver",
             VER_PRODUCTVERSION_WSTR,
             VER_PRODUCTNAME_STR,
-            L"_oracle_odbc_ini",
-            L".oracleodbc.ini");
+            customUnixConfigEnvVarPostfix.GetAsPlatformWString().c_str(), // SIMBA_ORACLE_ODBC_INI
+            customUnixIniFileSuffix.GetAsPlatformWString().c_str()); // simba.oracleodbc.ini
         s_isProductInfoInitialized = true;
     }
 }

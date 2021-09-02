@@ -14,7 +14,15 @@
 #define VER_LEGALTRADEMARKS_STR "Simba® is a registered trademark of Simba Technologies Incorporated\0"
 #define VER_VERSION_STR         "1.0.0.1000"
 
+#ifdef SIMBA_ORCL
 #define VER_FILEDESC_STR        "Simba Oracle ODBC Driver"
 #define VER_PRODUCTNAME_STR     "Simba Oracle ODBC Driver"
+#elif defined SIMBA_AORC
+#define VER_FILEDESC_STR        "Simba Angles For Oracle ODBC Driver"
+#define VER_PRODUCTNAME_STR     "Simba Angles For Oracle ODBC Driver"
+#else
+#define VER_FILEDESC_STR        "Simba Oracle ODBC Driver"
+#define VER_PRODUCTNAME_STR     "Simba Oracle ODBC Driver"
+#endif
 
 #define USENGLISH_UNICODE       "100904b0"
