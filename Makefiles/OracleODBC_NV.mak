@@ -11,12 +11,21 @@ ifeq ($(P4_ROOT),)
 $(error Must set P4_ROOT variable to the perforce root.)
 endif
 
-PROPSFILE:=$(wildcard ../Source/*.props)
+#Determine props file based on Env
+DRV_PRODUCT ?= SIMBA_ORCL
+
+ifeq ($(DRV_PRODUCT),SIMBA_AORC)
+  DRV_PROPS:=aorc_driver.props
+else
+  DRV_PROPS:=driver.props
+endif
+
+PROPSFILE:=$(wildcard ../Source/$(DRV_PROPS))
 ifeq ($(words $(PROPSFILE)),0)
-$(error Unable to find an _NV.props file)
+$(error Unable to find an $(DRV_PROPS) file)
 endif
 ifneq ($(words $(PROPSFILE)),1)
-$(error More than one _NV.props file found. (Found: $(PROPSFILE)))
+$(error More than one *.props file found. (Found: $(PROPSFILE)))
 else
 $(info Using props file: $(PROPSFILE))
 endif
