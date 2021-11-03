@@ -808,6 +808,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
     }
         case OCI_STMT_UPDATE:
         case OCI_STMT_DELETE:
+        case OCI_STMT_MERGE:
         case OCI_STMT_CREATE:
         case OCI_STMT_DROP:
         case OCI_STMT_ALTER:
