@@ -701,6 +701,7 @@ void OCIQueryExecutor::ExecuteQuery(simba_unsigned_native in_numParamSets)
         case OCI_STMT_CALL:
         case OCI_STMT_EXPLAINPLAN:
         case OCI_STMT_UNKNOWN:
+        case OCI_STMT_MERGE:
         {
             // Don't need to set the row count here, since it's already set during Prepare.
             //
