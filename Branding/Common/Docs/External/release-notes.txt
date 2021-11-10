@@ -13,10 +13,10 @@ Released 2021-11-15
 
 Enhancements & New Features
    
- * [ORCL-762] Specify Oracle Cloud Wallet configuration file
+ * [ORCL-762] Specify for Oracle Cloud Wallet
 
-   You can now specify the path to a Oracle Cloud Wallet configuration file or
-   folder, allowing simultaneous cloud connections. For more information, 
+   You can now specify the path to an Oracle Cloud Wallet configuration file 
+   or folder, allowing simultaneous cloud connections. For more information, 
    see the Installation and Configuration Guide.
 
  * [ORCL-748] Support for MERGE
