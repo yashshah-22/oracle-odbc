@@ -3,40 +3,44 @@ Magnitude Simba Oracle ODBC Data Connector Release Notes
 ==============================================================================
 
 The release notes provide details of enhancements, features, known issues, and 
-workflow changes in Simba Oracle ODBC Connector 1.4.10, as well as the version 
+workflow changes in Simba Oracle ODBC Connector 2.0.0, as well as the version 
 history. 
 
 
-1.4.10 =======================================================================
+2.0.0 ========================================================================
 
-Released 2021-06-30
+Released 2021-11-15
 
 Enhancements & New Features
-
- * [ORCL-692][ORCL-720] Dynamic bind buffer length 
-
-   The connector can now determine the bind buffer length of a parameter 
-   dynamically, rather than using column size. To do this, select the Use 
-   Dynamic Bind Buffer check box (set the UseDynamicBindBuffer property to 
-   true). For more information, see the Installation and Configuration Guide.
    
- * [ORCL-726] Improvements to existing properties
+ * [ORCL-762] Specify Oracle Cloud Wallet configuration file
 
-   The DisableDefaultAutoIPD and EnableUserFilteration property names have 
-   been changed to AutoIPD and CatalogDetails respectively. The values of 
-   these properties have also been updated. For more information, see the 
-   Installation and Configuration Guide.  
+   You can now specify the path to a Oracle Cloud Wallet configuration file or
+   folder, allowing simultaneous cloud connections. For more information, 
+   see the Installation and Configuration Guide.
+
+ * [ORCL-748] Support for MERGE
+
+   The connector now supports MERGE statements.
+   
+ * [ORCL-765] Updated OpenSSL version
+
+   The connector now uses OpenSSL version 1.1.1l. Previously, the connector 
+   used version 1.1.1k.    
  
    
 Resolved Issues
-The following issue has been resolved in Simba Oracle ODBC Connector 1.4.10.
+The following issues have been resolved in Simba Oracle ODBC Connector 2.0.0.
 
- * [ORCL-724] When creating tables with Alteryx Designer, column names are
-   restricted to 30 characters or less.
+ * [ORCL-748] In some cases, when inserting data into a table with specified 
+   column names, the connector returns an error or inserts invalid values.
  
-   This issue has been resolved. The maximum column name length has been
-   increased to 128 characters for versions 12.2.0.1.0 and later. Versions 
-   below 12.2.0.1.0 are still set to 30 characters.
+ * [ORCL-749] When retrieving LOB data, the connector takes much longer than 
+   expected to complete the process.
+
+   This issue has been resolved. The connector's performance has been improved
+   significantly.
+ 
 
 Known Issues
 The following are known issues that you may encounter due to limitations in 
@@ -128,9 +132,49 @@ The following changes may disrupt established workflows for the connector.
 
 Version History ==============================================================
 
+1.4.10 -----------------------------------------------------------------------
+
+Released 2021-06-30
+
+Enhancements & New Features
+
+ * [ORCL-692][ORCL-720] Dynamic bind buffer length 
+
+   The connector can now determine the bind buffer length of a parameter 
+   dynamically, rather than using column size. To do this, select the Use 
+   Dynamic Bind Buffer check box (set the UseDynamicBindBuffer property to 
+   true). For more information, see the Installation and Configuration Guide.
+   
+ * [ORCL-726] Improvements to existing properties
+
+   The DisableDefaultAutoIPD and EnableUserFilteration property names have 
+   been changed to AutoIPD and CatalogDetails respectively. The values of 
+   these properties have also been updated. For more information, see the 
+   Installation and Configuration Guide.  
+ 
+   
+Resolved Issues
+The following issue has been resolved in Simba Oracle ODBC Connector 1.4.10.
+
+ * [ORCL-724] When creating tables with Alteryx Designer, column names are
+   restricted to 30 characters or less.
+ 
+   This issue has been resolved. The maximum column name length has been
+   increased to 128 characters for versions 12.2.0.1.0 and later. Versions 
+   below 12.2.0.1.0 are still set to 30 characters.
+   
+
 1.4.9 ------------------------------------------------------------------------
 
 Released 2021-05-14
+
+Enhancements & New Features
+   
+ * Updated OpenSSL version
+
+   The connector now uses OpenSSL version 1.1.1k. Previously, the connector 
+   used version 1.1.1i.    
+   
    
 Resolved Issues
 The following issue has been resolved in Simba Oracle ODBC Connector 1.4.9.
@@ -330,60 +374,6 @@ The following issue has been resolved in Simba Oracle ODBC Driver 1.4.1.
 
  * [ORCL-578] When the driver is installed on a macOS machine, the driver
    does not load.
-
-
-1.4.0 ------------------------------------------------------------------------
-
-Released 2019-10-07
-
-Enhancements & New Features
-
- * [ORCL-442] Return only user-defined table details
-   
-   You can now configure the driver to return only user-defined table 
-   details. To do this, enable the new Enable User Filtration 
-   (or EnableUserFiltration) property. For more information, see the 
-   Installation and Configuration Guide.
-
- * [ORCL-503] Enable driver to automatically use same character set as data 
-   source 
-
-   You can now configure the driver to automatically use the same character 
-   set as that being used by the data source. To do this, enable the new 
-   Enable Auto Encoding (or EnableAutoEncoding) property. For more 
-   information, see the Installation and Configuration Guide.
-
- * [ORCL-491][ORCL-382] DSN Setup dialog box enhanced
-   
-   The Simba Oracle ODBC Driver DSN Setup dialog box has been enhanced with 
-   new tabs; Optimization Options and Metadata Options. The options in the
-   Logging Options dialog box have also been updated. For more 
-   information, see the Installation and Configuration Guide.
-
- * [ORCL-522] Updated driver version information in Linux binary
-
-   You can now check the Linux driver's version from the driver binary file. 
-   To do this, open the .so file in a text editor, and search for the text
-   "$driver_version_sb$:". The driver's version number is listed after this
-   text.
-
- * [ORCL-526] Updated OCI version
-
-   The driver now uses the OCI 19.3 packages. 
-
- * [ORCL-533] Updated third-party library linking for Linux
-
-   In the Linux driver, minor internal improvements have been implemented for 
-   the linking between the third-party libraries and the main driver library.
-
- * [ORCL-448] Upgrade to OpenSSL 1.1.1d
-
-   The driver now uses OpenSSL 1.1.1d for encryption of data. Previously the 
-   driver used OpenSSL 1.1.0j.
-
- * [ORCL-501] Internal driver improvements
- 
-   The driver has been updated with minor internal improvements.
 
 
 ==============================================================================
