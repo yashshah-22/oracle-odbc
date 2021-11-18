@@ -30,7 +30,6 @@
 #include "OCIPrimaryKeysMetadataSource.h"
 #include "OCIQueryExecutor.h"
 #include "OCISchemaOnlyMetadataSource.h"
-#include "OCINonArraySimpleResultSet.h"
 #include "OCISimpleResultSet.h"
 #include "OCISpecialColumnsMetadataSource.h"
 #include "OCIStatement.h"
@@ -216,52 +215,82 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
 //Add for auto IPD support. find the keywords "insert into <table name> values (...)" in order.
 //Then we can match the "?" in bracket with columns in target table and get the metadata by sending
 //a select query.
-#define CHECK_KEYWORD()                                                                         \
-    if (i == keywordStartPos)                                                                   \
-    {                                                                                           \
-        keywordStartPos++;                                                                      \
-    }                                                                                           \
-    else                                                                                        \
-    {                                                                                           \
-        if (!insertFound)                                                                       \
-        {                                                                                       \
-            if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "insert", 6) == 0)           \
-            {                                                                                   \
-                insertFound = true;                                                             \
-            }                                                                                   \
-        }                                                                                       \
-        else if (!intoFound)                                                                    \
-        {                                                                                       \
-            if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "into", 4) == 0)             \
-            {                                                                                   \
-                intoFound = true;                                                               \
-            }                                                                                   \
-        }                                                                                       \
-        else if (insertTableName.empty())                                                       \
-        {                                                                                       \
-            if (sqlQuery[keywordStartPos] == '\"')                                              \
-            {                                                                                   \
-                int end = sqlQuery.find_first_of('\"', keywordStartPos + 1);                    \
-                insertTableName = sqlQuery.substr(keywordStartPos, end - keywordStartPos + 1 ); \
-                keywordStartPos = end + 1;                                                      \
-                if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "values", 6) == 0)       \
-                {                                                                               \
-                    valuesFound = true;                                                         \
-                }                                                                               \
-            }                                                                                   \
-            else                                                                                \
-            {                                                                                   \
-                insertTableName = sqlQuery.substr(keywordStartPos, i - keywordStartPos);        \
-            }                                                                                   \
-        }                                                                                       \
-        else if (!valuesFound)                                                                  \
-        {                                                                                       \
-            if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "values", 6) == 0)           \
-            {                                                                                   \
-                valuesFound = true;                                                             \
-            }                                                                                   \
-        }                                                                                       \
-        keywordStartPos = i + 1;                                                                \
+#define CHECK_KEYWORD()                                                                                 \
+    if (i == keywordStartPos)                                                                           \
+    {                                                                                                   \
+        keywordStartPos++;                                                                              \
+    }                                                                                                   \
+    else                                                                                                \
+    {                                                                                                   \
+        if (!insertFound)                                                                               \
+        {                                                                                               \
+            if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "insert", 6) == 0)                   \
+            {                                                                                           \
+                insertFound = true;                                                                     \
+            }                                                                                           \
+            else                                                                                        \
+            {                                                                                           \
+                if(!selectFound)                                                                        \
+                {                                                                                       \
+                    if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "select", 6) == 0)           \
+                    {                                                                                   \
+                        selectFound = true;                                                             \
+                    }                                                                                   \
+                }                                                                                       \
+                else if(!fromFound)                                                                     \
+                {                                                                                       \
+                    if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "from", 4) == 0)             \
+                    {                                                                                   \
+                        fromFound = true;                                                               \
+                    }                                                                                   \
+                }                                                                                       \
+                else if(selectTableName.empty())                                                        \
+                {                                                                                       \
+                    if (sqlQuery[keywordStartPos] == '\"')                                              \
+                    {                                                                                   \
+                        int end = sqlQuery.find_first_of('\"', keywordStartPos + 1);                    \
+                        selectTableName = sqlQuery.substr(keywordStartPos, end - keywordStartPos + 1 ); \
+                        keywordStartPos = end + 1;                                                      \
+                    }                                                                                   \
+                    else                                                                                \
+                    {                                                                                   \
+                        selectTableName = sqlQuery.substr(keywordStartPos, i - keywordStartPos);        \
+                    }                                                                                   \
+                }                                                                                       \
+            }                                                                                           \
+        }                                                                                               \
+        else if (!intoFound)                                                                            \
+        {                                                                                               \
+            if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "into", 4) == 0)                     \
+            {                                                                                           \
+                intoFound = true;                                                                       \
+            }                                                                                           \
+        }                                                                                               \
+        else if (insertTableName.empty())                                                               \
+        {                                                                                               \
+            if (sqlQuery[keywordStartPos] == '\"')                                                      \
+            {                                                                                           \
+                int end = sqlQuery.find_first_of('\"', keywordStartPos + 1);                            \
+                insertTableName = sqlQuery.substr(keywordStartPos, end - keywordStartPos + 1 );         \
+                keywordStartPos = end + 1;                                                              \
+                if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "values", 6) == 0)               \
+                {                                                                                       \
+                    valuesFound = true;                                                                 \
+                }                                                                                       \
+            }                                                                                           \
+            else                                                                                        \
+            {                                                                                           \
+                insertTableName = sqlQuery.substr(keywordStartPos, i - keywordStartPos);                \
+            }                                                                                           \
+        }                                                                                               \
+        else if (!valuesFound)                                                                          \
+        {                                                                                               \
+            if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "values", 6) == 0)                   \
+            {                                                                                           \
+                valuesFound = true;                                                                     \
+            }                                                                                           \
+        }                                                                                               \
+        keywordStartPos = i + 1;                                                                        \
     }
 
 IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
@@ -299,18 +328,22 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
     simba_size_t keywordStartPos = 0;
     bool insertFound = false;
     bool intoFound = false;
+    bool selectFound = false;
+    bool fromFound = false;
     bool valuesFound = false;
     bool startColumnCounting = false;
     bool columnCountDone = false;
     simba_uint16 bracketDeep = 0;
     simba_string insertTableName;
+    simba_string selectTableName;
     std::map<simba_uint16,simba_uint16> insertParamColumn;
     simba_int16 columnCounter = 0;
     simba_string selectQuery;
     AutoPtr<DSIResultSetColumns> insertTableColumns;
     ub4 stmtType = 0;
     sword errCode;
-        for (simba_size_t i = 0; i < len; ++i)
+    simba_size_t i;
+        for (i = 0; i < len; ++i)
         {
             simba_char curChar = sqlQuery[i];
             switch (curChar)
@@ -599,6 +632,9 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
             }
         }
 
+        // If query end with table name, selectTableName will not be populated and hence call CHECK_KEYWORD
+        CHECK_KEYWORD();
+
         // Remove trailing semi-colons for non-DECLARE and non-BEGIN statements. Note that the query should already
         // have been left-trimmed by ToNativeSQL.
         // (Does this apply to other statements?)
@@ -734,76 +770,23 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
     {
         DSIResultSetColumns* columns = MakeSelectListMDColumns();
         const simba_uint16 columnCount = columns->GetColumnCount();
-        bool arrayFetchOn = true;
 
-        for (simba_uint16 i = 0; i < columnCount; ++i)
-        {
-            SqlTypeMetadata* metadata = columns->GetColumn(i)->GetMetadata();
-
-            if (metadata->IsLOBType())
-            {
-                arrayFetchOn = false;
-                break;
-            }
-        }
         OCIStatement* statement = reinterpret_cast<OCIStatement*>(m_statement);
+        
+        // Calculate size of 1 row, excluding lob columns.
+        bool timestampFlag;
+        const simba_uint32 rowSize = GetRowSize(columns, timestampFlag);
 
-        // Create a new result set object depending on whether or not array fetching is enabled.
-        if (arrayFetchOn)
-        {
-            simba_uint32 singleBufferSize;
-            // There are two buffers allocated for double-buffering, so split the memory
-            // between them.
-            if (0 != m_settings.m_bufferMemoryLimit)
-            {
-                singleBufferSize = m_settings.m_bufferMemoryLimit / 2;
-            }
-            else
-            {
-                singleBufferSize = DEFAULT_MEM_LIMIT / 2;
-            }
-            bool timestampFlag;
-            const simba_uint32 rowSize = GetRowSize(columns, timestampFlag);
+        results->AddResult(new OCISimpleResultSet(
+            GetLog(),
+            columns,
+            m_context,
+            rowSize,
+            m_settings.m_bufferMemoryLimit != 0 ? m_settings.m_bufferMemoryLimit : DEFAULT_MEM_LIMIT,
+            selectTableName,
+            timestampFlag,
+            statement));
 
-            simba_uint32 tempArrayFetchRows = singleBufferSize / rowSize;
-            
-            if (0 == tempArrayFetchRows)
-            {// if 1 row bigger than entire buffer
-                tempArrayFetchRows = 1;
-            }
-// OCI 12.2 32bit is not able to deallocate over 1.1 million descriptors 
-#if (0 == PLATFORM_IS_64_BIT)
-            if (timestampFlag == true)
-            {
-                if (tempArrayFetchRows > OCI_MAX_DESCRIPTOR_32_BIT)
-                {
-                    tempArrayFetchRows = OCI_MAX_DESCRIPTOR_32_BIT;
-                }
-            }
-#endif
-            statement->SetArrayFetchRows(tempArrayFetchRows);
-            
-            GetLog()->LogDebug(
-                LOG_NAMESPACE,
-                "OCIDataEngine",
-                "Prepare",
-                "Array Fetch Rows are set to %u",
-                statement->GetArrayFetchRows());
-            results->AddResult(new OCISimpleResultSet(
-                GetLog(),
-                columns,
-                m_context,
-                statement->GetArrayFetchRows(),
-                statement));
-        }
-        else
-        {
-            results->AddResult(new OCINonArraySimpleResultSet(
-                GetLog(),
-                columns,
-                m_context,
-                statement));
-        }
         break;
     }
         case OCI_STMT_UPDATE:
@@ -896,9 +879,13 @@ simba_uint32 OCIDataEngine::GetRowSize(DSIResultSetColumns* in_columns, bool &ou
 
             default:
             {
-                rowSize += GetVarLengthBufferCellSize(
-                    metadata->GetSqlType(),
-                    column->GetColumnSize());
+                // Lob size is calculated during fetch
+                if (!metadata->IsLOBType())
+                {
+                    rowSize += GetVarLengthBufferCellSize(
+                        metadata->GetSqlType(),
+                        column->GetColumnSize());
+                }
                 break;
             }
         }
@@ -917,9 +904,9 @@ simba_int16 OCIDataEngine::GetVarLengthBufferCellSize(
         case SQL_CHAR:
         case SQL_VARCHAR:
         case SQL_LONGVARCHAR:
-		{
-			return (in_columnSize + 1);
-		}
+        {
+            return (in_columnSize + 1);
+        }
         case SQL_WCHAR:
         case SQL_WVARCHAR:
         case SQL_WLONGVARCHAR:

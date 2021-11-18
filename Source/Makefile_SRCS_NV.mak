@@ -33,7 +33,6 @@ CustomDataTypes/DataTypes/OCICustomNumeric.cpp \
 CustomDataTypes/DataTypes/OCICustomTimestamp.cpp \
 DataEngine/OCIDataEngine.cpp \
 DataEngine/OCIFetchThread.cpp \
-DataEngine/OCINonArraySimpleResultSet.cpp \
 DataEngine/OCIQueryExecutor.cpp \
 DataEngine/OCISimpleResultSet.cpp \
 DataEngine/Buffers/OCIBLOBBuffer.cpp \

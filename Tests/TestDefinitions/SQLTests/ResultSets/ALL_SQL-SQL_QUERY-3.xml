@@ -13,7 +13,7 @@
   <RowDescriptions RowCount="4">
     <Row RowNumber="1">
       <Cell><![CDATA[Empty]]></Cell>
-      <Cell><![CDATA[]]></Cell>
+      <Cell IsNull="true" />
     </Row>
     <Row RowNumber="2">
       <Cell><![CDATA[Null]]></Cell>

@@ -53,14 +53,6 @@ namespace OracleOCI
             return m_context;
         }
 
-        /// @brief Get the number of rows to fetch for array fetching
-        ///
-        /// @return The number of rows for array fetching
-        simba_uint32 GetArrayFetchRows();
-
-        /// @brief Set the number of rows to fetch for array fetching
-        void SetArrayFetchRows(simba_uint32 in_arrayFetchRows);
-
         /// @brief Notify that a cancel of the current operation was requested by the application.
         /// 
         /// The SEN calls this function when the SQLCancelHandle or SQLCancel ODBC function is 

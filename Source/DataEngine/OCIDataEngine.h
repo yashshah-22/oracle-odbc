@@ -14,7 +14,6 @@
 //#include "OCIStatementCache.h"
 
 #define OCI_DESCRIPTOR_ALLOCATOR 6
-#define OCI_MAX_DESCRIPTOR_32_BIT 1000000
 
 namespace Simba
 {

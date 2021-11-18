@@ -19,6 +19,8 @@
 #include "OCIInternalBuffer.h"
 #include "SqlData.h"
 
+#define OCI_MAX_DESCRIPTOR_32_BIT 1000000
+
 namespace Simba
 {
 namespace OracleOCI
@@ -32,6 +34,19 @@ namespace Simba
 {
 namespace OracleOCI
 {
+
+    enum SimpleResultType
+    {
+        // Simple resultset, fetch multiple rows at a time.
+        RT_SIMPLE,
+
+        // Non Array Simple resultset, fetch single row at a time.
+        RT_NONARRAYSIMPLE,
+
+        // Resultset is yet to be determined.
+        RT_UNDETERMINED
+    };
+
     /// @brief OracleOCI implementation for IResult.
     class OCISimpleResultSet : public Simba::DSI::DSISimpleResultSet
     {
@@ -42,13 +57,20 @@ namespace OracleOCI
         /// @param in_log               The log to use for logging. (NOT OWN)
         /// @param in_columns           The columns for this result set. (OWN)
         /// @param in_context           The OCIContext. (NOT OWN)
-        /// @param in_arrayFetchRows    The number of rows to create in the buffer for array fetching.
+        /// @param in_rowSize           Size of 1 row excluding lob columns.
+        /// @param in_bufferMemoryLimit Optional upper limit for the amount of bytes the driver's buffers 
+        ///                             are to be bound by.
+        /// @oaram in_lobNames          Name of lob columns whose size has to be calculated.
+        /// @param in_selectTableName   Table name of the select query.
         /// @param in_statement         The statement which created this result set. (NOT OWN)
         OCISimpleResultSet(
             ILogger* in_log,
             Simba::DSI::DSIResultSetColumns* in_columns, 
             OCIContext* in_context,
-            simba_uint32 in_arrayFetchRows,
+            simba_uint32 in_rowSize,
+            simba_uint32 in_bufferMemoryLimit,
+            simba_string in_selectTableName,
+            bool in_timestampFlag,
             OCIStatement* in_statement);
 
         /// @brief Destructor.
@@ -160,6 +182,17 @@ namespace OracleOCI
         /// @brief Create new OCI data buffers for retrieval from OCI. Allocate memory for OCI data if necessary.
         void CreateBuffersForOCI();
 
+        /// @brief Sets m_ociArrayFetchRows based on the max size of the lob columns and determines
+        ///        the result type.
+        void LobFetchSize();
+
+        /// @brief Bind columns for retrieval from OCI for Non array Simple ResultSet. Allocate memory for OCI 
+        ///        data if necessary.
+        void BindColumnsForLOB();
+
+        /// @brief Calculates and set number of rows to be fetched.
+        void SetFetchRowsSize();
+
         // The statement which created this result set. (NOT OWN).
         OCIStatement* m_statement;
 
@@ -199,8 +232,35 @@ namespace OracleOCI
         // Cached TDW types for use during data retrieval.
         std::vector<TDWType> m_tdwTypes;
 
+        // Size of 1 row.
+        simba_uint64 m_rowSize;
+
         // Number of rows in the buffer to allocate for array fetching.
         simba_uint32 m_ociArrayFetchRows;
+
+        // Optional upper limit for the amount of bytes the driver's buffers are to be bound by.
+        simba_uint32 m_bufferMemoryLimit;
+
+        // Name of lob columns whose size has to be calculated.
+        std::vector<simba_string> m_lobNames;
+
+        // Indicates if lob column is any char type
+        std::vector<bool> m_isCharLob;
+
+        // Max size of each lob column
+        std::vector<simba_uint64> m_lobSize;
+
+        // Current index of lob column
+        simba_uint16 m_lobIndex;
+
+        // Table name of the select query.
+        simba_string m_selectTableName;
+
+        // Type of the result set.
+        SimpleResultType m_resultType;
+
+        // The flag to determine if the column is of type timestamp
+        bool m_timestampFlag;
     };
 }
 }
