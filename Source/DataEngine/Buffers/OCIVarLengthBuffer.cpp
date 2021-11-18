@@ -95,8 +95,9 @@ OCIVarLengthBuffer::OCIVarLengthBuffer(
             break;
         }
     }
-
-    m_length = simba_min(MAX_BUFF_SIZE, m_length);
+    // Cap the buffer size for any non LOB/LONG type column in Oracle.
+    if(!in_sqlMeta->IsLOBType() || in_sqlMeta->GetUserDataType() == SQLT_LBI)
+        m_length = simba_min(MAX_BUFF_SIZE, m_length);
     m_moveLength = m_length;
     m_dataBuffer = new simba_byte[m_length  * in_rowSize];
     m_bufferAtRow = m_dataBuffer;

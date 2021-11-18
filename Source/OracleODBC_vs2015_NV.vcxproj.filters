@@ -184,9 +184,6 @@
     <ClCompile Include="CustomDataTypes\Converters\OCISTCRealToBinaryCvt.cpp">
       <Filter>CustomDataTypes\Converters</Filter>
     </ClCompile>
-    <ClCompile Include="DataEngine\OCINonArraySimpleResultSet.cpp">
-      <Filter>DataEngine</Filter>
-    </ClCompile>
     <ClCompile Include="DataEngine\OCIFetchThread.cpp">
       <Filter>DataEngine</Filter>
     </ClCompile>
@@ -267,9 +264,6 @@
       <Filter>CustomDataTypes\Converters</Filter>
     </ClInclude>
     <ClInclude Include="DataEngine\OCIFetchThread.h">
-      <Filter>DataEngine</Filter>
-    </ClInclude>
-    <ClInclude Include="DataEngine\OCINonArraySimpleResultSet.h">
       <Filter>DataEngine</Filter>
     </ClInclude>
     <ClInclude Include="OracleODBCUtils.h" />

@@ -258,7 +258,7 @@
   <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Generate CBName Parser|Win32'">
     <PlatformToolset>v140</PlatformToolset>
   </PropertyGroup>
-    <Choose>
+  <Choose>
     <When Condition="'$(DRV_PRODUCT)'=='SIMBA_ORCL'">
       <PropertyGroup Label="Configuration">
         <C_DRV_PROPS_TYPE>driver.props</C_DRV_PROPS_TYPE>
@@ -1090,7 +1090,6 @@ $(XCOPY)
     <ClCompile Include="DataEngine\Metadata\OCIWVarCharColumn.cpp" />
     <ClCompile Include="DataEngine\OCIDataEngine.cpp" />
     <ClCompile Include="DataEngine\OCIFetchThread.cpp" />
-    <ClCompile Include="DataEngine\OCINonArraySimpleResultSet.cpp" />
     <ClCompile Include="DataEngine\OCIQueryExecutor.cpp" />
     <ClCompile Include="DataEngine\OCISimpleResultSet.cpp" />
     <ClCompile Include="DataEngine\Metadata\OCIColumnPrivilegesMetadataSource.cpp" />
@@ -1151,7 +1150,6 @@ $(XCOPY)
     <ClInclude Include="DataEngine\OCIDataEngine.h" />
     <ClInclude Include="DataEngine\OCIDataEngineUtilities.h" />
     <ClInclude Include="DataEngine\OCIFetchThread.h" />
-    <ClInclude Include="DataEngine\OCINonArraySimpleResultSet.h" />
     <ClInclude Include="DataEngine\OCIParameterSets.h" />
     <ClInclude Include="DataEngine\OCIQueryExecutor.h" />
     <ClInclude Include="DataEngine\OCISimpleResultSet.h" />
