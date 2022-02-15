@@ -701,7 +701,6 @@ void OCIQueryExecutor::ExecuteQuery(simba_unsigned_native in_numParamSets)
         case OCI_STMT_CALL:
         case OCI_STMT_EXPLAINPLAN:
         case OCI_STMT_UNKNOWN:
-        case OCI_STMT_MERGE:
         {
             // Don't need to set the row count here, since it's already set during Prepare.
             //
@@ -715,6 +714,42 @@ void OCIQueryExecutor::ExecuteQuery(simba_unsigned_native in_numParamSets)
                 0, 
                 NULL, 
                 NULL, 
+                m_executeMode);
+            CheckStmtExecute(m_context->m_errorHandle, err, m_statement->GetWarningListener());
+
+            //Check if server status is set correctly (0- for down, 1- for up)
+            ub4 serverStatus = 2;
+            err = OCIAttrGet(
+                (void *)m_context->m_ociServerHandle,
+                OCI_HTYPE_SERVER,
+                (void *)&serverStatus,
+                (ub4 *)0,
+                OCI_ATTR_SERVER_STATUS,
+                m_context->m_errorHandle);
+            CHK_OCI_SUCCESS(m_context->m_errorHandle, err);
+
+            if (serverStatus == OCI_SERVER_NOT_CONNECTED)
+            {
+                OCITHROWGEN("OCITimeoutLostConnection");
+            }
+
+            break;
+        }
+
+        case OCI_STMT_MERGE:
+        {
+            // Don't need to set the row count here, since it's already set during Prepare.
+            // 
+            // Return row count as ROW_COUNT_UNKNOWN for MERGE statments as the native 
+            // driver does the same.
+            sword err = OCIStmtExecute(
+                m_context->m_svcHandle,
+                m_context->m_stmtHandle,
+                m_context->m_errorHandle,
+                in_numParamSets,
+                0,
+                NULL,
+                NULL,
                 m_executeMode);
             CheckStmtExecute(m_context->m_errorHandle, err, m_statement->GetWarningListener());
 
