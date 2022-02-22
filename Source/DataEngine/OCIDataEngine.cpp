@@ -222,7 +222,6 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
     }                                                                                                   \
     else                                                                                                \
     {                                                                                                   \
-        int jumpToNextChar = 1;                                                                         \
         if (!insertFound)                                                                               \
         {                                                                                               \
             if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "insert", 6) == 0)                   \
@@ -283,47 +282,6 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
             {                                                                                           \
                 insertTableName = sqlQuery.substr(keywordStartPos, i - keywordStartPos);                \
             }                                                                                           \
-            /* Checking if column names are specified for the insert table */                           \
-            while(i<len)                                                                                \
-            {                                                                                           \
-                if (sqlQuery[i] == '(')                                                                 \
-                {                                                                                       \
-                    break;                                                                              \
-                }                                                                                       \
-                else if (sqlQuery[i] != ' ')                                                            \
-                {                                                                                       \
-                    jumpToNextChar = 0;                                                                 \
-                    insertColumns = "*";                                                                \
-                    break;                                                                              \
-                }                                                                                       \
-                modifiedQuery.append(1, sqlQuery[i]);                                                   \
-                i++;                                                                                    \
-            }                                                                                           \
-            curChar = sqlQuery[i];                                                                      \
-        }                                                                                               \
-        else if (insertColumns.empty())                                                                 \
-        {                                                                                               \
-            while (i<len)                                                                               \
-            {                                                                                           \
-                /* Obtain the column names */                                                           \
-                if (sqlQuery[i] == ',')                                                                 \
-                {                                                                                       \
-                    int end = sqlQuery.find_first_of(')', keywordStartPos);                             \
-                    insertColumns = sqlQuery.substr(keywordStartPos, end - keywordStartPos);            \
-                    modifiedQuery.append(sqlQuery.substr(i,end - i));                                   \
-                    i = end;                                                                            \
-                    break;                                                                              \
-                }                                                                                       \
-                /* Handling insert into select case */                                                  \
-                else if (sqlQuery[i] != ' ')                                                            \
-                {                                                                                       \
-                    insertColumns = "*";                                                                \
-                    break;                                                                              \
-                }                                                                                       \
-                modifiedQuery.append(1, sqlQuery[i]);                                                   \
-                i++;                                                                                    \
-            }                                                                                           \
-            curChar = sqlQuery[i];                                                                      \
         }                                                                                               \
         else if (!valuesFound)                                                                          \
         {                                                                                               \
@@ -332,7 +290,7 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
                 valuesFound = true;                                                                     \
             }                                                                                           \
         }                                                                                               \
-        keywordStartPos = i + jumpToNextChar;                                                           \
+        keywordStartPos = i + 1;                                                                        \
     }
 
 IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
@@ -375,21 +333,21 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
     bool valuesFound = false;
     bool startColumnCounting = false;
     bool columnCountDone = false;
+    bool startInsertColumnName = false;
     simba_uint16 bracketDeep = 0;
     simba_string insertTableName;
     simba_string selectTableName;
+    simba_string insertColumnName;
     std::map<simba_uint16,simba_uint16> insertParamColumn;
     simba_int16 columnCounter = 0;
     simba_string selectQuery;
     AutoPtr<DSIResultSetColumns> insertTableColumns;
     ub4 stmtType = 0;
-    simba_string insertColumns;
     sword errCode;
     simba_size_t i;
-    simba_char curChar;
         for (i = 0; i < len; ++i)
         {
-            curChar = sqlQuery[i];
+            simba_char curChar = sqlQuery[i];
             switch (curChar)
             {
             case '\'':
@@ -421,6 +379,11 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                     }
                 }
 
+                if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
+                }
+
                 modifiedQuery.append(1, '\'');
                 break;
             }
@@ -430,6 +393,11 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                 if (!inSingleQuotes)
                 {
                     inDoubleQuotes = !inDoubleQuotes;
+                }
+
+                if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
                 }
 
                 modifiedQuery.append(1, '"');
@@ -450,6 +418,11 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                 else
                 {
                     modifiedQuery.append(1, '?');
+                }
+
+                if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
                 }
 
                 break;
@@ -522,6 +495,11 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                     modifiedQuery.append(1, ':');
                 }
 
+                if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
+                }
+
                 break;
             }
 
@@ -558,6 +536,11 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                     modifiedQuery.append(1, curChar);
                 }
 
+                if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
+                }
+
                 break;
             }
 
@@ -581,6 +564,11 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                 else
                 {
                     modifiedQuery.append(1, curChar);
+                }
+
+                if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
                 }
                 break;
             }
@@ -606,6 +594,11 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                 {
                     modifiedQuery.append(1, curChar);
                 }
+
+                if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
+                }
                 break;
             }
 
@@ -621,6 +614,11 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                 {
                     CHECK_KEYWORD();
                 }
+
+                if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
+                }
                 modifiedQuery.append(1, curChar);
                 break;
             }
@@ -631,11 +629,20 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                 {
                     CHECK_KEYWORD();
 
+                    if (!insertTableName.empty() && !valuesFound)
+                    {
+                        startInsertColumnName = true;
+                    }
+
                     if (valuesFound && !columnCountDone && (0 == bracketDeep))
                     {
                         startColumnCounting = true;
                     }
                     bracketDeep++;
+                }
+                else if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
                 }
                 modifiedQuery.append(1, curChar);
                 break;
@@ -651,6 +658,15 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                         startColumnCounting = false;
                         columnCountDone = true;
                     }
+
+                    if (startInsertColumnName)
+                    {
+                        startInsertColumnName = false;
+                    }
+                }
+                else if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
                 }
 
                 modifiedQuery.append(1, curChar);
@@ -659,11 +675,13 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
 
             case ',':
             {
-                if (!insertTableName.empty() && insertColumns.empty())
-                    CHECK_KEYWORD();
                 if (!inSingleQuotes && !inDoubleQuotes && startColumnCounting && (1 == bracketDeep))
                 {
                     columnCounter++;
+                }
+                if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
                 }
 
                 modifiedQuery.append(1, curChar);
@@ -672,6 +690,10 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
 
             default:
             {
+                if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
+                }
                 modifiedQuery.append(1, curChar);
                 break;
             }
@@ -734,78 +756,82 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
     {
     case OCI_STMT_INSERT:
     {
-        if (m_settings.m_isStmtCacheEnabled)
+        // Get metadata of insert table only if there are parameters within values
+        if (!insertParamColumn.empty())
         {
-            m_connection->UpdateCacheAndRelease(m_context);
+            // If columns names not specified explicitly in query then get all columns.
+            selectQuery = "select " + (insertColumnName.empty() ? "*" : insertColumnName) + " from " + insertTableName;
+            if (m_settings.m_isStmtCacheEnabled)
+            {
+                m_connection->UpdateCacheAndRelease(m_context);
 
-            //prepare select query to get the metadata of the table
-            selectQuery = "select " + insertColumns + " from " + insertTableName;
-            errCode = OCIStmtPrepare2(
-                m_context->m_svcHandle,
-                &m_context->m_stmtHandle,
-                m_context->m_errorHandle,
-                reinterpret_cast<const text*>(selectQuery.c_str()),
-                static_cast<ub4>(selectQuery.length()),
-                NULL,
-                0,
-                OCI_NTV_SYNTAX,
-                OCI_DEFAULT);
-            CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+                //prepare select query to get the metadata of the table
+                errCode = OCIStmtPrepare2(
+                    m_context->m_svcHandle,
+                    &m_context->m_stmtHandle,
+                    m_context->m_errorHandle,
+                    reinterpret_cast<const text*>(selectQuery.c_str()),
+                    static_cast<ub4>(selectQuery.length()),
+                    NULL,
+                    0,
+                    OCI_NTV_SYNTAX,
+                    OCI_DEFAULT);
+                CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
-            insertTableColumns = MakeSelectListMDColumns();
+                insertTableColumns = MakeSelectListMDColumns();
 
-            // Release the Select stmt handle
-            errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
-            CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
-            m_context->m_stmtHandle = NULL;
+                // Release the Select stmt handle
+                errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
+                CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+                m_context->m_stmtHandle = NULL;
 
-            //prepare the insert query again with new stmthandle to continue the process
-            m_connection->SetToCache(m_context, modifiedQuery);
+                //prepare the insert query again with new stmthandle to continue the process
+                m_connection->SetToCache(m_context, modifiedQuery);
 
-            results->AddResult(new DSISimpleRowCountResult(ROW_COUNT_UNKNOWN));
+            }
+            else
+            {
+                errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
+                CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+                m_context->m_stmtHandle = NULL;
+
+                //prepare select query to get the metadata of the table
+                errCode = OCIStmtPrepare2(
+                    m_context->m_svcHandle,
+                    &m_context->m_stmtHandle,
+                    m_context->m_errorHandle,
+                    reinterpret_cast<const text*>(selectQuery.c_str()),
+                    static_cast<ub4>(selectQuery.length()),
+                    NULL,
+                    0,
+                    OCI_NTV_SYNTAX,
+                    OCI_DEFAULT);
+                CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+                insertTableColumns = MakeSelectListMDColumns();
+
+                // Release the Select stmt handle
+                errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
+                CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+                m_context->m_stmtHandle = NULL;
+
+                //prepare the insert query again with new stmthandle to continue the process
+                errCode = OCIStmtPrepare2(
+                    m_context->m_svcHandle,
+                    &m_context->m_stmtHandle,
+                    m_context->m_errorHandle,
+                    reinterpret_cast<const text*>(modifiedQuery.c_str()),
+                    static_cast<ub4>(modifiedQuery.length()),
+                    NULL,
+                    0,
+                    OCI_NTV_SYNTAX,
+                    OCI_DEFAULT);
+                CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+            }
+
         }
-        else
-        {
-            errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle,NULL,0, OCI_DEFAULT);
-            CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
-            m_context->m_stmtHandle = NULL;
 
-            //prepare select query to get the metadata of the table
-            selectQuery = "select " + insertColumns + " from " + insertTableName;
-            errCode = OCIStmtPrepare2(
-                m_context->m_svcHandle,
-                &m_context->m_stmtHandle,
-                m_context->m_errorHandle,
-                reinterpret_cast<const text*>(selectQuery.c_str()),
-                static_cast<ub4>(selectQuery.length()),
-                NULL,
-                0,
-                OCI_NTV_SYNTAX,
-                OCI_DEFAULT);
-            CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
-
-            insertTableColumns = MakeSelectListMDColumns();
-
-            // Release the Select stmt handle
-            errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
-            CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
-            m_context->m_stmtHandle = NULL;
-
-            //prepare the insert query again with new stmthandle to continue the process
-            errCode = OCIStmtPrepare2(
-                m_context->m_svcHandle,
-                &m_context->m_stmtHandle,
-                m_context->m_errorHandle,
-                reinterpret_cast<const text*>(modifiedQuery.c_str()),
-                static_cast<ub4>(modifiedQuery.length()),
-                NULL,
-                0,
-                OCI_NTV_SYNTAX,
-                OCI_DEFAULT);
-            CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
-
-            results->AddResult(new DSISimpleRowCountResult(ROW_COUNT_UNKNOWN));
-        }
+        results->AddResult(new DSISimpleRowCountResult(ROW_COUNT_UNKNOWN));
 
         
         break;

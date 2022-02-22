@@ -685,7 +685,7 @@ void OCISimpleResultSet::BindColumnsForLOB()
         m_rowData.push_back(data);
         OCIDefine* def = NULL;
 
-        sword err = OCIDefineByPos(
+        sword err = OCIDefineByPos2(
             m_context->m_stmtHandle,
             &def,
             m_context->m_errorHandle,

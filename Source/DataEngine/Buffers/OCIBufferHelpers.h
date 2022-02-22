@@ -99,7 +99,7 @@ namespace OracleOCI
         }
 
         in_dest->SetLength(in_maxSize);
-        memcpy(in_dest->GetBuffer(), in_source->GetBuffer(), in_maxSize);
+        memcpy(in_dest->GetBuffer(), in_source->GetBuffer() + in_offset, in_maxSize);
         // ToDo: Check if we have to adjust length based on wchar(mulitple by code units) vs char
         // Check if m_cellLengths return size in bytes or char.
 
