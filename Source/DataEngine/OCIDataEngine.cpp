@@ -285,7 +285,7 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
         }                                                                                               \
         else if (!valuesFound)                                                                          \
         {                                                                                               \
-            if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "values", 6) == 0)                   \
+            if (i-keywordStartPos == 6 && simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "values", 6) == 0) \
             {                                                                                           \
                 valuesFound = true;                                                                     \
             }                                                                                           \
@@ -652,6 +652,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
             {
                 if (!inSingleQuotes && !inDoubleQuotes)
                 {
+					CHECK_KEYWORD();
                     bracketDeep--;
                     if (startColumnCounting && !columnCountDone && (0 == bracketDeep))
                     {
