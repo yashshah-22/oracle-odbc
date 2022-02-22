@@ -118,7 +118,7 @@ void OCIFetchThread::DoExecute()
 
             OCIDefine* def = NULL;
 
-            m_errorCode = OCIDefineByPos(
+            m_errorCode = OCIDefineByPos2(
                 m_context->m_stmtHandle, 
                 &def, 
                 m_context->m_errorHandle, 

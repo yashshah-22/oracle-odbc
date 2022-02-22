@@ -39,7 +39,7 @@ namespace OracleOCI
         /// @param in_cell                           The index in the vector corresponding to the cell.
         ///
         /// @return unsigned short representation of the cell length.
-        ub2 GetCellLengthArrayAt(simba_uint32 in_cell) const
+        ub4 GetCellLengthArrayAt(simba_uint32 in_cell) const
         {
             return m_cellLengths[in_cell];
         }
@@ -47,7 +47,7 @@ namespace OracleOCI
         /// @brief Returns a pointer to the first element of the cell length indicator vector.
         ///
         /// @return Pointer to the first element of the cell length indicator vector.
-        ub2* GetFirstCellLengthElement()
+        ub4* GetFirstCellLengthElement()
         {
             return &m_cellLengths[0];
         }
@@ -141,7 +141,7 @@ namespace OracleOCI
         std::vector<sb2> m_rowIndicator;
 
         // Holds the array of lengths for each cell for a given row. Used for array fetching only.
-        std::vector<ub2> m_cellLengths;
+        std::vector<ub4> m_cellLengths;
 
         // Holds the number of rows to be fetched into this buffer.
         simba_uint32  m_numRows;
