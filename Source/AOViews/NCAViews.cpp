@@ -138,7 +138,6 @@ namespace
         DEFINE_SETTING(REQUIRED, INSENSITIVE, KEY_PREFIX "User", LONG_NAME " user ID"),
         DEFINE_SETTING(REQUIRED, SENSITIVE, PASS_KEY, LONG_NAME " password"),
         DEFINE_SETTING(OPTIONAL, INSENSITIVE, KEY_PREFIX "Store", LONG_NAME " local cache directory"),
-        DEFINE_SETTING(OPTIONAL, INSENSITIVE, KEY_PREFIX "Schema", LONG_NAME "virtual schema"),
         DEFINE_SETTING(OPTIONAL, INSENSITIVE, KEY_PREFIX "LifeSecs", LONG_NAME " local cache lifetime, in seconds (0 for no caching)")
 #undef DEFINE_SETTING
     };
@@ -1249,7 +1248,7 @@ namespace
 
             DEBUG_LOG_SWALLOW_EXCEPTIONS(
                 m_log,
-                LOG_NAMESPACE,
+                "<ANONYMOUS NAMESPACE>",
                 "Plugin",
                 "Plugin",
                 "Creating virtual view plugin instance %p with parameters PluginDirectory=\"%s\", PluginParams=\"%s\", Locale=\"%s\"",
@@ -1265,7 +1264,7 @@ namespace
         {
             DEBUG_LOG_SWALLOW_EXCEPTIONS(
                 m_log,
-                LOG_NAMESPACE,
+                "<ANONYMOUS NAMESPACE>",
                 "~Plugin",
                 "~Plugin",
                 "Destroying plugin instance %p",
@@ -1277,7 +1276,7 @@ namespace
     private:
         static std::string CensorPluginParams(const char* in_pluginParams)
         {
-            if (!(in_pluginParams && *in_pluginParams))
+            if (!in_pluginParams)
             {
                 return "<NULL>";
             }
@@ -1331,7 +1330,7 @@ namespace
             {
                 DEBUG_LOG_SWALLOW_EXCEPTIONS(
                     m_log,
-                    LOG_NAMESPACE,
+                    "<ANONYMOUS NAMESPACE>",
                     "Plugin::Context",
                     "Context",
                     "Created Context instance %p for APIType=%d & APIVersion=%d",
@@ -1339,14 +1338,14 @@ namespace
                     in_config.APIType,
                     in_config.APIVersion);
 
-                VTable = &s_vTable.VTable_V1;
+                VTable = &s_vTable;
             }
 
             ~Context()
             {
                 DEBUG_LOG_SWALLOW_EXCEPTIONS(
                     m_log,
-                    LOG_NAMESPACE,
+                    "<ANONYMOUS NAMESPACE>",
                     "Plugin::Context",
                     "~Context",
                     "Destroying Context instance %p",
@@ -1878,7 +1877,7 @@ namespace
             {
                 std::vector<simba_string> options;
                 options.reserve(g_numSupportedCoonnectionSettings);
-                in_log.LogInfo(LOG_NAMESPACE, "NCAViews", "Create", "connsettings: %s", in_connectionSettings);
+
                 ssize_t passwordIndex(-1);
                 for (size_t i = 0; i < g_numSupportedCoonnectionSettings; ++i)
                 {
@@ -1897,10 +1896,7 @@ namespace
 
                 std::vector<const char*> cStrings(options.size() + 1);
                 std::transform(options.begin(), options.end(), cStrings.begin(), std::mem_fun_ref(&std::string::c_str));
-                for (int s = 0; cStrings[s] != NULL; s++)
-                    if (s != passwordIndex)
-                        in_log.LogInfo(LOG_NAMESPACE, "NCAViews", "Create", "cStrings[%d]: %s", s, cStrings[s]);
-            
+
                 TRANSVIEW* result;
                 if (const int error = transview_create(&cStrings[0], &result))
                 {
@@ -2034,45 +2030,21 @@ namespace
                 free((void*)in_toFree);
             }
 
-            static int SEN_PLUGIN_CALLBACK CatalogFunctionNeedsTranslation(
-                struct ::SimbaServerQueryTranslationContextV1*,
-                int in_functionID)
+            static SimbaServerQueryTranslationContextV1_VT CreateVTable()
             {
-                switch (in_functionID)
+                const SimbaServerQueryTranslationContextV1_VT result =
                 {
-                    case SIMBASERVER_TABLES_METADATA:
-                    case SIMBASERVER_SCHEMAONLY_METADATA:
-                    case SIMBASERVER_COLUMNS_METADATA:
-                    case SIMBASERVER_CATALOGSCHEMAONLY_METADATA:
-                    {
-                        return true;
-                    }
-
-                    default:
-                    {
-                        return false;
-                    }
-                }
-            }
-
-            static SimbaServerQueryTranslationContextV2_VT CreateVTable()
-            {
-                const SimbaServerQueryTranslationContextV2_VT result =
-                {
-                    {
-                        SIMBASERVER_QUERY_TRANSLATION_CONTEXT_V2,
-                        &Free,
-                        &FreeTranslatedQuery,
-                        &Translate,
-                        &TranslateCatalogFunctionResult
-                    },
-                    &CatalogFunctionNeedsTranslation
+                    SIMBASERVER_QUERY_TRANSLATION_CONTEXT_V1,
+                    &Free,
+                    &FreeTranslatedQuery,
+                    &Translate,
+                    &TranslateCatalogFunctionResult
                 };
 
                 return result;
             }
 
-            static const ::SimbaServerQueryTranslationContextV2_VT s_vTable;
+            static const ::SimbaServerQueryTranslationContextV1_VT s_vTable;
         };
 
         static std::map<const ConnectionSettingDescriptor*, std::string> ParsePluginParams(const char* in_pluginParams)
@@ -2218,7 +2190,7 @@ namespace
     };
 
     const ::SimbaServerQueryTranslationV2_VT Plugin::s_vTable(Plugin::CreateVTable());
-    const ::SimbaServerQueryTranslationContextV2_VT Plugin::Context::s_vTable(Plugin::Context::CreateVTable());
+    const ::SimbaServerQueryTranslationContextV1_VT Plugin::Context::s_vTable(Plugin::Context::CreateVTable());
 } // namespace
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
