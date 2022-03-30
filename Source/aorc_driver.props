@@ -3,6 +3,7 @@
   <ImportGroup Label="PropertySheets" />
   <PropertyGroup Label="UserMacros">
     <S_WINDOWS_NAME>AnglesForOracleODBC_sb</S_WINDOWS_NAME>
+    <S_NIX_SONAME_PREFIX>libanglesfororacleodbc_sb</S_NIX_SONAME_PREFIX>
     <S_NIX_BINNAME_PREFIX>anglesfororacleodbc_sb</S_NIX_BINNAME_PREFIX>
     <S_NIX_MAKEFILE_PROJECTNAME>OracleODBC</S_NIX_MAKEFILE_PROJECTNAME>
     <S_SEN_V>Maintenance\10.1</S_SEN_V>
@@ -43,7 +44,7 @@
     <DRV_SERVERLIB_LIST>SimbaDriverSupport$(C_BITNESS).lib;User32.lib;Comdlg32.lib;Parser.lib;AEProcessor.lib;Executor.lib;DSIExt.lib;Core.lib;SimbaDSI.lib;SimbaODBC.lib;SimbaSupport.lib;SimbaServer.lib;SimbaServerMain.lib;CSCommon.lib;shell32.lib;odbccp32.lib;Dbghelp.lib;wsock32.lib;libcrypto.lib;libssl.lib;libcurl.lib;DSBaseResource.res;Winhttp.lib;SimbaServer.lib;SimbaServerMain.lib;CSCommon.lib</DRV_SERVERLIB_LIST>
     <DRV_ODBCLIB_LIST>SimbaODBC.lib</DRV_ODBCLIB_LIST>
     <DRV_NIX_SEN_ODBC_LIBRARY_LIST>libSimbaODBC.a</DRV_NIX_SEN_ODBC_LIBRARY_LIST>
-    <DRV_NIX_SEN_SERVER_LIBRARY_LIST>libSimbaServerMain.a,libSimbaServer.a</DRV_NIX_SEN_SERVER_LIBRARY_LIST>
+    <DRV_NIX_SEN_SERVER_LIBRARY_LIST>libSimbaServer.a,libSimbaServerMain.a,libSimbaCSCommon.a</DRV_NIX_SEN_SERVER_LIBRARY_LIST>
     <DRV_NIX_SEN_SERVER_CS_COMMON_LIBRARY_LIST>libSimbaCSCommon.a</DRV_NIX_SEN_SERVER_CS_COMMON_LIBRARY_LIST>
     <DRV_NIX_LIBRARY_LIST></DRV_NIX_LIBRARY_LIST>
     <DRV_NIX_OPENSSL_STATIC_LIBS>$(THIRDPARTY_DIR)/openssl/$(S_OPENSSL_V)/$(C_BLD_RELDIR)/lib/libssl.a;$(THIRDPARTY_DIR)/openssl/$(S_OPENSSL_V)/$(C_BLD_RELDIR)/lib/libcrypto.a</DRV_NIX_OPENSSL_STATIC_LIBS>

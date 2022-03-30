@@ -16,14 +16,21 @@ TARGET_SO_PATH = ../Bin/$(PLATFORM)$(BUILD_VARIANT)
 ifeq ($(ARCH),universal)
 
 TARGET_SONAME = $(S_NIX_SONAME_PREFIX)u.$(SO_SUFFIX)
+TARGET_BINNAME= $(S_NIX_BINNAME_PREFIX)u
 
 else
 
 TARGET_SONAME = $(S_NIX_SONAME_PREFIX)$(BITNESS).$(SO_SUFFIX)
+TARGET_BINNAME= $(S_NIX_BINNAME_PREFIX)$(BITNESS)
 
 endif
 
+ifeq ($(BUILDSERVER),exe)
+TARGET_BIN_PATH = $(TARGET_SO_PATH)
+TARGET_BIN = $(TARGET_SO_PATH)/$(TARGET_BINNAME)
+else
 TARGET_SO = $(TARGET_SO_PATH)/$(TARGET_SONAME)
+endif
 
 ## -------------------------------------------------------------------------------------------------
 ## Sources used to build this library.
