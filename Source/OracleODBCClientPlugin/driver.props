@@ -8,7 +8,7 @@
     <S_SEN_V>Maintenance\10.1</S_SEN_V>
     <S_LICENSE_V>Maintenance\1.0</S_LICENSE_V>
     <S_SCHEMATOOLKIT_V></S_SCHEMATOOLKIT_V>
-    <S_ICU_V>58.2.x</S_ICU_V>
+    <S_ICU_V>58.3.x</S_ICU_V>
     <S_TOOLS_V>Maintenance\1.0</S_TOOLS_V>
     <S_OPENSSL_V>1.1.1</S_OPENSSL_V>
     <S_EXPAT_V>2.2.9</S_EXPAT_V>

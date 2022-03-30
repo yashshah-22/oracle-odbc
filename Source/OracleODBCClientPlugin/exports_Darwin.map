@@ -1,0 +1,7 @@
+
+#
+# List of symbols exported from dylib. 
+# Symbols must be in mangled form (prepended with underscore).
+#
+
+_LoadServerDSIIPlugin

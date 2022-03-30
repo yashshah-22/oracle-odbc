@@ -66,7 +66,12 @@ LIBS =
 ## Shared libraries to build
 ##--------------------------------------------------------------------------------------------------
 
+ifeq ($(BUILDSERVER),exe)
+BINS = ../Source
+SHAREDLIBS = ../Source/OracleODBCClientPlugin
+else
 SHAREDLIBS = ../Source
+endif
 
 ##--------------------------------------------------------------------------------------------------
 ## ALL_TARGETS is a specific order: build libraries, shared libraries, and binaries

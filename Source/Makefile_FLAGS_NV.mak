@@ -6,6 +6,9 @@
 # Defines FLAGS (CFLAGS, LDFLAGS, etc) for the project.
 #===================================================================================================
 
+## Default DataSource (Oracle) to Build if DRV_PRODUCT environment variable is not provided
+DRV_PRODUCT ?= SIMBA_ORCL
+
 ##--------------------------------------------------------------------------------------------------
 ## Common CFLAGS.
 ## Read most flags from the .props file.
@@ -16,7 +19,8 @@ COMMON_CFLAGS = $(DMFLAGS) \
 -I$(subst ;, -I,$(DRV_INCLUDE_LIST)) \
 -I$(subst ;, -I,$(SEN_INCLUDE_LIST)) \
 -I$(subst ;, -I,$(DRV_EXT_NIX_INCLUDE_LIST)) \
-$(RTU_CFLAGS)
+$(RTU_CFLAGS) \
+-D$(DRV_PRODUCT)
 
 CFLAGS = $(COMMON_CFLAGS)
 ##--------------------------------------------------------------------------------------------------
@@ -26,7 +30,13 @@ CFLAGS = $(COMMON_CFLAGS)
 
 ## Set the base set of SimbaEngine libs.
 SEN_LIB_PATH = $(SIMBAENGINE_DIR)/Lib/$(C_BLD_DIR)/
-SEN_LIBS = $(SEN_LIB_PATH)$(subst $(comma),$(comma)$(SEN_LIB_PATH),$(DRV_NIX_SEN_LIBRARY_LIST))
+
+ifeq ($(BUILDSERVER),exe)
+SEN_LIBS = $(SEN_LIB_PATH)$(subst $(comma),$(space)$(SEN_LIB_PATH),$(DRV_NIX_SEN_LIBRARY_LIST),$(DRV_NIX_SEN_SERVER_LIBRARY_LIST))
+$(CFLAGS) += -DSERVER_TARGET
+else
+SEN_LIBS = $(SEN_LIB_PATH)$(subst $(comma),$(space)$(SEN_LIB_PATH),$(DRV_NIX_SEN_LIBRARY_LIST),$(DRV_NIX_SEN_ODBC_LIBRARY_LIST))
+endif
 
 # Add the driver support lib
 DRIVERSUPPORT_LIBS = $(DRIVERSUPPORT_DIR)/Lib/$(C_BLD_DIR)/libDriverSupport.a
@@ -90,6 +100,24 @@ COMMON_LDFLAGS = $(EXPORT_DEF) -L$(OCI_LIB_PATH) $(OCI_LIBS) \
                -Wl,-rpath='$$ORIGIN/ThirdParty/.' -L$(OPENSSLLIB_PATH) $(OPENSSL_LIBS) -ldl -lrt
 endif
 
+ifeq ($(BUILDSERVER),exe)
+
+BIN_LDFLAGS   = $(COMMON_LDFLAGS) \
+               -Wl,-lstdc++ \
+               -Wl,--no-undefined \
+               -Wl,--whole-archive,$(SEN_LIBS) -Wl,--no-whole-archive \
+                -Wl,$(COMBINED_LIBS) \
+               -Wl,--soname=$(notdir $(TARGET_BIN_RELEASE))
+
+BIN_LDFLAGS_DEBUG = $(COMMON_LDFLAGS) \
+               -Wl,-lstdc++ \
+               -Wl,--no-undefined \
+               -Wl,--whole-archive,$(SEN_LIBS) -Wl,--no-whole-archive \
+                -Wl,$(COMBINED_LIBS) \
+               -Wl,--soname=$(notdir $(TARGET_BIN_DEBUG))
+
+else
+
 SO_LDFLAGS   = $(COMMON_LDFLAGS) \
                -Wl,-lstdc++ \
                -Wl,--no-undefined \
@@ -103,6 +131,7 @@ SO_LDFLAGS_DEBUG = $(COMMON_LDFLAGS) \
                -Wl,--whole-archive,$(SEN_LIBS) -Wl,--no-whole-archive \
                 -Wl,$(COMBINED_LIBS) \
                -Wl,--soname=$(notdir $(TARGET_SO_DEBUG))
+endif
 ##--------------------------------------------------------------------------------------------------
 ## Mac OSX (Darwin)
 ##--------------------------------------------------------------------------------------------------
@@ -122,6 +151,20 @@ OCI_LIBS = -locci -lclntsh
 
 COMMON_LDFLAGS = -L$(ICULIB_PATH) $(ICU_LIBS) $(EXPORT_DEF) -L$(OCI_LIB_PATH) $(OCI_LIBS)
 
+ifeq ($(BUILDSERVER),exe)
+
+BIN_LDFLAGS       = $(COMMON_LDFLAGS) \
+               -all_load $(SIMBA_LIBS_NORMALIZED) \
+             -Wl,$(COMBINED_LIBS) \
+               -install_name=$(notdir $(TARGET_BIN_RELEASE))
+
+BIN_LDFLAGS_DEBUG = $(COMMON_LDFLAGS) \
+               -all_load $(SIMBA_LIBS_NORMALIZED) \
+             -Wl,$(COMBINED_LIBS) \
+               -install_name=$(notdir $(TARGET_BIN_DEBUG))
+
+else
+
 SO_LDFLAGS       = $(COMMON_LDFLAGS) \
                -all_load $(SIMBA_LIBS_NORMALIZED) \
              -Wl,$(COMBINED_LIBS) \
@@ -131,7 +174,7 @@ SO_LDFLAGS_DEBUG = $(COMMON_LDFLAGS) \
                -all_load $(SIMBA_LIBS_NORMALIZED) \
              -Wl,$(COMBINED_LIBS) \
                -install_name=$(notdir $(TARGET_SO_DEBUG))
-
+endif 
 ## Darwin
 endif
 

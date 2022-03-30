@@ -51,10 +51,9 @@
         <File>Adapter\sbicuin58_32.dll</File>
         <File>Adapter\sbicuuc58_32.dll</File>
         <File>Adapter\AOViews\AOViews.dll</File>
-        <File>Adapter\AOViews\AOViews.lib</File>
+        <File>Adapter\AOViews\AnglesViews.config</File>
         <File>Adapter\AOViews\zlibwapi.dll</File>
         <File>Adapter\AOViews\LibCurl32.DllA\libcurl.dll</File>
-        <File>Adapter\AOViews\LibCurl32.DllA\zlibwapi.dll</File>
         <File>Adapter\AOViews\LibCurl32.DllA\LibCurl32.DllA.manifest</File>
         <File>Adapter\AOViews\LibCurl32.DllA\OpenSSL32.DllA\libcrypto-1_1-x32.dll</File>
         <File>Adapter\AOViews\LibCurl32.DllA\OpenSSL32.DllA\libssl-1_1-x32.dll</File>
@@ -64,7 +63,7 @@
         <File>Adapter\AOViews\OpenSSL32.DllA\OpenSSL32.DllA.manifest</File>
         <File>Plugin\32\ClientPluginManifest.xml</File>
         <File>Plugin\32\SSDPlugin.dll</File>
-        <File>Misc\Simba Oracle Connector User Guide.pdf</File>
+        <File>Misc\Angles for Oracle Connector User Guide.pdf</File>
         <File>Misc\release-notes.txt</File>
     </PackageFiles>
 </AdapterManifest>
