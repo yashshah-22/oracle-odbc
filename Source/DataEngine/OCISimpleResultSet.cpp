@@ -31,8 +31,11 @@ OCISimpleResultSet::OCISimpleResultSet(
     OCIContext* in_context,
     simba_uint32 in_rowSize,
     simba_uint32 in_bufferMemoryLimit,
-    simba_string in_selectTableName,
+    simba_string in_withQuery,
+    simba_string in_selectEndQuery,
+    std::map<simba_string, simba_string>& in_selectColumnNameMap,
     bool in_timestampFlag,
+    bool in_isComplexQuery,
     OCIStatement* in_statement) :
         DSISimpleResultSet(),
         m_currentRowContext(OCICurrentRowContext()),
@@ -42,7 +45,8 @@ OCISimpleResultSet::OCISimpleResultSet(
         m_rowSize(in_rowSize),
         m_bufferMemoryLimit(in_bufferMemoryLimit),
         m_ociArrayFetchRows(1),
-        m_selectTableName(in_selectTableName),
+        m_selectEndQuery(in_selectEndQuery),
+        m_withQuery(in_withQuery),
         m_log(in_log),
         m_resultType(RT_UNDETERMINED),
         m_timestampFlag(in_timestampFlag),
@@ -52,7 +56,6 @@ OCISimpleResultSet::OCISimpleResultSet(
     m_userDataTypes.reserve(columnCount);
     m_tdwTypes.reserve(columnCount);
 
-    bool isBFileOrLongRaw = false;
     for (simba_uint16 i = 0; i < columnCount; ++i)
     {
         IColumn* column = m_columns->GetColumn(i);
@@ -62,7 +65,7 @@ OCISimpleResultSet::OCISimpleResultSet(
         m_userDataTypes.push_back(metadata->GetUserDataType());
         m_tdwTypes.push_back(metadata->GetTDWType());
 
-        if (metadata->IsLOBType() && !isBFileOrLongRaw)
+        if (metadata->IsLOBType() && m_resultType == RT_UNDETERMINED)
         {
             if (m_userDataTypes[i] == SQLT_BFILEE || m_userDataTypes[i] == SQLT_LBI)
             {
@@ -71,15 +74,27 @@ OCISimpleResultSet::OCISimpleResultSet(
                 // Long RAW is deprecated and BFile is not currently supported by out driver.
                 // ToDo: Fix BFile support
                 m_resultType = RT_NONARRAYSIMPLE;
-                isBFileOrLongRaw = true;
                 m_lobNames.clear();
                 m_isCharLob.clear();
+            }
+            else if (in_isComplexQuery)
+            {
+                // We fetch LOB data for complex query using LOB locator i.e. 1 row at a time.
+                m_resultType = RT_NONARRAYSIMPLE;
             }
             else
             {
                 simba_wstring lobName;
                 column->GetName(lobName);
-                m_lobNames.push_back(lobName.GetAsPlatformString());
+                std::map<simba_string, simba_string>::const_iterator itr;
+                if (!in_selectColumnNameMap.empty() && ((itr = in_selectColumnNameMap.find(lobName.GetAsPlatformString())) != in_selectColumnNameMap.end()))
+                {
+                    m_lobNames.push_back(itr->second);
+                }
+                else
+                {
+                    m_lobNames.push_back(lobName.GetAsPlatformString());
+                }
                 m_isCharLob.push_back(metadata->IsAnyCharacterType());
             }
         }
@@ -576,7 +591,12 @@ void OCISimpleResultSet::CreateBuffersForOCI()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCISimpleResultSet::LobFetchSize()
 {
-    simba_string query = "select ";
+    simba_string query = "";
+    if (!m_withQuery.empty())
+    {
+        query = m_withQuery;
+    }
+    query += "select ";
     int lobColumnCount = m_lobNames.size();
     for (simba_uint16 i = 0; i < lobColumnCount; ++i)
     {
@@ -584,8 +604,9 @@ void OCISimpleResultSet::LobFetchSize()
         if (i < lobColumnCount - 1)
             query = query + ",";
     }
-    query = query + "from " + m_selectTableName;
+    query = query + "from " + m_selectEndQuery;
 
+    // If prepare or execute fails, fall back to fetching through lob locator.
     OCIStmt* stmt;
     sword errCode = OCIStmtPrepare2(
         m_context->m_svcHandle,
@@ -597,7 +618,11 @@ void OCISimpleResultSet::LobFetchSize()
         0,
         OCI_NTV_SYNTAX,
         OCI_DEFAULT);
-    CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+    if (OCI_ERROR == errCode)
+    {
+        m_resultType = RT_NONARRAYSIMPLE;
+        return;
+    }
 
     errCode = OCIStmtExecute(
         m_context->m_svcHandle,
@@ -607,8 +632,12 @@ void OCISimpleResultSet::LobFetchSize()
         0,
         NULL,
         NULL,
-        32); // figure out what m_executeMode is?
-    CheckStmtExecute(m_context->m_errorHandle, errCode, m_statement->GetWarningListener());
+        32);
+    if (OCI_ERROR == errCode)
+    {
+        m_resultType = RT_NONARRAYSIMPLE;
+        return;
+    }
 
     OCIDefine* def = NULL;
     simba_uint64 *lobSizes = new simba_uint64[lobColumnCount];

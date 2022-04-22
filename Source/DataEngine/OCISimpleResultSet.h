@@ -54,23 +54,29 @@ namespace OracleOCI
     public:
         /// @brief Constructor.
         ///
-        /// @param in_log               The log to use for logging. (NOT OWN)
-        /// @param in_columns           The columns for this result set. (OWN)
-        /// @param in_context           The OCIContext. (NOT OWN)
-        /// @param in_rowSize           Size of 1 row excluding lob columns.
-        /// @param in_bufferMemoryLimit Optional upper limit for the amount of bytes the driver's buffers 
-        ///                             are to be bound by.
-        /// @oaram in_lobNames          Name of lob columns whose size has to be calculated.
-        /// @param in_selectTableName   Table name of the select query.
-        /// @param in_statement         The statement which created this result set. (NOT OWN)
+        /// @param in_log                   The log to use for logging. (NOT OWN)
+        /// @param in_columns               The columns for this result set. (OWN)
+        /// @param in_context               The OCIContext. (NOT OWN)
+        /// @param in_rowSize               Size of 1 row excluding lob columns.
+        /// @param in_bufferMemoryLimit     Optional upper limit for the amount of bytes the driver's buffers 
+        ///                                 are to be bound by.
+        /// @param in_withQuery             With component of the select query used to obtain LOB size
+        /// @param in_selectEndQuery        Select query after from clause used to obtain LOB size
+        /// @param in_selectColumnNameMap   Map containing column names and their alias.
+        /// @param in_timestampFlag         Flag to determine if the column is of type timestamp
+        /// @param in_isComplexQuery        Flag to determine if its a complex query.
+        /// @param in_statement             The statement which created this result set. (NOT OWN)
         OCISimpleResultSet(
             ILogger* in_log,
             Simba::DSI::DSIResultSetColumns* in_columns, 
             OCIContext* in_context,
             simba_uint32 in_rowSize,
             simba_uint32 in_bufferMemoryLimit,
-            simba_string in_selectTableName,
+            simba_string in_withQuery,
+            simba_string in_selectEndQuery,
+            std::map<simba_string, simba_string>& in_selectColumnNameMap,
             bool in_timestampFlag,
+            bool in_isComplexQuery,
             OCIStatement* in_statement);
 
         /// @brief Destructor.
@@ -253,8 +259,11 @@ namespace OracleOCI
         // Current index of lob column
         simba_uint16 m_lobIndex;
 
-        // Table name of the select query.
-        simba_string m_selectTableName;
+        // Select query after from clause used to obtain LOB size
+        simba_string m_selectEndQuery;
+
+        // With component of the select query used to obtain LOB size
+        simba_string m_withQuery;
 
         // Type of the result set.
         SimpleResultType m_resultType;
