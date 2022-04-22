@@ -219,6 +219,17 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
     if (i == keywordStartPos)                                                                           \
     {                                                                                                   \
         keywordStartPos++;                                                                              \
+        if (!whereOrCaseFound)                                                                          \
+        {                                                                                               \
+            if (withFound)                                                                              \
+            {                                                                                           \
+                withQuery += sqlQuery[i];                                                               \
+            }                                                                                           \
+            else if (fromFound && (sqlQuery[i] != ')' || IniBracketSelectDeep <= bracketDeep))          \
+            {                                                                                           \
+                selectEndQuery += sqlQuery[i];                                                          \
+            }                                                                                           \
+       }                                                                                                \
     }                                                                                                   \
     else                                                                                                \
     {                                                                                                   \
@@ -230,31 +241,93 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
             }                                                                                           \
             else                                                                                        \
             {                                                                                           \
+                if(!withFound)                                                                          \
+                {                                                                                       \
+                    if (i - keywordStartPos == 4 && simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "with", 4) == 0) \
+                    {                                                                                   \
+                        withFound = true;                                                               \
+                    }                                                                                   \
+                }                                                                                       \
+                else if(!withAsFound)                                                                   \
+                {                                                                                       \
+                    if(i - keywordStartPos == 2 && simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "as", 2) == 0) \
+                    {                                                                                   \
+                        withAsFound = true;                                                             \
+                    }                                                                                   \
+                }                                                                                       \
+                if(!whereOrCaseFound)                                                                   \
+                {                                                                                       \
+                    if((i - keywordStartPos == 5 && simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "where", 5) == 0) \
+                        || (i - keywordStartPos == 4 && simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "case", 4) == 0)) \
+                    {                                                                                   \
+                        whereOrCaseFound = true;                                                        \
+                        whereOrCaseBracketDeep = bracketDeep;                                           \
+                    }                                                                                   \
+                }                                                                                       \
                 if(!selectFound)                                                                        \
                 {                                                                                       \
-                    if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "select", 6) == 0)           \
+                    if (i - keywordStartPos == 6 && simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "select", 6) == 0 && !withAsFound) \
                     {                                                                                   \
                         selectFound = true;                                                             \
+                        withFound = false;                                                              \
                     }                                                                                   \
                 }                                                                                       \
                 else if(!fromFound)                                                                     \
                 {                                                                                       \
-                    if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "from", 4) == 0)             \
+                    if (i-keywordStartPos == 4 && simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "from", 4) == 0) \
                     {                                                                                   \
                         fromFound = true;                                                               \
                     }                                                                                   \
-                }                                                                                       \
-                else if(selectTableName.empty())                                                        \
-                {                                                                                       \
-                    if (sqlQuery[keywordStartPos] == '\"')                                              \
+                    else if(!asFound)                                                                   \
                     {                                                                                   \
-                        int end = sqlQuery.find_first_of('\"', keywordStartPos + 1);                    \
-                        selectTableName = sqlQuery.substr(keywordStartPos, end - keywordStartPos + 1 ); \
-                        keywordStartPos = end + 1;                                                      \
+                        if (i - keywordStartPos == 2 && simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "as", 2) == 0) \
+                        {                                                                               \
+                            asFound = true;                                                             \
+                        }                                                                               \
                     }                                                                                   \
                     else                                                                                \
                     {                                                                                   \
-                        selectTableName = sqlQuery.substr(keywordStartPos, i - keywordStartPos);        \
+                        simba_string columnName = previousKeyword;                                      \
+                        simba_string alias = sqlQuery.substr(keywordStartPos, i - keywordStartPos);     \
+                        if('\"' == columnName[0])                                                       \
+                        {                                                                               \
+                            columnName = columnName.substr(1,columnName.length() - 2);                  \
+                        }                                                                               \
+                        else                                                                            \
+                        {                                                                               \
+                            StrToUpper(columnName);                                                     \
+                        }                                                                               \
+                        if('\"' == alias[0])                                                            \
+                        {                                                                               \
+                            alias = alias.substr(1,alias.length() - 2);                                 \
+                        }                                                                               \
+                        else                                                                            \
+                        {                                                                               \
+                            StrToUpper(alias);                                                          \
+                        }                                                                               \
+                        selectColumnNamesAlias[alias] = columnName;                                     \
+                        asFound = false;                                                                \
+                    }                                                                                   \
+                }                                                                                       \
+                else if(!whereOrCaseFound)                                                              \
+                {                                                                                       \
+                    if(sqlQuery[i] != ')' || IniBracketSelectDeep <= bracketDeep)                       \
+                        selectEndQuery += sqlQuery.substr(keywordStartPos, i - keywordStartPos + 1);    \
+                    else                                                                                \
+                        selectEndQuery += sqlQuery.substr(keywordStartPos, i - keywordStartPos);        \
+                }                                                                                       \
+                if(withFound && !whereOrCaseFound)                                                      \
+                {                                                                                       \
+                    withQuery += sqlQuery.substr(keywordStartPos, i - keywordStartPos + 1);             \
+                }                                                                                       \
+                if(!isComplexQuery)                                                                     \
+                {                                                                                       \
+                    if (i-keywordStartPos == 3 && simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "all", 3) == 0) \
+                    {                                                                                   \
+                        if(simba_stricmp(previousKeyword.c_str(),"union") == 0)                         \
+                        {                                                                               \
+                            isComplexQuery = true;                                                      \
+                        }                                                                               \
                     }                                                                                   \
                 }                                                                                       \
             }                                                                                           \
@@ -290,6 +363,10 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
                 valuesFound = true;                                                                     \
             }                                                                                           \
         }                                                                                               \
+        if(!asFound)                                                                                    \
+        {                                                                                               \
+            previousKeyword = sqlQuery.substr(keywordStartPos, i - keywordStartPos);                    \
+        }                                                                                               \
         keywordStartPos = i + 1;                                                                        \
     }
 
@@ -322,6 +399,8 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
 
     // Note: Oracle single quote characters can be escaped by writing a preceding single quote in
     // literals: http://docs.oracle.com/cd/B28359_01/appdev.111/b28370/literal.htm
+    
+    // For info on the below parser logic refer: http://confluence.simba.ad:8090/display/DrvrT/Oracle+Parser+Logic
     simba_size_t len = sqlQuery.length();
     bool inSingleQuotes = false;
     bool inDoubleQuotes = false;
@@ -330,17 +409,27 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
     bool intoFound = false;
     bool selectFound = false;
     bool fromFound = false;
+    bool asFound = false;
+    bool withFound = false;
+    bool withAsFound = false;
+    bool whereOrCaseFound = false;
     bool valuesFound = false;
     bool startColumnCounting = false;
     bool columnCountDone = false;
     bool startInsertColumnName = false;
+    bool isComplexQuery = false;
     simba_uint16 bracketDeep = 0;
+    simba_uint16 IniBracketSelectDeep = 0;
+    simba_uint16 whereOrCaseBracketDeep = 0;    
     simba_string insertTableName;
-    simba_string selectTableName;
     simba_string insertColumnName;
+    simba_string previousKeyword;
     std::map<simba_uint16,simba_uint16> insertParamColumn;
+    std::map<simba_string, simba_string> selectColumnNamesAlias;
     simba_int16 columnCounter = 0;
     simba_string selectQuery;
+    simba_string withQuery = "";
+    simba_string selectEndQuery = "";
     AutoPtr<DSIResultSetColumns> insertTableColumns;
     ub4 stmtType = 0;
     sword errCode;
@@ -639,6 +728,9 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                         startColumnCounting = true;
                     }
                     bracketDeep++;
+
+                    if (!selectFound && withQuery.empty())
+                        IniBracketSelectDeep = bracketDeep;
                 }
                 else if (startInsertColumnName)
                 {
@@ -652,8 +744,17 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
             {
                 if (!inSingleQuotes && !inDoubleQuotes)
                 {
-					CHECK_KEYWORD();
-                    bracketDeep--;
+                    CHECK_KEYWORD();
+                    if (0 == --bracketDeep && withAsFound)
+                    {
+                        withAsFound = false;
+                    }
+
+                    if (whereOrCaseFound && whereOrCaseBracketDeep > bracketDeep)
+                    {
+                        whereOrCaseFound = false;
+                    }
+
                     if (startColumnCounting && !columnCountDone && (0 == bracketDeep))
                     {
                         startColumnCounting = false;
@@ -676,9 +777,11 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
 
             case ',':
             {
-                if (!inSingleQuotes && !inDoubleQuotes && startColumnCounting && (1 == bracketDeep))
+                if (!inSingleQuotes && !inDoubleQuotes)
                 {
-                    columnCounter++;
+                    CHECK_KEYWORD();
+                    if(startColumnCounting && (1 == bracketDeep))
+                        columnCounter++;
                 }
                 if (startInsertColumnName)
                 {
@@ -856,8 +959,11 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
             m_context,
             rowSize,
             m_settings.m_bufferMemoryLimit != 0 ? m_settings.m_bufferMemoryLimit : DEFAULT_MEM_LIMIT,
-            selectTableName,
+            withQuery,
+            selectEndQuery,
+            selectColumnNamesAlias,
             timestampFlag,
+            isComplexQuery,
             statement));
 
         break;
