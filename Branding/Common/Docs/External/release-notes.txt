@@ -3,44 +3,34 @@ Magnitude Simba Oracle ODBC Data Connector Release Notes
 ==============================================================================
 
 The release notes provide details of enhancements, features, known issues, and 
-workflow changes in Simba Oracle ODBC Connector 2.0.0, as well as the version 
+workflow changes in Simba Oracle ODBC Connector 2.0.1, as well as the version 
 history. 
 
 
-2.0.0 ========================================================================
+2.0.1 ========================================================================
 
-Released 2021-11-15
+Released 2022-04-29
 
 Enhancements & New Features
    
- * [ORCL-762] Specify for Oracle Cloud Wallet
+ * [ORCL-780] Updated OpenSSL support
 
-   You can now specify the path to an Oracle Cloud Wallet configuration file 
-   or folder, allowing simultaneous cloud connections. For more information, 
-   see the Installation and Configuration Guide.
-
- * [ORCL-748] Support for MERGE
-
-   The connector now supports MERGE statements.
-   
- * [ORCL-765] Updated OpenSSL version
-
-   The connector now uses OpenSSL version 1.1.1l. Previously, the connector 
-   used version 1.1.1k.    
+   The connector now uses OpenSSL 1.1.1n for encryption of data. Previously 
+   the connector used OpenSSL 1.1.1l.
  
    
 Resolved Issues
-The following issues have been resolved in Simba Oracle ODBC Connector 2.0.0.
+The following issues have been resolved in Simba Oracle ODBC Connector 2.0.1.
 
- * [ORCL-748] In some cases, when inserting data into a table with specified 
-   column names, the connector returns an error or inserts invalid values.
- 
- * [ORCL-749] When retrieving LOB data, the connector takes much longer than 
-   expected to complete the process.
+ * [ORCL-771] In some cases, when inserting data into a table containing LOB
+   types, the connector returns an invalid column name error. 
 
-   This issue has been resolved. The connector's performance has been improved
-   significantly.
- 
+ * [ORCL-771] In some cases, when fetching the LOB size from a table, the 
+   connector returns an error.
+
+ * [ORCL-773] When binding an array of data using the MERGE statement, only
+   the first element of the array gets binded.
+
 
 Known Issues
 The following are known issues that you may encounter due to limitations in 
@@ -132,248 +122,39 @@ The following changes may disrupt established workflows for the connector.
 
 Version History ==============================================================
 
-1.4.10 -----------------------------------------------------------------------
+2.0.0 ------------------------------------------------------------------------
 
-Released 2021-06-30
-
-Enhancements & New Features
-
- * [ORCL-692][ORCL-720] Dynamic bind buffer length 
-
-   The connector can now determine the bind buffer length of a parameter 
-   dynamically, rather than using column size. To do this, select the Use 
-   Dynamic Bind Buffer check box (set the UseDynamicBindBuffer property to 
-   true). For more information, see the Installation and Configuration Guide.
-   
- * [ORCL-726] Improvements to existing properties
-
-   The DisableDefaultAutoIPD and EnableUserFilteration property names have 
-   been changed to AutoIPD and CatalogDetails respectively. The values of 
-   these properties have also been updated. For more information, see the 
-   Installation and Configuration Guide.  
- 
-   
-Resolved Issues
-The following issue has been resolved in Simba Oracle ODBC Connector 1.4.10.
-
- * [ORCL-724] When creating tables with Alteryx Designer, column names are
-   restricted to 30 characters or less.
- 
-   This issue has been resolved. The maximum column name length has been
-   increased to 128 characters for versions 12.2.0.1.0 and later. Versions 
-   below 12.2.0.1.0 are still set to 30 characters.
-   
-
-1.4.9 ------------------------------------------------------------------------
-
-Released 2021-05-14
+Released 2021-11-15
 
 Enhancements & New Features
    
- * Updated OpenSSL version
+ * [ORCL-762] Specify for Oracle Cloud Wallet
 
-   The connector now uses OpenSSL version 1.1.1k. Previously, the connector 
-   used version 1.1.1i.    
+   You can now specify the path to an Oracle Cloud Wallet configuration file 
+   or folder, allowing simultaneous cloud connections. For more information, 
+   see the Installation and Configuration Guide.
+
+ * [ORCL-748] Support for MERGE
+
+   The connector now supports MERGE statements.
    
-   
-Resolved Issues
-The following issue has been resolved in Simba Oracle ODBC Connector 1.4.9.
+ * [ORCL-765] Updated OpenSSL version
 
- * [ORCL-713] When converting numeric types to double, the connector rounds
-   the result incorrectly. 
-   
-
-1.4.8 ------------------------------------------------------------------------
-
-Released 2021-03-31
-
-Enhancements & New Features
-
- * [ORCL-664] Autonomous data source support
-
-   The connector now supports autonomous data sources within documents.
-
- * [ORCL-709] Upgraded third-party libraries 
-
-   The connector has been updated to use the following libraries:
-   - OpenSSL version 1.1.1i (previously 1.1.1g)
-   - ICU version 58.3.x (previously 58.2.x) 
-   
-
-Resolved Issues
-The following issues have been resolved in Simba Oracle ODBC Connector 1.4.8.
-
- * [ORCL-695] When inserting data using multiple parameter sets, and the first
-   parameter set is NULL, only the NULL data is inserted (all of the parameter 
-   sets are considered NULL).
-
- * [ORCL-695] Aggregate function columns and Oracle NUMBER data type without
-   scale and precision are not mapped correctly.
+   The connector now uses OpenSSL version 1.1.1l. Previously, the connector 
+   used version 1.1.1k.    
  
- * [ORCL-696] When using NULL columns in an aggregate function, the connector
-   returns an error.
-
-
-1.4.7 ------------------------------------------------------------------------
-
-Released 2021-02-26
-
-Resolved Issues
-The following issue has been resolved in Simba Oracle ODBC Driver 1.4.7.
-
- * [ORCL-672] In some cases, when you disable statement caching, alter the 
-   metadata, and then run a query, an error message is displayed or invalid 
-   data is returned because the driver incorrectly caches the queries.
    
-
-1.4.6 ------------------------------------------------------------------------
-
-Released 2020-12-31
-
 Resolved Issues
-The following issue has been resolved in Simba Oracle ODBC Driver 1.4.6.
+The following issues have been resolved in Simba Oracle ODBC Connector 2.0.0.
 
- * [ORCL-672] If a table contains double quotations ("), the driver does not
-   properly parse the query. 
-
-
-1.4.5 ------------------------------------------------------------------------
-
-Released 2020-10-05
-
-Enhancements & New Features
-
- * [ORCL-666] Updated logging configurations
+ * [ORCL-748] In some cases, when inserting data into a table with specified 
+   column names, the connector returns an error or inserts invalid values.
  
-   You can now configure logging for the current connection by setting the
-   logging configuration properties in the DSN or in a connection string. For
-   more information, see the Installation and Configuration Guide.
-   
- * [ORCL-482] Custom maximum name lengths
+ * [ORCL-749] When retrieving LOB data, the connector takes much longer than 
+   expected to complete the process.
 
-   You can now customize the maximum length of the names of catalogs, columns,
-   schemas, and tables. To do this, set the lengths using the connection 
-   properties MaxCatalogNameLen, MaxColumnNameLen, MaxSchemaNameLen, and 
-   MaxTableNameLen. For more information, see the Installation and 
-   Configuration Guide.
-   
- * [ORCL-667] Updated OpenSSL version
-
-   The driver now uses OpenSSL version 1.1.1g. Previously, the driver used 
-   OpenSSL version 1.1.1d. 
-
-
-Resolved Issues
-The following issue has been resolved in Simba Oracle ODBC Driver 1.4.5.
-
- * [ORCL-668] When converting interval types from C to SQL, the driver 
-   terminates unexpectedly.
-
-
-1.4.4 ------------------------------------------------------------------------
-
-Released 2020-08-28
-
-Resolved Issues
-The following issues have been resolved in Simba Oracle ODBC Driver 1.4.4.
-
- * [ORCL-639] If you use a workflow of PREPARE -> BIND -> EXECUTE -> BIND -> 
-   EXECUTE, the driver terminates unexpectedly.
-
- * [ORCL-640] When retrieving data from a NUMBER column that includes the 
-   value 1.000001, the driver returns "1.".
-
- * [ORCL-654] In some cases, when inserting large BLOB data, the data becomes 
-   truncated or replaced with NULL.
-
- * [ORCL-656] Fetching DECIMAL data truncates the data.
-
- * [ORCL-657] In some cases, non-English text is truncated.
-
-   This issue has been resolved. The driver incorrectly treated the COLUMNSIZE 
-   attribute in SqlBindParameter as a number of bytes rather than a number of 
-   characters. Now, the driver treates COLUMNSIZE as a number of characters.
-   
-
-1.4.3 ------------------------------------------------------------------------
-
-Released 2020-06-30
-
-Resolved Issues
-The following issues have been resolved in Simba Oracle ODBC Driver 1.4.3.
-
- * [ORCL-617] When using Oracle in-build functions to retrieve data containing
-   errors, the driver returns partial data.
-   
-   This issue has been resolved. The driver now returns an error message when
-   using Oracle in-build functions to retrieve data containing errors. 
-
- * [ORCL-630] The Simba Oracle Driver and Oracle Native Driver display  
-   TIMESTAMP data in different formats. 
-   
-   This issue has been resolved. The Simba Oracle Driver now follows the
-   Oracle Native Driver's format for TIMESTAMP data. 
-
-
-1.4.2 ------------------------------------------------------------------------
-
-Released 2020-02-14
-
-Enhancements & New Features
-
- * [ORCL-583] Updated Expat library
+   This issue has been resolved. The connector's performance has been improved
+   significantly.
  
-   The driver has been updated to use version 2.2.9 of the Expat library. 
-   Previously, the driver used version 2.2.0.
-
-
-Resolved Issues
-The following issues have been resolved in Simba Oracle ODBC Driver 1.4.2.
-
- * [ORCL-569] The driver terminates unexpectedly when both of the 
-   following occur:
-   - Multiple database drivers are loaded to the same process.
-   - One driver unloads and calls ICU's u_cleanup() function, while another 
-     driver continues to run and tries to access the memory space that has 
-     been cleaned up.
-
- * [ORCL-587] In some cases, the driver truncates data that uses a non-default
-   character set encoding.
-
-   This issue has been resolved. As a result of this change, the 
-   Enable Auto Encoding (or EnableAutoEncoding) configuration option is no 
-   longer supported. For more information, see the "Workflow Changes" section.
-
-
-1.4.1 ------------------------------------------------------------------------
-
-Released 2019-12-10
-
-Enhancements & New Features
-
- * [ORCL-572] Implemented timeouts for database round-trip calls using 
-   OCI_ATTR_CALL_TIMEOUT
- 
-   The driver now uses the OCI_ATTR_CALL_TIMEOUT attribute to set the 
-   round-trip timeout. To configure round-trip timeout through the driver, 
-   use the new Query Timeout (or QueryTimeout) property. For more 
-   information, see the Installation and Configuration Guide.
-
- * [ORCL-573] Standardized log file names
-
-   When logging is enabled, the driver now produces the following log files:
-   - A simbaoracleodbcdriver.log file that logs driver activity that is not
-     specific to a connection.
-   - A simbaoracleodbcdriver_connection_[Number].log for each connection made
-     to the database, where [Number] is a number that identifies each log
-     file. This file logs driver activity that is specific to the connection.
-
-
-Resolved Issues
-The following issue has been resolved in Simba Oracle ODBC Driver 1.4.1.
-
- * [ORCL-578] When the driver is installed on a macOS machine, the driver
-   does not load.
-
 
 ==============================================================================
