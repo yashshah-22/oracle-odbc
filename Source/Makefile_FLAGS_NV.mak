@@ -35,7 +35,7 @@ ifeq ($(BUILDSERVER),exe)
 SEN_LIBS = $(SEN_LIB_PATH)$(subst $(comma),$(space)$(SEN_LIB_PATH),$(DRV_NIX_SEN_LIBRARY_LIST),$(DRV_NIX_SEN_SERVER_LIBRARY_LIST))
 $(CFLAGS) += -DSERVER_TARGET
 else
-SEN_LIBS = $(SEN_LIB_PATH)$(subst $(comma),$(space)$(SEN_LIB_PATH),$(DRV_NIX_SEN_LIBRARY_LIST),$(DRV_NIX_SEN_ODBC_LIBRARY_LIST))
+SEN_LIBS = $(SEN_LIB_PATH)$(subst $(comma),$(comma)$(SEN_LIB_PATH),$(DRV_NIX_SEN_LIBRARY_LIST))
 endif
 
 # Add the driver support lib
