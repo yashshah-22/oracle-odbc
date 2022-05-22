@@ -1491,6 +1491,7 @@
     </TestSet>
 
     <TestSet SetFile="API/TestSets/CursorName.xml">
+        <Exclusion StartId="1" EndId="36">Touchstone Crash</Exclusion>
         <Ignorable type="Bug" StartId="1" EndId="34" driverManager="iodbc">Maybe a DM issue</Ignorable>
 
         <Exclusion StartId="9" EndId="12">SimbaEngine does not support positioned queries.</Exclusion>
