@@ -1496,24 +1496,24 @@
 
     <TestSet SetFile="API/TestSets/CursorName.xml">
         <Exclusion StartId="1" EndId="36">Touchstone Crash</Exclusion>
-        <Ignorable type="Bug" StartId="1" EndId="34" driverManager="iodbc">Maybe a DM issue</Ignorable>
+        <!--<Ignorable type="Bug" StartId="1" EndId="34" driverManager="iodbc">Maybe a DM issue</Ignorable>
 
-        <Exclusion StartId="9" EndId="12">SimbaEngine does not support positioned queries.</Exclusion>
+        <Exclusion StartId="9" EndId="12">SimbaEngine does not support positioned queries.</Exclusion>-->
 
         <!-- A simple query to initialize a cursor. -->
-        <SimpleSelectQuery>SELECT Column1 FROM internal_test.char_table</SimpleSelectQuery>
+        <!--<SimpleSelectQuery>SELECT Column1 FROM internal_test.char_table</SimpleSelectQuery>-->
 
         <!-- Test cursor names with different prefixes. -->
-        <CursorName>TestCursor</CursorName>
+        <!--<CursorName>TestCursor</CursorName>
         <SQLCURCursorName>SQLCURTestCursor</SQLCURCursorName>
-        <SQL_CURCursorName>SQL_CURTestCursor</SQL_CURCursorName>
+        <SQL_CURCursorName>SQL_CURTestCursor</SQL_CURCursorName>-->
 
         <!-- Positioned queries -->
-        <PositionedUpdateQuery>UPDATE internal_test.Char_table SET Column1 = Column1 WHERE CURRENT OF </PositionedUpdateQuery>
-        <PositionedDeleteQuery>DELETE FROM internal_test.Char_table WHERE CURRENT OF </PositionedDeleteQuery>
+        <!--<PositionedUpdateQuery>UPDATE internal_test.Char_table SET Column1 = Column1 WHERE CURRENT OF </PositionedUpdateQuery>
+        <PositionedDeleteQuery>DELETE FROM internal_test.Char_table WHERE CURRENT OF </PositionedDeleteQuery>-->
 
         <!-- Simple DML statement -->
-        <SimpleDMLStatement>UPDATE internal_test.Char_table SET Column1 = Column1</SimpleDMLStatement>
+        <!--<SimpleDMLStatement>UPDATE internal_test.Char_table SET Column1 = Column1</SimpleDMLStatement>-->
 
     </TestSet>
 
