@@ -22,9 +22,13 @@ public class ACPConstants
      */
     public static final String ORACLE_VERSION = "1.0.0.1000";
     /**
+     * The flag to check for angles for oracle
+     */
+    public static final boolean IS_A4O = System.getenv("DRV_PRODUCT").equals("SIMBA_AORC");;
+    /**
      * The Oracle ODBC adapter name.
      */
-    public static final String ORACLE_NAME = "SimbaOracleAdapter";
+    public static final String ORACLE_NAME = IS_A4O ? "SimbaAnglesForOracleAdapter" : "SimbaOracleAdapter";
 
     /**
      * The path to the Oracle ODBC Adapter 64-bit.
@@ -39,7 +43,7 @@ public class ACPConstants
     /**
      * Oracle ODBC license file name.
      */
-    public static final String ORACLE_LICENSE_FILE = "GatewayOracleAdapter.lic";
+    public static final String ORACLE_LICENSE_FILE = IS_A4O ? "GatewayAnglesForOracleAdapter.lic" : "GatewayOracleAdapter.lic";
 
     /**
      * The Oracle ODBC license path.
@@ -51,7 +55,7 @@ public class ACPConstants
     /**
      * Title.
      */
-    public static final String ORACLE_ADAPTER_TITLE = "Oracle";
+    public static final String ORACLE_ADAPTER_TITLE = IS_A4O ? "Angles for Oracle" : "Oracle";
 
     /**
      * Oracle ODBC Host

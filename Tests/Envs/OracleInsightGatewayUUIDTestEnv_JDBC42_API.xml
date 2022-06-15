@@ -2,7 +2,7 @@
 <!-- valid gateway, no gateway uuid -->
 <TestEnvironment>
     <Driver>com.simba.universal.jdbc42.Driver</Driver>
-    <ConnectionString>jdbc:simba://localhost;adapter=oracle;HOST=$(HOST);PORT=$(PORT);UID=$(UID);PWD=$(PWD);SVC=orcl.simba.ad;</ConnectionString>
+    <ConnectionString>jdbc:simba://localhost;adapter=oracle;HOST=$(HOST);PORT=$(PORT);UID=$(UID);PWD=$(PWD);SVC=orcl.simba.ad;AOServerUrl=$(AOServerUrl);AOServerUser=$(AOServerUser);AOServerPass=$(AOServerPass);AOServerConnID=$(AOServerConnID);AOServerAuthType=basic</ConnectionString>
     <SqlWCharEncoding>UTF-16</SqlWCharEncoding>
     <GenerateResults>false</GenerateResults>
 </TestEnvironment>

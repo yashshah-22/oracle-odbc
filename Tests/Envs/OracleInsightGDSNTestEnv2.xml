@@ -2,5 +2,5 @@
 <!-- no gdsn, valid gdsn uuid -->
 <TestEnvironment>
     <SqlWCharEncoding>UTF-16</SqlWCharEncoding>
-    <ConnectionString>driver={Simba Universal ODBC Driver};gdsn_uuid=7721DCECF4F3434694D488D7A62508B3;HOST=$(HOST);PORT=$(PORT);UID=$(UID);PWD=$(PWD);SVC=orcl.simba.ad;</ConnectionString>
+    <ConnectionString>driver={Simba Universal ODBC Driver};gdsn_uuid=7721DCECF4F3434694D488D7A62508B3;HOST=$(HOST);PORT=$(PORT);UID=$(UID);PWD=$(PWD);SVC=orcl.simba.ad;AOServerUrl=$(AOServerUrl);AOServerUser=$(AOServerUser);AOServerPass=$(AOServerPass);AOServerConnID=$(AOServerConnID);AOServerAuthType=basic</ConnectionString>
 </TestEnvironment>

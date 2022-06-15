@@ -2,6 +2,6 @@
 <!-- valid gateway, no gateway uuid -->
 <TestEnvironment>
     <SqlWCharEncoding>UTF-16</SqlWCharEncoding>
-    <ConnectionString>driver={Simba Universal ODBC Driver};adapter=oracle;HOST=$(HOST);PORT=$(PORT);UID=$(UID);PWD=$(PWD);SVC=orcl.simba.ad</ConnectionString>
+    <ConnectionString>driver={Simba Universal ODBC Driver};adapter=oracle;HOST=$(HOST);PORT=$(PORT);UID=$(UID);PWD=$(PWD);SVC=orcl.simba.ad;AOServerUrl=$(AOServerUrl);AOServerUser=$(AOServerUser);AOServerPass=$(AOServerPass);AOServerConnID=$(AOServerConnID);AOServerAuthType=basic</ConnectionString>
 </TestEnvironment>
 
