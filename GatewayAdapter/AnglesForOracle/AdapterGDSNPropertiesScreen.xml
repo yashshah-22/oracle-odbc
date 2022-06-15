@@ -11,7 +11,6 @@
                     <TextField id="SVC" label="Service Name" :isRequired=true description="Service Name of the Oracle database." @input="update()" />
                     <TextField id="UID" label="User" :isRequired=false description="User name used to access the Oracle server." @input="update()" />
                     <PasswordField id="PWD" label="Password" :isRequired=false description="Password for the user name used to access the Oracle server." @input="update()" />
-                    <Checkbox id="UseVirtualViews" label="Virutal Views" :options="[{text: 'Enabled', value: 'True'}, {text: 'Disabled', value: 'False'}]" default="True" @input="update()" style = "visibility : hidden" />
                 </div>
             ]]>
         </Markup>
@@ -55,10 +54,17 @@
         <Name>Angles</Name>
         <Markup>
             <![CDATA[
-               <div>
-                   <TextField id="AOServerUrl" label="Server" :isRequired=true description="The URL of the Angles for Oracle Server" @input="update()"/>
-                   <TextField id="AOServerUser" label="User" :isRequired=true description="User name used to access the Angles for Oracle Server." @input="update()" />
-                   <PasswordField id="AOServerPass" label="Password" :isRequired=true description="Password for the user name used to access the Angles for Oracle Server." @input="update()" />
+                <div>
+                    <TextField id="AOServerUrl" label="Server" :isRequired=true description="The URL of the Angles for Oracle Server" @input="update()"/>
+                    <TextField id="AOServerUser" label="User" :isRequired=true description="User name used to access the Angles for Oracle Server." @input="update()" />
+                    <TabSet label="Authentication Type" id="AOServerAuthType" :options="[{text: 'Basic', value: 'basic'}, {text: 'Token', value: 'token'}]" default="basic" @input="update()">
+                        <Tab label="Basic" value="basic">
+                            <PasswordField id="AOServerPass" label="Password" :isRequired=true description="Password for the user name used to access the Angles for Oracle Server." @input="update()" />
+                        </Tab>
+                        <Tab label="Token" value="token">
+                            <PasswordField id="AOServerAccessToken" label="Access Token" :isRequired=true description="Access token used to access the Angles for Oracle Server." @input="update()" />
+                        </Tab>
+                    </Tabset>
                 </div>
             ]]>
         </Markup>

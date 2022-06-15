@@ -16,17 +16,29 @@
     <PluginUUID>02af2520-5c2c-4ae8-be08-a1ed21739b91</PluginUUID>
     <PluginVersion>1.0</PluginVersion>
     <SourceApplicationCode>AORC</SourceApplicationCode>
-    <AdapterType>Standard</AdapterType>
+    <AdapterType>AnglesSAML</AdapterType>
     <FeatureRequirements>
         <Feature>
             <UUID>E81C3838-C959-4867-8529-795903B84404</UUID>
             <Name>ODBC Custom Data Types</Name>
             <GatewayComponent>Universal ODBC Connector</GatewayComponent>
         </Feature>
+        <Feature>
+            <UUID>7C3178F6-28DF-4EB9-86B2-30185EF3E0D1</UUID>
+            <Name>Browser Authentication</Name>
+            <GatewayComponent>Gateway Settings</GatewayComponent>
+        </Feature>
+        <Feature>
+            <UUID>26CCE29B-657F-4532-99AB-F6B175271EB9</UUID>
+            <Name>JDBC Custom Data Types</Name>
+            <GatewayComponent>Universal JDBC Connector</GatewayComponent>
+        </Feature>
     </FeatureRequirements>
     <SensitiveKeys>
         <Key>PWD</Key>
         <Key>AOServerPass</Key>
+        <Key>AOServerAccessToken</Key>
+        <Key>AOServerRefreshToken</Key>
     </SensitiveKeys>
     <PackageFiles>
         <File>Metadata\AdapterManifest.xml</File>
