@@ -620,6 +620,8 @@ void OCISimpleResultSet::LobFetchSize()
         OCI_DEFAULT);
     if (OCI_ERROR == errCode)
     {
+        errCode = OCIStmtRelease(stmt, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
+        CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
         m_resultType = RT_NONARRAYSIMPLE;
         return;
     }
@@ -635,6 +637,8 @@ void OCISimpleResultSet::LobFetchSize()
         32);
     if (OCI_ERROR == errCode)
     {
+        errCode = OCIStmtRelease(stmt, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
+        CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
         m_resultType = RT_NONARRAYSIMPLE;
         return;
     }
@@ -644,6 +648,16 @@ void OCISimpleResultSet::LobFetchSize()
     int size = sizeof(lobSizes[0]);
     for (simba_uint16 i = 0; i < lobColumnCount; ++i)
     {
+        // Set default values for LOB size, since null LOB doesn't edit memory.
+        if (m_isCharLob[i])
+        {
+            lobSizes[i] = 0;
+        }
+        else
+        {
+            // First 4 bytes are contain size followed by data.
+            lobSizes[i] = OCI_T_LBI_LLENGTH;
+        }
         errCode = OCIDefineByPos(
             stmt,
             &def,
