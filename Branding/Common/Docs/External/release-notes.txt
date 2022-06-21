@@ -3,33 +3,19 @@ Magnitude Simba Oracle ODBC Data Connector Release Notes
 ==============================================================================
 
 The release notes provide details of enhancements, features, known issues, and 
-workflow changes in Simba Oracle ODBC Connector 2.0.1, as well as the version 
+workflow changes in Simba Oracle ODBC Connector 2.0.2, as well as the version 
 history. 
 
 
-2.0.1 ========================================================================
+2.0.2 ========================================================================
 
-Released 2022-04-29
-
-Enhancements & New Features
-   
- * [ORCL-780] Updated OpenSSL support
-
-   The connector now uses OpenSSL 1.1.1n for encryption of data. Previously 
-   the connector used OpenSSL 1.1.1l.
- 
-   
+Released 2022-06-30
+  
 Resolved Issues
-The following issues have been resolved in Simba Oracle ODBC Connector 2.0.1.
+The following issue has been resolved in Simba Oracle ODBC Connector 2.0.2.
 
- * [ORCL-771] In some cases, when inserting data into a table containing LOB
-   types, the connector returns an invalid column name error. 
-
- * [ORCL-771] In some cases, when fetching the LOB size from a table, the 
-   connector returns an error.
-
- * [ORCL-773] When binding an array of data using the MERGE statement, only
-   the first element of the array gets binded.
+ * [ORCL-786] When retrieving an LOB column containing only null data, the 
+   connector terminates unexpectedly.
 
 
 Known Issues
@@ -121,6 +107,31 @@ The following changes may disrupt established workflows for the connector.
 
 
 Version History ==============================================================
+
+2.0.1 ------------------------------------------------------------------------
+
+Released 2022-04-29
+
+Enhancements & New Features
+   
+ * [ORCL-780] Updated OpenSSL support
+
+   The connector now uses OpenSSL 1.1.1n for encryption of data. Previously 
+   the connector used OpenSSL 1.1.1l.
+ 
+   
+Resolved Issues
+The following issues have been resolved in Simba Oracle ODBC Connector 2.0.1.
+
+ * [ORCL-771] In some cases, when inserting data into a table containing LOB
+   types, the connector returns an invalid column name error. 
+
+ * [ORCL-771] In some cases, when fetching the LOB size from a table, the 
+   connector returns an error.
+
+ * [ORCL-773] When binding an array of data using the MERGE statement, only
+   the first element of the array gets binded.
+   
 
 2.0.0 ------------------------------------------------------------------------
 
