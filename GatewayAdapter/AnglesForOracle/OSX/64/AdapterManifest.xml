@@ -8,7 +8,7 @@
     </Name>
     <OS>OSX</OS>
     <Bitness>universal</Bitness>
-    <Version>2.0.0.1000</Version>
+    <Version>1.0.0.1000</Version>
     <SaaS>False</SaaS>
     <MinimumMagnitudeGatewayVersion>2.6.2.1001</MinimumMagnitudeGatewayVersion>
     <AdapterExecutable>anglesfororacleodbc_sb64</AdapterExecutable>
