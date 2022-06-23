@@ -3,16 +3,27 @@ Magnitude Angles for Oracle Data Connector Release Notes
 ============================================================================== 
 
 The release notes provide details of enhancements, features, known issues, and
-workflow changes in Angles for Oracle Connector 2.0.0, as well as the version 
+workflow changes in Angles for Oracle Connector 2.0.2, as well as the version 
 history. 
 
 
-2.0.0 ========================================================================
+2.0.2 ========================================================================
 
-Released 2021-08-10
+Released 2022-06-17
 
- * Version 2.0.0 is the initial release of the Angles for Oracle Connector. 
- 
+ * Access token authentication 
+
+   You can now authenticate your connection by providing an access token. To
+   do this, set the Authentication Type option to Token (set the 
+   AOServerAuthType property to Token), and then in the new Access Token field
+   type your access token (set AOServerAccessToken to your access token). For 
+   more information, see the User Guide.
+
+ * Proxy support
+
+   The connector now supports proxy configurations. For more information, see 
+   the User Guide.
+
 
 Known Issues 
 The following are known issues that you may encounter due to limitations in 
@@ -29,6 +40,14 @@ the data source, the connector, or an application.
    unresponsive, restart the application using the connector to re-enable 
    access.
 
- 
+
+Version History ==============================================================
+
+2.0.0 ------------------------------------------------------------------------
+
+Released 2021-08-10
+
+ * Version 2.0.0 was the initial release of the Angles for Oracle Connector. 
+
  
 ==============================================================================
