@@ -39,6 +39,7 @@
         <Key>AOServerPass</Key>
         <Key>AOServerAccessToken</Key>
         <Key>AOServerRefreshToken</Key>
+        <Key>AOServerProxyPass</Key>
     </SensitiveKeys>
     <PackageFiles>
         <File>Metadata\AdapterManifest.xml</File>
