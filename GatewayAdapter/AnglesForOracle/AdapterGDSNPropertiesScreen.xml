@@ -70,4 +70,17 @@
         </Markup>
     <TabOrder>4</TabOrder>
     </Tab>
+    <Tab>
+        <Name>Proxy</Name>
+        <Markup>
+            <![CDATA[
+                <div>
+                    <TextField id="AOServerProxyURL" label="Proxy Host" :isRequired=false description="Host name or IP address of an HTTP proxy to connect through." @input="update()"/>
+                    <NumberField id="AOServerProxyPort" label="Proxy Port" :isRequired=false description="Port number the HTTP proxy uses to listen for client connections (1-65535)."  min=1 max=65535 @input="update()" />
+                    <TextField id="AOServerProxyUsername" label="Proxy User ID" :isRequired=false description="User ID required to access the HTTP proxy." @input="update()" />
+                    <PasswordField id="AOServerProxyPass" label="Proxy Password" :isRequired=false description="Password required to access the HTTP proxy." @input="update()" />
+            ]]>
+        </Markup>
+    <TabOrder>5</TabOrder>
+    </Tab>
 </Tabs>
