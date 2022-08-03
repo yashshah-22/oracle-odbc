@@ -1,41 +1,75 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <AdapterManifest>
     <Uuid>7721DCECF4F3434694D488D7A62508B3</Uuid>
-	<Name>
-		<ShortName>Oracle</ShortName>
-		<LongName>OracleODBC</LongName>
-		<ProductName>Gateway Oracle Adapter</ProductName>
-	</Name>
-	<OS>OSX</OS>
-	<Bitness>64</Bitness>
-	<Version>1.2.8.1045</Version>
-	<SaaS>False</SaaS>
-	<MinimumMagnitudeGatewayVersion>1.0.0.1000</MinimumMagnitudeGatewayVersion>
-	<AdapterExecutable>OracleODBC_sb64</AdapterExecutable>
+    <Name>
+        <ShortName>oracle</ShortName>
+        <LongName>Oracle</LongName>
+        <ProductName>Simba Oracle Connector</ProductName>
+    </Name>
+    <OS>OSX</OS>
+    <Bitness>universal</Bitness>
+    <Version>1.0.0.1000</Version>
+    <SaaS>False</SaaS>
+    <MinimumMagnitudeGatewayVersion>2.6.2.1001</MinimumMagnitudeGatewayVersion>
+    <AdapterExecutable>oracleodbc_sb64</AdapterExecutable>
+    <IniFileName>simba.oracleodbc.ini</IniFileName>
     <LicenseFileName>GatewayOracleAdapter.lic</LicenseFileName>
+    <PluginUUID>02af2520-5c2c-4ae8-be08-a1ed21739b91</PluginUUID>
+    <PluginVersion>1.0</PluginVersion>
     <SourceApplicationCode>ORCL</SourceApplicationCode>
     <AdapterType>Standard</AdapterType>
+    <FeatureRequirements>
+        <Feature>
+            <UUID>E81C3838-C959-4867-8529-795903B84404</UUID>
+            <Name>ODBC Custom Data Types</Name>
+            <GatewayComponent>Universal ODBC Connector</GatewayComponent>
+        </Feature>
+        <Feature>
+            <UUID>26CCE29B-657F-4532-99AB-F6B175271EB9</UUID>
+            <Name>JDBC Custom Data Types</Name>
+            <GatewayComponent>Universal JDBC Connector</GatewayComponent>
+        </Feature>
+    </FeatureRequirements>
+    <SensitiveKeys>
+        <Key>UID</Key>
+        <Key>PWD</Key>
+    </SensitiveKeys>
     <PackageFiles>
-    	<File>Metadata\AdapterManifest.xml</File>
-        <File>Metadata\AdapterETW.xml</File>
-        <File>Metadata\AdapterRegistrySettings.xml</File>
-        <File>Metadata\AdapterGDSNPropertiesScreen.xml</File>
-		<File>Metadata\AdapterPropertiesScreen.xml</File>
-		<File>Adapter\OracleODBC.did</File>
-		<File>Adapter\OracleODBC_sb64</File>
-		<File>Adapter\libclntsh.dylib</File>
-		<File>Adapter\libclntsh.dylib.12.1</File>
-		<File>Adapter\libclntshcore.dylib.12.1</File>
-		<File>Adapter\libnnz12.dylib</File>
-		<File>Adapter\libocci.dylib</File>
-		<File>Adapter\libocci.dylib.12.1</File>
-		<File>Adapter\libociei.dylib</File>
-		<File>Adapter\libons.dylib</File>
-		<File>Adapter\ErrorMessages\en-US\OCIMessages.xml</File>
-		<File>Adapter\ErrorMessages\en-US\ODBCMessages.xml</File>
-		<File>Adapter\ErrorMessages\en-US\ServerMessages.xml</File>
-		<File>Adapter\ErrorMessages\en-US\CSCommonMessages.xml</File>
-		<File>Adapter\ErrorMessages\en-US\DSMessages.xml</File>
-		<File>Adapter\ErrorMessages\en-US\SQLEngineMessages.xml</File>
+        <File>Metadata/AdapterManifest.xml</File>
+        <File>Metadata/AdapterETW.xml</File>
+        <File>Metadata/AdapterGDSNPropertiesScreen.xml</File>
+        <File>Metadata/AdapterPropertiesScreen.xml</File>
+        <File>Adapter/OracleODBC.did</File>
+        <File>Adapter/oracleodbc_sb64</File>
+        <File>Adapter/oracleAdapter.plist</File>
+        <File>Adapter/simba.oracleodbc.ini</File>
+        <File>Adapter/libclntsh.dylib</File>
+        <File>Adapter/libclntsh.dylib.10.1</File>
+        <File>Adapter/libclntsh.dylib.11.1</File>
+        <File>Adapter/libclntsh.dylib.12.1</File>
+        <File>Adapter/libclntsh.dylib.18.1</File>
+        <File>Adapter/libclntsh.dylib.19.1</File>
+        <File>Adapter/libclntshcore.dylib.19.1</File>
+        <File>Adapter/libnnz19.dylib</File>
+        <File>Adapter/libocci.dylib</File>
+        <File>Adapter/libocci.dylib.10.1</File>
+        <File>Adapter/libocci.dylib.11.1</File>
+        <File>Adapter/libocci.dylib.12.1</File>
+        <File>Adapter/libocci.dylib.18.1</File>
+        <File>Adapter/libocci.dylib.19.1</File>
+        <File>Adapter/libociei.dylib</File>
+        <File>Adapter/libociicus.dylib</File>
+        <File>Adapter/libocijdbc19.dylib</File>
+        <File>Adapter/liboramysql19.dylib</File>
+        <File>Adapter/ErrorMessages/en-US/OCIMessages.xml</File>
+        <File>Adapter/ErrorMessages/en-US/ODBCMessages.xml</File>
+        <File>Adapter/ErrorMessages/en-US/ServerMessages.xml</File>
+        <File>Adapter/ErrorMessages/en-US/CSCommonMessages.xml</File>
+        <File>Adapter/ErrorMessages/en-US/DSMessages.xml</File>
+        <File>Adapter/ErrorMessages/en-US/SQLEngineMessages.xml</File>
+        <File>Plugin/64/SSDPlugin.dylib</File>
+        <File>Plugin/64/ClientPluginManifest.xml</File>
+        <File>Misc/Simba Oracle Connector User Guide.pdf</File>
+        <File>Misc/release-notes.txt</File>
     </PackageFiles>
 </AdapterManifest>
