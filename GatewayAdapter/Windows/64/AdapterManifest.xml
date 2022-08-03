@@ -8,7 +8,7 @@
     </Name>
     <OS>Windows</OS>
     <Bitness>64</Bitness>
-    <Version>1.4.10.1010</Version>
+    <Version>1.0.0.1000</Version>
     <SaaS>False</SaaS>
     <MinimumMagnitudeGatewayVersion>2.6.0.1000</MinimumMagnitudeGatewayVersion>
     <AdapterExecutable>OracleODBC_sb64.exe</AdapterExecutable>
@@ -22,6 +22,11 @@
             <UUID>E81C3838-C959-4867-8529-795903B84404</UUID>
             <Name>ODBC Custom Data Types</Name>
             <GatewayComponent>Universal ODBC Connector</GatewayComponent>
+        </Feature>
+        <Feature>
+            <UUID>26CCE29B-657F-4532-99AB-F6B175271EB9</UUID>
+            <Name>JDBC Custom Data Types</Name>
+            <GatewayComponent>Universal JDBC Connector</GatewayComponent>
         </Feature>
     </FeatureRequirements>
     <SensitiveKeys>
