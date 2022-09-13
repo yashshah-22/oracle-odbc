@@ -17,19 +17,19 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "OracleODBC", "OracleODBC_vs
 		{CA4DFAF9-0BB6-456A-AE63-991EBD312F73} = {CA4DFAF9-0BB6-456A-AE63-991EBD312F73}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SimbaDSI", "..\..\..\..\..\..\SimbaEngine\Maintenance\10.1\Product\Source\DSI\C++\SimbaDSI_vs2015.vcxproj", "{050E4727-E859-49C3-9257-2C38C1984A0B}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SimbaDSI", "..\..\..\..\..\..\SimbaEngine\Maintenance\10.2\Product\Source\DSI\C++\SimbaDSI_vs2015.vcxproj", "{050E4727-E859-49C3-9257-2C38C1984A0B}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SimbaODBC", "..\..\..\..\..\..\SimbaEngine\Maintenance\10.1\Product\Source\ODBC\SimbaODBC_vs2015.vcxproj", "{3B9CF38B-221A-4CF2-A42C-28C840EF61DF}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SimbaODBC", "..\..\..\..\..\..\SimbaEngine\Maintenance\10.2\Product\Source\ODBC\SimbaODBC_vs2015.vcxproj", "{3B9CF38B-221A-4CF2-A42C-28C840EF61DF}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SimbaSupport", "..\..\..\..\..\..\SimbaEngine\Maintenance\10.1\Product\Source\Support\SimbaSupport_vs2015.vcxproj", "{227D4E9A-7785-4181-A538-DE13AE8A344D}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SimbaSupport", "..\..\..\..\..\..\SimbaEngine\Maintenance\10.2\Product\Source\Support\SimbaSupport_vs2015.vcxproj", "{227D4E9A-7785-4181-A538-DE13AE8A344D}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "DriverSupport", "..\..\..\..\..\DriverShared\DriverSupport\Maintenance\10.1\Source\DriverSupport_vs2015_NV.vcxproj", "{F223488A-354C-4933-B318-6FA09EC26109}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Tools", "..\..\..\..\..\..\SimbaShared\Tools\Maintenance\1.0\source\Tools_vs2015.vcxproj", "{8D6D9D11-3CFE-49AC-B2B3-8008F7A7205F}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CSCommon", "..\..\..\..\..\..\SimbaEngine\Maintenance\10.1\Product\Source\ClientServer\CSCommon_vs2015.vcxproj", "{8EE75AC2-160D-490F-8034-5AFDF552BB24}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CSCommon", "..\..\..\..\..\..\SimbaEngine\Maintenance\10.2\Product\Source\ClientServer\CSCommon_vs2015.vcxproj", "{8EE75AC2-160D-490F-8034-5AFDF552BB24}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SimbaServer", "..\..\..\..\..\..\SimbaEngine\Maintenance\10.1\Product\Source\ClientServer\Server\SimbaServer_vs2015.vcxproj", "{CA4DFAF9-0BB6-456A-AE63-991EBD312F73}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SimbaServer", "..\..\..\..\..\..\SimbaEngine\Maintenance\10.2\Product\Source\ClientServer\Server\SimbaServer_vs2015.vcxproj", "{CA4DFAF9-0BB6-456A-AE63-991EBD312F73}"
 	ProjectSection(ProjectDependencies) = postProject
 		{050E4727-E859-49C3-9257-2C38C1984A0B} = {050E4727-E859-49C3-9257-2C38C1984A0B}
 		{3E8C4E53-7FCD-4D22-B3C7-4D4F99E11789} = {3E8C4E53-7FCD-4D22-B3C7-4D4F99E11789}
@@ -38,7 +38,7 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SimbaServer", "..\..\..\..\
 		{8EE75AC2-160D-490F-8034-5AFDF552BB24} = {8EE75AC2-160D-490F-8034-5AFDF552BB24}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SimbaServerMain", "..\..\..\..\..\..\SimbaEngine\Maintenance\10.1\Product\Source\ClientServer\ServerMain\SimbaServerMain_vs2015.vcxproj", "{3E8C4E53-7FCD-4D22-B3C7-4D4F99E11789}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SimbaServerMain", "..\..\..\..\..\..\SimbaEngine\Maintenance\10.2\Product\Source\ClientServer\ServerMain\SimbaServerMain_vs2015.vcxproj", "{3E8C4E53-7FCD-4D22-B3C7-4D4F99E11789}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

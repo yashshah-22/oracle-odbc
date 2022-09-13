@@ -10,7 +10,7 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "OracleODBCClientPlugin", "O
 		{227D4E9A-7785-4181-A538-DE13AE8A344D} = {227D4E9A-7785-4181-A538-DE13AE8A344D}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SimbaSupport", "..\..\..\..\..\..\..\SimbaEngine\Maintenance\10.1\Product\Source\Support\SimbaSupport_vs2015.vcxproj", "{227D4E9A-7785-4181-A538-DE13AE8A344D}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SimbaSupport", "..\..\..\..\..\..\..\SimbaEngine\Maintenance\10.2\Product\Source\Support\SimbaSupport_vs2015.vcxproj", "{227D4E9A-7785-4181-A538-DE13AE8A344D}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Tools", "..\..\..\..\..\..\..\SimbaShared\Tools\Maintenance\1.0\source\Tools_vs2015.vcxproj", "{8D6D9D11-3CFE-49AC-B2B3-8008F7A7205F}"
 EndProject
