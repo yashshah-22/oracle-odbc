@@ -105,7 +105,7 @@ const ServerDSIIPluginErrorV1* SSDP_CALLBACK PluginOCISTCNumericToCharCvt::Conve
                 {
                     // Note: This is a workaround. 
                     // ToDo: Find out why and where platform is being unnitialized or set to NULL.       
-                    Platform::InitializePlatform(false);
+                    Platform::InitializePlatform(false, Platform::DriverType::ODBC);
 
                     NumericTypesConversion::ConvertExactNumericToWChar(
                         buffer,
