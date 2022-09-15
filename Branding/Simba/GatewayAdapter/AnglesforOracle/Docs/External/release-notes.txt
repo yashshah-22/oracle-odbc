@@ -3,26 +3,22 @@ Magnitude Angles for Oracle Data Connector Release Notes
 ============================================================================== 
 
 The release notes provide details of enhancements, features, known issues, and
-workflow changes in Angles for Oracle Connector 2.0.2, as well as the version 
+workflow changes in Angles for Oracle Connector 2.0.3, as well as the version 
 history. 
 
 
-2.0.2 ========================================================================
+2.0.3 ========================================================================
 
-Released 2022-06-17
+Released 2022-09-19
 
- * Access token authentication 
+ * [ORCL-805] JDBC custom plugin support 
 
-   You can now authenticate your connection by providing an access token. To
-   do this, set the Authentication Type option to Token (set the 
-   AOServerAuthType property to Token), and then in the new Access Token field
-   type your access token (set AOServerAccessToken to your access token). For 
-   more information, see the User Guide.
+   The connector now supports JDBC custom plugins.
 
- * Proxy support
+ * [ORCL-807] Updated ICU library 
 
-   The connector now supports proxy configurations. For more information, see 
-   the User Guide.
+   The connector has been updated to use ICU version 69.1.x. Previously, it 
+   used version 58.3.x.
 
 
 Known Issues 
@@ -42,6 +38,24 @@ the data source, the connector, or an application.
 
 
 Version History ==============================================================
+
+2.0.2 ========================================================================
+
+Released 2022-06-17
+
+ * Access token authentication 
+
+   You can now authenticate your connection by providing an access token. To
+   do this, set the Authentication Type option to Token (set the 
+   AOServerAuthType property to Token), and then in the new Access Token field
+   type your access token (set AOServerAccessToken to your access token). For 
+   more information, see the User Guide.
+
+ * Proxy support
+
+   The connector now supports proxy configurations. For more information, see 
+   the User Guide.
+   
 
 2.0.0 ------------------------------------------------------------------------
 
