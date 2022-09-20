@@ -70,7 +70,7 @@ namespace {
         const ServerDSIIPluginTypeDescriptor typeDescriptor = { sizeof(TDWTimestamp),/*size_t Size;*/
             0,/*uint8_t Alignment;*/
             descriptorFields,/*const ServerDSIIPluginField* Fields;*/
-            1,/*size_t NumFields;*/
+            7,/*size_t NumFields;*/
             PluginOCITimestampType::ValidationFn/*const ServerDSIIPluginErrorV1* (SSDP_CALLBACK *ValidationFn)(const struct ServerDSIIPluginSQLTypeV1*, const void* / * in_data * /, size_t / * in_length * /);*/
         };
         return typeDescriptor;
@@ -83,13 +83,33 @@ PluginOCITimestampType::PluginOCITimestampType() :
     m_metadataFields(GetCustomMetadataFields()),
     m_typeDefaults(GetOCITimestampTypeDefaults()),
     m_descriptorFields(),
-    m_typeDescriptor(GetOCITimestampTypeDescriptor(&m_descriptorFields))
+    m_typeDescriptor(GetOCITimestampTypeDescriptor(m_descriptorFields))
 {
     VTable = &s_vtable;
 
-    m_descriptorFields.Type = SERVER_DSII_PLUGIN_FIELD_VAR_BYTES;
-    m_descriptorFields.Offset = 0;
-    m_descriptorFields.Size = 0;
+    TDWTimestamp temp;
+
+    m_descriptorFields[0].Type = SERVER_DSII_PLUGIN_FIELD_I16;
+    m_descriptorFields[0].Offset = OFFSET_OF(temp, Year);
+
+    m_descriptorFields[1].Type = SERVER_DSII_PLUGIN_FIELD_U16;
+    m_descriptorFields[1].Offset = OFFSET_OF(temp, Month);
+
+    m_descriptorFields[2].Type = SERVER_DSII_PLUGIN_FIELD_U16;
+    m_descriptorFields[2].Offset = OFFSET_OF(temp, Day);
+
+    m_descriptorFields[3].Type = SERVER_DSII_PLUGIN_FIELD_U16;
+    m_descriptorFields[3].Offset = OFFSET_OF(temp, Hour);
+
+    m_descriptorFields[4].Type = SERVER_DSII_PLUGIN_FIELD_U16;
+    m_descriptorFields[4].Offset = OFFSET_OF(temp, Minute);
+
+    m_descriptorFields[5].Type = SERVER_DSII_PLUGIN_FIELD_U16;
+    m_descriptorFields[5].Offset = OFFSET_OF(temp, Second);
+
+    m_descriptorFields[6].Type = SERVER_DSII_PLUGIN_FIELD_U32;
+    m_descriptorFields[6].Offset = OFFSET_OF(temp, Fraction);
+
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////

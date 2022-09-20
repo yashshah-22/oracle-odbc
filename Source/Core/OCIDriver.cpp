@@ -162,14 +162,45 @@ AutoPtr<Simba::DSI::ServerSemantics> OCIDriver::CreateServerSemantics()
             {
             case SQLT_NUM:
             {
-                return TypeDescriptor(Field(Field::FIELD_VAR_BYTES, 0, sizeof(TDWExactNumericType)));
+
+                std::vector<Field> fields;
+
+                int offset = sizeof(simba_int32);
+
+                // LargeInteger fields
+                for (int i = 0; i < 14; ++i)
+                {
+                    fields.push_back(Field(Field::FIELD_U32, offset));
+                    offset += sizeof(simba_uint32);
+                }
+                fields.push_back(Field(Field::FIELD_U16, offset));
+                offset += sizeof(simba_uint32);
+
+                // non-LargeInteger fields
+                fields.push_back(Field(Field::FIELD_I8, offset));
+                offset += sizeof(simba_int8);
+                fields.push_back(Field(Field::FIELD_I8, offset));
+
+                fields.push_back(Field(Field::FIELD_I32, 0));
+
+                return TypeDescriptor(fields, sizeof(TDWExactNumericType));
             }
             case SQLT_DATE:
             case SQLT_TIMESTAMP:
             case SQLT_TIMESTAMP_TZ:
             case SQLT_TIMESTAMP_LTZ:
             {
-                return TypeDescriptor(Field(Field::FIELD_VAR_BYTES, 0, sizeof(TDWTimestamp)));
+                TDWTimestamp tempTimestamp;
+
+                std::vector<Field> fields;
+                fields.push_back(Field(Field::FIELD_I16, OFFSET_OF(tempTimestamp, Year)));
+                fields.push_back(Field(Field::FIELD_U16, OFFSET_OF(tempTimestamp, Month)));
+                fields.push_back(Field(Field::FIELD_U16, OFFSET_OF(tempTimestamp, Day)));
+                fields.push_back(Field(Field::FIELD_U16, OFFSET_OF(tempTimestamp, Hour)));
+                fields.push_back(Field(Field::FIELD_U16, OFFSET_OF(tempTimestamp, Minute)));
+                fields.push_back(Field(Field::FIELD_U16, OFFSET_OF(tempTimestamp, Second)));
+                fields.push_back(Field(Field::FIELD_U32, OFFSET_OF(tempTimestamp, Fraction)));
+                return TypeDescriptor(fields, sizeof(TDWTimestamp));
             }
             case SQLT_INTERVAL_YM:
             {

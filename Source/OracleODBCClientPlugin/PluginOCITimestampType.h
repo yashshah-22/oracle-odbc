@@ -64,7 +64,7 @@ private:
     const ServerDSIIPluginSqlTypeIDV1 m_typeID;
     const ServerDSIIPluginMetadataFields m_metadataFields;
     const ServerDSIIPluginSqlTypeParamsV1 m_typeDefaults;
-    ServerDSIIPluginField m_descriptorFields;
+    ServerDSIIPluginField m_descriptorFields[7];
     const ServerDSIIPluginTypeDescriptor m_typeDescriptor;
 };
 
