@@ -67,10 +67,10 @@ namespace {
     // Helper function to return Type Descriptor for OCI Numeric Type type
     const ServerDSIIPluginTypeDescriptor GetOCINumericTypeDescriptor(ServerDSIIPluginField* descriptorFields)
     {
-        const ServerDSIIPluginTypeDescriptor typeDescriptor = { 68,/*size_t Size;*/
+        const ServerDSIIPluginTypeDescriptor typeDescriptor = { sizeof(TDWExactNumericType),/*size_t Size;*/
             0,/*uint8_t Alignment;*/
             descriptorFields,/*const ServerDSIIPluginField* Fields;*/
-            1,/*size_t NumFields;*/
+            18,/*size_t NumFields;*/
             PluginOCINumericType::ValidationFn/*const ServerDSIIPluginErrorV1* (SSDP_CALLBACK *ValidationFn)(const struct ServerDSIIPluginSQLTypeV1*, const void* / * in_data * /, size_t / * in_length * /);*/
         };
         return typeDescriptor;
@@ -83,13 +83,34 @@ PluginOCINumericType::PluginOCINumericType() :
     m_metadataFields(GetCustomMetadataFields()),
     m_typeDefaults(GetOCINumericTypeDefaults()),
     m_descriptorFields(),
-    m_typeDescriptor(GetOCINumericTypeDescriptor(&m_descriptorFields))
+    m_typeDescriptor(GetOCINumericTypeDescriptor(m_descriptorFields))
 {
     VTable = &s_vtable;
+    
+    int offset = sizeof(simba_int32);
 
-    m_descriptorFields.Type = SERVER_DSII_PLUGIN_FIELD_VAR_BYTES;
-    m_descriptorFields.Offset = 0;
-    m_descriptorFields.Size = 0;
+    for (int i = 0; i < 14; i++)
+    {
+        m_descriptorFields[i].Type = SERVER_DSII_PLUGIN_FIELD_U32;
+        m_descriptorFields[i].Offset = offset;
+        offset += sizeof(simba_uint32);
+    }
+
+    m_descriptorFields[14].Type = SERVER_DSII_PLUGIN_FIELD_U16;
+    m_descriptorFields[14].Offset = offset;
+    offset += sizeof(simba_uint32);
+
+    m_descriptorFields[15].Type = SERVER_DSII_PLUGIN_FIELD_I8;
+    m_descriptorFields[15].Offset = offset;
+    offset += sizeof(simba_int8);
+
+    m_descriptorFields[16].Type = SERVER_DSII_PLUGIN_FIELD_I8;
+    m_descriptorFields[16].Offset = offset;
+    offset += sizeof(simba_int8);
+
+    m_descriptorFields[17].Type = SERVER_DSII_PLUGIN_FIELD_I32;
+    m_descriptorFields[17].Offset = 0;
+
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
