@@ -1,16 +1,16 @@
 <?xml version="1.0"?>
 <Dependencies>
 <File>
-<Source>..\Common\icu\58.3.x\vs2015\release32mt\lib\sbicudt58_32.dll</Source>
-<Target>lib\sbicudt58_32.dll</Target>
+<Source>..\Common\icu\69.1.x\vs2015\release32mt\lib\sbicudt69_32.dll</Source>
+<Target>lib\sbicudt69_32.dll</Target>
 </File>
 <File>
-<Source>..\Common\icu\58.3.x\vs2015\release32mt\lib\sbicuin58_32.dll</Source>
-<Target>lib\sbicuin58_32.dll</Target>
+<Source>..\Common\icu\69.1.x\vs2015\release32mt\lib\sbicuin69_32.dll</Source>
+<Target>lib\sbicuin69_32.dll</Target>
 </File>
 <File>
-<Source>..\Common\icu\58.3.x\vs2015\release32mt\lib\sbicuuc58_32.dll</Source>
-<Target>lib\sbicuuc58_32.dll</Target>
+<Source>..\Common\icu\69.1.x\vs2015\release32mt\lib\sbicuuc69_32.dll</Source>
+<Target>lib\sbicuuc69_32.dll</Target>
 </File>
 <File>
 <Source>..\Common\openssl\1.1.1n\vs2015\release32mt\lib\OpenSSL32.DllA\libcrypto-1_1.dll</Source>
