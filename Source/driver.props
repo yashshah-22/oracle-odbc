@@ -10,7 +10,7 @@
     <S_DRIVERSUPPORT_V>Maintenance\10.1</S_DRIVERSUPPORT_V>
     <S_LICENSE_V>Maintenance\1.0</S_LICENSE_V>
     <S_SCHEMATOOLKIT_V></S_SCHEMATOOLKIT_V>
-    <S_ICU_V>58.3.x</S_ICU_V>
+    <S_ICU_V>69.1.x</S_ICU_V>
     <S_TOOLS_V>Maintenance\1.0</S_TOOLS_V>
     <S_OPENSSL_V>1.1.1</S_OPENSSL_V>
     <S_EXPAT_V>2.2.9</S_EXPAT_V>
@@ -66,9 +66,9 @@
     xcopy /Y /D "$(OCI_LIB_PATH)\oraociei19.dll" "$(XCOPY_OUT_DIR)"
     xcopy /Y /D "$(OCI_LIB_PATH)\oraons.dll" "$(XCOPY_OUT_DIR)"
     xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\$(S_OPENSSL_V)\$(C_BLD_RELDIR)\bin\*.dll" "$(XCOPY_OUT_DIR)"
-    xcopy /Y /D "$(THIRDPARTY_DIR)\icu\$(S_ICU_V)\$(C_BLD_RELDIR)\lib\sbicudt58_$(C_BITNESS).dll" "$(XCOPY_OUT_DIR)"
-    xcopy /Y /D "$(THIRDPARTY_DIR)\icu\$(S_ICU_V)\$(C_BLD_RELDIR)\lib\sbicuin58_$(C_BITNESS).dll" "$(XCOPY_OUT_DIR)"
-    xcopy /Y /D "$(THIRDPARTY_DIR)\icu\$(S_ICU_V)\$(C_BLD_RELDIR)\lib\sbicuuc58_$(C_BITNESS).dll" "$(XCOPY_OUT_DIR)"
+    xcopy /Y /D "$(THIRDPARTY_DIR)\icu\$(S_ICU_V)\$(C_BLD_RELDIR)\lib\sbicudt69_$(C_BITNESS).dll" "$(XCOPY_OUT_DIR)"
+    xcopy /Y /D "$(THIRDPARTY_DIR)\icu\$(S_ICU_V)\$(C_BLD_RELDIR)\lib\sbicuin69_$(C_BITNESS).dll" "$(XCOPY_OUT_DIR)"
+    xcopy /Y /D "$(THIRDPARTY_DIR)\icu\$(S_ICU_V)\$(C_BLD_RELDIR)\lib\sbicuuc69_$(C_BITNESS).dll" "$(XCOPY_OUT_DIR)"
     </DRV_XCOPY>
     <XCOPY>$(STD_POSTBLD_XCOPY)$(DRV_XCOPY)</XCOPY>
     <S_VS_COMP_OPT>/GL /O2 /MP</S_VS_COMP_OPT>
