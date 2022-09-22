@@ -4,7 +4,7 @@
     <Name>
         <ShortName>a4o_oracleebs</ShortName>
         <LongName>Oracle EBS</LongName>
-        <ProductName>Simba Angles for Oracle Connector</ProductName>
+        <ProductName>Simba A4O Oracle EBS Connector</ProductName>
     </Name>
     <OS>Windows</OS>
     <Bitness>32</Bitness>
@@ -12,7 +12,7 @@
     <SaaS>False</SaaS>
     <MinimumMagnitudeGatewayVersion>2.8.0.1000</MinimumMagnitudeGatewayVersion>
     <AdapterExecutable>AnglesForOracleODBC_sb32.exe</AdapterExecutable>
-    <LicenseFileName>GatewayAnglesForOracleAdapter.lic</LicenseFileName>
+    <LicenseFileName>GatewayA4OOracleEBSAdapter.lic</LicenseFileName>
     <PluginUUID>02af2520-5c2c-4ae8-be08-a1ed21739b91</PluginUUID>
     <PluginVersion>1.0</PluginVersion>
     <SourceApplicationCode>AORC</SourceApplicationCode>

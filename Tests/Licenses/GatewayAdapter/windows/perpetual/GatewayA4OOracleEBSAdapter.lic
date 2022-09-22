@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<License xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="urn:simba-com:SimbaLicenseSchema">
+	<Info version="1">
+		<Product>Simba A4O Oracle EBS Connector</Product>
+		<Platform>Windows</Platform>
+		<ProductVersion>1</ProductVersion>
+		<LicenseType>Perpetual Version Restricted</LicenseType>
+		<LicenseCount>1</LicenseCount>
+		<CustomerID>gateway</CustomerID>
+		<Timestamp>2022-09-21T16:55:18-0800</Timestamp>
+		<Expiry xsi:nil="true" />
+	</Info>
+	<Key>QuhTAAAA/wAwAC8AeACKAB8PGjcui9kR7mrDI75BH2LBXY/kBqriqxJA4hFja8nfrWCkqxZpJOfqWMDbCoXit5lm0ENDdp344jrdb0NMi6oAiK+qdL2EiG8tSV5ftQC7wY4ZyLmEa6hoS021hXuuEzXpAD2A+Ll26wyQ/b2rDhdCn71yUyfr8+M+qcN9YzG8t03rX+7N1aVBC9QEDofYmLSDY84TwBZrgURPxKoCUE8ZyND6fSV1epaDz88lFaTL+WKh0dqJp3OIDlmIQYYA9fObVv1JUM4O9nRE6d/nSNbCZnSGzj+tFYBPli7QruLFMYlVCiCd1VcG6uEYDRLwcpjrnwPni5gP</Key>
+</License>
