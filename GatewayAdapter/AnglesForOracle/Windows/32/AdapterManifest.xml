@@ -2,21 +2,21 @@
 <AdapterManifest>
     <Uuid>B399CFEAE18311EBBA800242AC130004</Uuid>
     <Name>
-        <ShortName>anglesfororacle</ShortName>
-        <LongName>Angles for Oracle</LongName>
+        <ShortName>a4o_oracleebs</ShortName>
+        <LongName>Oracle EBS</LongName>
         <ProductName>Simba Angles for Oracle Connector</ProductName>
     </Name>
     <OS>Windows</OS>
     <Bitness>32</Bitness>
     <Version>1.0.0.1000</Version>
     <SaaS>False</SaaS>
-    <MinimumMagnitudeGatewayVersion>2.6.0.1000</MinimumMagnitudeGatewayVersion>
+    <MinimumMagnitudeGatewayVersion>2.8.0.1000</MinimumMagnitudeGatewayVersion>
     <AdapterExecutable>AnglesForOracleODBC_sb32.exe</AdapterExecutable>
     <LicenseFileName>GatewayAnglesForOracleAdapter.lic</LicenseFileName>
     <PluginUUID>02af2520-5c2c-4ae8-be08-a1ed21739b91</PluginUUID>
     <PluginVersion>1.0</PluginVersion>
     <SourceApplicationCode>AORC</SourceApplicationCode>
-    <AdapterType>AnglesSAML</AdapterType>
+    <AdapterType>AnglesForOracle</AdapterType>
     <FeatureRequirements>
         <Feature>
             <UUID>E81C3838-C959-4867-8529-795903B84404</UUID>
@@ -60,11 +60,14 @@
         <File>Adapter\ErrorMessages\en-US\SQLEngineMessages.xml</File>
         <File>Adapter\libcrypto-1_1-x32.dll</File>
         <File>Adapter\libssl-1_1-x32.dll</File>
-        <File>Adapter\sbicudt58_32.dll</File>
-        <File>Adapter\sbicuin58_32.dll</File>
-        <File>Adapter\sbicuuc58_32.dll</File>
+        <File>Adapter\sbicudt69_32.dll</File>
+        <File>Adapter\sbicuin69_32.dll</File>
+        <File>Adapter\sbicuuc69_32.dll</File>
         <File>Adapter\AOViews\AOViews.dll</File>
         <File>Adapter\AOViews\AnglesViews.config</File>
+        <File>Adapter\AOViews\sbicudt69_32.dll</File>
+        <File>Adapter\AOViews\sbicuin69_32.dll</File>
+        <File>Adapter\AOViews\sbicuuc69_32.dll</File>
         <File>Adapter\AOViews\zlibwapi.dll</File>
         <File>Adapter\AOViews\LibCurl32.DllA\libcurl.dll</File>
         <File>Adapter\AOViews\LibCurl32.DllA\LibCurl32.DllA.manifest</File>
@@ -76,6 +79,10 @@
         <File>Adapter\AOViews\OpenSSL32.DllA\OpenSSL32.DllA.manifest</File>
         <File>Plugin\32\ClientPluginManifest.xml</File>
         <File>Plugin\32\SSDPlugin.dll</File>
+        <File>Plugin\32\sbicudt69_32.dll</File>
+        <File>Plugin\32\sbicuin69_32.dll</File>
+        <File>Plugin\32\sbicuuc69_32.dll</File>
+        <File>Plugin\universal\ClientPlugin.jar</File>
         <File>Misc\Angles for Oracle Connector User Guide.pdf</File>
         <File>Misc\release-notes.txt</File>
     </PackageFiles>
