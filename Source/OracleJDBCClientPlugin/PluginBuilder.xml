@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<!-- =========================================================================================== -->
+<!-- JDBC-Client custom data-type plugin for C++ Oracle                                      -->
+<!-- Copyright (C) 2022 Simba Technologies Incorporated.                                         -->
+<!-- =========================================================================================== -->
+<project name="JDBCClientDSII" default="build" basedir=".">
+    <description>JDBC-Client custom data-type plugin implementation for the C++ Oracle DSII</description>
+    <echo>Java/JVM version: ${ant.java.version}</echo> 
+    <echo>Java/JVM detail version: ${java.version}</echo>
+    
+    <property environment="env"/>
+    <dirname property="curr.dir" file="${ant.file}" />
+    <property name="plugin.src.dir" location="src"/>
+    <property name="simba.dsi.jar"   location="${env.SIMBAENGINE_DIR}/Lib/SimbaJavaDSI.jar"/>
+    <property name="jar.dest.dir" location="${curr.dir}/../../Lib"/>
+    <property name="src.dir"  location="${curr.dir}/src/"/>
+    <property name="dest.dir" location="${curr.dir}/bin"/>
+    <property name="plugin.jar" value="ClientPlugin.jar"/>
+    <property name="serverdsiipluginapi.dir" location="${env.SIMBAENGINE_DIR}/Source/ClientServer/Client/Java/Source/ServerDSIIPlugin/src/"/>
+    
+    <!-- Requirements check target -->
+    <target name="requirements" description="check that environment variables exist">
+        <echo message="env.SIMBAENGINE_DIR = '${env.SIMBAENGINE_DIR}'"/>
+        <fail unless="env.SIMBAENGINE_DIR" 
+            message="Environment variable SIMBAENGINE_DIR must be set"/>
+        <available property="dsi.jar.exists" type="file" file="${simba.dsi.jar}"/>
+        <fail unless="dsi.jar.exists" message="SimbaJavaDSI.jar is not found."/>
+    </target>
+    
+    <!-- Compile Plugin (Debug) -->
+    <target name="compile-debug" depends="requirements"
+        description="compile plugin source in debug mode">
+        <mkdir dir="${dest.dir}"/>
+        <property name="target.version" value="1.8"/>
+        <property name="debug.mode" value="on"/>
+        <property name="release.mode" value=""/>
+        <antcall target="do-compile"/>
+    </target>
+    
+    <!-- Compile Plugin -->
+    <target name="compile" depends="requirements"
+        description="compile plugin source in release mode">
+        <mkdir dir="${dest.dir}"/>
+        <property name="target.version" value="1.8"/>
+        <property name="debug.mode" value=""/>
+        <property name="release.mode" value="on"/>
+        <antcall target="do-compile"/>
+    </target>
+    
+    <target name="do-compile">
+        <unjar src="${simba.dsi.jar}" dest="${dest.dir}"/>
+        <javac target="${target.version}"
+             srcdir="${src.dir}:${serverdsiipluginapi.dir}"
+             destdir="${dest.dir}"
+             debug="${debug.mode}"
+             optimize="${release.mode}">
+             <classpath path="${simba.dsi.jar}"/>
+        </javac>
+    </target>
+    
+    <!-- Clean -->
+    <target name="clean" description="clean up">
+        <delete dir="${dest.dir}/"/>
+        <delete file="${jar.dest.dir}/${plugin.jar}"/>
+    </target>
+    
+    <!-- Build (Debug) -->
+    <target name="debug42" depends="clean,compile-debug"
+        description="generate the plugin Jar file in debug mode">
+        <mkdir dir="${jar.dest.dir}"/>
+        <jar jarfile="${jar.dest.dir}/${plugin.jar}" basedir="${dest.dir}" 
+            includes="com/simba/**">
+            <service type="com.simba.serverdsiiplugin.PluginFactorySource" provider="com.simba.ociclientplugin.PluginFactorySourceImpl" />
+        </jar>
+    </target>
+    
+    <!-- Build -->
+    <target name="release42" depends="clean,compile"
+        description="generate the plugin Jar file">
+        <mkdir dir="${jar.dest.dir}"/>
+        <jar jarfile="${jar.dest.dir}/${plugin.jar}" basedir="${dest.dir}" 
+            includes="com/simba/**">
+            <service type="com.simba.serverdsiiplugin.PluginFactorySource" provider="com.simba.ociclientplugin.PluginFactorySourceImpl" />
+        </jar>
+    </target>
+</project>
