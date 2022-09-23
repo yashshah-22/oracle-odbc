@@ -2,7 +2,7 @@
 <License xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="urn:simba-com:SimbaLicenseSchema">
   <Info version="1">
     <ProductSKU>0100101110</ProductSKU>
-    <Product>Gateway Oracle Adapter</Product>
+    <Product>Simba Oracle Connector</Product>
     <Platform>Windows</Platform>
     <ProductVersion>1</ProductVersion>
     <LicenseType>Perpetual Version Restricted</LicenseType>
