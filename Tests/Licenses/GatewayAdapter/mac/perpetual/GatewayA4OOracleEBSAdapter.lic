@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<License xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="urn:simba-com:SimbaLicenseSchema">
+	<Info version="1">
+		<Product>Simba A4O Oracle EBS Connector</Product>
+		<Platform>Macintosh</Platform>
+		<ProductVersion>1</ProductVersion>
+		<LicenseType>Perpetual Version Restricted</LicenseType>
+		<LicenseCount>1</LicenseCount>
+		<CustomerID>gateway</CustomerID>
+		<Timestamp>2022-09-21T16:56:41-0800</Timestamp>
+		<Expiry xsi:nil="true" />
+	</Info>
+	<Key>aui3AKEAygCqAO4AEwAqADRzLHA4FeaEDnuXjcyKItZxy8fv/TJPb2cBjbdDOzED2AzrikL8c8SB3nsICpJLHpkICYxDSENDzBUXjpd/o5Ar6q0hwcW8se4Z7W2EtDasHpuvHXNj9yKJ0GNV1rnnxEzkf4ykdaRYlZewiDGqkgXMfaOxKgNMNk/9CR2XyQkd2VEGosPXVP/rd/wrNN9S2BCC7MxNHMp6k6YqnEYZLPJS5n+nN/XQSkl6jmAC6hQBnZuB9Szbr7t7bkLusx1TUJprPpaNLQuMXlc8u3GR6V9BEoGE0fopjy+Kp5nspP2PQ0ew1aNnPnYVKN0qTbRxnKvBrJe3IJqj</Key>
+</License>
