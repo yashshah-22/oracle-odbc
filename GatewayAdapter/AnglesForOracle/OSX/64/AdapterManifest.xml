@@ -2,22 +2,22 @@
 <AdapterManifest>
     <Uuid>B399CFEAE18311EBBA800242AC130004</Uuid>
     <Name>
-        <ShortName>anglesfororacle</ShortName>
-        <LongName>Angles for Oracle</LongName>
+        <ShortName>a4o_oracleebs</ShortName>
+        <LongName>Oracle EBS</LongName>
         <ProductName>Simba A4O Oracle EBS Connector</ProductName>
     </Name>
     <OS>OSX</OS>
     <Bitness>universal</Bitness>
     <Version>1.0.0.1000</Version>
     <SaaS>False</SaaS>
-    <MinimumMagnitudeGatewayVersion>2.6.2.1001</MinimumMagnitudeGatewayVersion>
+    <MinimumMagnitudeGatewayVersion>2.8.0.1000</MinimumMagnitudeGatewayVersion>
     <AdapterExecutable>anglesfororacleodbc_sb64</AdapterExecutable>
     <IniFileName>simba.anglesfororacleodbc.ini</IniFileName>
     <LicenseFileName>GatewayA4OOracleEBSAdapter.lic</LicenseFileName>
     <PluginUUID>02af2520-5c2c-4ae8-be08-a1ed21739b91</PluginUUID>
     <PluginVersion>1.0</PluginVersion>
     <SourceApplicationCode>AORC</SourceApplicationCode>
-    <AdapterType>AnglesSAML</AdapterType>
+    <AdapterType>AnglesForOracle</AdapterType>
     <FeatureRequirements>
         <Feature>
             <UUID>E81C3838-C959-4867-8529-795903B84404</UUID>
@@ -79,6 +79,7 @@
         <File>Adapter/ErrorMessages/en-US/SQLEngineMessages.xml</File>
         <File>Plugin/64/SSDPlugin.dylib</File>
         <File>Plugin/64/ClientPluginManifest.xml</File>
+        <File>Plugin/universal/ClientPlugin.jar</File>
         <File>Misc/Angles for Oracle Connector User Guide.pdf</File>
         <File>Misc/release-notes.txt</File>
     </PackageFiles>
