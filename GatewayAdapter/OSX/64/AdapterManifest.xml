@@ -10,7 +10,7 @@
     <Bitness>universal</Bitness>
     <Version>1.0.0.1000</Version>
     <SaaS>False</SaaS>
-    <MinimumMagnitudeGatewayVersion>2.6.2.1001</MinimumMagnitudeGatewayVersion>
+    <MinimumMagnitudeGatewayVersion>2.8.0.1000</MinimumMagnitudeGatewayVersion>
     <AdapterExecutable>oracleodbc_sb64</AdapterExecutable>
     <IniFileName>simba.oracleodbc.ini</IniFileName>
     <LicenseFileName>GatewayOracleAdapter.lic</LicenseFileName>
@@ -69,6 +69,7 @@
         <File>Adapter/ErrorMessages/en-US/SQLEngineMessages.xml</File>
         <File>Plugin/64/SSDPlugin.dylib</File>
         <File>Plugin/64/ClientPluginManifest.xml</File>
+        <File>Plugin/universal/ClientPlugin.jar</File>
         <File>Misc/Simba Oracle Connector User Guide.pdf</File>
         <File>Misc/release-notes.txt</File>
     </PackageFiles>
