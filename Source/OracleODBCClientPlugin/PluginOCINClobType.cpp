@@ -41,7 +41,7 @@ namespace {
             "WLONGVARCHAR",/*const char* LocalTypeName;*/
             "NCLOB",/*const char* TypeName;*/
             0,/*intptr_t OctetLength;*/ // 0 for variable length types, when returned from ServerDSIIPluginSQLTypeV1_VT.GetDefaults()
-            SIMBA_INT32_MAX / EncodingInfo::GetNumBytesInCodeUnit(OCI_WCHAR_ENCODING),/*uintptr_t LengthOrIntervalPrecision;*/
+            static_cast<uintptr_t>(SIMBA_INT32_MAX / EncodingInfo::GetNumBytesInCodeUnit(OCI_WCHAR_ENCODING)),/*uintptr_t LengthOrIntervalPrecision;*/
             OCI_WCHAR_ENCODING,/*int32_t Encoding;*/ // Value from EncodingType enum.
             TDW_SQL_WLONGVARCHAR,/*int32_t TDWType;*/ // Value from TDWType enum.
             0/*Possibly corrected from XM*/,/*uint32_t ColumnSize;*/ // 0 for variable length types, when returned from ServerDSIIPluginSQLTypeV1_VT.GetDefaults()
