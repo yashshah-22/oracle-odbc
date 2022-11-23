@@ -50,11 +50,11 @@
         <File>Adapter\ErrorMessages\en-US\CSCommonMessages.xml</File>
         <File>Adapter\ErrorMessages\en-US\DSMessages.xml</File>
         <File>Adapter\ErrorMessages\en-US\SQLEngineMessages.xml</File>
-        <File>Adapter\libcrypto-1_1-x32.dll</File>
-        <File>Adapter\libssl-1_1-x32.dll</File>
-        <File>Adapter\sbicudt69_32.dll</File>
-        <File>Adapter\sbicuin69_32.dll</File>
-        <File>Adapter\sbicuuc69_32.dll</File>
+        <File>Adapter\libcrypto-3-x32.dll</File>
+        <File>Adapter\libssl-3-x32.dll</File>
+        <File>Adapter\sbicudt71_32.dll</File>
+        <File>Adapter\sbicuin71_32.dll</File>
+        <File>Adapter\sbicuuc71_32.dll</File>
         <File>Plugin\32\ClientPluginManifest.xml</File>
         <File>Plugin\32\SSDPlugin.dll</File>
         <File>Plugin\universal\ClientPlugin.jar</File>
