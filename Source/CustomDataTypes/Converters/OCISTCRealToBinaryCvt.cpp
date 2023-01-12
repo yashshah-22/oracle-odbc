@@ -20,7 +20,7 @@ ConversionResult* OCISTCRealToBinaryCvt::Convert(SqlData& in_source, SqlCData& i
     if (in_source.IsNull())
     {
         in_target.SetNull(true);
-        return false;
+        return NULL;
     }
 
     in_target.SetNull(false);

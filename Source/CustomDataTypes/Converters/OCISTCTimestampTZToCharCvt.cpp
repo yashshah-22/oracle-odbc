@@ -43,7 +43,7 @@ ConversionResult* OCISTCTimestampTZToCharCvt<simba_char*>::Convert(
     if (in_source.IsNull())
     {
         in_target.SetNull(true);
-        return false;
+        return NULL;
     }
 
     in_target.SetNull(false);
@@ -227,7 +227,7 @@ ConversionResult* OCISTCTimestampTZToCharCvt<wchar_t*>::Convert(
     if (in_source.IsNull())
     {
         in_target.SetNull(true);
-        return false;
+        return NULL;
     }
 
     in_target.SetNull(false);
