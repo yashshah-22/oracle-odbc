@@ -69,11 +69,11 @@ COMMON_LDFLAGS = -L$(ICULIB_PATH) $(ICU_LIBS) $(EXPORT_DEF)
 
 SO_LDFLAGS       = $(COMMON_LDFLAGS) \
                -all_load $(SIMBA_LIBS_NORMALIZED) \
-               -install_name=$(notdir $(TARGET_SO_RELEASE))
+               -install_name $(notdir $(TARGET_SO_RELEASE))
 
 SO_LDFLAGS_DEBUG = $(COMMON_LDFLAGS) \
                -all_load $(SIMBA_LIBS_NORMALIZED) \
-               -install_name=$(notdir $(TARGET_SO_DEBUG))
+               -install_name $(notdir $(TARGET_SO_DEBUG))
 
 ## Darwin
 endif

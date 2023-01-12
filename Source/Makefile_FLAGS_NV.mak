@@ -155,25 +155,23 @@ ifeq ($(BUILDSERVER),exe)
 
 BIN_LDFLAGS       = $(COMMON_LDFLAGS) \
                -all_load $(SIMBA_LIBS_NORMALIZED) \
-             -Wl,$(COMBINED_LIBS) \
-               -install_name=$(notdir $(TARGET_BIN_RELEASE))
+             -Wl,$(COMBINED_LIBS)
 
 BIN_LDFLAGS_DEBUG = $(COMMON_LDFLAGS) \
                -all_load $(SIMBA_LIBS_NORMALIZED) \
-             -Wl,$(COMBINED_LIBS) \
-               -install_name=$(notdir $(TARGET_BIN_DEBUG))
+             -Wl,$(COMBINED_LIBS)
 
 else
 
 SO_LDFLAGS       = $(COMMON_LDFLAGS) \
                -all_load $(SIMBA_LIBS_NORMALIZED) \
              -Wl,$(COMBINED_LIBS) \
-               -install_name=$(notdir $(TARGET_SO_RELEASE))
+               -install_name $(notdir $(TARGET_SO_RELEASE))
 
 SO_LDFLAGS_DEBUG = $(COMMON_LDFLAGS) \
                -all_load $(SIMBA_LIBS_NORMALIZED) \
              -Wl,$(COMBINED_LIBS) \
-               -install_name=$(notdir $(TARGET_SO_DEBUG))
+               -install_name $(notdir $(TARGET_SO_DEBUG))
 endif 
 ## Darwin
 endif

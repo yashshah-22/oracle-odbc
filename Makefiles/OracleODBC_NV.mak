@@ -68,7 +68,6 @@ LIBS =
 
 ifeq ($(BUILDSERVER),exe)
 BINS = ../Source
-SHAREDLIBS = ../Source/OracleODBCClientPlugin
 else
 SHAREDLIBS = ../Source
 endif
