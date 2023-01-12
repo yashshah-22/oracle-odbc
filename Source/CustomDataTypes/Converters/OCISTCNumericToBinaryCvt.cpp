@@ -22,7 +22,7 @@ ConversionResult* OCISTCNumericToBinaryCvt<T>::Convert(SqlData& in_source, SqlCD
     if (in_source.IsNull())
     {
         in_target.SetNull(true);
-        return false;
+        return NULL;
     }
 
     in_target.SetNull(false);
@@ -92,7 +92,7 @@ ConversionResult* OCISTCNumericToBinaryCvt<simba_byte*>::Convert(
     if (in_source.IsNull())
     {
         in_target.SetNull(true);
-        return false;
+        return NULL;
     }
 
     in_target.SetNull(false);
