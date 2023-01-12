@@ -545,8 +545,6 @@ void OCIConnection::UserCredentialLogin(const DSIConnSettingRequestMap& in_conne
             OracleODBCUtils::DecryptProperty(password,
                 (OracleODBCUtils::IsUserDSN() ? ENCRYPT_DPAPI_CURRENTUSER : ENCRYPT_DPAPI_LOCALMACHINE),
                 m_settings.m_password);
-#else
-            DSEncryptionUtils::DecryptPWDFromHex(password, m_settings.m_password);
 #endif
         }
         catch (...)
