@@ -3,19 +3,37 @@ Magnitude Simba Oracle ODBC Data Connector Release Notes
 ==============================================================================
 
 The release notes provide details of enhancements, features, known issues, and 
-workflow changes in Simba Oracle ODBC Connector 2.0.2, as well as the version 
+workflow changes in Simba Oracle ODBC Connector 2.0.6, as well as the version 
 history. 
 
 
-2.0.2 ========================================================================
+2.0.6 ========================================================================
 
-Released 2022-06-30
+Released 2023-05-31
   
-Resolved Issues
-The following issue has been resolved in Simba Oracle ODBC Connector 2.0.2.
+Enhancements & New Features
+   
+ * [ORCL-830] FIPS support
 
- * [ORCL-786] When retrieving an LOB column containing only null data, the 
-   connector terminates unexpectedly.
+   The connector now supports the FIPS (Federal Information Processing 
+   Standards) module to ensure the security, quality, and processing 
+   compatibility of various services. For more information, see the link below
+   https://docs.oracle.com/en/database/oracle/oracle-database/19/dbseg/
+   oracle-database-fips-140-settings.html#GUID-DDBEB3F9-B216-44BB-8C18-43B5E468CBBB.
+
+ * [ORCL-814][ORCL-816][ORCL-817] Updated third-party libraries 
+
+   The connector now uses the following third-party libraries:
+   - Expat 2.5.0 (previously 2.4.6)
+   - ICU 71.1.x (previously 69.1.x)
+   - OpenSSL 3.0 (previously 1.1.1)
+
+ * [ORCL-840] Upgraded compiler support
+
+   The connector now uses the following compiler versions:
+   - Windows Visual Studio 2022 (previously 2013 and 2015) 
+   - Linux gcc 5.5 (previously 4.4)
+   - macOS XCode 11.3 (previously 10.9)
 
 
 Known Issues
@@ -107,6 +125,17 @@ The following changes may disrupt established workflows for the connector.
 
 
 Version History ==============================================================
+
+2.0.2 ------------------------------------------------------------------------
+
+Released 2022-06-30
+  
+Resolved Issues
+The following issue has been resolved in Simba Oracle ODBC Connector 2.0.2.
+
+ * [ORCL-786] When retrieving an LOB column containing only null data, the 
+   connector terminates unexpectedly.
+
 
 2.0.1 ------------------------------------------------------------------------
 
