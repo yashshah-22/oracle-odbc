@@ -14,10 +14,10 @@
 </File>
 <File>
 <Source>..\Common\openssl\3.0.8\vs2022\release32mt\lib\OpenSSL32.DllA\libcrypto-3.dll</Source>
-<Target>lib\libcrypto-1_1.dll</Target>
+<Target>lib\libcrypto-3.dll</Target>
 </File>
 <File>
 <Source>..\Common\openssl\3.0.8\vs2022\release32mt\lib\OpenSSL32.DllA\libssl-3.dll</Source>
-<Target>lib\libssl-1_1.dll</Target>
+<Target>lib\libssl-3.dll</Target>
 </File>
 </Dependencies>
