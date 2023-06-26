@@ -339,12 +339,13 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
                 intoFound = true;                                                                       \
             }                                                                                           \
         }                                                                                               \
-        else if (insertTableName.empty())                                                               \
+        else if (insertTableName.empty() || insertDotFound)                                             \
         {                                                                                               \
+            insertDotFound = false;                                                                     \
             if (sqlQuery[keywordStartPos] == '\"')                                                      \
             {                                                                                           \
                 int end = sqlQuery.find_first_of('\"', keywordStartPos + 1);                            \
-                insertTableName = sqlQuery.substr(keywordStartPos, end - keywordStartPos + 1 );         \
+                insertTableName.append(sqlQuery.substr(keywordStartPos, end - keywordStartPos + 1 ));   \
                 keywordStartPos = end + 1;                                                              \
                 if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "values", 6) == 0)               \
                 {                                                                                       \
@@ -353,7 +354,7 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
             }                                                                                           \
             else                                                                                        \
             {                                                                                           \
-                insertTableName = sqlQuery.substr(keywordStartPos, i - keywordStartPos);                \
+                insertTableName.append(sqlQuery.substr(keywordStartPos, i - keywordStartPos));          \
             }                                                                                           \
         }                                                                                               \
         else if (!valuesFound)                                                                          \
@@ -414,6 +415,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
     bool withAsFound = false;
     bool whereOrCaseFound = false;
     bool valuesFound = false;
+    bool insertDotFound = false;
     bool startColumnCounting = false;
     bool columnCountDone = false;
     bool startInsertColumnName = false;
@@ -421,7 +423,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
     simba_uint16 bracketDeep = 0;
     simba_uint16 IniBracketSelectDeep = 0;
     simba_uint16 whereOrCaseBracketDeep = 0;    
-    simba_string insertTableName;
+    simba_string insertTableName = "";
     simba_string insertColumnName;
     simba_string previousKeyword;
     std::map<simba_uint16,simba_uint16> insertParamColumn;
@@ -474,6 +476,24 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                 }
 
                 modifiedQuery.append(1, '\'');
+                break;
+            }
+
+            case '\.':
+            {
+                if (!inSingleQuotes && !inDoubleQuotes)
+                {
+                    CHECK_KEYWORD();
+                    if (!valuesFound && !insertTableName.empty())
+                    {
+                        insertDotFound = true;
+                        insertTableName.append(1, '\.');
+                    }
+
+                }
+
+                modifiedQuery.append(1, '\.');
+
                 break;
             }
 
