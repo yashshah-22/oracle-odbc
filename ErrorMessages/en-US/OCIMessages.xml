@@ -106,6 +106,9 @@
 
       <!-- Error thrown when driver failed to parse/understand a connectionString variable -->
       <Error Key="OracleConnectionStringOptionChanged" Params="2" NativeErrorCode="2160">Error occurred during processing connection option: %1% with value: %2%. Default used instead.</Error>
+	  
+	  <!-- Error thrown when Select statement has Array as Bind parameter -->
+      <Error Key="OCIBindParamsError"  NativeErrorCode="2170">SELECT with an array of parameters is not supported.</Error>
 
       <!-- Error thrown for general oci errors -->
       <Error Key="OCIGeneralError" NativeErrorCode="3000">Oracle Caller Interface: %1%</Error>

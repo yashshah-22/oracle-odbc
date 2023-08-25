@@ -650,6 +650,11 @@ void OCIQueryExecutor::ExecuteQuery(simba_unsigned_native in_numParamSets)
     {
         case OCI_STMT_SELECT:
         {
+            if (in_numParamSets > 1)
+            {
+                //[ORCL-837]Throw Exception when Select has Array as binding parameter
+                OCITHROWGEN("OCIBindParamsError");
+            }
             // Execute the query.
             sword err = OCIStmtExecute(
                 m_context->m_svcHandle, 
