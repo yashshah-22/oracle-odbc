@@ -478,8 +478,8 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                 modifiedQuery.append(1, '\'');
                 break;
             }
-
-            case '\.':
+            //[ORCL-850] : Removing \ to fix sonar bug
+            case '.':
             {
                 if (!inSingleQuotes && !inDoubleQuotes)
                 {
@@ -487,12 +487,12 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                     if (!valuesFound && !insertTableName.empty())
                     {
                         insertDotFound = true;
-                        insertTableName.append(1, '\.');
+                        insertTableName.append(1, '.');
                     }
 
                 }
 
-                modifiedQuery.append(1, '\.');
+                modifiedQuery.append(1, '.');
 
                 break;
             }
@@ -970,7 +970,8 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
         OCIStatement* statement = reinterpret_cast<OCIStatement*>(m_statement);
         
         // Calculate size of 1 row, excluding lob columns.
-        bool timestampFlag;
+        //[ORCL-850] : Initializing the timestampFlag to fix Sonar bugs
+        bool timestampFlag = false;
         const simba_uint32 rowSize = GetRowSize(columns, timestampFlag);
 
         results->AddResult(new OCISimpleResultSet(

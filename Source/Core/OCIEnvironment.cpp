@@ -18,10 +18,11 @@ using namespace Simba::DSI;
 
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
+// [ORCL-850] : Replacing Null with Nullptr for Sonar fix
 OCIEnvironment::OCIEnvironment(IDriver* in_driver) :
     DSIEnvironment(in_driver), 
-    m_ociEnv(NULL), 
-    m_ociError(NULL),
+    m_ociEnv(nullptr), 
+    m_ociError(nullptr),
     m_connectionID(0)
 {
     ENTRANCE_LOG(GetLog(), LOG_NAMESPACE, "OCIConnection", "OCIEnvironment");

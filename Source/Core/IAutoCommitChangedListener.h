@@ -20,7 +20,7 @@ namespace OracleOCI
     // Public ======================================================================================
     public:
         /// @brief Destructor.
-        // using keyword default to resolve Sonar code smell
+        // [ORCL-850] : using keyword default to resolve Sonar code smell
         virtual ~IAutoCommitChangedListener() = default;
 
         /// @brief Notify the object that the auto-commit mode has been changed.
@@ -32,7 +32,7 @@ namespace OracleOCI
     // Protected ===================================================================================
     protected:
         /// @brief Constructor.
-        // using keyword default to resolve Sonar code smell
+        // [ORCL-850] : using keyword default to resolve Sonar code smell
         IAutoCommitChangedListener() = default;
     };
 }

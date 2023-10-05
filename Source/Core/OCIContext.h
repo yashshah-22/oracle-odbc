@@ -36,12 +36,13 @@ namespace OracleOCI
         simba_string  m_stmtTag;
 
         // @brief Constructor.
-        OCIContext() : 
-            m_svcHandle(NULL),
-            m_ociServerHandle(NULL),
-            m_envHandle(NULL), 
-            m_errorHandle(NULL), 
-            m_stmtHandle(NULL)
+        // [ORCL-850] : replacing NUll with nullptr for Sonar fix
+        OCIContext() :
+            m_svcHandle(nullptr),
+            m_ociServerHandle(nullptr),
+            m_envHandle(nullptr),
+            m_errorHandle(nullptr),
+            m_stmtHandle(nullptr)
         {
             ; // Do nothing.
         }
