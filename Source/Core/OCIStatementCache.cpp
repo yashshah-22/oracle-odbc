@@ -59,11 +59,12 @@ void OCIStatementCache::CacheLookupPrepare(OCIContext* io_context, const simba_s
         CHK_OCI_SUCCESS(io_context->m_errorHandle, errCode);
         io_context->m_stmtHandle = NULL;
     }
+    // [ORCL-850] : Replacing Null with Nullptr for Sonar fix
     errCode = OCIStmtPrepare2(
         io_context->m_svcHandle,
         &io_context->m_stmtHandle,
         io_context->m_errorHandle,
-        NULL,
+        nullptr,
         0,
         reinterpret_cast<const text*>(io_context->m_stmtTag.c_str()),
         static_cast<sb4>(io_context->m_stmtTag.length()),

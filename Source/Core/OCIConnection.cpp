@@ -44,19 +44,20 @@ using namespace Simba::DriverSupport;
 
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
+//[ORCL-850] : Using keyword nullptr to resolve the Sonar scan issue
 OCIConnection::OCIConnection(OCIEnvironment* in_environment, const simba_uint32 in_connectionID) :
     DSCommonConnection(in_environment),
     m_log(CreateConnectionLog(in_connectionID)),
-    m_ociService(NULL),
-    m_ociSPool(NULL),
-    m_ociTxn(NULL),
+    m_ociService(nullptr),
+    m_ociSPool(nullptr),
+    m_ociTxn(nullptr),
     m_transactionMode(OCI_TRANS_READWRITE),
     m_isAutoCommitEnabled(false),
-    m_cache(NULL),
+    m_cache(nullptr),
     m_stmtCacheMode(OCI_DEFAULT),
-    m_ociSession(NULL),
+    m_ociSession(nullptr),
     errorCode(0),
-    m_ociServer(NULL)
+    m_ociServer(nullptr)
 {
     ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "OCIConnection");
 
@@ -68,7 +69,8 @@ OCIConnection::OCIConnection(OCIEnvironment* in_environment, const simba_uint32 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIConnection::~OCIConnection()
 {   
-    ; // Do nothing.
+   // [ORCL-850] : Removing ; (empty statement) to resolve Sonar issue
+   // Do nothing.
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -220,7 +222,8 @@ void OCIConnection::HandleConnect(const DSIConnSettingRequestMap& in_connectionS
 
     if ((USER_DEFINED_TABLES == m_settings.m_catalogDetails) && m_settings.m_isTableTypeEnabled)
     {
-        m_settings.m_isTableTypeEnabled = 0;
+        // [ORCL-850] Modifying m_settings.m_isTableTypeEnabled = 0 to m_settings.m_isTableTypeEnabled = false to resolve Sonar Scan issue
+        m_settings.m_isTableTypeEnabled = false;
         WARNING_LOG(m_log,
             LOG_NAMESPACE,
             "OCIConnection",
@@ -386,7 +389,6 @@ void OCIConnection::HandleConnect(const DSIConnSettingRequestMap& in_connectionS
         }
     }
 
-    // m_useExternalCredentials = TRUE;
     if (m_settings.m_useExternalCredentials)
     {// use external credentials with no UID and PWD 
         ExternalCredentialLogin(in_connectionSettings);
@@ -415,12 +417,13 @@ void OCIConnection::HandleConnect(const DSIConnSettingRequestMap& in_connectionS
 
     // Create and register a transaction handle.
     
+    // [ORCL-850] : using replacing NULL with nullptr for Sonar scan fix
     errorCode = OCIHandleAlloc(
         m_ociEnv, 
         reinterpret_cast<void**>(&m_trans), 
         OCI_HTYPE_TRANS, 
         0, 
-        NULL);
+        nullptr);
     CHK_OCI_SUCCESS(m_ociError, errorCode);
 
     errorCode = OCIAttrSet(
@@ -452,12 +455,13 @@ void OCIConnection::ExternalCredentialLogin(const DSIConnSettingRequestMap& in_c
 {
     ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "ExternalCredentialLogin");
 
+    // [ORCL-850] : using replacing NULL with nullptr for Sonar scan fix
     errorCode = OCIHandleAlloc(
         m_ociEnv,
         (void **)(&m_ociServer),
         OCI_HTYPE_SERVER,
         0,
-        NULL);
+        nullptr);
     CHK_OCI_SUCCESS(m_ociError, errorCode);
 
     errorCode = OCIHandleAlloc(
@@ -465,7 +469,7 @@ void OCIConnection::ExternalCredentialLogin(const DSIConnSettingRequestMap& in_c
         (void **)(&m_ociService),
         OCI_HTYPE_SVCCTX,
         0,
-        NULL);
+        nullptr);
     CHK_OCI_SUCCESS(m_ociError, errorCode);
 
 
@@ -495,12 +499,13 @@ void OCIConnection::ExternalCredentialLogin(const DSIConnSettingRequestMap& in_c
         m_ociError);
     CHK_OCI_SUCCESS(m_ociError, errorCode);
 
+    // [ORCL-850] : using replacing NULL with nullptr for Sonar scan fix
     errorCode = OCIHandleAlloc(
         m_ociEnv,
         reinterpret_cast<void**>(&m_ociSession),
         OCI_HTYPE_AUTHINFO,
         0,
-        NULL);
+        nullptr);
     CHK_OCI_SUCCESS(m_ociError, errorCode);
 
     errorCode = OCISessionBegin(
@@ -569,15 +574,17 @@ void OCIConnection::UserCredentialLogin(const DSIConnSettingRequestMap& in_conne
         ub4 poolnamelen;
 
         //alloc handle of session pool
+        // [ORCL-850] : using replacing NULL with nullptr for Sonar scan fix
         errorCode = OCIHandleAlloc(
             m_ociEnv,
             reinterpret_cast<void**>(&m_ociSPool),
             OCI_HTYPE_SPOOL,
             0,
-            NULL);
+            nullptr);
         CHK_OCI_SUCCESS(m_ociError, errorCode);
 
         //create session pool
+        // [ORCL-850] : using replacing NULL with nullptr for Sonar scan fix
         errorCode = OCISessionPoolCreate(
             m_ociEnv,
             m_ociError,
@@ -589,22 +596,23 @@ void OCIConnection::UserCredentialLogin(const DSIConnSettingRequestMap& in_conne
             0,          //ssesMin
             1,          //ssesMax, set to 1 because only want to have the same effect of OCILogon()
             1,          //ssessIncr
-            NULL,       //userid
+            nullptr,       //userid
             0,
-            NULL,       //password, do not set user and password, they will be set in OCISessionGet() call 
+            nullptr,       //password, do not set user and password, they will be set in OCISessionGet() call 
             0,
             OCI_DEFAULT);
         CHK_OCI_SUCCESS(m_ociError, errorCode);
 
         //set user and password before call OCISessionGet()
         //alloc handle of authinfo
+        // [ORCL-850] : using replacing NULL with nullptr for Sonar scan fix
         OCIAuthInfo *authinfo;
         errorCode = OCIHandleAlloc(
             m_ociEnv,
             reinterpret_cast<void**>(&authinfo),
             OCI_HTYPE_AUTHINFO,
             0,
-            NULL);
+            nullptr);
         CHK_OCI_SUCCESS(m_ociError, errorCode);
         //set user name
         errorCode = OCIAttrSet(
@@ -626,6 +634,7 @@ void OCIConnection::UserCredentialLogin(const DSIConnSettingRequestMap& in_conne
         CHK_OCI_SUCCESS(m_ociError, errorCode);
 
         //create connection
+        // [ORCL-850] : using replacing NULL with nullptr for Sonar scan fix
         OraText *taginfo;
         ub4 taginfolen;
         int found = 0;
@@ -636,12 +645,35 @@ void OCIConnection::UserCredentialLogin(const DSIConnSettingRequestMap& in_conne
             authinfo,
             poolname,
             poolnamelen,
-            NULL,
+            nullptr,
             0,
             &taginfo,
             &taginfolen,
             &found,
             OCI_SESSGET_SPOOL);
+
+        //test check
+        switch (errorCode)
+        {
+        case OCI_SUCCESS_WITH_INFO:
+        case OCI_ERROR:
+        {
+            sb4 error_Code = 0;
+            text errorMsgBuffer[MAX_ERROR_BUFFER_LENGTH];
+            OCIErrorGet(
+                reinterpret_cast<void*> (m_ociError),
+                1,
+                nullptr,
+                &error_Code,
+                errorMsgBuffer,
+                static_cast<ub4>(MAX_ERROR_BUFFER_LENGTH),
+                OCI_HTYPE_ERROR);
+
+        }
+
+        default: {; }
+        }
+
         CHK_OCI_SUCCESS(m_ociError, errorCode);
         // Session pooled connections can also be enabled by setting the chace size to a value > 0 
     }
@@ -667,11 +699,12 @@ void OCIConnection::UserCredentialLogin(const DSIConnSettingRequestMap& in_conne
     }
 
     // get server context from service context
+    // [ORCL-850] : using replacing NULL with nullptr for Sonar scan fix
     errorCode = OCIAttrGet(
         m_ociService,
         OCI_HTYPE_SVCCTX,
         &m_ociServer,
-        NULL,
+        nullptr,
         OCI_ATTR_SERVER,
         m_ociError);
     CHK_OCI_SUCCESS(m_ociError, errorCode);
@@ -702,12 +735,13 @@ IStatement* OCIConnection::CreateStatement()
             m_settings.m_queryTimeout);
 
         //Check if server status is set correctly (0- for down, 1- for up)
+        // [ORCL-850] : using replacing NULL with nullptr for Sonar scan fix
         ub4 serverStatus = 2;
         errorCode = OCIAttrGet(
             (dvoid *)m_ociServer,
             OCI_HTYPE_SERVER,
             (dvoid *)&serverStatus,
-            (ub4 *)0,
+            (ub4 *)nullptr,
             OCI_ATTR_SERVER_STATUS,
             m_ociError);
         CHK_OCI_SUCCESS(m_ociError, errorCode);
@@ -970,7 +1004,7 @@ void OCIConnection::HandleUpdateConnectionSettings(
     DSIConnSettingResponseMap& out_connectionSettings)
 {
     ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "UpdateConnectionSettings");
-    const Variant * var = NULL;
+    //[ORCL-850] : removing declaration of unused variable var for sonar fix
 
 
     //Check the connection settings, if it contains LOCALE, update the connection locale and set isLocaleSet to true
@@ -1089,7 +1123,7 @@ simba_string OCIConnection::CreateConnectionString(
     const DSIConnSettingRequestMap& in_connectionSettings)
 {
     simba_string connString;
-    const Variant * var = NULL;
+    //[ORCL-850] : removing declaration of unused variable var for sonar fix
     connString.reserve(256);
 
     // Build the connection string.
