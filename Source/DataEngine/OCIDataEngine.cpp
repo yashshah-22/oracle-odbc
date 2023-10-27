@@ -493,6 +493,8 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                 }
 
                 modifiedQuery.append(1, '.');
+                //[ORCL-854] Fix for Altryx Insert Query issue for OracleODBC_2.0.7.1007
+                insertColumnName.append(1, '.');
 
                 break;
             }
