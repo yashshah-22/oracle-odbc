@@ -3,26 +3,22 @@ Magnitude Simba Oracle ODBC Data Connector Release Notes
 ==============================================================================
 
 The release notes provide details of enhancements, features, known issues, and 
-workflow changes in Simba Oracle ODBC Connector 2.0.7, as well as the version 
+workflow changes in Simba Oracle ODBC Connector 2.0.8, as well as the version 
 history. 
 
 
-2.0.7 ========================================================================
+2.0.8 ========================================================================
 
-Released 2023-10-23
+Released 2023-11-14
   
-Enhancements & New Features
-   
- * [ORCL-844] Updated schema support
-
-   The connector now supports quoted schema names on insert.
-
-
 Resolved Issues
-The following issue has been resolved in Simba Oracle ODBC Connector 2.0.7.
+The following issues have been resolved in Simba Oracle ODBC Connector 2.0.8.
 
- * [ORCL-837] When there is more than one bound parameter, the connector 
-   incorrectly reports the error. 
+ * [ORCL-854] When executing an insert query with column names containing ".",
+   the connector returns an error. 
+
+ * [ORCL-856] When executing an insert query with schema name, the connector
+   returns an error. 
 
 
 Known Issues
@@ -114,6 +110,24 @@ The following changes may disrupt established workflows for the connector.
 
 
 Version History ==============================================================
+
+2.0.7 ------------------------------------------------------------------------
+
+Released 2023-10-23
+  
+Enhancements & New Features
+   
+ * [ORCL-844] Updated schema support
+
+   The connector now supports quoted schema names on insert.
+
+
+Resolved Issues
+The following issue has been resolved in Simba Oracle ODBC Connector 2.0.7.
+
+ * [ORCL-837] When there is more than one bound parameter, the connector 
+   incorrectly reports the error. 
+
 
 2.0.6 ------------------------------------------------------------------------
 
