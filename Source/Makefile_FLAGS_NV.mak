@@ -86,6 +86,9 @@ EXPORT_DEF = -Wl,--version-script=exports_Linux.map
 
 OCI_LIBS = -locci -lclntsh
 
+# Required flag for centos7 gcc5_5 builds as centos7 doesn't come with gcc5_5 installed.
+STATIC_CPP_FLAG = -static-libstdc++
+
 ifeq ($(USE_DYNAMIC_LINKING), 0)
   ## Statically linked
 COMMON_LDFLAGS = $(EXPORT_DEF) \
@@ -119,14 +122,14 @@ BIN_LDFLAGS_DEBUG = $(COMMON_LDFLAGS) \
 else
 
 SO_LDFLAGS   = $(COMMON_LDFLAGS) \
-               -Wl,-lstdc++ \
+               $(STATIC_CPP_FLAG) \
                -Wl,--no-undefined \
                -Wl,--whole-archive,$(SEN_LIBS) -Wl,--no-whole-archive \
                 -Wl,$(COMBINED_LIBS) \
                -Wl,--soname=$(notdir $(TARGET_SO_RELEASE))
 
 SO_LDFLAGS_DEBUG = $(COMMON_LDFLAGS) \
-               -Wl,-lstdc++ \
+               $(STATIC_CPP_FLAG) \
                -Wl,--no-undefined \
                -Wl,--whole-archive,$(SEN_LIBS) -Wl,--no-whole-archive \
                 -Wl,$(COMBINED_LIBS) \
