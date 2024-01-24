@@ -304,6 +304,9 @@ namespace OracleOCI
         /// @brief Sets the service context for the connection without PWD and UID.
         void UserCredentialLogin(const Simba::DSI::DSIConnSettingRequestMap& in_connectionSettings);
 
+        /// @brief Sets the Token information to session handle for OAuth
+        void UserOAuthLogin(const Simba::DSI::DSIConnSettingRequestMap& in_connectionSettings);
+
         /// @brief Set the connection's default property values.
         void SetConnectionPropertyValues();
 

@@ -135,6 +135,16 @@ namespace OracleOCI
         // The flag is used to determine how the bind buffer is allocated memory.
         static const simba_wstring USE_DYNAMIC_BIND_BUFFER_KEY(L"UseDynamicBindBuffer");
 
+        // Authenticator type optional field whether OAuth or not
+        static const simba_wstring AUTHENTICATOR(L"Authenticator");
+
+        // Token to authentication using OAuth 
+        static const simba_wstring TOKEN(L"TOKEN");
+
+        // The flag to enforce server-side certificate validation on SSL
+        // mandatory for Token SSL auth
+        static const simba_wstring SSL_SERVER_DN_MATCH("SSL_SERVER_DN_MATCH");
+
         // Custom data types - Type Name values.
         static const simba_string OCI_TN_BINARYDOUBLE("BINARY_DOUBLE");
         static const simba_string OCI_TN_BINARYFLOAT("BINARY_FLOAT");
@@ -216,6 +226,15 @@ namespace OracleOCI
             // Query Timeout (OWN)
             simba_uint32 m_queryTimeout;
             
+            // Authenticator (OWN)
+            simba_string m_authenticator;
+
+            // Token (OWN)
+            simba_string m_token;
+
+            // SSL_SERVER_DN_MATCH to enforce server-side certificate validation (OWN)
+            bool m_ssl_server_dn_match;
+
             /// @brief Constructor.
             OCISettings() :
                 m_bufferMemoryLimit(DEFAULT_MEM_LIMIT),
