@@ -220,6 +220,13 @@ void OCIConnection::HandleConnect(const DSIConnSettingRequestMap& in_connectionS
         DS_OPTIONAL_SETTING,
         *m_log);
 
+    DSConnectionUtils::ReadBooleanSetting(
+        SSL_SERVER_DN_MATCH,
+        in_connectionSettings,
+        m_settings.m_ssl_server_dn_match,
+        DS_OPTIONAL_SETTING,
+        *m_log);
+
     if ((USER_DEFINED_TABLES == m_settings.m_catalogDetails) && m_settings.m_isTableTypeEnabled)
     {
         // [ORCL-850] Modifying m_settings.m_isTableTypeEnabled = 0 to m_settings.m_isTableTypeEnabled = false to resolve Sonar Scan issue
@@ -508,6 +515,11 @@ void OCIConnection::ExternalCredentialLogin(const DSIConnSettingRequestMap& in_c
         nullptr);
     CHK_OCI_SUCCESS(m_ociError, errorCode);
 
+    if (m_settings.m_authenticator == "OAuth")
+    {
+        UserOAuthLogin(in_connectionSettings);
+    }
+
     errorCode = OCISessionBegin(
         m_ociService,
         m_ociError,
@@ -707,6 +719,43 @@ void OCIConnection::UserCredentialLogin(const DSIConnSettingRequestMap& in_conne
         nullptr,
         OCI_ATTR_SERVER,
         m_ociError);
+    CHK_OCI_SUCCESS(m_ociError, errorCode);
+}
+
+void Simba::OracleOCI::OCIConnection::UserOAuthLogin(const Simba::DSI::DSIConnSettingRequestMap& in_connectionSettings)
+{
+    // for more information about Token Authentication on OCI 
+    // https://docs.oracle.com/en/database/oracle/oracle-database/19/lnoci/introduction.html#GUID-02C903AA-30C9-487E-AD25-9FBF3856D177
+
+    ENTRANCE_LOG(m_log, LOG_NAMESPACE, "OCIConnection", "UserOAuthLogin");
+
+    DSConnectionUtils::ReadUTF8StringSetting(
+        TOKEN,
+        in_connectionSettings,
+        m_settings.m_token,
+        DS_REQUIRED_SETTING,
+        *m_log);
+
+    bool isBearerToken = TRUE;
+    errorCode = OCIAttrSet(
+        (dvoid*)m_ociSession,
+        (ub4)OCI_HTYPE_AUTHINFO,
+        (dvoid*)&isBearerToken,
+        (ub4)sizeof(isBearerToken),
+        OCI_ATTR_TOKEN_ISBEARER,
+        m_ociError
+    );
+    CHK_OCI_SUCCESS(m_ociError, errorCode);
+
+    // Set the token on the session handle
+    errorCode = OCIAttrSet(
+        (dvoid*)m_ociSession,
+        (ub4)OCI_HTYPE_AUTHINFO,
+        (dvoid*)m_settings.m_token.c_str(),
+        (ub4)m_settings.m_token.length(),
+        OCI_ATTR_TOKEN,
+        m_ociError
+    );
     CHK_OCI_SUCCESS(m_ociError, errorCode);
 }
 
@@ -1053,19 +1102,40 @@ void OCIConnection::HandleUpdateConnectionSettings(
     VerifyOptionalSetting(USE_TCPS_KEY, in_connectionSettings, out_connectionSettings);
 
     VerifyOptionalSetting(USE_EXTERNAL_CREDENTIALS_KEY, in_connectionSettings, out_connectionSettings);
-    if (!(DSConnectionUtils::ReadBooleanSetting(
+    
+    VerifyOptionalSetting(AUTHENTICATOR, in_connectionSettings, out_connectionSettings);
+
+    DSConnectionUtils::ReadBooleanSetting(
         USE_EXTERNAL_CREDENTIALS_KEY,
         in_connectionSettings,
         m_settings.m_useExternalCredentials,
         DS_OPTIONAL_SETTING,
-        *m_log) && m_settings.m_useExternalCredentials))
-    {
-        VerifyRequiredSetting(UID_KEY, in_connectionSettings, out_connectionSettings);
+        *m_log);
 
-        VerifyOptionalSetting(PWDE_KEY, in_connectionSettings, out_connectionSettings);
-        if (!(DSConnectionUtils::ReadUTF8StringSetting(PWDE_KEY, in_connectionSettings, m_settings.m_password, DS_OPTIONAL_SETTING, *m_log)))
+    if ((DSConnectionUtils::ReadUTF8StringSetting(
+        AUTHENTICATOR,
+        in_connectionSettings,
+        m_settings.m_authenticator,
+        DS_OPTIONAL_SETTING,
+        *m_log)) && m_settings.m_authenticator == "OAuth")
+    {
+        VerifyRequiredSetting(TOKEN, in_connectionSettings, out_connectionSettings);
+        m_settings.m_useExternalCredentials = true;
+        VerifyRequiredSetting(USE_TCPS_KEY, in_connectionSettings, out_connectionSettings);
+        VerifyRequiredSetting(SSL_SERVER_DN_MATCH, in_connectionSettings, out_connectionSettings);
+    }
+    else
+    {
+        VerifyOptionalSetting(USE_TCPS_KEY, in_connectionSettings, out_connectionSettings);
+        if (!m_settings.m_useExternalCredentials)
         {
-            VerifyRequiredSetting(PWD_KEY, in_connectionSettings, out_connectionSettings);
+            VerifyRequiredSetting(UID_KEY, in_connectionSettings, out_connectionSettings);
+
+            VerifyOptionalSetting(PWDE_KEY, in_connectionSettings, out_connectionSettings);
+            if (!(DSConnectionUtils::ReadUTF8StringSetting(PWDE_KEY, in_connectionSettings, m_settings.m_password, DS_OPTIONAL_SETTING, *m_log)))
+            {
+                VerifyRequiredSetting(PWD_KEY, in_connectionSettings, out_connectionSettings);
+            }
         }
     }
 
@@ -1145,7 +1215,12 @@ simba_string OCIConnection::CreateConnectionString(
     connString.append(NumberConverter::ConvertUInt16ToString(m_settings.m_port));
     connString.append(")) (CONNECT_DATA = (SERVER = DEDICATED) (SERVICE_NAME = ");
     connString.append(m_settings.m_svc);
-    connString.append(")))");
+    connString.append("))");
+    if (m_settings.m_ssl_server_dn_match)
+    {
+        connString.append("(security=(SSL_SERVER_DN_MATCH=TRUE))");
+    }
+    connString.append(")");
 
     return connString;
 }
