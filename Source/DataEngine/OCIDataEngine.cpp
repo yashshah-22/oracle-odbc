@@ -1147,7 +1147,9 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, OCIParam* 
     {
         case OCI_T_AFC:          /* ansi fixed char */
         {
-            if (IsNCharColumn(m_context, in_columnHdl))
+            // create metadata with type SQL_WCHAR if it is NCharColumn or force SQL_WCHAR support is enabled
+            // https://docs.oracle.com/en/database/oracle/oracle-database/23/adfns/odbc-driver.html#GUID-567FA71B-6DD8-434D-BEFC-B75ADB04411A
+            if (IsNCharColumn(m_context, in_columnHdl) || (m_settings.m_isForcedSqlWcharSupportEnabled))
             {
                 SqlTypeMetadata* metadata = 
                     SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
@@ -1218,7 +1220,9 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, OCIParam* 
         case OCI_T_LNG:          /* long */
         case OCI_T_LVC:          /* longer long (char) */
         {
-            if (IsNCharColumn(m_context, in_columnHdl))
+            // create metadata with type SQL_WCHAR if it is NCharColumn or force SQL_WCHAR support is enabled
+            // https://docs.oracle.com/en/database/oracle/oracle-database/23/adfns/odbc-driver.html#GUID-567FA71B-6DD8-434D-BEFC-B75ADB04411A
+            if (IsNCharColumn(m_context, in_columnHdl) || (m_settings.m_isForcedSqlWcharSupportEnabled))
             {
                 SqlTypeMetadata* metadata =
                     SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
@@ -1251,7 +1255,9 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, OCIParam* 
         case OCI_T_VCS:          /* variable character string */
         case OCI_T_AVC:          /* ansi variable char */
         {
-            if (IsNCharColumn(m_context, in_columnHdl))
+            // create metadata with type SQL_WCHAR if it is NCharColumn or force SQL_WCHAR support is enabled
+            // https://docs.oracle.com/en/database/oracle/oracle-database/23/adfns/odbc-driver.html#GUID-567FA71B-6DD8-434D-BEFC-B75ADB04411A
+            if (IsNCharColumn(m_context, in_columnHdl) || (m_settings.m_isForcedSqlWcharSupportEnabled))
             {
                 SqlTypeMetadata* metadata = 
                     SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(

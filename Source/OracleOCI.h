@@ -126,6 +126,9 @@ namespace OracleOCI
         // The flag is used to determine if AUTO_IPD should be switched on or off by default
         static const simba_wstring AUTOMATIC_IPD_KEY(L"AutomaticIPD");
 
+        // The flag is used to determine if SQL_WCHAR support should be enabled or disabled by default
+        static const simba_wstring FORCE_SQL_WCHAR_SUPPORT(L"ForceSQLWCHARSupport");
+
         // The flag is used set the Query Timeout
         static const simba_wstring QUERY_TIMEOUT_KEY(L"QUERYTIMEOUT");
 
@@ -184,6 +187,9 @@ namespace OracleOCI
             // Flag to check is sys/system tables are enabled
             bool m_isTableTypeEnabled;
 
+            // Flag to check if forced SQL_WCHAR is enabled
+            bool m_isForcedSqlWcharSupportEnabled;
+
             // Flag to set CatalogDetails
             CatalogDetails m_catalogDetails;
 
@@ -239,6 +245,7 @@ namespace OracleOCI
             OCISettings() :
                 m_bufferMemoryLimit(DEFAULT_MEM_LIMIT),
                 m_isTableTypeEnabled(false),
+                m_isForcedSqlWcharSupportEnabled(false),
                 m_catalogDetails(ALL_TABLES),
                 m_isStmtCacheEnabled(false),
                 m_useExternalCredentials(false),

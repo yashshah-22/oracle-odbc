@@ -357,6 +357,13 @@ void OCIConnection::HandleConnect(const DSIConnSettingRequestMap& in_connectionS
         }
     }
 
+    DSConnectionUtils::ReadBooleanSetting(
+        FORCE_SQL_WCHAR_SUPPORT,
+        in_connectionSettings,
+        m_settings.m_isForcedSqlWcharSupportEnabled,
+        DS_OPTIONAL_SETTING,
+        *m_log);
+
     simba_int32 queryTimeout;
     if (DSConnectionUtils::ReadInt32Setting(
         QUERY_TIMEOUT_KEY,
@@ -1144,6 +1151,8 @@ void OCIConnection::HandleUpdateConnectionSettings(
     VerifyOptionalSetting(CATALOG_DETAILS_KEY, in_connectionSettings, out_connectionSettings);
 
     VerifyOptionalSetting(AUTOMATIC_IPD_KEY, in_connectionSettings, out_connectionSettings);
+
+    VerifyOptionalSetting(FORCE_SQL_WCHAR_SUPPORT, in_connectionSettings, out_connectionSettings);
 
     VerifyOptionalSetting(QUERY_TIMEOUT_KEY, in_connectionSettings, out_connectionSettings);
 

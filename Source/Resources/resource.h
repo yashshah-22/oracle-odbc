@@ -106,7 +106,7 @@
 #define IDC_ENABLE_AUTO_ENCODING        1057
 #define IDC_EDIT_QUERY_TIMEOUT          1058
 #define IDC_STATIC_CATALOG_DETAILS      1059
-#define IDC_CHECK1                      1060
+#define IDC_FORCE_SQL_WCHAR             1060
 #define ID_BUTTON2                      40001
 
 // Next default values for new objects
