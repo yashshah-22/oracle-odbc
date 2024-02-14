@@ -850,6 +850,7 @@ void OCIMainDialog::SaveSettings(HWND in_dialogHandle)
     hwnd = GetHwndFromResID(IDD_DIALOG_TAB_MTDT);
     config->SetAttributeCheckbox(ENABLE_TABLE_TYPE_KEY, IsDlgButtonChecked(hwnd, IDC_ENABLE_TABLE_TYPE));
     config->SetAttributeCheckbox(AUTOMATIC_IPD_KEY, IsDlgButtonChecked(hwnd, IDC_AUTO_IPD));
+    config->SetAttributeCheckbox(FORCE_SQL_WCHAR_SUPPORT, IsDlgButtonChecked(hwnd, IDC_FORCE_SQL_WCHAR));
     config->SetAttribute(CATALOG_DETAILS_KEY, CATALOG_DETAAILS_LITERAL[GetSelectedComboIndex(hwnd, IDC_COMBO_CATALOG_DETAILS)]);
 
     config->UpdateConfigurationMap();
@@ -912,6 +913,7 @@ void OCIMainDialog::LoadSettings(HWND in_dialogHandle)
     hwnd = GetHwndFromResID(IDD_DIALOG_TAB_MTDT);
     SetValueToCheckBox(hwnd, IDC_ENABLE_TABLE_TYPE, config->GetAttribute(ENABLE_TABLE_TYPE_KEY));
     SetValueToCheckBox(hwnd, IDC_AUTO_IPD, config->GetAttribute(AUTOMATIC_IPD_KEY));
+    SetValueToCheckBox(hwnd, IDC_FORCE_SQL_WCHAR, config->GetAttribute(FORCE_SQL_WCHAR_SUPPORT));
     simba_wstring catalogDetails = config->GetAttribute(CATALOG_DETAILS_KEY);
     SendDlgItemMessage(hwnd, IDC_COMBO_CATALOG_DETAILS, CB_SETCURSEL, OracleODBCUtils::ParseCatalogDetails(catalogDetails), 0);
 
