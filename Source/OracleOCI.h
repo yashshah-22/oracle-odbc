@@ -148,6 +148,9 @@ namespace OracleOCI
         // mandatory for Token SSL auth
         static const simba_wstring SSL_SERVER_DN_MATCH("SSL_SERVER_DN_MATCH");
 
+        // To provide SSL Certificate DN 
+        static const simba_wstring SSL_SERVER_CERT_DN("SSL_SERVER_CERT_DN");
+
         // Custom data types - Type Name values.
         static const simba_string OCI_TN_BINARYDOUBLE("BINARY_DOUBLE");
         static const simba_string OCI_TN_BINARYFLOAT("BINARY_FLOAT");
@@ -240,6 +243,9 @@ namespace OracleOCI
 
             // SSL_SERVER_DN_MATCH to enforce server-side certificate validation (OWN)
             bool m_ssl_server_dn_match;
+            
+            // SSL_SERVER_CERT_DN to provide SSL certificate DN (OWN)
+            simba_string m_ssl_server_cert_dn;
 
             /// @brief Constructor.
             OCISettings() :
@@ -251,6 +257,7 @@ namespace OracleOCI
                 m_useExternalCredentials(false),
                 m_useTcps(false),
                 m_useTNS(false),
+                m_ssl_server_dn_match(false),
                 m_queryTimeout(0),
                 m_stmtCacheSize(DEFAULT_STATEMENT_CACHE_SIZE),
                 m_useDynamicBindBuffer(false)
