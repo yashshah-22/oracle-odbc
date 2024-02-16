@@ -227,6 +227,13 @@ void OCIConnection::HandleConnect(const DSIConnSettingRequestMap& in_connectionS
         DS_OPTIONAL_SETTING,
         *m_log);
 
+    DSConnectionUtils::ReadUTF8StringSetting(
+        SSL_SERVER_CERT_DN,
+        in_connectionSettings,
+        m_settings.m_ssl_server_cert_dn,
+        DS_OPTIONAL_SETTING,
+        *m_log);
+
     if ((USER_DEFINED_TABLES == m_settings.m_catalogDetails) && m_settings.m_isTableTypeEnabled)
     {
         // [ORCL-850] Modifying m_settings.m_isTableTypeEnabled = 0 to m_settings.m_isTableTypeEnabled = false to resolve Sonar Scan issue
@@ -1227,7 +1234,14 @@ simba_string OCIConnection::CreateConnectionString(
     connString.append("))");
     if (m_settings.m_ssl_server_dn_match)
     {
-        connString.append("(security=(SSL_SERVER_DN_MATCH=TRUE))");
+        connString.append("(security=(SSL_SERVER_DN_MATCH=TRUE)");
+        if (!m_settings.m_ssl_server_cert_dn.empty())
+        {
+            connString.append("(SSL_SERVER_CERT_DN=");
+            connString.append(m_settings.m_ssl_server_cert_dn);
+            connString.append(")");
+        }
+        connString.append(")");
     }
     connString.append(")");
 
