@@ -1,0 +1,593 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[TYPE_NAME]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision="128" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[DATA_TYPE]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision="5" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN_SIZE]]></Name>
+      <SQLType Type="SQL_INTEGER" Precision="10" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[LITERAL_PREFIX]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision="32" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[LITERAL_SUFFIX]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision="32" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[CREATE_PARAMS]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision="32" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[NULLABLE]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision="5" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[CASE_SENSITIVE]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision="5" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[SEARCHABLE]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision="5" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[UNSIGNED_ATTRIBUTE]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision="5" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[FIXED_PREC_SCALE]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision="5" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[AUTO_UNIQUE_VALUE]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision="5" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[LOCAL_TYPE_NAME]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision="128" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[MINIMUM_SCALE]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision="5" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[MAXIMUM_SCALE]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision="5" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[SQL_DATA_TYPE]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision="5" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[SQL_DATETIME_SUB]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision="5" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[NUM_PREC_RADIX]]></Name>
+      <SQLType Type="SQL_INTEGER" Precision="10" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[INTERVAL_PRECISION]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision="5" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[USER_DATA_TYPE]]></Name>
+      <SQLType Type="SQL_SMALLINT" Precision="5" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="23">
+    <Row RowNumber="1">
+      <Cell><![CDATA[NCLOB]]></Cell>
+      <Cell><![CDATA[-10]]></Cell>
+      <Cell><![CDATA[2147483647]]></Cell>
+      <Cell><![CDATA[N']]></Cell>
+      <Cell><![CDATA[']]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[NCLOB]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[-10]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[112]]></Cell>
+    </Row>
+    <Row RowNumber="2">
+      <Cell><![CDATA[NVARCHAR2]]></Cell>
+      <Cell><![CDATA[-9]]></Cell>
+      <Cell><![CDATA[2000]]></Cell>
+      <Cell><![CDATA[N']]></Cell>
+      <Cell><![CDATA[']]></Cell>
+      <Cell><![CDATA[max length]]></Cell>
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[3]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[NVARCHAR2]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[-9]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[9]]></Cell>
+    </Row>
+    <Row RowNumber="3">
+      <Cell><![CDATA[NCHAR]]></Cell>
+      <Cell><![CDATA[-8]]></Cell>
+      <Cell><![CDATA[1000]]></Cell>
+      <Cell><![CDATA[N']]></Cell>
+      <Cell><![CDATA[']]></Cell>
+      <Cell><![CDATA[length]]></Cell>
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[3]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[NCHAR]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[-8]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[1]]></Cell>
+    </Row>
+    <Row RowNumber="4">
+      <Cell><![CDATA[BFILE]]></Cell>
+      <Cell><![CDATA[-4]]></Cell>
+      <Cell><![CDATA[2147483647]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[BFILE]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[-4]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[114]]></Cell>
+    </Row>
+    <Row RowNumber="5">
+      <Cell><![CDATA[BLOB]]></Cell>
+      <Cell><![CDATA[-4]]></Cell>
+      <Cell><![CDATA[2147483647]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[BLOB]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[-4]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[113]]></Cell>
+    </Row>
+    <Row RowNumber="6">
+      <Cell><![CDATA[LONG RAW]]></Cell>
+      <Cell><![CDATA[-4]]></Cell>
+      <Cell><![CDATA[2147483647]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[LONG RAW]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[-4]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[24]]></Cell>
+    </Row>
+    <Row RowNumber="7">
+      <Cell><![CDATA[RAW]]></Cell>
+      <Cell><![CDATA[-3]]></Cell>
+      <Cell><![CDATA[2000]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[max length]]></Cell>
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[3]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[RAW]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[-3]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[15]]></Cell>
+    </Row>
+    <Row RowNumber="8">
+      <Cell><![CDATA[CLOB]]></Cell>
+      <Cell><![CDATA[-1]]></Cell>
+      <Cell><![CDATA[2147483647]]></Cell>
+      <Cell><![CDATA[']]></Cell>
+      <Cell><![CDATA[']]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[CLOB]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[-1]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[112]]></Cell>
+    </Row>
+    <Row RowNumber="9">
+      <Cell><![CDATA[LONG]]></Cell>
+      <Cell><![CDATA[-1]]></Cell>
+      <Cell><![CDATA[2147483647]]></Cell>
+      <Cell><![CDATA[']]></Cell>
+      <Cell><![CDATA[']]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[LONG]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[-1]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[94]]></Cell>
+    </Row>
+    <Row RowNumber="10">
+      <Cell><![CDATA[UROWID]]></Cell>
+      <Cell><![CDATA[-1]]></Cell>
+      <Cell><![CDATA[2000]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[UROWID]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[-1]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[11]]></Cell>
+    </Row>
+    <Row RowNumber="11">
+      <Cell><![CDATA[XMLTYPE]]></Cell>
+      <Cell><![CDATA[-1]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[XMLTYPE]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[-1]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[94]]></Cell>
+    </Row>
+    <Row RowNumber="12">
+      <Cell><![CDATA[UNKNOWN]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[3]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[UNKNOWN]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[0]]></Cell>
+    </Row>
+    <Row RowNumber="13">
+      <Cell><![CDATA[CHAR]]></Cell>
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[2000]]></Cell>
+      <Cell><![CDATA[']]></Cell>
+      <Cell><![CDATA[']]></Cell>
+      <Cell><![CDATA[length]]></Cell>
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[3]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[CHAR]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[1]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[96]]></Cell>
+    </Row>
+    <Row RowNumber="14">
+      <Cell><![CDATA[ROWID]]></Cell>
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[18]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[3]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[ROWID]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[1]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[104]]></Cell>
+    </Row>
+    <Row RowNumber="15">
+      <Cell><![CDATA[NUMBER]]></Cell>
+      <Cell><![CDATA[3]]></Cell>
+      <Cell><![CDATA[38]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[precision,scale]]></Cell>
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[3]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[NUMBER]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[38]]></Cell>
+      <Cell><![CDATA[3]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[10]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[2]]></Cell>
+    </Row>
+    <Row RowNumber="16">
+      <Cell><![CDATA[BINARY_FLOAT]]></Cell>
+      <Cell><![CDATA[7]]></Cell>
+      <Cell><![CDATA[7]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[3]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[BINARY_FLOAT]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[7]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[10]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[21]]></Cell>
+    </Row>
+    <Row RowNumber="17">
+      <Cell><![CDATA[BINARY_DOUBLE]]></Cell>
+      <Cell><![CDATA[8]]></Cell>
+      <Cell><![CDATA[15]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[3]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[BINARY_DOUBLE]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[8]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[10]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[22]]></Cell>
+    </Row>
+    <Row RowNumber="18">
+      <Cell><![CDATA[FLOAT]]></Cell>
+      <Cell><![CDATA[8]]></Cell>
+      <Cell><![CDATA[15]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[3]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[FLOAT]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[8]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[10]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[4]]></Cell>
+    </Row>
+    <Row RowNumber="19">
+      <Cell><![CDATA[VARCHAR2]]></Cell>
+      <Cell><![CDATA[12]]></Cell>
+      <Cell><![CDATA[4000]]></Cell>
+      <Cell><![CDATA[']]></Cell>
+      <Cell><![CDATA[']]></Cell>
+      <Cell><![CDATA[max length]]></Cell>
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[3]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[VARCHAR2]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[12]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[9]]></Cell>
+    </Row>
+    <Row RowNumber="20">
+      <Cell><![CDATA[DATE]]></Cell>
+      <Cell><![CDATA[93]]></Cell>
+      <Cell><![CDATA[19]]></Cell>
+      <Cell><![CDATA[{ts ']]></Cell>
+      <Cell><![CDATA['}]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[3]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[DATE]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[9]]></Cell>
+      <Cell><![CDATA[3]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[184]]></Cell>
+    </Row>
+    <Row RowNumber="21">
+      <Cell><![CDATA[TIMESTAMP]]></Cell>
+      <Cell><![CDATA[93]]></Cell>
+      <Cell><![CDATA[29]]></Cell>
+      <Cell><![CDATA[{ts ']]></Cell>
+      <Cell><![CDATA['}]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[3]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[TIMESTAMP]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[9]]></Cell>
+      <Cell><![CDATA[3]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[184]]></Cell>
+    </Row>
+    <Row RowNumber="22">
+      <Cell><![CDATA[INTERVAL YEAR]]></Cell>
+      <Cell><![CDATA[107]]></Cell>
+      <Cell><![CDATA[5]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[2]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERVAL YEAR]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[10]]></Cell>
+      <Cell><![CDATA[7]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[2]]></Cell>
+      <Cell><![CDATA[189]]></Cell>
+    </Row>
+    <Row RowNumber="23">
+      <Cell><![CDATA[INTERVAL DAY]]></Cell>
+      <Cell><![CDATA[110]]></Cell>
+      <Cell><![CDATA[18]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[1]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+      <Cell><![CDATA[2]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[0]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[INTERVAL DAY]]></Cell>
+      <Cell IsNull="true" />
+      <Cell IsNull="true" />
+      <Cell><![CDATA[10]]></Cell>
+      <Cell><![CDATA[10]]></Cell>
+      <Cell IsNull="true" />
+      <Cell><![CDATA[2]]></Cell>
+      <Cell><![CDATA[190]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>

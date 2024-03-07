@@ -57,7 +57,7 @@ namespace OracleOCI
         OCITimestampBuffer(
             OCIContext* in_context,
             TimestampType in_type = TS_NORMAL,
-            simba_uint16 in_rowSize = 1);
+            simba_uint32 in_rowSize = 1);
 
         /// @brief Override Constructor for array-fetching.
         ///
@@ -74,7 +74,7 @@ namespace OracleOCI
         void ConvertFromTimestamp(const TDWTimestamp& in_timestamp);
 
         /// @brief Moves the current row position pointer forward in the buffer.
-        void MoveToNextRow();
+      //  void MoveToNextRow();
 
         /// @brief Convert from an ORACLE_DATE to a TDW Timestamp.
         ///

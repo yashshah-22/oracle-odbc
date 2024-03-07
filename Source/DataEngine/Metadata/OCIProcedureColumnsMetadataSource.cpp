@@ -24,8 +24,10 @@ using namespace Simba::DSI;
 OCIProcedureColumnsMetadataSource::OCIProcedureColumnsMetadataSource(
     DSIMetadataRestrictions& in_restrictions, 
     OCIContext* in_context,
-    bool in_isODBC3x) :
-        OCIAbstractColumnMetadataSource(in_restrictions, in_context, in_isODBC3x),
+    bool in_isODBC3x,
+    const OCISettings& in_settings,
+    ILogger* in_logger) :
+        OCIAbstractColumnMetadataSource(in_restrictions, in_context, in_isODBC3x, in_settings, in_logger),
         m_schemaName(in_context),
         m_procedureName(in_context),
         m_argumentName(in_context)
@@ -94,7 +96,7 @@ bool OCIProcedureColumnsMetadataSource::GetMetadata(
 
         case DSI_DATA_TYPE_NAME_COLUMN_TAG:
         {
-            return ConvertASCIIToUnicode(m_dataTypeName, in_maxSize, in_data);
+            return CopyVarLenData(m_dataTypeName.c_str(), m_dataTypeName.size(), *in_data, in_offset, in_maxSize);
         }
 
         case DSI_COLUMN_SIZE_COLUMN_TAG:
@@ -280,30 +282,6 @@ bool OCIProcedureColumnsMetadataSource::GetMetadata(
             return false;
         }
 
-        case DSI_NULLABLE_COLUMN_TAG:
-        {
-            // Not Supported.
-            in_data->SetNull(true);
-
-            return false;
-        }
-
-        case DSI_REMARKS_COLUMN_TAG:
-        {
-            // Not Supported.
-            in_data->SetNull(true);
-
-            return false;
-        }
-
-        case DSI_COLUMN_DEF_COLUMN_TAG:
-        {
-            // Not Supported.
-            in_data->SetNull(true);
-
-            return false;
-        }
-
         case DSI_SQL_DATA_TYPE_COLUMN_TAG:
         {
             *reinterpret_cast<simba_int16*>(in_data->GetBuffer()) = 
@@ -382,6 +360,45 @@ bool OCIProcedureColumnsMetadataSource::GetMetadata(
             return false;
         }
 
+        case DSI_IS_RESULT_SET_COLUMN_TAG:
+        {
+            // Not Supported.
+            in_data->SetNull(true);
+
+            return false;
+        }
+        case DSI_USER_DATA_TYPE_COLUMN_TAG:
+        {
+            // Not Supported.
+            in_data->SetNull(true);
+
+            return false;
+        }
+
+        case DSI_NULLABLE_COLUMN_TAG:
+        {
+            // Not Supported.
+            in_data->SetNull(true);
+
+            return false;
+        }
+
+        case DSI_REMARKS_COLUMN_TAG:
+        {
+            // Not Supported.
+            in_data->SetNull(true);
+
+            return false;
+        }
+
+        case DSI_COLUMN_DEF_COLUMN_TAG:
+        {
+            // Not Supported.
+            in_data->SetNull(true);
+
+            return false;
+        }
+
         default:
         {
             OCITHROWGEN("OCIMetadataColumnNotFound");
@@ -394,52 +411,53 @@ bool OCIProcedureColumnsMetadataSource::GetMetadata(
 void OCIProcedureColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restrictions)
 {
     simba_wstring whereClause(L"");
-    
-    for (DSIMetadataRestrictions::iterator iter = in_restrictions.begin(); 
-         iter != in_restrictions.end(); 
-         ++iter)
+
+    for (DSIMetadataRestrictions::iterator iter = in_restrictions.begin();
+        iter != in_restrictions.end();
+        ++iter)
     {
         if (0 != iter->second.GetLength())
         {
             switch (iter->first)
             {
-                case DSI_SCHEMA_NAME_COLUMN_TAG: 
-                {
-                    whereClause += L" AND OWNER LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"\'";
-                    
-                    break;
-                }
-                
-                case DSI_PROCEDURE_NAME_COLUMN_TAG: 
-                {
-                    whereClause += L" (PROCEDURE_NAME LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"' ESCAPE '\\'";
-                    
-                    whereClause += L" OR OBJECT_NAME LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"' ESCAPE '\\')";
-                    
-                    break;
-                }
-                
-                case DSI_COLUMN_NAME_COLUMN_TAG: 
-                {
-                    whereClause += L" AND ARGUMENT_NAME LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"' ESCAPE '\\'";
-                    
-                    break;
-                }
-                
-                default:
-                {
-                    break;
-                }
+            case DSI_SCHEMA_NAME_COLUMN_TAG:
+            {
+                whereClause += L" AND OWNER LIKE ";
+                whereClause += Restriction(iter->second, SQLT_STR);
+                whereClause += ESCAPE_CLAUSE;
+
+                break;
+            }
+
+            case DSI_PROCEDURE_NAME_COLUMN_TAG:
+            {
+                whereClause += L"AND OBJECT_NAME LIKE ";
+                whereClause += Restriction(iter->second, SQLT_STR);
+                whereClause += ESCAPE_CLAUSE;
+
+                break;
+            }
+
+            case DSI_COLUMN_NAME_COLUMN_TAG:
+            {
+                whereClause += L" AND ARGUMENT_NAME LIKE ";
+                whereClause += Restriction(iter->second, SQLT_STR);
+                whereClause += ESCAPE_CLAUSE;
+
+                break;
+            }
+
+            default:
+            {
+                break;
+            }
             }
         }
+    }
+
+    if (USER_DEFINED_TABLES == m_catalogDetails)
+    {
+        whereClause += SQLTABLES_QUERY_USER_OBJECTS;
     }
 
     m_query = SQLPROCEDURECOLUMNS_QUERY1;
@@ -450,15 +468,17 @@ void OCIProcedureColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& i
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIProcedureColumnsMetadataSource::InitializeData()
 {
-    ExecDirectQuery();
+    PrepareAndBind();
 
-    m_schemaName.Set(1);
-    m_procedureName.Set(2);
     BindIntColumn(m_position, 3);
-    m_dataTypeCell.Set(4);
     BindIntColumn(m_inOut, 5);
-    m_argumentName.Set(6);
     BindIntColumn(m_dataLength, 7);
     BindIntColumn(m_dataPrecision, 8);
     BindIntColumn(m_dataScale, 9);
+    m_schemaName.Set(1);
+    m_procedureName.Set(2);
+    m_dataTypeCell.Set(4);
+    m_argumentName.Set(6);
+
+    ExecQuery();
 }

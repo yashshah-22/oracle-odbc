@@ -19,8 +19,10 @@ using namespace Simba::DSI;
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCISchemaOnlyMetadataSource::OCISchemaOnlyMetadataSource(
     DSIMetadataRestrictions& in_restrictions,
-    OCIContext* in_context) :
-        OCIMetadataSource(in_restrictions, in_context),
+    OCIContext* in_context,
+    const OCISettings& in_settings,
+    ILogger* in_logger) :
+        OCIMetadataSource(in_restrictions, in_context, in_settings, in_logger),
         m_schemaName(in_context)
 {
     m_query = SQLSCHEMASONLY_QUERY;
@@ -35,10 +37,10 @@ OCISchemaOnlyMetadataSource::~OCISchemaOnlyMetadataSource()
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 bool OCISchemaOnlyMetadataSource::GetMetadata(
-	DSIOutputMetadataColumnTag in_columnTag, 
-	SqlData* in_data, 
-	simba_signed_native in_offset, 
-	simba_signed_native in_maxSize)
+    DSIOutputMetadataColumnTag in_columnTag, 
+    SqlData* in_data, 
+    simba_signed_native in_offset, 
+    simba_signed_native in_maxSize)
 {
     switch (in_columnTag)
     {
@@ -59,7 +61,9 @@ bool OCISchemaOnlyMetadataSource::GetMetadata(
 void OCISchemaOnlyMetadataSource::InitializeData()
 {
     // Describe the schemas in the database.
-    ExecDirectQuery();
+    PrepareAndBind();
 
     m_schemaName.Set(1);
+
+    ExecQuery();
 }

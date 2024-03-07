@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestSet Name="Delete_DML">
+<Test Name="DML_TEST" ID="1">
+    <SourceTable>internal_test.Insert_Update_Delete_Table</SourceTable>
+    <WorkingTable>internal_test.Insert_Update_Delete_Table_w</WorkingTable>
+    <SQL><![CDATA[DELETE from internal_test.Insert_Update_delete_table_w where Name='Delete_DML';]]></SQL>
+    <SQLRowCount>1</SQLRowCount>
+    <ValidateColumns>false</ValidateColumns>
+  </Test>
+</TestSet>

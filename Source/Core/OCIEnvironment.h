@@ -64,6 +64,9 @@ namespace OracleOCI
 
         // OCI error handle. (OWN)
         OCIError* m_ociError;
+
+        // The connection id used for the next connection to be created.
+        simba_uint32 m_connectionID;
     };
 }
 }

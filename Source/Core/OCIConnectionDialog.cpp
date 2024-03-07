@@ -24,13 +24,17 @@ bool OCIConnectionDialog::Prompt(
 {
     // Set the appropriate dialog properties.
     OCIMainDialog dialog;
-    OCIDSNConfiguration dsnConfig("", in_logger);
-    dsnConfig.LoadConnectionSettings(io_connectionSettings);
+    OCIDSNConfiguration dsnConfig(
+        "Oracle Driver",
+        in_logger,
+        Simba::DriverSupport::CONFIG_CONNECTION,
+        in_isRequired);
+    dsnConfig.Load(io_connectionSettings);
 
     // Pop the dialog. False return code indicates the dialog was canceled.
-    if (dialog.Show(in_parentWindow, dsnConfig, in_isRequired))
+    if (dialog.Show(in_parentWindow, dsnConfig))
     {
-        dsnConfig.RetrieveConnectionSettings(io_connectionSettings);
+        dsnConfig.Save(io_connectionSettings);
         return true;
     }
 

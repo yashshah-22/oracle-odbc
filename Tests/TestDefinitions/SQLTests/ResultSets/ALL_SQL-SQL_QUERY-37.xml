@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[KEYCOLUMN]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="255" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN1]]></Name>
+      <SQLType Type="SQL_DECIMAL" Precision="5" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="11">
+    <Row RowNumber="1">
+      <Cell><![CDATA[MaxSInt]]></Cell>
+      <Cell><![CDATA[32767]]></Cell>
+    </Row>
+    <Row RowNumber="2">
+      <Cell><![CDATA[MaxSIntP1]]></Cell>
+      <Cell><![CDATA[32768]]></Cell>
+    </Row>
+    <Row RowNumber="3">
+      <Cell><![CDATA[MaxTInt]]></Cell>
+      <Cell><![CDATA[127]]></Cell>
+    </Row>
+    <Row RowNumber="4">
+      <Cell><![CDATA[MaxTIntP1]]></Cell>
+      <Cell><![CDATA[128]]></Cell>
+    </Row>
+    <Row RowNumber="5">
+      <Cell><![CDATA[MaxUSInt]]></Cell>
+      <Cell><![CDATA[65535]]></Cell>
+    </Row>
+    <Row RowNumber="6">
+      <Cell><![CDATA[MaxUTInt]]></Cell>
+      <Cell><![CDATA[255]]></Cell>
+    </Row>
+    <Row RowNumber="7">
+      <Cell><![CDATA[MaxUTIntP1]]></Cell>
+      <Cell><![CDATA[256]]></Cell>
+    </Row>
+    <Row RowNumber="8">
+      <Cell><![CDATA[Null]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="9">
+      <Cell><![CDATA[One]]></Cell>
+      <Cell><![CDATA[1]]></Cell>
+    </Row>
+    <Row RowNumber="10">
+      <Cell><![CDATA[Two]]></Cell>
+      <Cell><![CDATA[2]]></Cell>
+    </Row>
+    <Row RowNumber="11">
+      <Cell><![CDATA[Zero]]></Cell>
+      <Cell><![CDATA[0]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>

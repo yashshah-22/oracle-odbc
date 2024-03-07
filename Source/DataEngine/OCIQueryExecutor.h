@@ -23,6 +23,10 @@
 
 namespace Simba
 {
+namespace DSI
+{
+    class DSIResultSetColumns;
+}
 namespace OracleOCI
 {
     struct OCIContext;
@@ -52,13 +56,19 @@ namespace OracleOCI
         /// @param in_query
         /// @param in_stmtType
         /// @param in_numParams
+        /// @param in_paramColumnMap    The mapping between parameter and table columns.
+        /// @param insertTableColumns   The metadata of table columns.
+        // @param in_useDtnamicBindBuffer   Flag to determine if buffer needs to be created dynamically
         OCIQueryExecutor(
             OCIStatement* in_statement, 
             OCIContext* in_context,
             Simba::DSI::IResults* in_results, 
             const simba_string& in_query,
             ub4 in_stmtType,
-            simba_uint16 in_numParams);
+            simba_uint16 in_numParams,
+            std::map<simba_uint16,simba_uint16>& in_paramColumnMap,
+            AutoPtr<DSI::DSIResultSetColumns>& in_insertTableColumns,
+            bool in_useDynamicBindBuffer);
 
         /// @brief Destructor.
         ~OCIQueryExecutor();
@@ -284,29 +294,35 @@ namespace OracleOCI
         //
         // @param in_sqlType                The standard SQL type of the parameter.
         // @param in_zeroBasedParamSetIndex Indicate which parameter set to copy the value for.
-        // @param in_zeroBasedParamNum      Indicate which parameter to copy the value for.
+        // @param in_numParamSets           The number of parameter sets.
         // @param in_data                   The source data to copy from. (NOT OWN)
         // @param in_dataLen                The source data size in bytes.
         // @param in_paramArray             The param array to copy the value to.
         // @param in_isUnsigned             Indicate whehter the value is unsigned.
+        // @param in_precision              The input parameter precision
         void CopyInputParamToParamArrayBuffer(
             simba_int16 in_sqlType,
             simba_unsigned_native in_zeroBasedParamSetIndex, 
-            simba_uint16 in_zeroBasedParamNum,
+            simba_unsigned_native in_numParamSets,
             const simba_byte* in_data,
             simba_uint32 in_dataLen,
             OCIParamArray& in_paramArray,
-            bool in_isUnsigned);
+            bool in_isUnsigned,
+            simba_uint16 in_precision);
 
         // @brief Setup the parameter array buffer.
         //
         // @param in_paramSrc               The parameter source for the particular parameter.
         // @param in_numParamSets           The number of parameter sets.
         // @param in_zeroBasedParamNum      Indicate which parameter to setup the buffer for.
+        // @param in_dataLen                The source data size in bytes.
+        // @param in_useDtnamicBindBuffer   Flag to determine if buffer needs to be created dynamically
         void SetupParamArray(
             Simba::DSI::IParameterSource& in_paramSrc, 
             simba_unsigned_native in_numParamSets,
-            simba_uint16 in_zeroBasedParamNum);
+            simba_uint16 in_zeroBasedParamNum,
+            simba_uint32 in_dataLen,
+            bool in_useDynamicBindBuffer);
 
         // @brief Helper function to copy data from an OCI bound parameter to a SqlData.
         //
@@ -352,6 +368,9 @@ namespace OracleOCI
         // Cache of Oracle DateTimes. (OWN)
         AutoVector<OCITimestampBuffer> m_dateTimes;
 
+        // Flag to determine how bind buffer is allocated memory
+        bool m_useDynamicBindBuffer;
+
         // The mode to execute statements with. Depends on auto-commit behavior.
         ub4 m_executeMode;
 
@@ -360,6 +379,10 @@ namespace OracleOCI
 
         // Critical section to protect parameter cleanup.
         CriticalSection m_paramLock;
+
+        std::map<simba_uint16, simba_uint16> m_paramColumnMap;
+
+        AutoPtr<DSI::DSIResultSetColumns> m_insertTableColumns;
     };
 }
 }

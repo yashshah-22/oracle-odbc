@@ -20,8 +20,10 @@ using namespace Simba::DSI;
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIForeignKeysMetadataSource::OCIForeignKeysMetadataSource(
     DSIMetadataRestrictions& in_restrictions, 
-    OCIContext* in_context) :
-        OCIMetadataSource(in_restrictions, in_context),
+    OCIContext* in_context,
+    const OCISettings& in_settings,
+    ILogger* in_logger):
+        OCIMetadataSource(in_restrictions, in_context, in_settings, in_logger),
         m_pkOwner(in_context),
         m_pkTable(in_context),
         m_pkColName(in_context),
@@ -134,6 +136,7 @@ bool OCIForeignKeysMetadataSource::GetMetadata(
             OCITHROWGEN("OCIMetadataColumnNotFound");
         }
     }
+
 }
 
 // Private =========================================================================================
@@ -142,6 +145,7 @@ void OCIForeignKeysMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_res
 {
     simba_wstring key1(L"");
     simba_wstring key2(L"");
+    simba_wstring whereClause(L"");
     
     for (DSIMetadataRestrictions::iterator iter = in_restrictions.begin(); 
          iter != in_restrictions.end(); 
@@ -153,36 +157,32 @@ void OCIForeignKeysMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_res
             {
                 case DSI_PRIMARY_KEY_SCHEMA_NAME_COLUMN_TAG: 
                 {
-                    key1 += simba_wstring(L" AND OWNER='");
-                    key1 += iter->second;
-                    key1 += simba_wstring(L"'");
+                    key1 += simba_wstring(L" AND OWNER=");
+                    key1 += Restriction(iter->second, SQLT_STR);
                     
                     break;
                 }
                 
                 case DSI_PRIMARY_KEY_TABLE_NAME_COLUMN_TAG: 
                 {
-                    key1 += simba_wstring(L" AND TABLE_NAME='");
-                    key1 += iter->second;
-                    key1 += simba_wstring(L"'");
+                    key1 += simba_wstring(L" AND TABLE_NAME=");
+                    key1 += Restriction(iter->second, SQLT_STR);
                     
                     break;
                 }
                 
                 case DSI_FOREIGN_KEY_SCHEMA_NAME_COLUMN_TAG: 
                 {
-                    key2 += simba_wstring(L" AND A.OWNER='");
-                    key2 += iter->second;
-                    key2 += simba_wstring(L"'");
+                    key2 += simba_wstring(L" AND A.OWNER=");
+                    key2 += Restriction(iter->second, SQLT_STR);
                     
                     break;
                 }
                 
                 case DSI_FOREIGN_KEY_TABLE_NAME_COLUMN_TAG: 
                 {
-                    key2 += simba_wstring(L" AND A.TABLE_NAME='");
-                    key2 += iter->second;
-                    key2 += simba_wstring(L"'");
+                    key2 += simba_wstring(L" AND A.TABLE_NAME=");
+                    key2 += Restriction(iter->second, SQLT_STR);
                     
                     break;
                 }
@@ -200,22 +200,26 @@ void OCIForeignKeysMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_res
     m_query += SQLFOREIGNKEYS_QUERY2;
     m_query += key2;
     m_query += SQLFOREIGNKEYS_QUERY3;
+
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIForeignKeysMetadataSource::InitializeData()
 {
-    ExecDirectQuery();
+    PrepareAndBind();
 
+    BindIntColumn(m_deleteRule, 5);
+    BindIntColumn(m_deferrable, 8);
+    BindIntColumn(m_position, 11);
     m_pkOwner.Set(1);
     m_pkTable.Set(2);
     m_fkOwner.Set(3);
     m_fkTable.Set(4);
-    BindIntColumn(m_deleteRule, 5);
     m_fkName.Set(6);
     m_pkName.Set(7);
-    BindIntColumn(m_deferrable, 8);
     m_pkColName.Set(9);
     m_fkColName.Set(10);
-    BindIntColumn(m_position, 11);
+
+    ExecQuery();
+
 }

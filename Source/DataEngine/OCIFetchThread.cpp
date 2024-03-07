@@ -22,7 +22,7 @@ OCIFetchThread::OCIFetchThread(
     OCIRowSetBuffer* in_rowBuffer, 
     OCIRowSetBuffer* in_emptyBuffer, 
     Simba::DSI::DSIResultSetColumns* in_columns, 
-    simba_uint16 in_arrayFetchRows, 
+    simba_uint32 in_arrayFetchRows, 
     ILogger* in_logger) :
         Thread(),
         m_context(in_context),
@@ -81,6 +81,12 @@ bool OCIFetchThread::GetNextBuffer(OCIRowSetBuffer*& out_buffer)
     return true;
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////////////
+sword OCIFetchThread::GetErrorCode()
+{
+    return m_errorCode;
+}
+
 // Protected =======================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIFetchThread::DoExecute()
@@ -112,7 +118,7 @@ void OCIFetchThread::DoExecute()
 
             OCIDefine* def = NULL;
 
-            sword err = OCIDefineByPos(
+            m_errorCode = OCIDefineByPos2(
                 m_context->m_stmtHandle, 
                 &def, 
                 m_context->m_errorHandle, 
@@ -124,31 +130,43 @@ void OCIFetchThread::DoExecute()
                 m_cachedBuffers[m_bufferCacheIndex].m_rowSetBuffer[i]->GetFirstCellLengthElement(), 
                 0, 
                 OCI_DEFAULT);
-            CHK_OCI_SUCCESS(m_context->m_errorHandle, err);
+            if (m_errorCode != OCI_SUCCESS)
+            {
+                ErrorCleanup("OCIDefineByPos", m_errorCode);
+                return;
+            }
 
         // For OCI, we need to set the character set to UTF16 explicitly for nchar columns.
         // Reference: http://docs.oracle.com/cd/B10500_01/server.920/a96529/ch6.htm#1005368
             if (metadata->IsWideCharacterType())
             {
                 ub2 csid = OCI_UTF16ID;
-                sword errCode = OCIAttrSet(
+                m_errorCode = OCIAttrSet(
                     def,
                     OCI_HTYPE_DEFINE,
                     &csid,
                     0,
                     OCI_ATTR_CHARSET_ID,
                     m_context->m_errorHandle);
-                CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+                if (m_errorCode != OCI_SUCCESS)
+                {
+                    ErrorCleanup("OCIAttrSet-ID", m_errorCode);
+                    return;
+                }
 
                 ub1 cform = SQLCS_NCHAR;
-                errCode = OCIAttrSet(
+                m_errorCode = OCIAttrSet(
                     def,
                     static_cast<ub4>(OCI_HTYPE_DEFINE),
                     &cform,
                     0,
                     OCI_ATTR_CHARSET_FORM,
                     m_context->m_errorHandle);
-                CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+                if (m_errorCode != OCI_SUCCESS)
+                {
+                    ErrorCleanup("OCIAttrSet-Form", m_errorCode);
+                    return;
+                }
             }
         }
 
@@ -174,23 +192,32 @@ void OCIFetchThread::DoExecute()
 
             try
             {
-                sword err = OCIStmtFetch2(
+                m_errorCode = OCIStmtFetch2(
                     m_context->m_stmtHandle,
                     m_context->m_errorHandle,
                     m_ociArrayFetchRows,
                     OCI_FETCH_NEXT,
                     0,
                     OCI_DEFAULT);
-                CheckStmtExecute(m_context->m_errorHandle, err, m_statement->GetWarningListener());
+                if (!CheckStmtFetch(m_context->m_errorHandle, m_errorCode, m_statement->GetWarningListener()))
+                {
+                    ErrorCleanup("OCIStmtFetch2", m_errorCode);
+                    return;
+                }
 
-                sword error = OCIAttrGet(
+                m_errorCode = OCIAttrGet(
                     m_context->m_stmtHandle,
                     OCI_HTYPE_STMT,
                     (void*)&m_currentNumFetchedRows,
                     NULL,
                     OCI_ATTR_ROWS_FETCHED,
                     m_context->m_errorHandle);
-                CHK_OCI_SUCCESS(m_context->m_errorHandle, error);
+                if (m_errorCode != OCI_SUCCESS)
+                {
+                    ErrorCleanup("OCIAttrGet", m_errorCode);
+                    return;
+                }
+                
             }
             catch (ErrorException& e)
             {
@@ -240,3 +267,13 @@ void OCIFetchThread::DoStop()
     m_fetchBufferSemaphore.Up();
 }
 
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIFetchThread::ErrorCleanup(const simba_string& fnName, sword rc)
+{
+    m_logger->LogFunctionEntrance(LOG_NAMESPACE, "OCIFetchThread", "ErrorCleanup");
+    m_logger->LogTrace(LOG_NAMESPACE, "OCIFetchThread", "ErrorCleanup", "FnName = %s and rc = %d", fnName.c_str(), rc);
+    m_currentNumFetchedRows = 0;
+    m_cachedBuffers[m_bufferCacheIndex].m_numRows = m_currentNumFetchedRows;
+    m_cachedBuffers[m_bufferCacheIndex].m_serverHasMoreRows = false;
+    Stop();
+}

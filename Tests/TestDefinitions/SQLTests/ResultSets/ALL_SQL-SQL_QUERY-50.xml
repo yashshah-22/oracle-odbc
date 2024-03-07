@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[INTERNAL_TEST.TIMEOUT_SLEEP(5)]]></Name>
+      <SQLType Type="SQL_FLOAT" Precision = "53" DisplaySize="24" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="1">                     
+    <Row RowNumber="1">
+      <Cell><![CDATA[1]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>

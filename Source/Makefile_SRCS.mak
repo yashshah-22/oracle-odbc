@@ -15,6 +15,7 @@ Core/OCIDataTypes.cpp \
 Core/OCIDriver.cpp \
 Core/OCIEnvironment.cpp \
 Core/OCIStatement.cpp \
+Core/OCIStatementCache.cpp \
 CustomDataTypes/OCISqlConverterFactory.cpp \
 CustomDataTypes/OCISqlDataFactory.cpp \
 CustomDataTypes/OCISqlTypeMetadata.cpp \
@@ -32,7 +33,6 @@ CustomDataTypes/DataTypes/OCICustomNumeric.cpp \
 CustomDataTypes/DataTypes/OCICustomTimestamp.cpp \
 DataEngine/OCIDataEngine.cpp \
 DataEngine/OCIFetchThread.cpp \
-DataEngine/OCINonArraySimpleResultSet.cpp \
 DataEngine/OCIQueryExecutor.cpp \
 DataEngine/OCISimpleResultSet.cpp \
 DataEngine/Buffers/OCIBLOBBuffer.cpp \

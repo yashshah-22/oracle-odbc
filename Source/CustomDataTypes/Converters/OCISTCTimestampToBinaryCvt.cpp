@@ -22,7 +22,7 @@ ConversionResult* OCISTCTimestampToBinaryCvt::Convert(SqlData& in_source, SqlCDa
     if (in_source.IsNull())
     {
         in_target.SetNull(true);
-        return false;
+        return NULL;
     }
 
     in_target.SetNull(false);

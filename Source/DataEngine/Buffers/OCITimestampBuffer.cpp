@@ -15,7 +15,7 @@ using namespace Simba::OracleOCI;
 OCITimestampBuffer::OCITimestampBuffer(
     OCIContext* in_context, 
     TimestampType in_type, 
-    simba_uint16 in_rowSize) :
+    simba_uint32 in_rowSize) :
         OCIInternalBuffer(), 
         m_context(in_context),
         m_type(in_type)
@@ -64,7 +64,7 @@ OCITimestampBuffer::OCITimestampBuffer(
             sword err = OCIArrayDescriptorAlloc(
                 in_context->m_envHandle,
                 reinterpret_cast<void**>(m_dataBuffer),
-                SQLT_TIMESTAMP_LTZ,
+                OCI_DTYPE_TIMESTAMP_LTZ,
                 m_numRows,
                 0,
                 0);

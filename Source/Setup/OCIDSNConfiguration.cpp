@@ -3,627 +3,177 @@
 ///
 ///  Implementation of the class OCIDSNConfiguration.
 ///
-///  Copyright (C) 2014 Simba Technologies Incorporated.
+///  Copyright (C) 2015 Simba Technologies Incorporated.
 //==================================================================================================
 
 #include "OCIDSNConfiguration.h"
 
-#include "AutoArrayPtr.h"
-#include "ConfigurationReader.h"
-#include "DSIFileLogger.h"
 #include "DSProductHelper.h"
 #include "NumberConverter.h"
-#include "OCIDialogConsts.h"
-#include "OCISetupException.h"
-#include "OracleODBCUtils.h"
 #include "SimbaSettingReaderConstants.h"
-
 #include <odbcinst.h>
+#include "DSIConnection.h"
 
 using namespace Simba::OracleOCI;
-using namespace Simba::DSI;
 using namespace Simba::DriverSupport;
-using namespace std;
+using namespace Simba::DSI;
 
-// Static =========================================================================================
-static const simba_wstring DSN_CONFIG_KEY_DSN(L"DSN");
-static const simba_wstring DSN_CONFIG_KEY_DRIVER(L"Driver");
-#define BYTES_PER_MB 1048576U
-
-// Macros ==========================================================================================
-////////////////////////////////////////////////////////////////////////////////////////////////////
-/// @brief Retrieve the specified value from the configurations.
-///
-/// @param key      The key to look up in the configurations.
-////////////////////////////////////////////////////////////////////////////////////////////////////
-#define GET_VALUE(key)                                                                             \
-{                                                                                                  \
-    ConfigurationMap::const_iterator itr = m_configuration.find(key);                              \
-    if (itr == m_configuration.end())                                                              \
-    {                                                                                              \
-        return s_emptyVal;                                                                         \
-    }                                                                                              \
-    return itr->second;                                                                            \
-}
-
-// Helpers =========================================================================================
-////////////////////////////////////////////////////////////////////////////////////////////////////
-/// @brief Get a driver registry value.
-///
-/// @param in_key                   The key of the value to get. (NOT OWN)
-/// @param in_default               The default value to use if the key isn't present. 
-///                                 (NOT OWN)
-///
-/// @return The value fetched from the driver registry.
-////////////////////////////////////////////////////////////////////////////////////////////////////
-simba_wstring GetDriverRegistryValue(
-    const simba_char* in_key, 
-    const simba_char* in_default)
+// Statics =========================================================================================
+namespace
 {
-    simba_wstring path(L"SOFTWARE\\");
-    path += OracleODBCUtils::GetConfigBranding();
-    path += L"\\Driver";
-
-    // Load the driver registry value via the Configuration reader.
-    ConfigurationReader reader;
-    SectionConfigMap configMap;
-    reader.LoadConfiguration(configMap, L"HKEY_LOCAL_MACHINE", path);
-
-    SectionConfigMap::iterator itr = configMap.find(in_key);
-    if (configMap.end() == itr)
+    static DSExcludedSettings InitExcludedSettings()
     {
-        // Return the default value if the value isn't found.
-        return in_default;
+        DSExcludedSettings settings;
+
+        return settings;
     }
 
-    return itr->second.GetWStringValue();
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-/// @brief Set a driver value in the registry.
-///
-/// @param in_key                   The key of the value to set. (NOT OWN)
-/// @param in_value                 The value to set in the registry.
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void SetDriverRegistryValue(const simba_char* in_key, const simba_wstring& in_value)
-{
-    simba_wstring path(L"SOFTWARE\\");
-    path += OracleODBCUtils::GetConfigBranding();
-    path += L"\\Driver";
-    std::wstring wPath = path.GetAsPlatformWString();
-
-    // Open the registry key.
-    HKEY key;
-    if (RegCreateKey(HKEY_LOCAL_MACHINE, wPath.c_str(), &key))
-    {
-        throw OCISetupException(OCISetupException::CFG_DLG_ERROR_REGISTRY_WRITE);
-    }
-
-    try
-    {
-        // Write the value.
-        std::wstring setting = simba_wstring(in_key).GetAsPlatformWString();
-        std::wstring value = in_value.GetAsPlatformWString();
-        DWORD valueLength = static_cast<DWORD>((value.size() + 1) * sizeof(wchar_t));
-        if (RegSetValueEx(
-                key, 
-                setting.c_str(), 
-                0, 
-                REG_SZ, 
-                reinterpret_cast<const BYTE*>(value.c_str()), 
-                valueLength))
-        {
-            throw OCISetupException(OCISetupException::CFG_DLG_ERROR_REGISTRY_WRITE);
-        }
-    }
-    catch (...)
-    {
-        RegCloseKey(key);
-        throw;
-    }
-
-    RegCloseKey(key);
+    static DSExcludedSettings s_excludeSettings = InitExcludedSettings();
 }
 
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIDSNConfiguration::OCIDSNConfiguration(
     const simba_wstring& in_driverDescription,
-    ILogger* in_logger) : 
-        m_driver(in_driverDescription),
-        m_logger(in_logger),
-        m_configType(CT_NEW_DSN)
+    ILogger* in_logger,
+    ConfigType in_configType,
+    bool in_enableOptionalSettings /* = true */) :
+    DSDSNConfiguration(
+        in_driverDescription,
+        in_logger,
+        in_configType,
+        in_enableOptionalSettings,
+        &s_excludeSettings)
 {
-    assert(m_logger);
-    m_logger->LogFunctionEntrance(LOG_NAMESPACE, "OCIDSNConfiguration", "OCIDSNConfiguration");
+    GetLog()->LogFunctionEntrance(LOG_NAMESPACE, "OCIDSNConfiguration", "OCIDSNConfiguration");
+
+    UWORD configMode;
+    m_isUserDSN = (FALSE != SQLGetConfigMode(&configMode)) && (ODBC_USER_DSN == configMode);
+
+    INFO_LOG(GetLog(), LOG_NAMESPACE, "OCIDSNConfiguration", "OCIDSNConfiguration",
+        "Configuration mode: %s",
+        m_isUserDSN ? "User DSN" : "System DSN or Both");
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-ConfigType OCIDSNConfiguration::GetConfigType() const
+std::vector<ConfigurationPair> OCIDSNConfiguration::GetDefaultDriverProperties()
 {
-    return m_configType;
+    ENTRANCE_LOG(GetLog(), LOG_NAMESPACE, "OCIDSNConfiguration", "GetDefaultDriverProperties");
+
+    std::vector<ConfigurationPair> defaultProperties;
+
+    defaultProperties.push_back(ConfigurationPair(
+        MEM_LIMIT_KEY,
+        NumberConverter::ConvertUInt32ToWString(DEFAULT_MEM_LIMIT)));
+
+    defaultProperties.push_back(ConfigurationPair(
+        QUERY_TIMEOUT_KEY,
+        NumberConverter::ConvertUInt32ToWString(DISABLE_CONNECTION_LEVEL_QUERY_TIMEOUT)));
+
+    return defaultProperties;
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-const simba_wstring& OCIDSNConfiguration::GetDescription() const
+void OCIDSNConfiguration::ClearAttribute(const simba_wstring& in_attributeKey)
 {
-    GET_VALUE(DESC_KEY);
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-const simba_wstring& OCIDSNConfiguration::GetDriver() const
-{
-    return m_driver;
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-const simba_wstring& OCIDSNConfiguration::GetDSN() const
-{
-    GET_VALUE(DSN_CONFIG_KEY_DSN);
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-const simba_wstring& OCIDSNConfiguration::GetHost() const
-{
-    GET_VALUE(HOST_KEY);
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-const simba_wstring& OCIDSNConfiguration::GetLogLevel() const
-{
-    GET_VALUE(SETTING_LOGLEVEL);
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-const simba_wstring& OCIDSNConfiguration::GetLogMaxNum() const
-{
-    GET_VALUE(SETTING_LOGFILECOUNT);
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-const simba_wstring& OCIDSNConfiguration::GetLogMaxSize() const
-{
-    GET_VALUE(SETTING_LOGFILESIZE);
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-const simba_wstring& OCIDSNConfiguration::GetLogNamespace() const
-{
-    GET_VALUE(SETTING_LOGNAMESPACE);
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-const simba_wstring& OCIDSNConfiguration::GetLogPath() const
-{
-    GET_VALUE(SETTING_LOGPATH);
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-const simba_wstring& OCIDSNConfiguration::GetPassword() const
-{
-    GET_VALUE(PWD_KEY);
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-const simba_wstring& OCIDSNConfiguration::GetPort() const
-{
-    GET_VALUE(PORT_KEY);
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-const simba_wstring& OCIDSNConfiguration::GetServiceName() const
-{
-    GET_VALUE(SERVICE_KEY);
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-const simba_wstring& OCIDSNConfiguration::GetUser() const
-{
-    GET_VALUE(UID_KEY);
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIDSNConfiguration::Load(const simba_wstring& in_attributeString)
-{
-    m_logger->LogFunctionEntrance(LOG_NAMESPACE, "OCIDSNConfiguration", "Load");
-
-    m_configType = CT_EXISTING_DSN;
-
-    // Loading the defaults will also load the logging properties.
-    LoadDefaults();
-
-    // NOTE: only DSN attribute is set.
-    ParseDSNAttribute(in_attributeString);
-    wstring dsn = GetDSN().GetAsPlatformWString();
-
-    if (FALSE == SQLValidDSNW(dsn.c_str()))
+    ConfigurationMap::iterator it = m_configuration.find(in_attributeKey);
+    if (m_configuration.end() != it)
     {
-        throw OCISetupException(OCISetupException::CFG_DLG_ERROR_INVALID_KEYWORD_VALUE);
+        it->second.Clear();
     }
+}
 
-    if (!dsn.empty())
+////////////////////////////////////////////////////////////////////////////////////////////////////
+const simba_wstring& OCIDSNConfiguration::GetAttribute(const simba_wstring& in_attributeKey) const
+{
+    GET_VALUE(in_attributeKey);
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+simba_wstring OCIDSNConfiguration::GetConnectionString() const
+{
+    const simba_wstring EQUALS("=");
+    const simba_wstring COLON(":");
+    const simba_wstring SEMICOLON(";");
+    simba_wstring connString(
+        "DRIVER" + EQUALS + Simba::DriverSupport::DSProductHelper::GetDriverName() + SEMICOLON);
+
+    for (ConfigurationMap::const_iterator it = m_configuration.begin(); it != m_configuration.end(); it++)
     {
-        wstring defaultValue;
-        AutoArrayPtr<wchar_t> keyBuf(4096);
-        simba_int32 keyBufLen = 0;
+        std::pair<simba_wstring, simba_wstring> setting = *it;
 
-        // Choose 32KB as max size to ensure the loop will always terminate.
-        while (keyBuf.GetLength() < SIMBA_INT16_MAX)
+        if (!setting.second.IsNull() && !setting.second.IsEmpty())
         {
-            keyBufLen = SQLGetPrivateProfileStringW(
-                dsn.c_str(),            // The DSN or Driver to check.
-                NULL,                   // NULL means get key names in this DSN or Driver.
-                defaultValue.c_str(),   // Default value of empty string is unused for the case where getting key names.
-                keyBuf.Get(),           // Buffer to store key names in.
-                static_cast<simba_int32>(keyBuf.GetLength()),// Length of the buffer.
-                L"odbc.ini");           // Section/filename to get the keys/values from (ODBC.INI or ODBCINST.INI).
-
-            if (keyBufLen >= static_cast<simba_int32>(keyBuf.GetLength() - 1))
-            {
-                // SQLGetPrivateProfileString returns bufLen - 1 if it fills the buffer completely. 
-                // In this case, loop and retry with a larger buffer to see if it has more keys.
-                keyBuf.Resize(keyBuf.GetLength() * 2);
-            }
-            else
-            {
-                break;
-            }
-        }
-
-        if (keyBufLen > 0)
-        {
-            // Use 4096 as initial buffer length.
-            AutoArrayPtr<wchar_t> valBuf(4096);
-            simba_int32 valBufLen = 0;
-
-            wchar_t* keyNamePtr = keyBuf.Get();
-
-            while (*keyNamePtr)
-            {
-                // Null terminate the empty buffer in case no characters are copied into it.
-                *valBuf.Get() = '\0';
-
-                while (valBuf.GetLength() < SIMBA_INT16_MAX)
-                {
-                    valBufLen = SQLGetPrivateProfileStringW(
-                        dsn.c_str(),            // The DSN to check.
-                        keyNamePtr,             // Get a value for a particular key
-                        defaultValue.c_str(),   // Default value of empty string is unused because we know the key must exist.
-                        valBuf.Get(),           // Buffer to store the value in.
-                        static_cast<simba_int32>(valBuf.GetLength()),// Length of the buffer.
-                        L"odbc.ini");           // Section/filename to get the keys/values from (ODBC.INI or ODBCINST.INI).
-
-                    if (valBufLen >= static_cast<simba_int32>(valBuf.GetLength() - 1))
-                    {
-                        // SQLGetPrivateProfileString returns bufLen - 1 if it fills the buffer 
-                        // completely. In this case, loop and retry with a larger buffer
-                        valBuf.Resize(valBuf.GetLength() * 2);
-                    }
-                    else
-                    {
-                        break;
-                    }
-                }
-
-                simba_wstring keyName(keyNamePtr);
-                m_configuration[keyName] = simba_wstring(valBuf.Get());
-                keyNamePtr += keyName.GetLength() + 1;
-            }
+            connString += setting.first + EQUALS + setting.second + SEMICOLON;
         }
     }
+
+    return connString;
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIDSNConfiguration::LoadConnectionSettings(
-    const DSIConnSettingRequestMap& in_connectionSettings)
+void OCIDSNConfiguration::SetAttribute(
+    const simba_wstring& in_attributeKey,
+    const simba_wstring& in_attributeValue)
 {
-    ENTRANCE_LOG(m_logger, LOG_NAMESPACE, "OCIDSNConfiguration", "LoadConnectionSettings");
+    m_updatedConfigMap[in_attributeKey] = in_attributeValue;
+}
 
-    m_configuration.clear();
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIDSNConfiguration::ClearMap()
+{
+    m_updatedConfigMap.clear();
+}
 
-    for (DSIConnSettingRequestMap::const_iterator itr = in_connectionSettings.begin();
-         itr != in_connectionSettings.end();
-         ++itr)
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void OCIDSNConfiguration::SetAttributeCheckbox(
+    const simba_wstring& in_attributeKey,
+    bool in_attributeValue)
+{
+    if (in_attributeValue)
     {
-        m_configuration.insert(ConfigurationMap::value_type(
-            itr->first, 
-            itr->second.GetWStringValue()));
-    }
-
-    m_configType = CT_CONNECTION;
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIDSNConfiguration::LoadDefaults()
-{
-    m_logger->LogFunctionEntrance(LOG_NAMESPACE, "OCIDSNConfiguration", "LoadDefaults");
-
-    m_configuration[DSN_CONFIG_KEY_DRIVER] = m_driver;
-
-    // Load the proper logging properties even if this is new.
-    LoadLoggingProperties();
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIDSNConfiguration::RetrieveConnectionSettings(
-    DSIConnSettingRequestMap& out_connectionSettings)
-{
-    ENTRANCE_LOG(m_logger, LOG_NAMESPACE, "OCIDSNConfiguration", "RetrieveConnectionSettings");
-
-    out_connectionSettings.clear();
-
-    for (ConfigurationMap::const_iterator itr = m_configuration.begin();
-         itr != m_configuration.end();
-         ++itr)
-    {
-        out_connectionSettings.insert(DSIConnSettingRequestMap::value_type(
-            itr->first, 
-            itr->second));
-    }
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIDSNConfiguration::Save()
-{
-    m_logger->LogFunctionEntrance(LOG_NAMESPACE, "OCIDSNConfiguration", "Save");
-
-    // Add data source to the system information.
-    // If the data source specification section already exists, SQLWriteDSNToIni removes the old 
-    // section before creating the new one.
-    const wstring dsn = GetDSN().GetAsPlatformWString();
-    const wstring driver = GetDriver().GetAsPlatformWString();
-
-    if (SQLWriteDSNToIniW(dsn.c_str(), driver.c_str()))
-    {
-        // Write the configuration settings to odbc.ini.
-        for (ConfigurationMap::iterator itr = m_configuration.begin();
-             itr != m_configuration.end();
-             ++itr)
-        {
-            if (itr->first.IsEqual(SETTING_LOGLEVEL, false) ||
-                itr->first.IsEqual(SETTING_LOGNAMESPACE, false) ||
-                itr->first.IsEqual(SETTING_LOGPATH, false) ||
-                itr->first.IsEqual(SETTING_LOGFILECOUNT, false) ||
-                itr->first.IsEqual(SETTING_LOGFILESIZE, false) ||
-                itr->first.IsEqual(DSN_CONFIG_KEY_DSN, false))
-            {
-                // Don't write the DSN, password, or logging settings.
-                continue;
-            }
-
-            wstring key = itr->first.GetAsPlatformWString();
-            if (key.empty())
-            {
-                // Remove this value from odbc.ini.
-                SQLWritePrivateProfileStringW(dsn.c_str(), key.c_str(), NULL, L"ODBC.INI");
-
-                continue;
-            }
-
-            wstring value = itr->second.GetAsPlatformWString();
-
-            if (!SQLWritePrivateProfileStringW(
-                    dsn.c_str(),
-                    key.c_str(),
-                    value.c_str(),
-                    L"ODBC.INI"))
-            {
-                // An error occurred.
-                throw OCISetupException(OCISetupException::CFG_DLG_ERROR_REQUEST_FAILED);
-            }
-        }
-
-        // Write out the logging settings.
-        SetDriverRegistryValue(SETTING_LOGLEVEL, GetLogLevel());
-        SetDriverRegistryValue(SETTING_LOGNAMESPACE, GetLogNamespace());
-        SetDriverRegistryValue(SETTING_LOGPATH, GetLogPath());
-        SetDriverRegistryValue(SETTING_LOGFILECOUNT, GetLogMaxNum());
-
-        // Convert from MB to bytes.
-        simba_uint32 size = NumberConverter::ConvertWStringToUInt32(GetLogMaxSize());
-        SetDriverRegistryValue(SETTING_LOGFILESIZE, NumberConverter::ConvertToWString(size * BYTES_PER_MB));
-    }
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIDSNConfiguration::SetDescription(const simba_wstring& in_description)
-{
-    m_configuration[DESC_KEY] = in_description;
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIDSNConfiguration::SetDSN(const simba_wstring& in_dsn)
-{
-    wstring dsnWstr = in_dsn.GetAsPlatformWString();   
-
-    if (SQLValidDSNW(dsnWstr.c_str()))
-    {
-        m_configuration[DSN_CONFIG_KEY_DSN] = in_dsn;
+        m_updatedConfigMap[in_attributeKey] = "1";
     }
     else
     {
-        throw OCISetupException(OCISetupException::CFG_DLG_ERROR_REQUEST_FAILED);
+        m_updatedConfigMap[in_attributeKey] = "0";;
     }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIDSNConfiguration::SetHost(const simba_wstring& in_host)
+void OCIDSNConfiguration::UpdateConfigurationMap()
 {
-    m_configuration[HOST_KEY] = in_host;
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIDSNConfiguration::SetLogLevel(const simba_wstring& in_level)
-{
-    m_configuration[SETTING_LOGLEVEL] = in_level;
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIDSNConfiguration::SetLogMaxNum(const simba_wstring& in_maxNum)
-{
-    try
+    // Copy settings not set via configuration dialog
+    // Copy them only if they are not empty.
+    // Because DSN Name will be empty when we add a new DSN.
+    if (!m_configuration[DSN_CONFIG_KEY_DSN].IsNull() || !m_configuration[DSN_CONFIG_KEY_DSN].IsEmpty())
     {
-        if (!in_maxNum.IsEmpty())
-        {
-            NumberConverter::ConvertWStringToUInt32(in_maxNum);
-        }
-
-        m_configuration[SETTING_LOGFILECOUNT] = in_maxNum;
+        m_updatedConfigMap[DSN_CONFIG_KEY_DSN] = m_configuration[DSN_CONFIG_KEY_DSN];
     }
-    catch (ErrorException&)
+
+    if (!m_configuration[DSN_CONFIG_KEY_DRIVER].IsNull() || !m_configuration[DSN_CONFIG_KEY_DRIVER].IsEmpty())
     {
-        throw OCISetupException(OCISetupException::CFG_DLG_ERROR_INVALID_MAX_LOG_NUM);
+        m_updatedConfigMap[DSN_CONFIG_KEY_DRIVER] = m_configuration[DSN_CONFIG_KEY_DRIVER];
     }
-}
 
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIDSNConfiguration::SetLogMaxSize(const simba_wstring& in_maxSize)
-{
-    try
-    {
-        if (!in_maxSize.IsEmpty() && 
-            (4096 < NumberConverter::ConvertWStringToUInt16(in_maxSize)))
-        {
-            // Restrict the size of the log files to 4096 MB, since the log rotation code will 
-            // simply clamp to this size anyway.
-            throw OCISetupException(OCISetupException::CFG_DLG_ERROR_INVALID_MAX_LOG_SIZE);
-        }
-
-        m_configuration[SETTING_LOGFILESIZE] = in_maxSize;
-    }
-    catch (ErrorException&)
-    {
-        throw OCISetupException(OCISetupException::CFG_DLG_ERROR_INVALID_MAX_LOG_SIZE);
-    }
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIDSNConfiguration::SetLogNamespace(const simba_wstring& in_namespace)
-{
-    m_configuration[SETTING_LOGNAMESPACE] = in_namespace;
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIDSNConfiguration::SetLogPath(const simba_wstring& in_path)
-{
-    m_configuration[SETTING_LOGPATH] = in_path;
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIDSNConfiguration::SetPassword(const simba_wstring& in_password)
-{
-    m_configuration[PWD_KEY] = in_password;
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIDSNConfiguration::SetPort(const simba_wstring& in_port)
-{
-    try
-    {
-        NumberConverter::ConvertWStringToUInt16(in_port, true);
-        m_configuration[PORT_KEY] = in_port;
-    }
-    catch (ErrorException&)
-    {
-        throw OCISetupException(OCISetupException::CFG_DLG_ERROR_INVALID_PORT);
-    }
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIDSNConfiguration::SetServiceName(const simba_wstring& in_serviceName)
-{
-    m_configuration[SERVICE_KEY] = in_serviceName;
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIDSNConfiguration::SetUser(const simba_wstring& in_user)
-{
-    m_configuration[UID_KEY] = in_user;
-}
-
-// Private =========================================================================================
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIDSNConfiguration::LoadLoggingProperties()
-{
-    m_logger->LogFunctionEntrance(LOG_NAMESPACE, "OCIDSNConfiguration", "LoadLoggingProperties");
-
-    // Get the logging level, and ensure it fits one of the expected values.
-    simba_wstring logLevel = GetDriverRegistryValue(SETTING_LOGLEVEL, "0");
-    logLevel = NumberConverter::ConvertInt32ToWString(
-        Simba::DSI::DSIFileLogger::ConvertStringToLogLevel(logLevel.GetAsUTF8()));
-
-    m_configuration[SETTING_LOGLEVEL] = logLevel;
-    m_configuration[SETTING_LOGNAMESPACE] = GetDriverRegistryValue(SETTING_LOGNAMESPACE, "");
-    m_configuration[SETTING_LOGPATH] = GetDriverRegistryValue(SETTING_LOGPATH, "");
-    m_configuration[SETTING_LOGFILECOUNT] = GetDriverRegistryValue(
-        SETTING_LOGFILECOUNT, 
-        NumberConverter::ConvertToString(DSI_FILELOGGER_DEFAULT_MAXFILECOUNT).c_str());
-
-    simba_wstring size = GetDriverRegistryValue(
+    // Copy Logging properties
+    std::initializer_list<simba_wstring> properties{
         SETTING_LOGFILESIZE,
-        NumberConverter::ConvertToString(DSI_FILELOGGER_DEFAULT_MAXFILESIZE).c_str());
-    try
+        SETTING_LOGLEVEL,
+        SETTING_LOGPATH,
+        SETTING_LOGFILECOUNT,
+        DSI_CONN_LOCALE };
+
+    for (const simba_wstring& prop : properties)
     {
-        // Convert from bytes to MB.
-        simba_uint32 intSize = NumberConverter::ConvertWStringToUInt32(size);
-        size = NumberConverter::ConvertToWString(intSize / BYTES_PER_MB);
-    }
-    catch (...)
-    {
-        // Use the default if something goes wrong.
-        size = NumberConverter::ConvertToWString(DSI_FILELOGGER_DEFAULT_MAXFILESIZE / BYTES_PER_MB);
-    }
-
-    m_configuration[SETTING_LOGFILESIZE] = size;
-}
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
-void OCIDSNConfiguration::ParseDSNAttribute(const simba_wstring& in_attributeString)
-{
-    m_logger->LogFunctionEntrance(LOG_NAMESPACE, "OCIDSNConfiguration", "ParseDSNAttribute");
-    simba_string attributeStr = in_attributeString.GetAsUTF8();
-    m_logger->LogInfo(
-        LOG_NAMESPACE, 
-        "OCIDSNConfiguration", 
-        "ParseDSNAttribute",
-        "%s",
-        attributeStr.c_str());
-
-    if (!in_attributeString.IsEmpty())
-    {
-        static const wstring pairDelimiter = L"\\";
-        static const wstring entryDelimiter = L"=";
-
-        wstring attributeString = in_attributeString.GetAsPlatformWString();
-
-        // Split the attribute string into key/value pairs, so each entry will have a single 
-        // key/value.
-        simba_size_t beginPairSeparator = 0;
-        simba_size_t endPairSeparator = attributeString.find(pairDelimiter);
-
-        while (beginPairSeparator != endPairSeparator)
+        auto iter = m_configuration.find(prop);
+        if ((m_configuration.end() != iter) && !iter->second.IsEmpty())
         {
-            wstring entry = attributeString.substr(beginPairSeparator, endPairSeparator);
-
-            // Split this pair into a key and value.
-            simba_size_t entrySeparator = entry.find(entryDelimiter);
-
-            wstring key;
-
-            if (wstring::npos != entrySeparator)
-            {
-                key = entry.substr(0, entrySeparator);
-                if (key == DSN_CONFIG_KEY_DSN.GetAsPlatformWString())
-                {
-                    wstring dsn(entry.substr(entrySeparator + 1));
-                    SetDSN(dsn.c_str());
-                    break;
-                }
-            }
-
-            // Advance to the next pair.
-            beginPairSeparator = endPairSeparator;
-            endPairSeparator = attributeString.find(pairDelimiter, endPairSeparator + 1);
+            m_updatedConfigMap[prop] = iter->second;
         }
     }
+
+    // Replace old dialog settings in configuration map with new dialog settings
+    m_configuration = m_updatedConfigMap;
 }

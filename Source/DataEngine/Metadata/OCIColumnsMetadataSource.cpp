@@ -24,8 +24,10 @@ using namespace Simba::DSI;
 OCIColumnsMetadataSource::OCIColumnsMetadataSource(
     DSIMetadataRestrictions& in_restrictions,
     OCIContext* in_context,
-    bool in_isODBC3x) :
-        OCIAbstractColumnMetadataSource(in_restrictions, in_context, in_isODBC3x),
+    bool in_isODBC3x,
+    const OCISettings& in_settings,
+    ILogger* in_logger) :
+        OCIAbstractColumnMetadataSource(in_restrictions, in_context, in_isODBC3x, in_settings, in_logger),
         m_schemaName(in_context),
         m_tableName(in_context),
         m_columnName(in_context),
@@ -80,7 +82,7 @@ bool OCIColumnsMetadataSource::GetMetadata(
 
         case DSI_DATA_TYPE_NAME_COLUMN_TAG:
         {
-            return ConvertASCIIToUnicode(m_dataTypeName, in_maxSize, in_data);
+            return CopyVarLenData(m_dataTypeName.c_str(), m_dataTypeName.size(), *in_data, in_offset, in_maxSize);
         }
 
         case DSI_COLUMN_SIZE_COLUMN_TAG:
@@ -205,7 +207,10 @@ bool OCIColumnsMetadataSource::GetMetadata(
 
                 if (m_isTypeFlags[WIDE_CHARACTER_TF])
                 {
-                    bufferLen *= m_targetCodeUnitSize;
+                    if (bufferLen < SIMBA_INT32_MAX)
+                    {
+                        bufferLen *= m_targetCodeUnitSize;
+                    }
                 }
             }
             else if (OCI_IS_TIMESTAMP(m_dataType))
@@ -349,7 +354,10 @@ bool OCIColumnsMetadataSource::GetMetadata(
 
                 if (m_isTypeFlags[WIDE_CHARACTER_TF])
                 {
-                    charOctetLen *= m_targetCodeUnitSize;
+                    if (charOctetLen < SIMBA_INT32_MAX)
+                    {
+                        charOctetLen *= m_targetCodeUnitSize;
+                    }
                 }
             }
             else
@@ -400,37 +408,33 @@ void OCIColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restric
     {
         if (0 != iter->second.GetLength())
         {
-            if( 0 != whereClause.GetLength())
-            {
-                whereClause += L" AND ";
-            }
             
             switch (iter->first)
             {
                 case DSI_SCHEMA_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L"OWNER LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"' ESCAPE '\\'";
-                    
+                    whereClause += L" AND OWNER LIKE ";
+                    whereClause += Restriction(iter->second, SQLT_STR);
+                    whereClause += ESCAPE_CLAUSE;
+
                     break;
                 }
                 
                 case DSI_TABLE_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L"TABLE_NAME LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"' ESCAPE '\\'";
-                    
+                    whereClause += L" AND TABLE_NAME LIKE ";
+                    whereClause += Restriction(iter->second, SQLT_STR);
+                    whereClause += ESCAPE_CLAUSE;
+
                     break;
                 }
                 
                 case DSI_COLUMN_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L"COLUMN_NAME LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"' ESCAPE '\\'";
-                    
+                    whereClause += L" AND COLUMN_NAME LIKE ";
+                    whereClause += Restriction(iter->second, SQLT_STR);
+                    whereClause += ESCAPE_CLAUSE;
+
                     break;
                 }
                 
@@ -438,14 +442,14 @@ void OCIColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restric
                 {
                     break;
                 }
+
             }
         }
     }
     
-    if (0 != whereClause.GetLength())
+    if (USER_DEFINED_TABLES == m_catalogDetails)
     {
-        // Pre-pend WHERE keyword.
-        whereClause = L"WHERE " + whereClause;
+        whereClause += SQLTABLES_QUERY_USER_OBJECTS;
     }
     
     m_query = SQLCOLUMNS_QUERY1;
@@ -456,7 +460,7 @@ void OCIColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_restric
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIColumnsMetadataSource::InitializeData()
 {
-    ExecDirectQuery();
+    PrepareAndBind();
 
     // Result set is:
     // OWNER: VARCHAR2(30)
@@ -471,15 +475,18 @@ void OCIColumnsMetadataSource::InitializeData()
     // COLUMN_ID: NUMBER
     // CHAR_LENGTH: NUMBER
 
-    m_schemaName.Set(1);
-    m_tableName.Set(2);
-    m_columnName.Set(3);
-    m_dataTypeCell.Set(4);
-    BindIntColumn(m_charLength, 5);
+    BindIntColumn(m_charLength, 5);// make column number hash define
     BindIntColumn(m_dataLength, 6);
     BindIntColumn(m_dataPrecision, 7);
     BindIntColumn(m_dataScale, 8);
     BindIntColumn(m_nullable, 9);
-    m_isNullable.Set(10);
     BindIntColumn(m_columnID, 11);
+    m_schemaName.Set(1);
+    m_tableName.Set(2);
+    m_columnName.Set(3);
+    m_dataTypeCell.Set(4);
+    m_isNullable.Set(10);
+
+    ExecQuery();
+
 }

@@ -3,7 +3,7 @@
 ///
 ///  Implementation of the class OCIDataEngine.
 ///
-///  Copyright (C) 2008-2014 Simba Technologies Incorporated.
+///  Copyright (C) 2008-2018 Simba Technologies Incorporated.
 // =================================================================================================
 
 #include "OCIDataEngine.h"
@@ -30,7 +30,6 @@
 #include "OCIPrimaryKeysMetadataSource.h"
 #include "OCIQueryExecutor.h"
 #include "OCISchemaOnlyMetadataSource.h"
-#include "OCINonArraySimpleResultSet.h"
 #include "OCISimpleResultSet.h"
 #include "OCISpecialColumnsMetadataSource.h"
 #include "OCIStatement.h"
@@ -41,7 +40,6 @@
 #include "SqlData.h"
 #include "SqlTypeMetadataFactory.h"
 #include "TypeDefines.h"
-
 #include <algorithm>
 
 using namespace Simba::OracleOCI;
@@ -90,13 +88,28 @@ OCIDataEngine::OCIDataEngine(IStatement* in_statement, OCIContext* in_context):
     m_context(in_context),
     m_settings(reinterpret_cast<OCIConnection*>(in_statement->GetParentConnection())->GetSettings())
 {
+    m_connection = reinterpret_cast<OCIConnection*>(in_statement->GetParentConnection());
+  //  m_cache = reinterpret_cast<OCIConnection>(in_statement)->m_cache;
+
    ENTRANCE_LOG(GetLog(), LOG_NAMESPACE, "OCIDataEngine", "OCIDataEngine");
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-OCIDataEngine::~OCIDataEngine()
-{
-    ; // Do nothing.
+OCIDataEngine::~OCIDataEngine() 
+{   // This section of code is not called during disconnect.
+    // Results in criver cache object holding value but
+    // OCI cache doesn't hold statemnt 
+    if (m_settings.m_isStmtCacheEnabled) {
+        m_connection->UpdateCacheAndRelease(m_context);
+    }
+    else
+    {
+        if (m_context->m_stmtHandle != NULL) {
+            sword errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
+            CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+            m_context->m_stmtHandle = NULL;
+        }
+    }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -110,14 +123,11 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
     ENTRANCE_LOG(GetLog(), LOG_NAMESPACE, "OCIDataEngine", "MakeNewMetadataTable");
 #pragma message (__FILE__ "(" MACRO_TO_STRING(__LINE__) ") : ToDo: Use new arguments to optimize table creation")
 
-    // Ensure the character set has been initialized.
-    reinterpret_cast<OCIConnection*>(m_statement->GetParentConnection())->InitializeDBCharset();
-
     switch (in_metadataTableID)
     {
         case DSI_TABLES_METADATA:
         {
-            return new OCITablesMetadataSource(in_restrictions, m_context);
+            return new OCITablesMetadataSource(in_restrictions, m_context, m_settings, GetLog());
         }
 
         case DSI_CATALOGONLY_METADATA:
@@ -127,7 +137,7 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
 
         case DSI_SCHEMAONLY_METADATA:
         {
-            return new OCISchemaOnlyMetadataSource(in_restrictions, m_context);
+            return new OCISchemaOnlyMetadataSource(in_restrictions, m_context, m_settings, GetLog());
         }
 
         case DSI_TABLETYPEONLY_METADATA:
@@ -135,57 +145,63 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
             std::vector<simba_wstring> tableTypes;
             tableTypes.push_back(TABLE_TYPE_TABLE);
             tableTypes.push_back(TABLE_TYPE_VIEW);
-            return new DSITableTypeOnlyMetadataSource(in_restrictions);
+            tableTypes.push_back(TABLE_TYPE_SYNONYM);
+            if (m_settings.m_isTableTypeEnabled)
+            {
+                tableTypes.push_back(TABLE_TYPE_SYSTEM);
+                tableTypes.push_back(TABLE_TYPE_TEMP);
+            }
+            return new DSITableTypeOnlyMetadataSource(in_restrictions, tableTypes);
         }
 
         case DSI_COLUMNS_METADATA:
         {
-            return new OCIColumnsMetadataSource(in_restrictions, m_context, IsODBCVersion3());
+            return new OCIColumnsMetadataSource(in_restrictions, m_context, IsODBCVersion3(), m_settings, GetLog());
         }
 
         case DSI_COLUMN_PRIVILEGES_METADATA:
         {
-            return new OCIColumnPrivilegesMetadataSource(in_restrictions, m_context);
+            return new OCIColumnPrivilegesMetadataSource(in_restrictions, m_context, m_settings, GetLog());
         }
 
         case DSI_PROCEDURES_METADATA:
         {
-            return new OCIProceduresMetadataSource(in_restrictions, m_context);
+            return new OCIProceduresMetadataSource(in_restrictions, m_context, m_settings, GetLog());
         }
 
         case DSI_PROCEDURES_COLUMNS_METADATA:
         {
-            return new OCIProcedureColumnsMetadataSource(in_restrictions, m_context, IsODBCVersion3());
+            return new OCIProcedureColumnsMetadataSource(in_restrictions, m_context, IsODBCVersion3(), m_settings, GetLog());
         }
 
         case DSI_PRIMARY_KEYS_METADATA:
         {
-            return new OCIPrimaryKeysMetadataSource(in_restrictions, m_context);
+            return new OCIPrimaryKeysMetadataSource(in_restrictions, m_context, m_settings, GetLog());
         }
 
         case DSI_FOREIGN_KEYS_METADATA:
         {
-            return new OCIForeignKeysMetadataSource(in_restrictions, m_context);
+            return new OCIForeignKeysMetadataSource(in_restrictions, m_context, m_settings, GetLog());
         }
 
         case DSI_STATISTICS_METADATA:
         {
-            return new OCIStatisticsMetadataSource(in_restrictions, m_context);
+            return new OCIStatisticsMetadataSource(in_restrictions, m_context, m_settings, GetLog());
         }
 
         case DSI_TABLE_PRIVILEGES_METADATA:
         {
-            return new OCITablePrivilegesMetadataSource(in_restrictions, m_context);
+            return new OCITablePrivilegesMetadataSource(in_restrictions, m_context, m_settings, GetLog());
         }
 
         case DSI_TYPE_INFO_METADATA:
         {
-            return new OCITypeInfoMetadataSource(in_restrictions, m_context);
+            return new OCITypeInfoMetadataSource(in_restrictions, m_context, m_settings, GetLog());
         }
 
         case DSI_SPECIAL_COLUMNS_METADATA:
         {
-            return new OCISpecialColumnsMetadataSource(in_restrictions, m_context, IsODBCVersion3());
+            return new OCISpecialColumnsMetadataSource(in_restrictions, m_context, IsODBCVersion3(), m_settings, GetLog());
         }
 
         default:
@@ -196,6 +212,165 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
+//Add for auto IPD support. find the keywords "insert into <table name> values (...)" in order.
+//Then we can match the "?" in bracket with columns in target table and get the metadata by sending
+//a select query.
+#define CHECK_KEYWORD()                                                                                 \
+    if (i == keywordStartPos)                                                                           \
+    {                                                                                                   \
+        keywordStartPos++;                                                                              \
+        if (!whereOrCaseFound)                                                                          \
+        {                                                                                               \
+            if (withFound)                                                                              \
+            {                                                                                           \
+                withQuery += sqlQuery[i];                                                               \
+            }                                                                                           \
+            else if (fromFound && (sqlQuery[i] != ')' || IniBracketSelectDeep <= bracketDeep))          \
+            {                                                                                           \
+                selectEndQuery += sqlQuery[i];                                                          \
+            }                                                                                           \
+       }                                                                                                \
+    }                                                                                                   \
+    else                                                                                                \
+    {                                                                                                   \
+        if (!insertFound)                                                                               \
+        {                                                                                               \
+            if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "insert", 6) == 0)                   \
+            {                                                                                           \
+                insertFound = true;                                                                     \
+            }                                                                                           \
+            else                                                                                        \
+            {                                                                                           \
+                if(!withFound)                                                                          \
+                {                                                                                       \
+                    if (i - keywordStartPos == 4 && simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "with", 4) == 0) \
+                    {                                                                                   \
+                        withFound = true;                                                               \
+                    }                                                                                   \
+                }                                                                                       \
+                else if(!withAsFound)                                                                   \
+                {                                                                                       \
+                    if(i - keywordStartPos == 2 && simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "as", 2) == 0) \
+                    {                                                                                   \
+                        withAsFound = true;                                                             \
+                    }                                                                                   \
+                }                                                                                       \
+                if(!whereOrCaseFound)                                                                   \
+                {                                                                                       \
+                    if((i - keywordStartPos == 5 && simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "where", 5) == 0) \
+                        || (i - keywordStartPos == 4 && simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "case", 4) == 0)) \
+                    {                                                                                   \
+                        whereOrCaseFound = true;                                                        \
+                        whereOrCaseBracketDeep = bracketDeep;                                           \
+                    }                                                                                   \
+                }                                                                                       \
+                if(!selectFound)                                                                        \
+                {                                                                                       \
+                    if (i - keywordStartPos == 6 && simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "select", 6) == 0 && !withAsFound) \
+                    {                                                                                   \
+                        selectFound = true;                                                             \
+                        withFound = false;                                                              \
+                    }                                                                                   \
+                }                                                                                       \
+                else if(!fromFound)                                                                     \
+                {                                                                                       \
+                    if (i-keywordStartPos == 4 && simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "from", 4) == 0) \
+                    {                                                                                   \
+                        fromFound = true;                                                               \
+                    }                                                                                   \
+                    else if(!asFound)                                                                   \
+                    {                                                                                   \
+                        if (i - keywordStartPos == 2 && simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "as", 2) == 0) \
+                        {                                                                               \
+                            asFound = true;                                                             \
+                        }                                                                               \
+                    }                                                                                   \
+                    else                                                                                \
+                    {                                                                                   \
+                        simba_string columnName = previousKeyword;                                      \
+                        simba_string alias = sqlQuery.substr(keywordStartPos, i - keywordStartPos);     \
+                        if('\"' == columnName[0])                                                       \
+                        {                                                                               \
+                            columnName = columnName.substr(1,columnName.length() - 2);                  \
+                        }                                                                               \
+                        else                                                                            \
+                        {                                                                               \
+                            StrToUpper(columnName);                                                     \
+                        }                                                                               \
+                        if('\"' == alias[0])                                                            \
+                        {                                                                               \
+                            alias = alias.substr(1,alias.length() - 2);                                 \
+                        }                                                                               \
+                        else                                                                            \
+                        {                                                                               \
+                            StrToUpper(alias);                                                          \
+                        }                                                                               \
+                        selectColumnNamesAlias[alias] = columnName;                                     \
+                        asFound = false;                                                                \
+                    }                                                                                   \
+                }                                                                                       \
+                else if(!whereOrCaseFound)                                                              \
+                {                                                                                       \
+                    if(sqlQuery[i] != ')' || IniBracketSelectDeep <= bracketDeep)                       \
+                        selectEndQuery += sqlQuery.substr(keywordStartPos, i - keywordStartPos + 1);    \
+                    else                                                                                \
+                        selectEndQuery += sqlQuery.substr(keywordStartPos, i - keywordStartPos);        \
+                }                                                                                       \
+                if(withFound && !whereOrCaseFound)                                                      \
+                {                                                                                       \
+                    withQuery += sqlQuery.substr(keywordStartPos, i - keywordStartPos + 1);             \
+                }                                                                                       \
+                if(!isComplexQuery)                                                                     \
+                {                                                                                       \
+                    if (i-keywordStartPos == 3 && simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "all", 3) == 0) \
+                    {                                                                                   \
+                        if(simba_stricmp(previousKeyword.c_str(),"union") == 0)                         \
+                        {                                                                               \
+                            isComplexQuery = true;                                                      \
+                        }                                                                               \
+                    }                                                                                   \
+                }                                                                                       \
+            }                                                                                           \
+        }                                                                                               \
+        else if (!intoFound)                                                                            \
+        {                                                                                               \
+            if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "into", 4) == 0)                     \
+            {                                                                                           \
+                intoFound = true;                                                                       \
+            }                                                                                           \
+        }                                                                                               \
+        else if (insertTableName.empty() || insertDotFound)                                             \
+        {                                                                                               \
+            insertDotFound = false;                                                                     \
+            if (sqlQuery[keywordStartPos] == '\"')                                                      \
+            {                                                                                           \
+                int end = sqlQuery.find_first_of('\"', keywordStartPos + 1);                            \
+                insertTableName.append(sqlQuery.substr(keywordStartPos, end - keywordStartPos + 1 ));   \
+                keywordStartPos = end + 1;                                                              \
+                if (simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "values", 6) == 0)               \
+                {                                                                                       \
+                    valuesFound = true;                                                                 \
+                }                                                                                       \
+            }                                                                                           \
+            else                                                                                        \
+            {                                                                                           \
+                insertTableName.append(sqlQuery.substr(keywordStartPos, i - keywordStartPos));          \
+            }                                                                                           \
+        }                                                                                               \
+        else if (!valuesFound)                                                                          \
+        {                                                                                               \
+            if (i-keywordStartPos == 6 && simba_strnicmp(sqlQuery.c_str() + keywordStartPos, "values", 6) == 0) \
+            {                                                                                           \
+                valuesFound = true;                                                                     \
+            }                                                                                           \
+        }                                                                                               \
+        if(!asFound)                                                                                    \
+        {                                                                                               \
+            previousKeyword = sqlQuery.substr(keywordStartPos, i - keywordStartPos);                    \
+        }                                                                                               \
+        keywordStartPos = i + 1;                                                                        \
+    }
+
 IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
 {
     ENTRANCE_LOG(GetLog(), LOG_NAMESPACE, "OCIDataEngine", "Prepare");
@@ -225,15 +400,47 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
 
     // Note: Oracle single quote characters can be escaped by writing a preceding single quote in
     // literals: http://docs.oracle.com/cd/B28359_01/appdev.111/b28370/literal.htm
+    
+    // For info on the below parser logic refer: http://confluence.simba.ad:8090/display/DrvrT/Oracle+Parser+Logic
     simba_size_t len = sqlQuery.length();
     bool inSingleQuotes = false;
     bool inDoubleQuotes = false;
-
-    for (simba_size_t i = 0; i < len; ++i)
-    {
-        simba_char curChar = sqlQuery[i];
-        switch (curChar)
+    simba_size_t keywordStartPos = 0;
+    bool insertFound = false;
+    bool intoFound = false;
+    bool selectFound = false;
+    bool fromFound = false;
+    bool asFound = false;
+    bool withFound = false;
+    bool withAsFound = false;
+    bool whereOrCaseFound = false;
+    bool valuesFound = false;
+    bool insertDotFound = false;
+    bool startColumnCounting = false;
+    bool columnCountDone = false;
+    bool startInsertColumnName = false;
+    bool isComplexQuery = false;
+    simba_uint16 bracketDeep = 0;
+    simba_uint16 IniBracketSelectDeep = 0;
+    simba_uint16 whereOrCaseBracketDeep = 0;    
+    simba_string insertTableName = "";
+    simba_string insertColumnName;
+    simba_string previousKeyword;
+    std::map<simba_uint16,simba_uint16> insertParamColumn;
+    std::map<simba_string, simba_string> selectColumnNamesAlias;
+    simba_int16 columnCounter = 0;
+    simba_string selectQuery;
+    simba_string withQuery = "";
+    simba_string selectEndQuery = "";
+    AutoPtr<DSIResultSetColumns> insertTableColumns;
+    ub4 stmtType = 0;
+    sword errCode;
+    simba_size_t i;
+        for (i = 0; i < len; ++i)
         {
+            simba_char curChar = sqlQuery[i];
+            switch (curChar)
+            {
             case '\'':
             {
                 if (!inDoubleQuotes)
@@ -263,7 +470,35 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                     }
                 }
 
+                if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
+                }
+
                 modifiedQuery.append(1, '\'');
+                break;
+            }
+            //[ORCL-850] : Removing \ to fix sonar bug
+            case '.':
+            {
+                if (!inSingleQuotes && !inDoubleQuotes)
+                {
+                    CHECK_KEYWORD();
+                    if (!valuesFound && !insertTableName.empty())
+                    {
+                        insertDotFound = true;
+                        insertTableName.append(1, '.');
+                    }
+
+                }
+
+                modifiedQuery.append(1, '.');
+                //[ORCL-854] Fix for Altryx Insert Query issue for OracleODBC_2.0.7.1007
+                if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, '.');
+                }
+
                 break;
             }
 
@@ -272,6 +507,11 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                 if (!inSingleQuotes)
                 {
                     inDoubleQuotes = !inDoubleQuotes;
+                }
+
+                if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
                 }
 
                 modifiedQuery.append(1, '"');
@@ -284,10 +524,19 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                 if (!inSingleQuotes && !inDoubleQuotes)
                 {
                     modifiedQuery.append(":" + NumberConverter::ConvertUInt16ToString(++paramCount));
+                    if (startColumnCounting && (1 == bracketDeep))
+                    {
+                        insertParamColumn[paramCount] = columnCounter;
+                    }
                 }
                 else
                 {
                     modifiedQuery.append(1, '?');
+                }
+
+                if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
                 }
 
                 break;
@@ -306,7 +555,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
 
                     // If the next character is an equal sign, this is a value assignment in Oracle
                     // PL/SQL (The syntax is ":="). This is not a parameter, so ignore.
-                    if ('=' == sqlQuery.c_str()[i+1])
+                    if ('=' == sqlQuery.c_str()[i + 1])
                     {
                         modifiedQuery.append(1, ':');
                         continue;
@@ -318,8 +567,8 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                     simba_string originalParamName;
 
                     // Otherwise, extract the parameter name and map it if necessary.
-                    const simba_char* sqlQueryPtr = &(sqlQuery.c_str()[i+1]);
-                    while(IsAlphaNumeric(*sqlQueryPtr))
+                    const simba_char* sqlQueryPtr = &(sqlQuery.c_str()[i + 1]);
+                    while (IsAlphaNumeric(*sqlQueryPtr))
                     {
                         originalParamName.append(1, *sqlQueryPtr);
                         ++i;
@@ -335,7 +584,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                     }
 
                     // Check if this named parameter has been mapped already.
-                    std::map<simba_string, simba_string>::iterator namedParamMapIter = 
+                    std::map<simba_string, simba_string>::iterator namedParamMapIter =
                         namedParamMap.find(originalParamName);
 
                     if (namedParamMapIter != namedParamMap.end())
@@ -352,7 +601,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
 
                         ++paramCount;
                         modifiedQuery.append(mappedParamName);
-                        
+
                     }
                 }
                 else
@@ -360,20 +609,25 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                     modifiedQuery.append(1, ':');
                 }
 
+                if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
+                }
+
                 break;
             }
 
             case '{':
             {
-                if (!inSingleQuotes && !inDoubleQuotes && i+1 < len)
+                if (!inSingleQuotes && !inDoubleQuotes && i + 1 < len)
                 {
                     // Handle ODBC escape sequences. No other way the '{' character can be used outside of quotes.
-                    simba_size_t startOfSequence = sqlQuery.find_first_not_of(' ', i+1);
+                    simba_size_t startOfSequence = sqlQuery.find_first_not_of(' ', i + 1);
                     if (simba_string::npos == startOfSequence)
                     {
                         break;
                     }
-                    
+
                     simba_size_t startOfData = sqlQuery.find(' ', startOfSequence);
                     if (simba_string::npos == startOfData)
                     {
@@ -393,147 +647,363 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
                 }
                 else
                 {
-                    modifiedQuery.append(1, ':');
+                    modifiedQuery.append(1, curChar);
+                }
+
+                if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
                 }
 
                 break;
             }
 
-            default:
+            case '/':
             {
+                if (!inSingleQuotes && !inDoubleQuotes && i + 1 < len && '*' == sqlQuery[i + 1])
+                {
+                    //Ingore multiple line comment between /* and */
+                    simba_size_t EndofComment = sqlQuery.find("*/", i + 2);
+                    if (simba_string::npos == EndofComment)
+                    {
+                        modifiedQuery.append(sqlQuery, i, len - i);
+                        i = len;                        
+                    }
+                    else
+                    {
+                        modifiedQuery.append(sqlQuery, i, EndofComment + 2 - i);
+                        i = EndofComment + 1;                        
+                    }
+                }
+                else
+                {
+                    modifiedQuery.append(1, curChar);
+                }
+
+                if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
+                }
+                break;
+            }
+
+            case '-':
+            {
+                if (!inSingleQuotes && !inDoubleQuotes && i + 1 < len && '-' == sqlQuery[i + 1])
+                {
+                    //Ignore one line comment till the end of current line
+                    simba_size_t EndofComment = sqlQuery.find_first_of("\r\n", i + 2);
+                    if (simba_string::npos == EndofComment)
+                    {
+                        modifiedQuery.append(sqlQuery, i, len - i);
+                        i = len;                        
+                    }
+                    else
+                    {
+                        modifiedQuery.append(sqlQuery, i,EndofComment + 2 - i);
+                        i = EndofComment + 1;                        
+                    }
+                }
+                else
+                {
+                    modifiedQuery.append(1, curChar);
+                }
+
+                if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
+                }
+                break;
+            }
+
+            case ';':
+            case '\t':
+            case '\f':
+            case '\v':
+            case '\n':
+            case '\r':
+            case ' ':
+            {
+                if (!inSingleQuotes && !inDoubleQuotes)
+                {
+                    CHECK_KEYWORD();
+                }
+
+                if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
+                }
                 modifiedQuery.append(1, curChar);
                 break;
             }
-        }
-    }
 
-    // Remove trailing semi-colons for non-DECLARE and non-BEGIN statements. Note that the query should already
-    // have been left-trimmed by ToNativeSQL.
-    // (Does this apply to other statements?)
-    bool isNotBeginOrDeclare = (simba_strnicmp(modifiedQuery.c_str(), "BEGIN", 5) != 0) && 
-                               (simba_strnicmp(modifiedQuery.c_str(), "DECLARE", 7) != 0);
-    if (isNotBeginOrDeclare)
-    {
-        // This is invalid syntax for OCIStmtExecute() 
-        // (returns ORA-00911: invalid character). Erase trailing white space as well.
-        size_t lastValidChar = modifiedQuery.find_last_not_of("; \t\f\v\n\r");
-        if (simba_string::npos == lastValidChar)
-        {
-            modifiedQuery.clear();
-        }
-        else
-        {
-            modifiedQuery.erase(lastValidChar + 1);
-        }
-    }    
+            case '(':
+            {
+                if (!inSingleQuotes && !inDoubleQuotes)
+                {
+                    CHECK_KEYWORD();
 
-    sword errCode = OCIStmtPrepare(
-        m_context->m_stmtHandle, 
-        m_context->m_errorHandle, 
-        reinterpret_cast<const text*>(modifiedQuery.c_str()), 
-        static_cast<ub4>(modifiedQuery.length()), 
-        OCI_NTV_SYNTAX, 
-        OCI_DEFAULT);
-    CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
-    
+                    if (!insertTableName.empty() && !valuesFound)
+                    {
+                        startInsertColumnName = true;
+                    }
+
+                    if (valuesFound && !columnCountDone && (0 == bracketDeep))
+                    {
+                        startColumnCounting = true;
+                    }
+                    bracketDeep++;
+
+                    if (!selectFound && withQuery.empty())
+                        IniBracketSelectDeep = bracketDeep;
+                }
+                else if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
+                }
+                modifiedQuery.append(1, curChar);
+                break;
+            }
+
+            case ')':
+            {
+                if (!inSingleQuotes && !inDoubleQuotes)
+                {
+                    CHECK_KEYWORD();
+                    if (0 == --bracketDeep && withAsFound)
+                    {
+                        withAsFound = false;
+                    }
+
+                    if (whereOrCaseFound && whereOrCaseBracketDeep > bracketDeep)
+                    {
+                        whereOrCaseFound = false;
+                    }
+
+                    if (startColumnCounting && !columnCountDone && (0 == bracketDeep))
+                    {
+                        startColumnCounting = false;
+                        columnCountDone = true;
+                    }
+
+                    if (startInsertColumnName)
+                    {
+                        startInsertColumnName = false;
+                    }
+                }
+                else if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
+                }
+
+                modifiedQuery.append(1, curChar);
+                break;
+            }
+
+            case ',':
+            {
+                if (!inSingleQuotes && !inDoubleQuotes)
+                {
+                    CHECK_KEYWORD();
+                    if(startColumnCounting && (1 == bracketDeep))
+                        columnCounter++;
+                }
+                if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
+                }
+
+                modifiedQuery.append(1, curChar);
+                break;
+            }
+
+            default:
+            {
+                if (startInsertColumnName)
+                {
+                    insertColumnName.append(1, curChar);
+                }
+                modifiedQuery.append(1, curChar);
+                break;
+            }
+            }
+        }
+
+        // If query end with table name, selectTableName will not be populated and hence call CHECK_KEYWORD
+        CHECK_KEYWORD();
+
+        // Remove trailing semi-colons for non-DECLARE and non-BEGIN statements. Note that the query should already
+        // have been left-trimmed by ToNativeSQL.
+        // (Does this apply to other statements?)
+        bool isNotBeginOrDeclare = (simba_strnicmp(modifiedQuery.c_str(), "BEGIN", 5) != 0) &&
+            (simba_strnicmp(modifiedQuery.c_str(), "DECLARE", 7) != 0);
+        if (isNotBeginOrDeclare)
+        {
+            // This is invalid syntax for OCIStmtExecute() 
+            // (returns ORA-00911: invalid character). Erase trailing white space as well.
+            size_t lastValidChar = modifiedQuery.find_last_not_of("; \t\f\v\n\r");
+            if (simba_string::npos == lastValidChar)
+            {
+                modifiedQuery.clear();
+            }
+            else
+            {
+                modifiedQuery.erase(lastValidChar + 1);
+            }
+        }
+
+        if (m_settings.m_isStmtCacheEnabled)
+        {
+            m_connection->SetToCache(m_context, modifiedQuery);
+        }
+        else {
+            errCode = OCIStmtPrepare2(
+                m_context->m_svcHandle,
+                &m_context->m_stmtHandle,
+                m_context->m_errorHandle,
+                reinterpret_cast<const text*>(modifiedQuery.c_str()),
+                static_cast<ub4>(modifiedQuery.length()),
+                NULL,
+                0,
+                OCI_NTV_SYNTAX,
+                OCI_DEFAULT);
+            CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+        }
+
     // Get statement type to determine the type of result set.
-    ub4 stmtType = 0;
     errCode = OCIAttrGet(
         m_context->m_stmtHandle,
         OCI_HTYPE_STMT,
         &stmtType,
         0,
         OCI_ATTR_STMT_TYPE,
-        m_context->m_errorHandle); 
+        m_context->m_errorHandle);
     CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
     AutoPtr<DSIResults> results(new DSIResults());
-
     switch (stmtType)
     {
-        case OCI_STMT_SELECT:
+    case OCI_STMT_INSERT:
+    {
+        // Get metadata of insert table only if there are parameters within values
+        if (!insertParamColumn.empty())
         {
-            DSIResultSetColumns* columns = MakeSelectListMDColumns();
-            const simba_uint16 columnCount = columns->GetColumnCount();
-            bool arrayFetchOn = true;
-           
-            for (simba_uint16 i = 0; i < columnCount; ++i)
+            // If columns names not specified explicitly in query then get all columns.
+            selectQuery = "select " + (insertColumnName.empty() ? "*" : insertColumnName) + " from " + insertTableName;
+            if (m_settings.m_isStmtCacheEnabled)
             {
-                SqlTypeMetadata* metadata = columns->GetColumn(i)->GetMetadata();
+                m_connection->UpdateCacheAndRelease(m_context);
 
-                if (metadata->IsLOBType())
-                {
-                    arrayFetchOn = false;
-                    break;
-                }
-            }
+                //prepare select query to get the metadata of the table
+                errCode = OCIStmtPrepare2(
+                    m_context->m_svcHandle,
+                    &m_context->m_stmtHandle,
+                    m_context->m_errorHandle,
+                    reinterpret_cast<const text*>(selectQuery.c_str()),
+                    static_cast<ub4>(selectQuery.length()),
+                    NULL,
+                    0,
+                    OCI_NTV_SYNTAX,
+                    OCI_DEFAULT);
+                CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
-            OCIStatement* statement = reinterpret_cast<OCIStatement*>(m_statement);
+                insertTableColumns = MakeSelectListMDColumns();
 
-            // Create a new result set object depending on whether or not array fetching is enabled.
-            if (arrayFetchOn) 
-            {
-                if (0 != m_settings.m_bufferMemoryLimit)
-                {
-                    // There are two buffers allocated for double-buffering, so split the memory
-                    // between them.
-                    const simba_uint32 singleBufferSize = m_settings.m_bufferMemoryLimit / 2;
-                    const simba_uint32 rowSize = GetRowSize(columns);
+                // Release the Select stmt handle
+                errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
+                CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+                m_context->m_stmtHandle = NULL;
 
-                    if ((rowSize * statement->GetArrayFetchRows()) > singleBufferSize) 
-                    {
-                        simba_uint16 tempArrayFetchRows = singleBufferSize / rowSize;
-                        if (0 == tempArrayFetchRows)
-                        {
-                            tempArrayFetchRows = 1;
-                        }
+                //prepare the insert query again with new stmthandle to continue the process
+                m_connection->SetToCache(m_context, modifiedQuery);
 
-                        statement->SetArrayFetchRows(tempArrayFetchRows);
-                        GetLog()->LogDebug(
-                            LOG_NAMESPACE, 
-                            "OCIDataEngine", 
-                            "Prepare",
-                            "Recalculating rows: buffer memory limit: %u divided by row size: %u equals array fetch row value of: %u",  
-                            singleBufferSize, 
-                            rowSize, 
-                            tempArrayFetchRows);
-                    }
-                }
-                
-                GetLog()->LogDebug(
-                    LOG_NAMESPACE, 
-                    "OCIDataEngine", 
-                    "Prepare",
-                    "Array Fetch Rows are set to %u",  
-                    statement->GetArrayFetchRows());
-                results->AddResult(new OCISimpleResultSet(
-                    GetLog(), 
-                    columns, 
-                    m_context,
-                    statement->GetArrayFetchRows(),
-                    statement));
             }
             else
             {
-                results->AddResult(new OCINonArraySimpleResultSet(
-                    GetLog(), 
-                    columns, 
-                    m_context,
-                    statement));
+                errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
+                CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+                m_context->m_stmtHandle = NULL;
+
+                //prepare select query to get the metadata of the table
+                errCode = OCIStmtPrepare2(
+                    m_context->m_svcHandle,
+                    &m_context->m_stmtHandle,
+                    m_context->m_errorHandle,
+                    reinterpret_cast<const text*>(selectQuery.c_str()),
+                    static_cast<ub4>(selectQuery.length()),
+                    NULL,
+                    0,
+                    OCI_NTV_SYNTAX,
+                    OCI_DEFAULT);
+                CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+                insertTableColumns = MakeSelectListMDColumns();
+
+                // Release the Select stmt handle
+                errCode = OCIStmtRelease(m_context->m_stmtHandle, m_context->m_errorHandle, NULL, 0, OCI_DEFAULT);
+                CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+                m_context->m_stmtHandle = NULL;
+
+                //prepare the insert query again with new stmthandle to continue the process
+                errCode = OCIStmtPrepare2(
+                    m_context->m_svcHandle,
+                    &m_context->m_stmtHandle,
+                    m_context->m_errorHandle,
+                    reinterpret_cast<const text*>(modifiedQuery.c_str()),
+                    static_cast<ub4>(modifiedQuery.length()),
+                    NULL,
+                    0,
+                    OCI_NTV_SYNTAX,
+                    OCI_DEFAULT);
+                CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
             }
 
-            break;
         }
 
+        results->AddResult(new DSISimpleRowCountResult(ROW_COUNT_UNKNOWN));
+
+        
+        break;
+
+    }
+    
+    case OCI_STMT_SELECT:
+    {
+        DSIResultSetColumns* columns = MakeSelectListMDColumns();
+        const simba_uint16 columnCount = columns->GetColumnCount();
+
+        OCIStatement* statement = reinterpret_cast<OCIStatement*>(m_statement);
+        
+        // Calculate size of 1 row, excluding lob columns.
+        //[ORCL-850] : Initializing the timestampFlag to fix Sonar bugs
+        bool timestampFlag = false;
+        const simba_uint32 rowSize = GetRowSize(columns, timestampFlag);
+
+        results->AddResult(new OCISimpleResultSet(
+            GetLog(),
+            columns,
+            m_context,
+            rowSize,
+            m_settings.m_bufferMemoryLimit != 0 ? m_settings.m_bufferMemoryLimit : DEFAULT_MEM_LIMIT,
+            withQuery,
+            selectEndQuery,
+            selectColumnNamesAlias,
+            timestampFlag,
+            isComplexQuery,
+            statement));
+
+        break;
+    }
         case OCI_STMT_UPDATE:
         case OCI_STMT_DELETE:
-        case OCI_STMT_INSERT:
+        case OCI_STMT_MERGE:
         case OCI_STMT_CREATE:
         case OCI_STMT_DROP:
         case OCI_STMT_ALTER:
         case OCI_STMT_BEGIN:
         case OCI_STMT_DECLARE:
         case OCI_STMT_EXPLAINPLAN:
+        case OCI_STMT_UNKNOWN:
         {
             results->AddResult(new DSISimpleRowCountResult(ROW_COUNT_UNKNOWN));
             break;
@@ -560,26 +1030,31 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
         }
     }
 
+    
     return new OCIQueryExecutor(
         static_cast<OCIStatement*>(m_statement),
         m_context,
         results.Detach(), 
         sqlQuery,
         stmtType,
-        paramCount);
+        paramCount,
+        insertParamColumn,
+        insertTableColumns,
+        m_settings.m_useDynamicBindBuffer);
 }
 
 // Private =========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-simba_uint32 OCIDataEngine::GetRowSize(DSIResultSetColumns* in_columns) const
+simba_uint32 OCIDataEngine::GetRowSize(DSIResultSetColumns* in_columns, bool &out_timestampFlag) const
 {
     const simba_uint16 columnCount = in_columns->GetColumnCount();
     simba_uint32 rowSize = 0;
-    
+
     for (simba_uint16 i = 0; i < columnCount; ++i)
     {
         IColumn* column = in_columns->GetColumn(i);
         SqlTypeMetadata* metadata = column->GetMetadata();
+        out_timestampFlag = false;
 
         switch (metadata->GetUserDataType())
         {
@@ -588,17 +1063,15 @@ simba_uint32 OCIDataEngine::GetRowSize(DSIResultSetColumns* in_columns) const
                 rowSize += (metadata->GetPrecision() + 50);
                 break;
             }
-
-            case SQLT_TIMESTAMP_TZ:
-            {
-                rowSize += sizeof(OCIDateTime**);
-                break;
-            }
-
             case SQLT_TIMESTAMP:
             case SQLT_DATE:
+            case SQLT_TIMESTAMP_TZ:
+            case SQLT_TIMESTAMP_LTZ:
             {
-                rowSize += sizeof(OCIDateTime**);
+                //Multiplier is used inorder to accomodate the 
+                //descriptors which are used to store the data
+                rowSize += sizeof(OCIDateTime**) * OCI_DESCRIPTOR_ALLOCATOR;
+                out_timestampFlag = true;
                 break;
             }
 
@@ -611,9 +1084,13 @@ simba_uint32 OCIDataEngine::GetRowSize(DSIResultSetColumns* in_columns) const
 
             default:
             {
-                rowSize += GetVarLengthBufferCellSize(
-                    metadata->GetSqlType(),
-                    column->GetColumnSize());
+                // Lob size is calculated during fetch
+                if (!metadata->IsLOBType())
+                {
+                    rowSize += GetVarLengthBufferCellSize(
+                        metadata->GetSqlType(),
+                        column->GetColumnSize());
+                }
                 break;
             }
         }
@@ -632,6 +1109,9 @@ simba_int16 OCIDataEngine::GetVarLengthBufferCellSize(
         case SQL_CHAR:
         case SQL_VARCHAR:
         case SQL_LONGVARCHAR:
+        {
+            return (in_columnSize + 1);
+        }
         case SQL_WCHAR:
         case SQL_WVARCHAR:
         case SQL_WLONGVARCHAR:
@@ -667,7 +1147,9 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, OCIParam* 
     {
         case OCI_T_AFC:          /* ansi fixed char */
         {
-            if (IsNCharColumn(m_context, in_columnHdl))
+            // create metadata with type SQL_WCHAR if it is NCharColumn or force SQL_WCHAR support is enabled
+            // https://docs.oracle.com/en/database/oracle/oracle-database/23/adfns/odbc-driver.html#GUID-567FA71B-6DD8-434D-BEFC-B75ADB04411A
+            if (IsNCharColumn(m_context, in_columnHdl) || (m_settings.m_isForcedSqlWcharSupportEnabled))
             {
                 SqlTypeMetadata* metadata = 
                     SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
@@ -738,7 +1220,9 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, OCIParam* 
         case OCI_T_LNG:          /* long */
         case OCI_T_LVC:          /* longer long (char) */
         {
-            if (IsNCharColumn(m_context, in_columnHdl))
+            // create metadata with type SQL_WCHAR if it is NCharColumn or force SQL_WCHAR support is enabled
+            // https://docs.oracle.com/en/database/oracle/oracle-database/23/adfns/odbc-driver.html#GUID-567FA71B-6DD8-434D-BEFC-B75ADB04411A
+            if (IsNCharColumn(m_context, in_columnHdl) || (m_settings.m_isForcedSqlWcharSupportEnabled))
             {
                 SqlTypeMetadata* metadata =
                     SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
@@ -771,7 +1255,9 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, OCIParam* 
         case OCI_T_VCS:          /* variable character string */
         case OCI_T_AVC:          /* ansi variable char */
         {
-            if (IsNCharColumn(m_context, in_columnHdl))
+            // create metadata with type SQL_WCHAR if it is NCharColumn or force SQL_WCHAR support is enabled
+            // https://docs.oracle.com/en/database/oracle/oracle-database/23/adfns/odbc-driver.html#GUID-567FA71B-6DD8-434D-BEFC-B75ADB04411A
+            if (IsNCharColumn(m_context, in_columnHdl) || (m_settings.m_isForcedSqlWcharSupportEnabled))
             {
                 SqlTypeMetadata* metadata = 
                     SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
@@ -811,17 +1297,23 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, OCIParam* 
         case OCI_T_TIME:         /* Time */
         case OCI_T_TIME_TZ:      /* Time with time zone */
         case OCI_T_TIMESTAMP:    /* Timestamp */
-        case OCI_T_TIMESTAMP_LTZ:/* Timestamp with local time zone */
         {
             // ToDo: review type here
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                 OCI_T_TIMESTAMP);
         }
 
-        case OCI_T_TIMESTAMP_TZ: /* Timestamp with time zone */
+        case OCI_T_TIMESTAMP_LTZ:/* Timestamp with local time zone */
         {
             // ToDo: review type here
             return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                OCI_T_TIMESTAMP_LTZ);
+        }
+
+        case OCI_T_TIMESTAMP_TZ: /* Timestamp with time zone */
+        {
+            // ToDo: review type here
+           return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                 OCI_T_TIMESTAMP_TZ);
         }
 
@@ -851,7 +1343,6 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, OCIParam* 
             SqlTypeMetadata* metadata = 
                 SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                     SQL_REAL);
-            metadata->SetUserDataType(SQLT_IBFLOAT);
             metadata->SetTypeName(OCI_TN_BINARYFLOAT);
             metadata->SetColumnSize(REAL_PRECISION);
             return metadata;
@@ -873,7 +1364,6 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, OCIParam* 
             SqlTypeMetadata* metadata = 
                 SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
                     SQL_DOUBLE);
-            metadata->SetUserDataType(SQLT_IBDOUBLE);
             metadata->SetTypeName(OCI_TN_BINARYDOUBLE);
             metadata->SetColumnSize(DOUBLE_FLOAT_PRECISION);
             return metadata;
@@ -927,10 +1417,14 @@ SqlTypeMetadata* OCIDataEngine::GetTypeMetadata(simba_uint16 in_type, OCIParam* 
         case OCI_T_LBI:          /* long binary */
         case OCI_T_LVB:          /* longer long binary */
         {
-            return SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                SQL_LONGVARBINARY,
-                true,
-                TDW_BUFFER_ATTACHED);
+            SqlTypeMetadata* metadata =
+                SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                    SQL_LONGVARBINARY,
+                    true,
+                    TDW_BUFFER_ATTACHED);
+            metadata->SetUserDataType(SQLT_LBI);
+            metadata->SetTypeName(OCI_TN_LONGRAW);
+            return metadata;
         }
 
         case OCI_T_RDD:          /* rowid descriptor */
@@ -980,7 +1474,7 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
     // Describe the query.
     sword errCode = OCIStmtExecute(
         m_context->m_svcHandle, 
-        m_context->m_stmtHandle, 
+        m_context->m_stmtHandle,
         m_context->m_errorHandle, 
         0, 
         0, 
@@ -988,6 +1482,22 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
         NULL, 
         OCI_DESCRIBE_ONLY);
     CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+    //Check if server status is set correctly (0- for down, 1- for up)
+    ub4 serverStatus = 2;
+    errCode = OCIAttrGet(
+        (dvoid *)m_context->m_ociServerHandle,
+        OCI_HTYPE_SERVER,
+        (dvoid *)&serverStatus,
+        (ub4 *)0,
+        OCI_ATTR_SERVER_STATUS,
+        m_context->m_errorHandle);
+    CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+
+    if (serverStatus == OCI_SERVER_NOT_CONNECTED)
+    {
+        OCITHROWGEN("OCITimeoutLostConnection");
+    }
 
     // Get the number of columns in the query.
     ub4 numCols = 0;
@@ -1158,28 +1668,19 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
                 CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
 
-                if (-127 == scale)
+                if (-127 == scale || 0 == precision)
                 {
-                    if (0 == precision)
-                    {
-                        // scale = -127 and precision = 0 from Oracle indicate that it is a NUMBER 
-                        // column defined with out p and s. In that case we map it to a DECIMAL 
-                        // column with p = 38 and scale = 0.
-                        precision = 38;
-                        scale = 0;
-                    }
-                    else
-                    {
-                        // scale = -127 and precision != 0 indicate that the column is a FLOAT type.
-                        // In that case we map it to SQL_DOUBLE.
-                        typeMeta.Attach(NULL);
-                        typeMeta.Attach(
-                            SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
-                                SQL_DOUBLE));
-                        typeMeta->SetTypeName(OCI_TN_FLOAT);
-                        typeMeta->SetColumnSize(DOUBLE_FLOAT_PRECISION);
-                        break;
-                    }
+                    // precision = 0 from Oracle indicate that it is a NUMBER 
+                    // column defined with out p and s which is mapped to FLOAT type.
+                    // scale = -127 and precision != 0 indicate that the column is a FLOAT type.
+                    // In that case we map it to SQL_DOUBLE.
+                    typeMeta.Attach(NULL);
+                    typeMeta.Attach(
+                        SqlTypeMetadataFactorySingleton::GetInstance()->CreateNewSqlTypeMetadata(
+                            SQL_FLOAT));
+                    typeMeta->SetTypeName(OCI_TN_FLOAT);
+                    typeMeta->SetColumnSize(DOUBLE_FLOAT_PRECISION);
+                    break;
                 }
                 else if ((38 != precision) &&
                          (scale > precision))
@@ -1271,7 +1772,7 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
                     static_cast<simba_uint32>(typeMeta->GetLengthOrIntervalPrecision());
                 break;
             }
-
+            case OCI_T_LBI:
             case OCI_T_LNG:
             case OCI_T_LVC:
             case OCI_T_LVB:
@@ -1280,8 +1781,13 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
             case OCI_T_BFILEE:
             case OCI_T_CFILEE:
             {
-                colMeta->m_charOrBinarySize = SIMBA_INT32_MAX;
-                typeMeta->SetLengthOrIntervalPrecision(SIMBA_INT32_MAX);
+                simba_uint32 octetLength = SIMBA_INT32_MAX;
+                if (typeMeta->IsWideCharacterType())
+                {
+                    octetLength /= EncodingInfo::GetNumBytesInCodeUnit(typeMeta->GetEncoding());
+                }
+                colMeta->m_charOrBinarySize = octetLength;
+                typeMeta->SetLengthOrIntervalPrecision(octetLength);
                 break;
             }
 

@@ -19,16 +19,18 @@ using namespace Simba::DSI;
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCIColumnPrivilegesMetadataSource::OCIColumnPrivilegesMetadataSource(
-    DSIMetadataRestrictions& in_restrictions, 
-    OCIContext* in_context) :
-        OCIMetadataSource(in_restrictions, in_context),
-        m_columnName(in_context), 
-        m_grantable(in_context),
-        m_grantee(in_context),
-        m_grantor(in_context),
-        m_privilege(in_context),
-        m_schemaName(in_context), 
-        m_tableName(in_context)
+    DSIMetadataRestrictions& in_restrictions,
+    OCIContext* in_context,
+    const OCISettings& in_settings,
+    ILogger* in_logger) :
+    OCIMetadataSource(in_restrictions, in_context, in_settings, in_logger),
+    m_columnName(in_context),
+    m_grantable(in_context),
+    m_grantee(in_context),
+    m_grantor(in_context),
+    m_privilege(in_context),
+    m_schemaName(in_context),
+    m_tableName(in_context)
 {
     GenerateQuery(in_restrictions);
     InitializeData();
@@ -110,37 +112,31 @@ void OCIColumnPrivilegesMetadataSource::GenerateQuery(DSIMetadataRestrictions& i
     {
         if (0 != iter->second.GetLength())
         {
-            if( 0 != whereClause.GetLength())
-            {
-                whereClause += L" AND ";
-            }
             
             switch (iter->first)
             {
                 case DSI_SCHEMA_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L"TABLE_SCHEMA='";
-                    whereClause += iter->second;
-                    whereClause += L"'";
+                    whereClause += L" AND OWNER=";
+                    whereClause += Restriction(iter->second, SQLT_STR);
                     
                     break;
                 }
                 
                 case DSI_TABLE_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L"TABLE_NAME='";
-                    whereClause += iter->second;
-                    whereClause += L"'";
+                    whereClause += L" AND TABLE_NAME=";
+                    whereClause += Restriction(iter->second, SQLT_STR);
                     
                     break;
                 }
                 
                 case DSI_COLUMN_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L"COLUMN_NAME LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"' ESCAPE '\\'";
-                    
+                    whereClause += L" AND COLUMN_NAME LIKE ";
+                    whereClause += Restriction(iter->second, SQLT_STR);
+                    whereClause += ESCAPE_CLAUSE;
+
                     break;
                 }
                 
@@ -152,12 +148,6 @@ void OCIColumnPrivilegesMetadataSource::GenerateQuery(DSIMetadataRestrictions& i
         }
     }
     
-    if (0 != whereClause.GetLength())
-    {
-        // Pre-pend WHERE keyword.
-        whereClause = L"WHERE " + whereClause;
-    }
-    
     m_query = SQLCOLUMNPRIVILEGES_QUERY1;
     m_query += whereClause;
     m_query += SQLCOLUMNPRIVILEGES_QUERY2;
@@ -166,7 +156,7 @@ void OCIColumnPrivilegesMetadataSource::GenerateQuery(DSIMetadataRestrictions& i
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCIColumnPrivilegesMetadataSource::InitializeData()
 {
-    ExecDirectQuery();
+    PrepareAndBind();
 
     m_grantor.Set(1);
     m_grantee.Set(2);
@@ -175,4 +165,6 @@ void OCIColumnPrivilegesMetadataSource::InitializeData()
     m_columnName.Set(5);
     m_privilege.Set(6);
     m_grantable.Set(7);
+
+    ExecQuery();
 }

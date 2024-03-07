@@ -58,10 +58,14 @@ namespace OracleOCI
         /// @param in_restrictions      Restrictions that may be applied to the metadata table
         /// @param in_context           The OCI context. (NOT OWN)
         /// @param in_isODBC3x          Flag indicating the driver is in ODBC 3x mode or not.
+        /// @param in_settings          The settings for the connection to use.
+        /// @param in_logger            The Logger. (NOT OWN)
         OCIAbstractColumnMetadataSource(
             Simba::DSI::DSIMetadataRestrictions& in_restrictions,
             OCIContext* in_context,
-            bool in_isODBC3x);
+            bool in_isODBC3x,
+            const OCISettings& in_settings,
+            ILogger* in_logger);
 
         /// @brief Destructor.
         virtual ~OCIAbstractColumnMetadataSource();
@@ -81,7 +85,7 @@ namespace OracleOCI
         // It is the responsibility of the subclass to bind this buffer to the appropriate column.
         OCIStringColumn m_dataTypeCell;
 
-        // Cache the data type name.
+        // Cache the data type name (Already converted to the target encoding)
         simba_string m_dataTypeName;
 
         // Cache the data type.

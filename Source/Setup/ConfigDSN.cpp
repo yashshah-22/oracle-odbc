@@ -1,244 +1,48 @@
 //==================================================================================================
 ///  @file ConfigDSN.cpp
 ///
-///  Implementation of ConfigDSN and ConfigDSNW
+///  Implementation of ConfigDSN
 ///
-///  Copyright (C) 2014 Simba Technologies Incorporated.
+///  Copyright (C) 2013-2015 Simba Technologies Incorporated.
 //==================================================================================================
 
-#include "AutoPtr.h"
-#include "DSIDriverFactory.h"
-#include "DSIDriverSingleton.h"
-#include "DSProductHelper.h"
-#include "IDriver.h"
-#include "ILogger.h"
+#include "ConfigDSN.h"
+#include "DSConfigDSN.h"
 #include "OCIDSNConfiguration.h"
 #include "OCIMainDialog.h"
-#include "OCISetupException.h"
-#include "OracleODBCUtils.h"
-#include "SimbaSettingReader.h"
-
-#include <odbcinst.h>
 
 using namespace Simba::OracleOCI;
-using namespace Simba::DSI;
-using namespace std;
+using namespace Simba::DriverSupport;
 
 //==================================================================================================
-/// @brief Implements logic common to ConfigDSN() and ConfigDSNW().
+/// @brief Create the DSN configuration object for the data source.
 ///
-/// @param in_parentWindow      The parent window handle.
-/// @param in_requestType       Contains the type of request, one of the following:
-///                                 ODBC_ADD_DSN
-///                                 ODBC_CONFIG_DSN
-///                                 ODBC_REMOVE_DSN
-///                                 ODBC_ADD_SYS_DSN
-///                                 ODBC_CONFIG_SYS_DSN
-///                                 ODBC_REMOVE_SYS_DSN
-///                                 ODBC_REMOVE_DEFAULT_DSN
-/// @param in_driverDescription The driver description (usually the name of the DBMS) presented to
-///                             the user instead of the physical driver name.
-/// @param in_attributes        A list of attributes in the form of key-value pairs. The pairs will
-///                             take the form of <key>=<value> with \ used as the delimiter.
-///                             An example would be "DSN=sample\UID=Simba\PWD=ODBC".
-///
-/// @return True if the function succeeds; false otherwise.
+/// @param in_driverDescription     Driver description. This is the entry of the driver in
+///                                 'ODBCINST/ODBC Drivers'.
+/// @param in_configType            The way the configuration will be used.
+/// @param in_logger                The logger to use for this object. (NOT OWN)
 //==================================================================================================
-BOOL INSTAPI ConfigDSNInternal(
-    HWND in_parentWindow,
-    WORD in_requestType,
+DSDSNConfiguration* Simba::DriverSupport::CreateDSNConfiguration(
     const simba_wstring& in_driverDescription,
-    const simba_wstring& in_attributes)
+    ILogger* in_logger,
+    ConfigType in_configType)
 {
-    OracleODBCUtils::SetProductInfo();
-    SimbaSettingReader::InitializeInstance(OracleODBCUtils::GetConfigBranding(), L"Driver");
-    simba_handle handle = 0;
-    IDriver* driver = DSIDriverFactory(handle);
-    DSIDriverSingleton::SetInstance(driver, handle);
-    Simba::DriverSupport::DSProductHelper::SetModuleId(handle);
-
-    ILogger* driverLog = driver->GetDriverLog();
-    driverLog->LogFunctionEntrance(LOG_NAMESPACE, "ConfigDSN", "ConfigDSNInternal");
-
-    try
-    {
-        OCIDSNConfiguration dsnConfig(in_driverDescription, driverLog);
-
-        switch (in_requestType)
-        {
-            case ODBC_REMOVE_DSN:
-            case ODBC_REMOVE_SYS_DSN:
-            {
-                dsnConfig.Load(in_attributes);
-
-                simba_string dsnStr = dsnConfig.GetDSN().GetAsUTF8();
-                driverLog->LogInfo(
-                    LOG_NAMESPACE, 
-                    "ConfigDSN", 
-                    "ConfigDSNInternal", 
-                    "Removing DSN: %s",
-                    dsnStr.c_str());
-
-                // In case of failure, SQLRemoveDSNFromIniW posts the error message itself.
-                wstring dsn = dsnConfig.GetDSN().GetAsPlatformWString();
-                return SQLRemoveDSNFromIniW(dsn.c_str());
-            }
-
-            case ODBC_ADD_DSN:
-            case ODBC_ADD_SYS_DSN:
-            case ODBC_CONFIG_DSN:
-            case ODBC_CONFIG_SYS_DSN:
-            {
-                if ((ODBC_ADD_DSN == in_requestType) ||
-                    (ODBC_ADD_SYS_DSN == in_requestType))
-                {
-                    driverLog->LogInfo(
-                        LOG_NAMESPACE, 
-                        "ConfigDSN", 
-                        "ConfigDSNInternal", 
-                        "Adding new DSN.");
-
-                    // Load the defaults for the configuration if adding a new DSN.
-                    dsnConfig.LoadDefaults();
-                }
-                else
-                {
-                    driverLog->LogInfo(
-                        LOG_NAMESPACE, 
-                        "ConfigDSN", 
-                        "ConfigDSNInternal", 
-                        "Modifying existing DSN.");
-
-                    // Load the settings from the registry as this DSN already existed.
-                    dsnConfig.Load(in_attributes);
-
-                    simba_string dsnStr = dsnConfig.GetDSN().GetAsUTF8();
-                    driverLog->LogInfo(
-                        LOG_NAMESPACE, 
-                        "ConfigDSN", 
-                        "ConfigDSNInternal", 
-                        "Loaded settings for DSN: %s",
-                        dsnStr.c_str());
-                }
-
-                OCIMainDialog dialog;
-
-                // Pop the dialog. False return code indicates the dialog was canceled.
-                if (dialog.Show(in_parentWindow, dsnConfig))
-                {
-                    simba_string dsnStr = dsnConfig.GetDSN().GetAsUTF8();
-                    driverLog->LogInfo(
-                        LOG_NAMESPACE, 
-                        "ConfigDSN", 
-                        "ConfigDSNInternal", 
-                        "Saving settings for DSN: %s",
-                        dsnStr.c_str());
-                    dsnConfig.Save();
-                }
-
-                return TRUE;
-            }
-
-            default:
-            {
-                throw OCISetupException(OCISetupException::CFG_DLG_ERROR_INVALID_REQUEST_TYPE);
-            }
-        }
-    }
-    catch (ErrorException& driverError)
-    {
-        simba_wstring errorMsg;
-        driverError.GetMessageKeyOrText(errorMsg);
-        std::wstring errMsgWstr = errorMsg.GetAsPlatformWString();
-
-        SQLPostInstallerErrorW(ODBC_ERROR_REQUEST_FAILED, errMsgWstr.c_str());
-    }
-    catch (OCISetupException& ex)
-    {
-        OCIBaseDialog::ShowErrorDialog(in_parentWindow, ex.GetErrorMsg());
-
-        std::wstring errMsgWstr = ex.GetErrorMsg().GetAsPlatformWString();
-        DWORD errorCode = ex.GetErrorCode();
-
-        // Ensure the error code is a valid ODBC error code.
-        errorCode = simba_min(errorCode, ODBC_ERROR_REQUEST_FAILED);
-
-        SQLPostInstallerErrorW(errorCode, errMsgWstr.c_str());
-    }
-    catch (...)
-    {
-        OCISetupException ex(OCISetupException::CFG_DLG_ERROR_REQUEST_FAILED);
-        simba_wstring errorMsg = ex.GetErrorMsg();
-        std::wstring errMsgWstr = errorMsg.GetAsPlatformWString();
-
-        SQLPostInstallerErrorW(ex.GetErrorCode(), errMsgWstr.c_str());
-    }
-
-    return FALSE;
+    assert(in_logger);
+    return new OCIDSNConfiguration(in_driverDescription, in_logger, in_configType);
 }
 
 //==================================================================================================
-/// @brief Adds, modifies, or deletes data sources from the system information. This is done through
-/// a dialog which will prompt for user interaction.
+/// @brief Pops up the main driver configuration dialog.
 ///
-/// @param in_parentWindow      The parent window handle.
-/// @param in_requestType       Contains the type of request, one of the following:
-///                                 ODBC_ADD_DSN
-///                                 ODBC_CONFIG_DSN
-///                                 ODBC_REMOVE_DSN
-///                                 ODBC_ADD_SYS_DSN
-///                                 ODBC_CONFIG_SYS_DSN
-///                                 ODBC_REMOVE_SYS_DSN
-///                                 ODBC_REMOVE_DEFAULT_DSN
-/// @param in_driverDescription The driver description (usually the name of the DBMS) presented to
-///                             the user instead of the physical driver name.
-/// @param in_attributes        A list of attributes in the form of key-value pairs. The pairs will
-///                             take the form of <key>=<value> with \ used as the delimiter.
-///                             An example would be "DSN=sample\UID=Simba\PWD=ODBC".
+/// @param in_parentWindow      The handle to the dialog that created in_dialog.
+/// @param in_configSettings    The settings modified by the dialog.
 ///
-/// @return True if the function succeeds; false otherwise.
+/// @return Returns true if the user OKed the dialog; false, if they cancelled it.
 //==================================================================================================
-BOOL INSTAPI ConfigDSNW(
+bool Simba::DriverSupport::ShowMainDialog(
     HWND in_parentWindow,
-    WORD in_requestType,
-    LPCWSTR in_driverDescription,
-    LPCWSTR in_attributes)
+    DSDSNConfiguration* in_configSettings)
 {
-    simba_wstring driverDesc(in_driverDescription);
-    simba_wstring attributes(in_attributes);
-
-    return ConfigDSNInternal(in_parentWindow, in_requestType, driverDesc, attributes);
-}
-
-//==================================================================================================
-/// @brief Adds, modifies, or deletes data sources from the system information. This is done through
-/// a dialog which will prompt for user interaction.
-///
-/// @param in_parentWindow      The parent window handle.
-/// @param in_requestType       Contains the type of request, one of the following:
-///                                 ODBC_ADD_DSN
-///                                 ODBC_CONFIG_DSN
-///                                 ODBC_REMOVE_DSN
-///                                 ODBC_ADD_SYS_DSN
-///                                 ODBC_CONFIG_SYS_DSN
-///                                 ODBC_REMOVE_SYS_DSN
-///                                 ODBC_REMOVE_DEFAULT_DSN
-/// @param in_driverDescription The driver description (usually the name of the DBMS) presented to
-///                             the user instead of the physical driver name.
-/// @param in_attributes        A list of attributes in the form of key-value pairs. The pairs will
-///                             take the form of <key>=<value> with \ used as the delimiter.
-///                             An example would be "DSN=sample\UID=Simba\PWD=ODBC".
-///
-/// @return True if the function succeeds; false otherwise.
-//==================================================================================================
-BOOL INSTAPI ConfigDSN(
-    HWND in_parentWindow,
-    WORD in_requestType,
-    LPCSTR in_driverDescription,
-    LPCSTR in_attributes)
-{
-    simba_wstring driverDesc(in_driverDescription);
-    simba_wstring attributes(in_attributes);
-
-    return ConfigDSNInternal(in_parentWindow, in_requestType, driverDesc, attributes);
+    assert(in_configSettings);
+    return OCIMainDialog::Show(in_parentWindow, *static_cast<OCIDSNConfiguration*>(in_configSettings));
 }

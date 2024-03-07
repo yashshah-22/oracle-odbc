@@ -31,22 +31,30 @@ namespace OracleOCI
         /// @param in_ociSqlType            The OCI SQL type of the parameter.
         /// @param in_numParamSets          The number of parameter sets.
         /// @param in_maxValueSize          The max size in byte of any array elements.
+        /// @param in_isCharBinary          Flag to check if data type of parameter is char/binary
         OCIParamArray(
             ub2 in_ociSqlType, 
             simba_unsigned_native in_numParamSets, 
-            simba_uint32 in_maxValueSize) :
+            simba_uint32 in_maxValueSize,
+            bool in_isCharBinary) :
                 m_numParamSets(in_numParamSets),
                 m_maxValueSize(in_maxValueSize),
                 m_ociSqlType(in_ociSqlType), 
-                m_isBound(false)
+                m_isBound(false),
+                m_isCharBinary(in_isCharBinary)
         {
             m_nullIndicators.resize(in_numParamSets, OCI_IND_NULL);
             m_valueLens.resize(in_numParamSets, 0);
             m_valueBuffOffsets.resize(in_numParamSets);
-
-            m_dataBuff.resize(in_numParamSets * in_maxValueSize);
-
-            InitValueBuffOffsets();
+            if (m_isCharBinary)
+            {
+                m_charBinaryDataBuffer.resize(in_numParamSets);
+            }
+            else
+            {
+                m_dataBuff.resize(in_numParamSets * in_maxValueSize);
+                InitValueBuffOffsets();
+            }
         }
 
         /// @brief Destructor.
@@ -60,17 +68,38 @@ namespace OracleOCI
         ///
         /// @param in_numParamSets          The number of parameter sets.
         /// @param in_maxValueSize          The max size in byte of any array elements.
-        void Reset(simba_unsigned_native in_numParamSets, simba_uint32 in_maxValueSize)
+        /// @param in_isCharBinary          Flag to check if data type of parameter is char/binary
+        void Reset(simba_unsigned_native in_numParamSets, simba_uint32 in_maxValueSize, bool in_isCharBinary)
         {
-            // Resize the buffer if the current buffer is not big enough.
-            if (m_dataBuff.size() < (in_numParamSets * in_maxValueSize))
+            m_isCharBinary = in_isCharBinary;
+
+            // Resize char/binary buffer if required.
+            if (m_isCharBinary)
             {
-                m_dataBuff.resize(in_numParamSets * in_maxValueSize);
-                
-                // If we resized the buffer the previous bind against OCI is no longer valid so we
-                // will have to bind again.
-                m_isBound = false;
+                if (m_charBinaryDataBuffer.size() < in_numParamSets)
+                {
+                    m_charBinaryDataBuffer.resize(in_numParamSets);
+                }
             }
+            else
+            {
+                //// clear char/binary buffer since its not required
+                //if (m_charBinaryDataBuffer.size() > 0)
+                //{
+                //    m_charBinaryDataBuffer.resize(0);
+                //}
+
+                // Resize the buffer if the current buffer is not big enough.
+                if (m_dataBuff.size() < (in_numParamSets * in_maxValueSize))
+                {
+                    m_dataBuff.resize(in_numParamSets * in_maxValueSize);
+
+                    // If we resized the buffer the previous bind against OCI is no longer valid so we
+                    // will have to bind again.
+                    m_isBound = false;
+                }
+            }
+            
 
             // If the parameter set size increased we have to allocate larger vectors for array
             // element length indicators, null indicators, and value offset indicators. Also we have
@@ -94,10 +123,16 @@ namespace OracleOCI
                 (m_maxValueSize != in_maxValueSize);
 
             m_numParamSets = in_numParamSets;
-            m_maxValueSize = in_maxValueSize;
+
+            //If there is change in the max Value size then the Parameter needs to be rebound.
+            if (m_maxValueSize != in_maxValueSize)
+            {
+                m_isBound = false;
+                m_maxValueSize = in_maxValueSize;
+            }
 
             // Update the param value offsets if necessary.
-            if (isUpdateValueBuffOffsets)
+            if (isUpdateValueBuffOffsets && !m_isCharBinary)
             {
                 InitValueBuffOffsets();
             }
@@ -110,6 +145,11 @@ namespace OracleOCI
         /// @return Pointer to the beginning of the parameter value buffer. (NOT OWN)
         simba_byte* GetValueBuff(simba_unsigned_native in_zeroBasedParamSetNum)
         {
+            // m_dataBuff.size() = 0 indicates all data being inputted is NULL.
+            if (m_dataBuff.size() == 0)
+            {
+                return NULL;
+            }
             return GetBufferOf<std::vector<simba_byte>, simba_byte>(m_dataBuff) + 
                 m_valueBuffOffsets[in_zeroBasedParamSetNum];
         }
@@ -139,6 +179,14 @@ namespace OracleOCI
         std::vector<sb2>& GetNullIndicators()
         {
             return m_nullIndicators;
+        }
+
+        /// @bried Get the char/binary param buffer
+        ///
+        /// @return The m_charBinaryDataBuffer vector
+        std::vector< std::vector<simba_byte> > GetCharBinaryDataBuffer() const
+        {
+            return m_charBinaryDataBuffer;
         }
 
         /// @brief Gets the OCI SQL type of the parameter.
@@ -186,9 +234,23 @@ namespace OracleOCI
         void InsertValue(
             const simba_byte* in_data, 
             simba_size_t in_size, 
-            simba_unsigned_native in_zeroBasedParamSetNum)
+            simba_unsigned_native in_zeroBasedParamSetNum,
+            simba_unsigned_native in_numParamSets)
         {
-            assert(m_maxValueSize >= in_size);
+            //It is possible that in_size > m_maxValueSize if application set columnsize wrong.
+            //The implementation meet the standard, but it could be more flexible, resize buffer according to in_size
+            //For now, truncate the data out of buffer.
+            if (in_size > m_maxValueSize)
+            {
+                in_size = m_maxValueSize;
+            }
+
+            //Ensure the data buffer has enough memory to insert value
+            if (m_dataBuff.size() < m_maxValueSize * in_numParamSets)
+            {
+                m_dataBuff.resize(in_numParamSets * m_maxValueSize);
+                m_isBound = false;
+            }
 
             memcpy(
                 GetBufferOf<std::vector<simba_byte>, simba_byte>(m_dataBuff) + 
@@ -199,6 +261,36 @@ namespace OracleOCI
             m_valueLens[in_zeroBasedParamSetNum] = in_size;
         }
 
+        /// @brief Insert a char/binary paramter value into m_charBinaryDataBuffer
+        ///
+        /// @param in_data                  The data to insert. (NOT OWN)
+        /// @param in_size                  The size of the data to insert.
+        /// @param in_zeroBasedParamSetNum  The index specifying which value in the parameter array
+        ///                                 to insert for.
+        void InsertCharBinaryValue(
+            const simba_byte* in_data,
+            simba_size_t in_size,
+            simba_unsigned_native in_zeroBasedParamSetNum)
+        {
+            // Determine max length of all paramsets
+            if (in_size > m_maxValueSize)
+            {
+                m_maxValueSize = in_size;
+                m_isBound = false;
+            }
+            
+            assert(m_charBinaryDataBuffer.size() > in_zeroBasedParamSetNum);
+            
+            if (m_charBinaryDataBuffer[in_zeroBasedParamSetNum].size() < in_size)
+                m_charBinaryDataBuffer[in_zeroBasedParamSetNum].resize(in_size);
+
+            memcpy(
+                m_charBinaryDataBuffer[in_zeroBasedParamSetNum].data(),
+                in_data,
+                in_size
+            );
+        }
+
         /// @brief Check to see if the parameter array is bound against OCI.
         ///
         /// @return True if it's bound, false otherwise.
@@ -207,10 +299,24 @@ namespace OracleOCI
             return m_isBound;
         }
 
+        /// @brief Check to see if paramter type is char/binary
+        ///
+        /// @return True if datatype is char/binary, false otherwise.
+        bool IsCharBinary() const
+        {
+            return m_isCharBinary;
+        }
+
         /// @brief Set to indicate the parameter array is bound against OCI.
         void SetBound()
         {
             m_isBound = true;
+        }
+
+        /// @brief Set to indicate the parameter array is unbound against OCI.
+        void SetUnBound()
+        {
+            m_isBound = false;
         }
 
         /// @brief Set the NULL indicator to NOTNULL for the specified value in the parameter array.
@@ -221,6 +327,14 @@ namespace OracleOCI
             m_nullIndicators[in_zeroBasedParamSetNum] = OCI_IND_NOTNULL;
         }
 
+        /// @brief Sets the OCI SQL type of the parameter.
+        ///
+        /// @param in_ociSqlType   The OCI SQL type of the parameter.
+        void SetOciSqlType(ub2 in_ociSqlType)
+        {
+            m_ociSqlType = in_ociSqlType;
+        }
+
         /// @brief Set the actual length for the specified value in the parameter array.
         ///
         /// @param in_zeroBasedParamSetNum  Specify which value in the parameter array to set for.
@@ -228,6 +342,15 @@ namespace OracleOCI
         void SetValueLen(simba_unsigned_native in_zeroBasedParamSetNum, simba_uint32 in_len)
         {
             m_valueLens[in_zeroBasedParamSetNum] = in_len;
+        }
+
+        /// @brief Compares the current OCI SQL Type with the bound OCI SQL Type.
+        ///
+        /// @param in_currentOciSqlType The bound OCI SQL Type
+        /// @return True if they are not equal, False if they are.
+        bool CheckOciSqlTypeMismatch(ub2 in_currentOciSqlType)
+        {
+            return m_ociSqlType != in_currentOciSqlType;
         }
 
     // Private =====================================================================================
@@ -259,6 +382,12 @@ namespace OracleOCI
         // The buffer to store the parameter array values.
         std::vector<simba_byte> m_dataBuff;
 
+        // The buffer to store char/binary parameter array values.
+        std::vector< std::vector<simba_byte> > m_charBinaryDataBuffer;
+
+        // Flag for char/binary data type
+        bool m_isCharBinary;
+
         // The number of parameter sets.
         simba_unsigned_native m_numParamSets;
 
@@ -266,7 +395,7 @@ namespace OracleOCI
         simba_uint32 m_maxValueSize;
 
         // The OCI SQL type of the parameter.
-        const ub2 m_ociSqlType;
+        ub2 m_ociSqlType;
 
         // Indicate whether the parameter array is bound against OCI.
         bool m_isBound;

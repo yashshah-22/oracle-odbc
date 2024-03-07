@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<AdapterManifest>
+    <Uuid>B399CFEAE18311EBBA800242AC130004</Uuid>
+    <Name>
+        <ShortName>a4o_oracleebs</ShortName>
+        <LongName>Oracle EBS</LongName>
+        <ProductName>Simba A4O Oracle EBS Connector</ProductName>
+    </Name>
+    <OS>Windows</OS>
+    <Bitness>64</Bitness>
+    <Version>1.0.0.1000</Version>
+    <SaaS>False</SaaS>
+    <MinimumMagnitudeGatewayVersion>2.8.0.1000</MinimumMagnitudeGatewayVersion>
+    <AdapterExecutable>AnglesForOracleODBC_sb64.exe</AdapterExecutable>
+    <LicenseFileName>GatewayA4OOracleEBSAdapter.lic</LicenseFileName>
+    <PluginUUID>02af2520-5c2c-4ae8-be08-a1ed21739b91</PluginUUID>
+    <PluginVersion>1.0</PluginVersion>
+    <SourceApplicationCode>AORC</SourceApplicationCode>
+    <AdapterType>AnglesForOracle</AdapterType>
+    <FeatureRequirements>
+        <Feature>
+            <UUID>E81C3838-C959-4867-8529-795903B84404</UUID>
+            <Name>ODBC Custom Data Types</Name>
+            <GatewayComponent>Universal ODBC Connector</GatewayComponent>
+        </Feature>
+        <Feature>
+            <UUID>7C3178F6-28DF-4EB9-86B2-30185EF3E0D1</UUID>
+            <Name>Browser Authentication</Name>
+            <GatewayComponent>Gateway Settings</GatewayComponent>
+        </Feature>
+        <Feature>
+            <UUID>26CCE29B-657F-4532-99AB-F6B175271EB9</UUID>
+            <Name>JDBC Custom Data Types</Name>
+            <GatewayComponent>Universal JDBC Connector</GatewayComponent>
+        </Feature>
+    </FeatureRequirements>
+    <SensitiveKeys>
+        <Key>PWD</Key>
+        <Key>AOServerPass</Key>
+        <Key>AOServerAccessToken</Key>
+        <Key>AOServerRefreshToken</Key>
+        <Key>AOServerProxyPass</Key>
+        <Key>AOServerIDToken</Key>
+    </SensitiveKeys>
+    <PackageFiles>
+        <File>Metadata\AdapterManifest.xml</File>
+        <File>Metadata\AdapterETW.xml</File>
+        <File>Metadata\AdapterRegistrySettings.xml</File>
+        <File>Metadata\AdapterGDSNPropertiesScreen.xml</File>
+        <File>Metadata\AdapterPropertiesScreen.xml</File>
+        <File>Adapter\AnglesForOracleODBC.did</File>
+        <File>Adapter\AnglesForOracleODBC_sb64.exe</File>
+        <File>Adapter\oraons.dll</File>
+        <File>Adapter\oraociei19.dll</File>
+        <File>Adapter\oci.dll</File>
+        <File>Adapter\ErrorMessages\en-US\OCIMessages.xml</File>
+        <File>Adapter\ErrorMessages\en-US\ODBCMessages.xml</File>
+        <File>Adapter\ErrorMessages\en-US\ServerMessages.xml</File>
+        <File>Adapter\ErrorMessages\en-US\CSCommonMessages.xml</File>
+        <File>Adapter\ErrorMessages\en-US\DSMessages.xml</File>
+        <File>Adapter\ErrorMessages\en-US\SQLEngineMessages.xml</File>
+        <File>Adapter\libcrypto-3-x64.dll</File>
+        <File>Adapter\libssl-3-x64.dll</File>
+        <File>Adapter\sbicudt71_64.dll</File>
+        <File>Adapter\sbicuin71_64.dll</File>
+        <File>Adapter\sbicuuc71_64.dll</File>
+        <File>Adapter\AOViews\AOViews.dll</File>
+        <File>Adapter\AOViews\AnglesViews.config</File>
+        <File>Adapter\AOViews\sbicudt71_64.dll</File>
+        <File>Adapter\AOViews\sbicuin71_64.dll</File>
+        <File>Adapter\AOViews\sbicuuc71_64.dll</File>
+        <File>Adapter\AOViews\zlibwapi.dll</File>
+        <File>Adapter\AOViews\LibCurl64.DllA\libcurl.dll</File>
+        <File>Adapter\AOViews\LibCurl64.DllA\LibCurl64.DllA.manifest</File>
+        <File>Adapter\AOViews\LibCurl64.DllA\OpenSSL64.DllA\libcrypto-3-x64.dll</File>
+        <File>Adapter\AOViews\LibCurl64.DllA\OpenSSL64.DllA\libssl-3-x64.dll</File>
+        <File>Adapter\AOViews\LibCurl64.DllA\OpenSSL64.DllA\OpenSSL64.DllA.manifest</File>
+        <File>Adapter\AOViews\OpenSSL64.DllA\libcrypto-3-x64.dll</File>
+        <File>Adapter\AOViews\OpenSSL64.DllA\libssl-3-x64.dll</File>
+        <File>Adapter\AOViews\OpenSSL64.DllA\OpenSSL64.DllA.manifest</File>
+        <File>Plugin\64\ClientPluginManifest.xml</File>
+        <File>Plugin\64\SSDPlugin.dll</File>
+        <File>Plugin\64\sbicudt71_64.dll</File>
+        <File>Plugin\64\sbicuin71_64.dll</File>
+        <File>Plugin\64\sbicuuc71_64.dll</File>
+        <File>Plugin\32\ClientPluginManifest.xml</File>
+        <File>Plugin\32\SSDPlugin.dll</File>
+        <File>Plugin\32\sbicudt71_32.dll</File>
+        <File>Plugin\32\sbicuin71_32.dll</File>
+        <File>Plugin\32\sbicuuc71_32.dll</File>
+        <File>Plugin\universal\ClientPlugin.jar</File>
+        <File>Misc\Angles for Oracle Connector User Guide.pdf</File>
+        <File>Misc\release-notes.txt</File>
+    </PackageFiles>
+</AdapterManifest>

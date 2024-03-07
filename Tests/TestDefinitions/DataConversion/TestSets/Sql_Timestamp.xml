@@ -1,0 +1,924 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestSet Name="Sql_Timestamp">
+<SQLType>SQL_Timestamp</SQLType>
+
+<Test Name="SQL_TO_C_Bit" ID="1">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="2">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="3">
+	<ConversionKey>TypicalTime</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="4">
+	<ConversionKey>TypicalTimeBase24</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="5">
+	<ConversionKey>TimestampNanoSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="6">
+	<ConversionKey>TimestampMicroSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="7">
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="8">
+	<ConversionKey>TimestampMilliSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Bit" ID="9">
+	<ConversionKey>NegativeTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyint" ID="10">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyint" ID="11">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyint" ID="12">
+	<ConversionKey>TypicalTime</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyint" ID="13">
+	<ConversionKey>TypicalTimeBase24</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyint" ID="14">
+	<ConversionKey>TimestampNanoSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyint" ID="15">
+	<ConversionKey>TimestampMicroSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyint" ID="16">
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyint" ID="17">
+	<ConversionKey>TimestampMilliSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_STinyint" ID="18">
+	<ConversionKey>NegativeTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Tinyint" ID="19">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Tinyint" ID="20">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Tinyint" ID="21">
+	<ConversionKey>TypicalTime</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Tinyint" ID="22">
+	<ConversionKey>TypicalTimeBase24</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Tinyint" ID="23">
+	<ConversionKey>TimestampNanoSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Tinyint" ID="24">
+	<ConversionKey>TimestampMicroSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Tinyint" ID="25">
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Tinyint" ID="26">
+	<ConversionKey>TimestampMilliSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Tinyint" ID="27">
+	<ConversionKey>NegativeTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyint" ID="28">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyint" ID="29">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyint" ID="30">
+	<ConversionKey>TypicalTime</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyint" ID="31">
+	<ConversionKey>TypicalTimeBase24</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyint" ID="32">
+	<ConversionKey>TimestampNanoSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyint" ID="33">
+	<ConversionKey>TimestampMicroSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyint" ID="34">
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyint" ID="35">
+	<ConversionKey>TimestampMilliSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_UTinyint" ID="36">
+	<ConversionKey>NegativeTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="37">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="38">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="39">
+	<ConversionKey>TypicalTime</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="40">
+	<ConversionKey>TypicalTimeBase24</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="41">
+	<ConversionKey>TimestampNanoSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="42">
+	<ConversionKey>TimestampMicroSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="43">
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="44">
+	<ConversionKey>TimestampMilliSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_SShort" ID="45">
+	<ConversionKey>NegativeTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="46">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="47">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="48">
+	<ConversionKey>TypicalTime</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="49">
+	<ConversionKey>TypicalTimeBase24</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="50">
+	<ConversionKey>TimestampNanoSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="51">
+	<ConversionKey>TimestampMicroSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="52">
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="53">
+	<ConversionKey>TimestampMilliSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Short" ID="54">
+	<ConversionKey>NegativeTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="55">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="56">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="57">
+	<ConversionKey>TypicalTime</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="58">
+	<ConversionKey>TypicalTimeBase24</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="59">
+	<ConversionKey>TimestampNanoSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="60">
+	<ConversionKey>TimestampMicroSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="61">
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="62">
+	<ConversionKey>TimestampMilliSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ushort" ID="63">
+	<ConversionKey>NegativeTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="64">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="65">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="66">
+	<ConversionKey>TypicalTime</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="67">
+	<ConversionKey>TypicalTimeBase24</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="68">
+	<ConversionKey>TimestampNanoSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="69">
+	<ConversionKey>TimestampMicroSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="70">
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="71">
+	<ConversionKey>TimestampMilliSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Slong" ID="72">
+	<ConversionKey>NegativeTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="73">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="74">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="75">
+	<ConversionKey>TypicalTime</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="76">
+	<ConversionKey>TypicalTimeBase24</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="77">
+	<ConversionKey>TimestampNanoSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="78">
+	<ConversionKey>TimestampMicroSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="79">
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="80">
+	<ConversionKey>TimestampMilliSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Long" ID="81">
+	<ConversionKey>NegativeTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="82">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="83">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="84">
+	<ConversionKey>TypicalTime</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="85">
+	<ConversionKey>TypicalTimeBase24</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="86">
+	<ConversionKey>TimestampNanoSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="87">
+	<ConversionKey>TimestampMicroSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="88">
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="89">
+	<ConversionKey>TimestampMilliSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ulong" ID="90">
+	<ConversionKey>NegativeTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="91">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="92">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="93">
+	<ConversionKey>TypicalTime</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="94">
+	<ConversionKey>TypicalTimeBase24</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="95">
+	<ConversionKey>TimestampNanoSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="96">
+	<ConversionKey>TimestampMicroSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="97">
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="98">
+	<ConversionKey>TimestampMilliSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Sbigint" ID="99">
+	<ConversionKey>NegativeTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="100">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="101">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="102">
+	<ConversionKey>TypicalTime</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="103">
+	<ConversionKey>TypicalTimeBase24</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="104">
+	<ConversionKey>TimestampNanoSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="105">
+	<ConversionKey>TimestampMicroSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="106">
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="107">
+	<ConversionKey>TimestampMilliSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Ubigint" ID="108">
+	<ConversionKey>NegativeTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="109">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="110">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="111">
+	<ConversionKey>TypicalTime</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="112">
+	<ConversionKey>TypicalTimeBase24</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="113">
+	<ConversionKey>TimestampNanoSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="114">
+	<ConversionKey>TimestampMicroSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="115">
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="116">
+	<ConversionKey>TimestampMilliSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Float" ID="117">
+	<ConversionKey>NegativeTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="118">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="119">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="120">
+	<ConversionKey>TypicalTime</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="121">
+	<ConversionKey>TypicalTimeBase24</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="122">
+	<ConversionKey>TimestampNanoSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="123">
+	<ConversionKey>TimestampMicroSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="124">
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="125">
+	<ConversionKey>TimestampMilliSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Double" ID="126">
+	<ConversionKey>NegativeTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="127">
+	<ConversionKey>Null</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="128">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="129">
+	<ConversionKey>TypicalTime</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="130">
+	<ConversionKey>TypicalTimeBase24</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="131">
+	<ConversionKey>TimestampNanoSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="132">
+	<ConversionKey>TimestampMicroSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="133">
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="134">
+	<ConversionKey>TimestampMilliSeconds</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Numeric" ID="135">
+	<ConversionKey>NegativeTimestamp</ConversionKey>
+	<SQLState>07006</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Time" ID="136">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Time" ID="137">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<ExpectedResult>00:00:00</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Time" ID="138">
+	<ConversionKey>TypicalTime</ConversionKey>
+	<ExpectedResult>09:30:12</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Time" ID="139">
+	<ConversionKey>TypicalTimeBase24</ConversionKey>>
+	<ExpectedResult>13:59:23</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Time" ID="140">
+	<ConversionKey>TimestampNanoSeconds</ConversionKey>>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>11:10:33</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Time" ID="141">
+	<ConversionKey>TimestampMicroSeconds</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>11:10:33</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Time" ID="142">
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+	<ExpectedResult>11:10:33</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Time" ID="143">
+	<ConversionKey>TimestampMilliSeconds</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>12:13:14</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Time" ID="144">
+	<ConversionKey>NegativeTimestamp</ConversionKey>
+	<ExpectedResult>11:10:33</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Date" ID="145">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Date" ID="146">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<ExpectedResult>1955-10-11</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Date" ID="147">
+	<ConversionKey>TypicalTime</ConversionKey>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Date" ID="148">
+	<ConversionKey>TypicalTimeBase24</ConversionKey>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Date" ID="149">
+	<ConversionKey>TimestampNanoSeconds</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>1955-10-11</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Date" ID="150">
+	<ConversionKey>TimestampMicroSeconds</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>1955-10-11</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Date" ID="151">
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>1955-10-11</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Date" ID="152">
+	<ConversionKey>TimestampMilliSeconds</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>1986-09-11</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Date" ID="153">
+	<ConversionKey>NegativeTimestamp</ConversionKey>
+	<SQLState>01S07</SQLState>
+	<ExpectedResult>-1955-10-11</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Timestamp" ID="154">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Timestamp" ID="155">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<ExpectedResult>1955-10-11 00:00:00.000000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Timestamp" ID="156">
+	<ConversionKey>TypicalTime</ConversionKey>
+	<ExpectedResult>2013-05-01 09:30:12</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Timestamp" ID="157">
+	<ConversionKey>TypicalTimeBase24</ConversionKey>
+	<ExpectedResult>2013-05-01 13:59:23</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Timestamp" ID="158">
+	<ConversionKey>TimestampNanoSeconds</ConversionKey>
+	<ExpectedResult>1955-10-11 11:10:33.123456000</ExpectedResult>
+	<SQLState>01S07</SQLState>
+</Test>
+
+<Test Name="SQL_TO_C_Timestamp" ID="159">
+	<ConversionKey>TimestampMicroSeconds</ConversionKey>
+	<ExpectedResult>1955-10-11 11:10:33.123456000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Timestamp" ID="160">
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+	<ExpectedResult>1955-10-11 11:10:33.000000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Timestamp" ID="161">
+	<ConversionKey>TimestampMilliSeconds</ConversionKey>
+	<ExpectedResult>1986-09-11 12:13:14.151000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Timestamp" ID="162">
+	<ConversionKey>NegativeTimestamp</ConversionKey>
+	<ExpectedResult>-1955-10-11 11:10:33.000000000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Binary" ID="163">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="164">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="165">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<ExpectedResult>1955-10-11 00:00:00.000000</ExpectedResult>
+    <ExpectedResult-Override-SimbaClient>1955-10-11 00:00:00.000000</ExpectedResult-Override-SimbaClient>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="166">
+	<ConversionKey>TypicalTime</ConversionKey>
+	<ExpectedResult>2013-05-01 09:30:12.000000</ExpectedResult>
+    <ExpectedResult-Override-SimbaClient>2013-05-01 09:30:12.000000</ExpectedResult-Override-SimbaClient>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="167">
+	<ConversionKey>TypicalTimeBase24</ConversionKey>
+	<ExpectedResult>2013-05-01 13:59:23.000000</ExpectedResult>
+    <ExpectedResult-Override-SimbaClient>2013-05-01 13:59:23.000000</ExpectedResult-Override-SimbaClient>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="168">
+	<ConversionKey>TimestampNanoSeconds</ConversionKey>
+	<ExpectedResult>1955-10-11 11:10:33.123456</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="169">
+	<ConversionKey>TimestampMicroSeconds</ConversionKey>
+	<ExpectedResult>1955-10-11 11:10:33.123456</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="170">
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+	<ExpectedResult>1955-10-11 11:10:33.000000</ExpectedResult>
+    <ExpectedResult-Override-SimbaClient>1955-10-11 11:10:33.000000</ExpectedResult-Override-SimbaClient>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="171">
+	<ConversionKey>TimestampMilliSeconds</ConversionKey>
+	<ExpectedResult>1986-09-11 12:13:14.151000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Char" ID="172">
+	<ConversionKey>NegativeTimestamp</ConversionKey>
+	<ExpectedResult>-1955-10-11 11:10:33.000000</ExpectedResult>
+    <ExpectedResult-Override-SimbaClient>-1955-10-11 11:10:33.000000</ExpectedResult-Override-SimbaClient>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="173">
+	<ConversionKey>Null</ConversionKey>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="174">
+	<ConversionKey>TypicalDate</ConversionKey>
+	<ExpectedResult>1955-10-11 00:00:00.000000</ExpectedResult>
+    <ExpectedResult-Override-SimbaClient>1955-10-11 00:00:00.000000</ExpectedResult-Override-SimbaClient>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="175">
+	<ConversionKey>TypicalTime</ConversionKey>
+	<ExpectedResult>2013-05-01 09:30:12.000000</ExpectedResult>
+    <ExpectedResult-Override-SimbaClient>2013-05-01 09:30:12.000000</ExpectedResult-Override-SimbaClient>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="176">
+	<ConversionKey>TypicalTimeBase24</ConversionKey>
+	<ExpectedResult>2013-05-01 13:59:23.000000</ExpectedResult>
+    <ExpectedResult-Override-SimbaClient>2013-05-01 13:59:23.000000</ExpectedResult-Override-SimbaClient>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="177">
+	<ConversionKey>TimestampNanoSeconds</ConversionKey>
+	<ExpectedResult>1955-10-11 11:10:33.123456</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="178">
+	<ConversionKey>TimestampMicroSeconds</ConversionKey>
+	<ExpectedResult>1955-10-11 11:10:33.123456</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="179">
+	<ConversionKey>TypicalTimestamp</ConversionKey>
+	<ExpectedResult>1955-10-11 11:10:33.000000</ExpectedResult>
+    <ExpectedResult-Override-SimbaClient>1955-10-11 11:10:33.000000</ExpectedResult-Override-SimbaClient>
+    
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="180">
+	<ConversionKey>TimestampMilliSeconds</ConversionKey>
+	<ExpectedResult>1986-09-11 12:13:14.151000</ExpectedResult>
+</Test>
+
+<Test Name="SQL_TO_C_Wchar" ID="181">
+	<ConversionKey>NegativeTimestamp</ConversionKey>
+	<ExpectedResult>-1955-10-11 11:10:33.000000</ExpectedResult>
+    <ExpectedResult-Override-SimbaClient>-1955-10-11 11:10:33.000000</ExpectedResult-Override-SimbaClient>
+</Test>
+
+</TestSet>

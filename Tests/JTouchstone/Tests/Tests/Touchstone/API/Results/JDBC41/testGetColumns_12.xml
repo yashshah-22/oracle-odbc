@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[TABLE_CAT]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TABLE_SCHEM]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TABLE_NAME]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN_NAME]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="30" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[DATA_TYPE]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[TYPE_NAME]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="106" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN_SIZE]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[BUFFER_LENGTH]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[DECIMAL_DIGITS]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[NUM_PREC_RADIX]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[NULLABLE]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[REMARKS]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN_DEF]]></Name>
+      <JDBCType Type="-1" TypeName="LONG" Precision="2147483647" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[SQL_DATA_TYPE]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[SQL_DATETIME_SUB]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[CHAR_OCTET_LENGTH]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[ORDINAL_POSITION]]></Name>
+      <JDBCType Type="2" TypeName="NUMBER" Precision="0" Scale="-127" />
+    </Column>
+    <Column>
+      <Name><![CDATA[IS_NULLABLE]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="3" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[SCOPE_CATALOG]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[SCOPE_SCHEMA]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[SCOPE_TABLE]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[SOURCE_DATA_TYPE]]></Name>
+      <JDBCType Type="12" TypeName="VARCHAR2" Precision="0" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[IS_AUTOINCREMENT]]></Name>
+      <JDBCType Type="1" TypeName="CHAR" Precision="2" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions>
+    <Row RowNumber="1">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[EMP]]></Cell><Cell><![CDATA[FIRST_NAME]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[255]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[1]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="2">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[EMP]]></Cell><Cell><![CDATA[LAST_NAME]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[255]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[2]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="3">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[EMP]]></Cell><Cell><![CDATA[EMP_ID]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[255]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[3]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="4">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[EMP]]></Cell><Cell><![CDATA[DATE_HIRE]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[255]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[4]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="5">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[EMP]]></Cell><Cell><![CDATA[NUM_SALARY]]></Cell><Cell><![CDATA[3]]></Cell><Cell><![CDATA[NUMBER]]></Cell><Cell><![CDATA[38]]></Cell><Cell><![CDATA[40]]></Cell><Cell><![CDATA[-127]]></Cell><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[22]]></Cell><Cell><![CDATA[5]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="6">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[EMP]]></Cell><Cell><![CDATA[DEPT]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[255]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[6]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="7">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[EMP]]></Cell><Cell><![CDATA[LOG_EXEMPT]]></Cell><Cell><![CDATA[3]]></Cell><Cell><![CDATA[NUMBER]]></Cell><Cell><![CDATA[38]]></Cell><Cell><![CDATA[40]]></Cell><Cell><![CDATA[-127]]></Cell><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[22]]></Cell><Cell><![CDATA[7]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+    <Row RowNumber="8">
+      <Cell IsNull="true" /><Cell><![CDATA[INTERNAL_TEST_J2O]]></Cell><Cell><![CDATA[EMP]]></Cell><Cell><![CDATA[INTERESTS]]></Cell><Cell><![CDATA[12]]></Cell><Cell><![CDATA[VARCHAR2]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[255]]></Cell><Cell IsNull="true" /><Cell><![CDATA[10]]></Cell><Cell><![CDATA[1]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[0]]></Cell><Cell><![CDATA[0]]></Cell><Cell><![CDATA[255]]></Cell><Cell><![CDATA[8]]></Cell><Cell><![CDATA[YES]]></Cell><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell IsNull="true" /><Cell><![CDATA[NO]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>

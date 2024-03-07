@@ -31,8 +31,10 @@ bool DataTypeSort(const OracleDataType& in_lhs, const OracleDataType& in_rhs)
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCITypeInfoMetadataSource::OCITypeInfoMetadataSource(
     DSIMetadataRestrictions& in_restrictions,
-    OCIContext* in_context) :
-        OCIMetadataSource(in_restrictions, in_context),
+    OCIContext* in_context,
+    const OCISettings& in_settings,
+    ILogger* in_logger) :
+        OCIMetadataSource(in_restrictions, in_context, in_settings, in_logger),
         m_hasStartedFetch(false)
 {
     // Only initialize SQL data type values if there is a restriction specified.

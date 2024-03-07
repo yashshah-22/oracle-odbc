@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ImportGroup Label="PropertySheets" />
+  <PropertyGroup Label="UserMacros">
+    <S_WINDOWS_NAME>OracleODBCClientPlugin_sb</S_WINDOWS_NAME>
+    <S_NIX_SONAME_PREFIX>SSDPlugin</S_NIX_SONAME_PREFIX>
+    <S_NIX_MAKEFILE_PROJECTNAME>OracleODBCClientPlugin</S_NIX_MAKEFILE_PROJECTNAME>
+    <S_SEN_V>Maintenance\10.2</S_SEN_V>
+    <S_DRIVERSUPPORT_V>Maintenance\10.2</S_DRIVERSUPPORT_V>
+    <S_LICENSE_V>Maintenance\1.0</S_LICENSE_V>
+    <S_SCHEMATOOLKIT_V></S_SCHEMATOOLKIT_V>
+    <S_ICU_V>71.1.x</S_ICU_V>
+    <S_TOOLS_V>Maintenance\1.0</S_TOOLS_V>
+    <S_OPENSSL_V>3.0</S_OPENSSL_V>
+    <S_EXPAT_V>2.5.0</S_EXPAT_V>
+    <S_JAVAJDK_V>oracle_8u66</S_JAVAJDK_V>
+    <S_LOG4J_V>log4j-1.2.17</S_LOG4J_V>
+    <S_SLICK_V>Maintenance\1.0</S_SLICK_V>
+    <DRIVERSHARED_DIR>$(P4_ROOT)\Drivers\DriverShared</DRIVERSHARED_DIR>
+    <RENORMALIZATIONSUPPORT_DIR>$(DRIVERSHARED_DIR)\RenormalizationSupport\Development\Dev01</RENORMALIZATIONSUPPORT_DIR>
+    <DRIVERSUPPORT_DIR>$(DRIVERSHARED_DIR)\DriverSupport\$(S_DRIVERSUPPORT_V)</DRIVERSUPPORT_DIR>
+    <SIMBAENGINE_DIR>$(P4_ROOT)\SimbaEngine\$(S_SEN_V)\Product</SIMBAENGINE_DIR>
+    <SIMBASHARED_DIR>$(P4_ROOT)\SimbaShared</SIMBASHARED_DIR>
+    <SIMBAENGINE_THIRDPARTY_DIR>$(P4_ROOT)\ThirdParty</SIMBAENGINE_THIRDPARTY_DIR>
+    <THIRDPARTY_DIR>$(P4_ROOT)\ThirdParty</THIRDPARTY_DIR>
+    <TOOLS_DIR>$(SIMBASHARED_DIR)\Tools\$(S_TOOLS_V)</TOOLS_DIR>
+    <SLICK_DIR>$(SIMBASHARED_DIR)\Slick\$(S_SLICK_V)</SLICK_DIR>
+    <DRIVERSHARED_REQUESTED>DriverSupport\$(S_DRIVERSUPPORT_V)</DRIVERSHARED_REQUESTED>
+    <DRIVERSHARED_JAVA_REQUESTED></DRIVERSHARED_JAVA_REQUESTED>
+    <DRIVERSHARED_NOCOMPILE_REQUESTED></DRIVERSHARED_NOCOMPILE_REQUESTED>
+    <SIMBASHARED_REQUESTED>Licensing\$(S_LICENSE_V);Slick\$(S_SLICK_V);Tools\$(S_TOOLS_V)</SIMBASHARED_REQUESTED>
+    <THIRDPARTY_REQUESTED>icu\$(S_ICU_V);openssl\$(S_OPENSSL_V);Expat\$(S_EXPAT_V);</THIRDPARTY_REQUESTED>
+    <THIRDPARTY_JAVA_REQUESTED></THIRDPARTY_JAVA_REQUESTED>
+    <VSRUNTIME_LIB_PATH>$(P4_ROOT)\Drivers\OracleODBC\ThirdParty\VSRuntime\$(C_BLD_RELDIR)</VSRUNTIME_LIB_PATH>
+    <SEN_INCLUDE_LIST>$(SLICK_DIR)\$(C_BLD_DIR)\include;$(TOOLS_DIR)\source;$(SIMBAENGINE_DIR)\Include\DSI;$(SIMBAENGINE_DIR)\Include;$(SIMBAENGINE_DIR)\Include\DSI\Client;$(SIMBAENGINE_DIR)\Include\Client;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\Threading;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBAENGINE_DIR)\Source\DSI\C++\Include;$(SIMBAENGINE_DIR)\Source\Support\Include;$(SIMBAENGINE_DIR)\Include\Support\Queues;$(SIMBAENGINE_DIR)\Include\Support</SEN_INCLUDE_LIST>
+    <DRV_INCLUDE_LIST>..;..\Core;..\CustomDataTypes;..\CustomDataTypes\Converters;..\CustomDataTypes\DataTypes;..\DataEngine;..\DataEngine\Buffers;..\DataEngine\Metadata;..\Resources;..\Setup;</DRV_INCLUDE_LIST>
+    <DRV_EXT_INCLUDE_LIST>$(DRIVERSUPPORT_DIR)\Include;$(DRIVERSUPPORT_DIR)\Include\Core;$(RENORMALIZATIONSUPPORT_DIR)\Include;$(DRIVERSHARED_DIR)\SchemaToolkit\$(S_SCHEMATOOLKIT_V)\SchemaMap\C++\Source\Schema;$(THIRDPARTY_DIR)\openssl\$(S_OPENSSL_V)\$(C_BLD_RELDIR)\include;$(DRIVERSHARED_DIR)\SchemaToolkit\$(S_SCHEMATOOLKIT_V)\LCI\C++\Include</DRV_EXT_INCLUDE_LIST>
+    <DRV_LIBRARY_LIST>DSBaseResource.res;SimbaDriverSupport$(C_BITNESS).lib;User32.lib;Comdlg32.lib;SimbaDSI.lib;SimbaODBC.lib;SimbaSupport.lib;shell32.lib;odbccp32.lib;Dbghelp.lib;wsock32.lib;libssl.lib;libcrypto.lib</DRV_LIBRARY_LIST>
+    <DRV_NIX_LIBRARY_LIST></DRV_NIX_LIBRARY_LIST>
+    <DRV_NIX_OPENSSL_STATIC_LIBS>$(THIRDPARTY_DIR)/openssl/$(S_OPENSSL_V)/$(C_BLD_RELDIR)/lib/libssl.a;$(THIRDPARTY_DIR)/openssl/$(S_OPENSSL_V)/$(C_BLD_RELDIR)/lib/libcrypto.a</DRV_NIX_OPENSSL_STATIC_LIBS>
+    <DRV_NIX_SEN_LIBRARY_LIST>libSimbaSupport.a,libSimbaDSI.a,libSimbaODBC.a</DRV_NIX_SEN_LIBRARY_LIST>
+    <DRV_NIX_SEN_SUPPORT_LIST>libSimbaSupport.a</DRV_NIX_SEN_SUPPORT_LIST>
+    <DRV_LIBRARY_DIRS>$(SLICK_DIR)\$(C_BLD_DIR)\lib;$(TOOLS_DIR)\$(C_BLD_DIR)\lib;$(SIMBAENGINE_DIR)\Lib\$(C_BLD_DIR);$(THIRDPARTY_DIR)\openssl\$(S_OPENSSL_V)\$(C_BLD_RELDIR)\lib;$(DRIVERSUPPORT_DIR)\Lib\$(C_BLD_DIR);$(DRIVERSHARED_DIR)\SchemaToolkit\$(S_SCHEMATOOLKIT_V)\SchemaMap\C++\Lib\$(C_BLD_DIR);$(THIRDPARTY_DIR)\openssl\$(S_OPENSSL_V)\$(C_BLD_RELDIR)\lib;$(THIRDPARTY_DIR)\libcURL\$(S_CURL_V)\$(C_BLD_RELDIR)\lib;$(THIRDPARTY_DIR)\zlib\$(S_ZLIB_V)\$(C_BLD_RELDIR)\lib;$(DRIVERSHARED_DIR)\SchemaToolkit\$(S_SCHEMATOOLKIT_V)\LCI\C++\Lib\$(C_BLD_DIR)</DRV_LIBRARY_DIRS>
+    <DRV_NIX_LICENSE_LIBRARY>$(SIMBASHARED_DIR)\Licensing\$(S_LICENSE_V)\$(C_BLD_RELDIR)\lib\libLicense$(C_BITNESS)_Release.a</DRV_NIX_LICENSE_LIBRARY>
+    <DRV_NIX_BUILD_LIBS></DRV_NIX_BUILD_LIBS>
+    <DRV_NIX_SOURCE_BUILD_LIBS>$(DRIVERSUPPORT_DIR)/Source $(SIMBAENGINE_DIR)/Source/Support $(SIMBAENGINE_DIR)/Source/DSI/C++ $(SIMBAENGINE_DIR)/Source/ODBC</DRV_NIX_SOURCE_BUILD_LIBS>
+    <XCOPY_OUT_DIR>../Bin/$(C_BLD_DIR)</XCOPY_OUT_DIR>
+    <STD_POSTBLD_XCOPY>
+    </STD_POSTBLD_XCOPY>
+    <DRV_XCOPY>
+      xcopy /Y /D "$(SIMBAENGINE_DIR)\ErrorMessages\en-US\ODBCMessages.xml" ..\ErrorMessages\en-US 
+      xcopy /Y /D "$(THIRDPARTY_DIR)\openssl\$(S_OPENSSL_V)\$(C_BLD_RELDIR)\bin\*.dll" "$(XCOPY_OUT_DIR)"
+      xcopy /Y /D "$(THIRDPARTY_DIR)\icu\$(S_ICU_V)\$(C_BLD_RELDIR)\lib\sbicudt71_$(C_BITNESS).dll" "$(XCOPY_OUT_DIR)"
+      xcopy /Y /D "$(THIRDPARTY_DIR)\icu\$(S_ICU_V)\$(C_BLD_RELDIR)\lib\sbicuin71_$(C_BITNESS).dll" "$(XCOPY_OUT_DIR)"
+      xcopy /Y /D "$(THIRDPARTY_DIR)\icu\$(S_ICU_V)\$(C_BLD_RELDIR)\lib\sbicuuc71_$(C_BITNESS).dll" "$(XCOPY_OUT_DIR)"
+    </DRV_XCOPY>
+    <XCOPY>$(STD_POSTBLD_XCOPY)$(DRV_XCOPY)</XCOPY>
+    <S_VS_COMP_OPT>/GL /O2 /MP</S_VS_COMP_OPT>
+    <S_VS_LINK_OPT>/LTCG</S_VS_LINK_OPT>
+    <S_gcc4_4_OPT></S_gcc4_4_OPT>
+    <S_gcc4_8_OPT>-funroll-loops</S_gcc4_8_OPT>
+    <S_gcc4_9_OPT></S_gcc4_9_OPT>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemDefinitionGroup/>
+  <ItemGroup>
+    <BuildMacro Include="S_SEN_V">
+      <Value>$(S_SEN_V)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="S_DRIVERSUPPORT_V">
+      <Value>$(S_DRIVERSUPPORT_V)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="S_LICENSE_V">
+      <Value>$(S_LICENSE_V)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="S_TOOLS_V">
+      <Value>$(S_TOOLS_V)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="S_SLICK_V">
+      <Value>$(S_SLICK_V)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="S_ICU_V">
+      <Value>$(S_ICU_V)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="S_OPENSSL_V">
+      <Value>$(S_OPENSSL_V)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="S_VS_COMP_OPT">
+      <Value>$(S_VS_COMP_OPT)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="S_VS_LINK_OPT">
+      <Value>$(S_VS_LINK_OPT)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="S_CURL_V">
+      <Value>$(S_CURL_V)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="S_RAPIDJSON_V">
+      <Value>$(S_RAPIDJSON_V)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="DRIVERSHARED_DIR">
+      <Value>$(DRIVERSHARED_DIR)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="DRIVERSUPPORT_DIR">
+      <Value>$(DRIVERSUPPORT_DIR)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="SIMBAENGINE_DIR">
+      <Value>$(SIMBAENGINE_DIR)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="SIMBASHARED_DIR">
+      <Value>$(SIMBASHARED_DIR)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="THIRDPARTY_DIR">
+      <Value>$(THIRDPARTY_DIR)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="TOOLS_DIR">
+      <Value>$(TOOLS_DIR)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="SLICK_DIR">
+      <Value>$(SLICK_DIR)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="DRIVERSHARED_REQUESTED">
+      <Value>$(DRIVERSHARED_REQUESTED)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="SIMBASHARED_REQUESTED">
+      <Value>$(SIMBASHARED_REQUESTED)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="THIRDPARTY_REQUESTED">
+      <Value>$(THIRDPARTY_REQUESTED)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="SEN_INCLUDE_LIST">
+      <Value>$(SEN_INCLUDE_LIST)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="DRV_INCLUDE_LIST">
+      <Value>$(DRV_INCLUDE_LIST)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="DRV_EXT_INCLUDE_LIST">
+      <Value>$(DRV_EXT_INCLUDE_LIST)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="DRV_LIBRARY_LIST">
+      <Value>$(DRV_LIBRARY_LIST)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+    <BuildMacro Include="DRV_LIBRARY_DIRS">
+      <Value>$(DRV_LIBRARY_DIRS)</Value>
+      <EnvironmentVariable>true</EnvironmentVariable>
+    </BuildMacro>
+  </ItemGroup>
+</Project>

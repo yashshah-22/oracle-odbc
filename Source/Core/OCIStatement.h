@@ -53,21 +53,23 @@ namespace OracleOCI
             return m_context;
         }
 
-        /// @brief Get the number of rows to fetch for array fetching
-        ///
-        /// @return The number of rows for array fetching
-        simba_uint16 GetArrayFetchRows();
-
-        /// @brief Set the number of rows to fetch for array fetching
-        void SetArrayFetchRows(simba_uint16 in_arrayFetchRows);
-
+        /// @brief Notify that a cancel of the current operation was requested by the application.
+        /// 
+        /// The SEN calls this function when the SQLCancelHandle or SQLCancel ODBC function is 
+        /// called on a statement handle corresponding to this statement object. The objective for
+        /// the DSII is then to set flags or any other mean to notify the operation that it was 
+        /// canceled.
+        /// 
+        /// A DSII can override it if it is able to handle a cancel.
+        virtual void OnCancel();
+    
     // Private =====================================================================================
     private:
         // The OCIContext.
         OCIContext m_context;
 
         // Number of rows to fetch at a time from Oracle database when array fetching.
-        simba_uint16 m_ociArrayFetchRows;
+        simba_uint32 m_ociArrayFetchRows;
     };
 }
 }

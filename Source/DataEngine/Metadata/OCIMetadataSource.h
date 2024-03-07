@@ -21,6 +21,12 @@
 #include "OCIWVarCharColumn.h"
 #include "SqlData.h"
 
+#include <map>
+#include <utility>
+#include <vector>
+
+#define ESCAPE_CLAUSE L" ESCAPE '\\' "
+
 namespace Simba
 {
 namespace OracleOCI
@@ -37,6 +43,7 @@ namespace OracleOCI
     // @param in_intCell                    The IntCell.
     //
     // @return True if it has NULL value, false other wise.
+
     static inline bool IsNull(const IntCell& in_intCell)
     {
         return (OCI_IND_NULL == in_intCell.second) || (OCI_MD_RS_NULL_VALUE == in_intCell.first);
@@ -64,15 +71,21 @@ namespace OracleOCI
     /// @brief Base metadata source class for OCI metadata source implementations.
     class OCIMetadataSource : public Simba::DSI::DSIMetadataSource
     {
+    // logger for stmtrelease error state
+    ILogger* m_log;
     // Public ======================================================================================
     public:
         /// @brief Constructor.
         /// 
         /// @param in_restrictions      Restrictions that may be applied to the metadata table
         /// @param in_context           The OCI context. (NOT OWN)
+        /// @param in_settings          The settings for the connection to use.
+        /// @param in_logger            The Logger. (NOT OWN)
         OCIMetadataSource(
             Simba::DSI::DSIMetadataRestrictions& in_restrictions,
-            OCIContext* in_context);
+            OCIContext* in_context,
+            const OCISettings& in_settings,
+            ILogger* in_logger);
 
         /// @brief Destructor.
         virtual ~OCIMetadataSource();
@@ -95,6 +108,30 @@ namespace OracleOCI
         /// @param in_number            The integer to bind to.
         /// @param in_colNumber         The column number to bind to.
         void BindIntColumn(IntCell& in_number, ub4 in_colNumber);
+
+        inline simba_string ConvertASCIIToTargetEncoding(const char* in_data)
+        {
+            const simba_uint32 length(static_cast<simba_uint32>(strlen(in_data)));
+            if (!length)
+            {
+                return simba_string();
+            }
+
+            const simba_uint32 bufferLength((length + 1) * m_targetCodeUnitSize);
+
+            simba_string result(bufferLength, '\0');
+            const bool succeeded(
+                m_wStringCvt->ConvertFromASCIIString(
+                    in_data,
+                    length,
+                    &result[0],
+                    bufferLength,
+                    m_targetEncoding,
+                    false));
+            SIMBASSERT(succeeded);
+
+            return result;
+        }
 
         /// @brief Inline helper function to convert an ASCII string to a NUL-terminated unicode
         /// string.
@@ -216,7 +253,9 @@ namespace OracleOCI
         /// @brief Helper function which prepares and executes m_query.
         /// 
         /// This function should be called from the subclass after m_query is generated.
-        void ExecDirectQuery();
+        void ExecQuery();
+
+        void PrepareAndBind();
 
         /// @brief Inline helper function to copy character (wide or non-wide) from the given
         /// source buffer to the given destination buffer.
@@ -242,19 +281,38 @@ namespace OracleOCI
                 return false;
             }
 
+            return CopyVarLenData(in_source.m_cellBinding, in_source.m_cellLength, *in_dest, in_offset, in_maxSize);
+        }
+
+        inline bool CopyVarLenData(
+            const void* in_source,
+            simba_size_t in_sourceLength,
+            SqlData& in_dest,
+            simba_signed_native in_offset,
+            simba_signed_native in_maxSize)
+        {
             bool isTruncated = false;
-            simba_size_t length = in_source.m_cellLength - static_cast<simba_unsigned_native>(in_offset);
+            simba_size_t length = in_sourceLength - static_cast<simba_unsigned_native>(in_offset);
             if ((Simba::DSI::RETRIEVE_ALL_DATA != in_maxSize) && (static_cast<simba_unsigned_native>(in_maxSize) < length))
             {
                 length = in_maxSize;
                 isTruncated = true;
             }
 
-            in_dest->SetLength(static_cast<simba_uint32>(length));
-            memcpy(in_dest->GetBuffer(), in_source.m_cellBinding + in_offset, length);
+            in_dest.SetLength(static_cast<simba_uint32>(length));
+            memcpy(in_dest.GetBuffer(), static_cast<const char*>(in_source) + in_offset, length);
 
             return isTruncated;
         }
+
+        /// @brief Inline helper function to copy character (wide or non-wide) from the given
+        /// source buffer to the given destination buffer.
+        /// 
+        /// @param in_value    The variable value given by user to be bound to the query.
+        /// @param in_sqlType  The OCI data type.
+        /// 
+        /// @return The simba_wstring of the place holder.
+        simba_wstring Restriction(simba_wstring in_value, ub4 in_sqlType);
 
         // The data engine context. (NOT OWN)
         OCIContext* m_context;
@@ -271,6 +329,14 @@ namespace OracleOCI
         // The target code unit size.
         simba_uint8 m_targetCodeUnitSize;
 
+        // Total number of actual restrictions given by the user
+        ub4 m_restrictionCount;
+
+        // Flag to set CatalogDetails 
+        CatalogDetails m_catalogDetails;
+
+        // Store the restrictions and its SQL type
+        std::vector<std::pair<simba_string, ub4> > m_restrictionsMap;
     };
 }
 }

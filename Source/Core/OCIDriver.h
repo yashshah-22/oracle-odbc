@@ -11,7 +11,7 @@
 
 #include "OracleOCI.h"
 
-#include "DSIDriver.h"
+#include "DSCommonDriver.h"
 #include "DSIFileLogger.h"
 
 namespace Simba
@@ -19,7 +19,7 @@ namespace Simba
 namespace OracleOCI
 {
     /// @brief OCIDriver implementation class.
-    class OCIDriver : public Simba::DSI::DSIDriver
+    class OCIDriver : public Simba::DriverSupport::DSCommonDriver
     {
     // Public ======================================================================================
     public:
@@ -46,6 +46,9 @@ namespace OracleOCI
         ///
         /// @return The driver-wide logging interface. (NOT OWN)
         virtual ILogger* GetDriverLog();
+
+        /// @brief Create a ServerSemantics object to customize this driver's behaviour.
+        virtual AutoPtr<Simba::DSI::ServerSemantics> CreateServerSemantics();
 
     // Private =====================================================================================
     private:

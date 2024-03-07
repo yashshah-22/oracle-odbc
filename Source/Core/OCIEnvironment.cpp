@@ -18,10 +18,12 @@ using namespace Simba::DSI;
 
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
+// [ORCL-850] : Replacing Null with Nullptr for Sonar fix
 OCIEnvironment::OCIEnvironment(IDriver* in_driver) :
     DSIEnvironment(in_driver), 
-    m_ociEnv(NULL), 
-    m_ociError(NULL)
+    m_ociEnv(nullptr), 
+    m_ociError(nullptr),
+    m_connectionID(0)
 {
     ENTRANCE_LOG(GetLog(), LOG_NAMESPACE, "OCIConnection", "OCIEnvironment");
     CreateOracleOCIEnv();
@@ -55,7 +57,7 @@ OCIEnvironment::~OCIEnvironment()
 IConnection* OCIEnvironment::CreateConnection()
 {
     ENTRANCE_LOG(GetLog(), LOG_NAMESPACE, "OCIConnection", "CreateConnection");
-    return new OCIConnection(this);
+    return new OCIConnection(this, m_connectionID++);
 }
 
 // Private =========================================================================================
@@ -72,8 +74,13 @@ void OCIEnvironment::CreateOracleOCIEnv()
         0, 
         0, 
         0, 
-        OCI_UTF8ID,     // UTF8 for char charset.
+        OCI_AL32UTF8,     // AL32UTF8 for char charset.
         OCI_UTF16ID);   // UTF16 for nchar charset.
+    // Note: We use AL32UTF8 to be able to reperent surrogate characters, which require
+    // 4 bytes per character.
+    // Refer "When the NLS_LANG Character Set is UTF8 or AL32UTF8 in OCI" in 
+    // https://docs.oracle.com/cd/B10501_01/server.920/a96529/ch6.htm 
+
     if (0 != errcode)
     {
         OCITHROWGEN("OCIMemAllocErr");

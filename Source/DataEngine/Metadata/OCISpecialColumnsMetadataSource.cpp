@@ -23,8 +23,10 @@ using namespace Simba::DSI;
 OCISpecialColumnsMetadataSource::OCISpecialColumnsMetadataSource(
     DSIMetadataRestrictions& in_restrictions, 
     OCIContext* in_context,
-    bool in_isODBC3x) :
-        OCIAbstractColumnMetadataSource(in_restrictions, in_context, in_isODBC3x),
+    bool in_isODBC3x,
+    const OCISettings& in_settings,
+    ILogger* in_logger) :
+        OCIAbstractColumnMetadataSource(in_restrictions, in_context, in_isODBC3x, in_settings, in_logger),
         m_schemaName(in_context),
         m_tableName(in_context),
         m_columnName(in_context)
@@ -67,7 +69,7 @@ bool OCISpecialColumnsMetadataSource::GetMetadata(
 
         case DSI_DATA_TYPE_NAME_COLUMN_TAG:
         {
-            return ConvertASCIIToUnicode(m_dataTypeName, in_maxSize, in_data);
+            return CopyVarLenData(m_dataTypeName.c_str(), m_dataTypeName.size(), *in_data, in_offset, in_maxSize);
         }
 
         case DSI_COLUMN_SIZE_COLUMN_TAG:
@@ -225,18 +227,16 @@ void OCISpecialColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_
             {
                 case DSI_SCHEMA_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L" AND OWNER='";
-                    whereClause += iter->second;
-                    whereClause += L"'";
+                    whereClause += L" AND OWNER=";
+                    whereClause += Restriction(iter->second, SQLT_STR);
                     
                     break;
                 }
                 
                 case DSI_TABLE_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L" AND TABLE_NAME='";
-                    whereClause += iter->second;
-                    whereClause += L"'";
+                    whereClause += L" AND TABLE_NAME=";
+                    whereClause += Restriction(iter->second, SQLT_STR);
                     
                     break;
                 }
@@ -252,18 +252,21 @@ void OCISpecialColumnsMetadataSource::GenerateQuery(DSIMetadataRestrictions& in_
     m_query = SQLSPECIALCOLUMNS_QUERY1;
     m_query += whereClause;
     m_query += SQLSPECIALCOLUMNS_QUERY2;
+
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCISpecialColumnsMetadataSource::InitializeData()
 {
-    ExecDirectQuery();
+    PrepareAndBind();
 
+    BindIntColumn(m_dataLength, 5);
+    BindIntColumn(m_dataPrecision, 6);
+    BindIntColumn(m_dataScale, 7);
     m_schemaName.Set(1);
     m_tableName.Set(2);
     m_columnName.Set(3);
     m_dataTypeCell.Set(4);
-    BindIntColumn(m_dataLength, 5);
-    BindIntColumn(m_dataPrecision, 6);
-    BindIntColumn(m_dataScale, 7);
+
+    ExecQuery();
 }

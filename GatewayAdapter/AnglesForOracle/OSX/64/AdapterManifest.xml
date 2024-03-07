@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<AdapterManifest>
+    <Uuid>B399CFEAE18311EBBA800242AC130004</Uuid>
+    <Name>
+        <ShortName>a4o_oracleebs</ShortName>
+        <LongName>Oracle EBS</LongName>
+        <ProductName>Simba A4O Oracle EBS Connector</ProductName>
+    </Name>
+    <OS>OSX</OS>
+    <Bitness>universal</Bitness>
+    <Version>1.0.0.1000</Version>
+    <SaaS>False</SaaS>
+    <MinimumMagnitudeGatewayVersion>2.8.0.1000</MinimumMagnitudeGatewayVersion>
+    <AdapterExecutable>anglesfororacleodbc_sb64</AdapterExecutable>
+    <IniFileName>simba.anglesfororacleodbc.ini</IniFileName>
+    <LicenseFileName>GatewayA4OOracleEBSAdapter.lic</LicenseFileName>
+    <PluginUUID>02af2520-5c2c-4ae8-be08-a1ed21739b91</PluginUUID>
+    <PluginVersion>1.0</PluginVersion>
+    <SourceApplicationCode>AORC</SourceApplicationCode>
+    <AdapterType>AnglesForOracle</AdapterType>
+    <FeatureRequirements>
+        <Feature>
+            <UUID>E81C3838-C959-4867-8529-795903B84404</UUID>
+            <Name>ODBC Custom Data Types</Name>
+            <GatewayComponent>Universal ODBC Connector</GatewayComponent>
+        </Feature>
+        <Feature>
+            <UUID>7C3178F6-28DF-4EB9-86B2-30185EF3E0D1</UUID>
+            <Name>Browser Authentication</Name>
+            <GatewayComponent>Gateway Settings</GatewayComponent>
+        </Feature>
+        <Feature>
+            <UUID>26CCE29B-657F-4532-99AB-F6B175271EB9</UUID>
+            <Name>JDBC Custom Data Types</Name>
+            <GatewayComponent>Universal JDBC Connector</GatewayComponent>
+        </Feature>
+    </FeatureRequirements>
+    <SensitiveKeys>
+        <Key>PWD</Key>
+        <Key>AOServerPass</Key>
+        <Key>AOServerAccessToken</Key>
+        <Key>AOServerRefreshToken</Key>
+        <Key>AOServerProxyPass</Key>
+        <Key>AOServerIDToken</Key>
+    </SensitiveKeys>
+    <PackageFiles>
+        <File>Metadata/AdapterManifest.xml</File>
+        <File>Metadata/AdapterETW.xml</File>
+        <File>Metadata/AdapterGDSNPropertiesScreen.xml</File>
+        <File>Metadata/AdapterPropertiesScreen.xml</File>
+        <File>Adapter/AOViews/AOViews.dylib</File>
+        <File>Adapter/AOViews/AnglesViews.config</File>
+        <File>Adapter/AnglesForOracleODBC.did</File>
+        <File>Adapter/anglesfororacleodbc_sb64</File>
+        <File>Adapter/anglesfororacleAdapter.plist</File>
+        <File>Adapter/simba.anglesfororacleodbc.ini</File>
+        <File>Adapter/libclntsh.dylib</File>
+        <File>Adapter/libclntsh.dylib.10.1</File>
+        <File>Adapter/libclntsh.dylib.11.1</File>
+        <File>Adapter/libclntsh.dylib.12.1</File>
+        <File>Adapter/libclntsh.dylib.18.1</File>
+        <File>Adapter/libclntsh.dylib.19.1</File>
+        <File>Adapter/libclntshcore.dylib.19.1</File>
+        <File>Adapter/libnnz19.dylib</File>
+        <File>Adapter/libocci.dylib</File>
+        <File>Adapter/libocci.dylib.10.1</File>
+        <File>Adapter/libocci.dylib.11.1</File>
+        <File>Adapter/libocci.dylib.12.1</File>
+        <File>Adapter/libocci.dylib.18.1</File>
+        <File>Adapter/libocci.dylib.19.1</File>
+        <File>Adapter/libociei.dylib</File>
+        <File>Adapter/libociicus.dylib</File>
+        <File>Adapter/libocijdbc19.dylib</File>
+        <File>Adapter/liboramysql19.dylib</File>
+        <File>Adapter/ErrorMessages/en-US/OCIMessages.xml</File>
+        <File>Adapter/ErrorMessages/en-US/ODBCMessages.xml</File>
+        <File>Adapter/ErrorMessages/en-US/ServerMessages.xml</File>
+        <File>Adapter/ErrorMessages/en-US/CSCommonMessages.xml</File>
+        <File>Adapter/ErrorMessages/en-US/DSMessages.xml</File>
+        <File>Adapter/ErrorMessages/en-US/SQLEngineMessages.xml</File>
+        <File>Plugin/64/SSDPlugin.dylib</File>
+        <File>Plugin/64/ClientPluginManifest.xml</File>
+        <File>Plugin/universal/ClientPlugin.jar</File>
+        <File>Misc/Angles for Oracle Connector User Guide.pdf</File>
+        <File>Misc/release-notes.txt</File>
+    </PackageFiles>
+</AdapterManifest>

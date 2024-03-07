@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[KEYCOLUMN]]></Name>
+      <SQLType Type="SQL_WVARCHAR" Precision="255" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[VARCHARCOLUMN]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="255" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="1">
+    <Row RowNumber="1">
+      <Cell><![CDATA[Key1]]></Cell>
+      <Cell><![CDATA[Hello]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>

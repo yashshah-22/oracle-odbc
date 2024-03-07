@@ -174,7 +174,7 @@ ConversionResult* ConvertToChar(
     }
 
     // Create a temporary buffer for the converted number.
-    simba_char charBuffer[40];
+    simba_char charBuffer[40] = {};
     simba_char* charBufferPtr = charBuffer;
 
     // Convert the Oracle NUMBER to a character string.
@@ -217,7 +217,7 @@ ConversionResult* ConvertToChar(
     else
     {
         // Trim off the trailing 0, if it exists, as Oracle only gives even scales.
-        if ('0' == charBuffer[numDigits - 1])
+        if ('0' == charBufferPtr[numDigits - 1])
         {
             --numWholeDigits;
             --numDigits;
@@ -325,6 +325,7 @@ ConversionResult* ConvertToChar(
 
         // Set the numeric.
         memcpy(io_targetBuffer, charBufferPtr, numDigits);
+        io_targetBuffer[numDigits] = '\0';
     }
     else
     {
@@ -347,12 +348,13 @@ ConversionResult* ConvertToChar(
 
         // Copy the trailing part of the numeric; 
         // eliminating all insignificant zeros to the right of the decimal place.
-        while (*(charBufferPtr + numFractionalDigits) == '0')
+        while (*(charBufferPtr + numWholeDigits + numFractionalDigits - 1) == '0')
         {
             numFractionalDigits--;
         }
 
         memcpy(io_targetBuffer, charBufferPtr + numWholeDigits, numFractionalDigits);
+        io_targetBuffer[numFractionalDigits] = '\0';
     }
 
     return result;
@@ -368,7 +370,7 @@ ConversionResult* OCISTCNumericToCharCvt::Convert(
     if (in_source.IsNull())
     {
         in_target.SetNull(true);
-        return false;
+        return NULL;
     }
 
     in_target.SetNull(false);

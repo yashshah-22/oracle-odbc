@@ -20,8 +20,10 @@ using namespace Simba::DSI;
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCITablePrivilegesMetadataSource::OCITablePrivilegesMetadataSource(
     DSIMetadataRestrictions& in_restrictions, 
-    OCIContext* in_context) :
-        OCIMetadataSource(in_restrictions, in_context),
+    OCIContext* in_context,
+    const OCISettings& in_settings,
+    ILogger* in_logger) :
+        OCIMetadataSource(in_restrictions, in_context, in_settings, in_logger),
         m_schemaName(in_context), 
         m_tableName(in_context),
         m_grantor(in_context),
@@ -41,10 +43,10 @@ OCITablePrivilegesMetadataSource::~OCITablePrivilegesMetadataSource()
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 bool OCITablePrivilegesMetadataSource::GetMetadata(
-	DSIOutputMetadataColumnTag in_columnTag, 
-	SqlData* in_data, 
-	simba_signed_native in_offset, 
-	simba_signed_native in_maxSize)
+    DSIOutputMetadataColumnTag in_columnTag, 
+    SqlData* in_data, 
+    simba_signed_native in_offset, 
+    simba_signed_native in_maxSize)
 {
     switch (in_columnTag)
     {
@@ -104,28 +106,23 @@ void OCITablePrivilegesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in
     {
         if (0 != iter->second.GetLength())
         {
-            if( 0 != whereClause.GetLength())
-            {
-                whereClause += L" AND ";
-            }
-            
             switch (iter->first)
             {
                 case DSI_SCHEMA_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L" TABLE_SCHEMA LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"' ESCAPE '\\'";
-                    
+                    whereClause += L" AND OWNER LIKE ";
+                    whereClause += Restriction(iter->second, SQLT_STR);
+                    whereClause += ESCAPE_CLAUSE;
+
                     break;
                 }
                 
                 case DSI_TABLE_NAME_COLUMN_TAG: 
                 {
-                    whereClause += L" TABLE_NAME LIKE '";
-                    whereClause += iter->second;
-                    whereClause += L"' ESCAPE '\\'";
-                    
+                    whereClause += L" AND TABLE_NAME LIKE ";
+                    whereClause += Restriction(iter->second, SQLT_STR);
+                    whereClause += ESCAPE_CLAUSE;
+
                     break;
                 }
                 
@@ -136,13 +133,7 @@ void OCITablePrivilegesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in
             }
         }
     }
-    
-    if (0 != whereClause.GetLength())
-    {
-        // Pre-pend WHERE keyword.
-        whereClause = L"WHERE " + whereClause;
-    }
-    
+
     m_query = SQLTABLEPRIVILEGES_QUERY1;
     m_query += whereClause;
     m_query += SQLTABLEPRIVILEGES_QUERY2;
@@ -152,7 +143,7 @@ void OCITablePrivilegesMetadataSource::GenerateQuery(DSIMetadataRestrictions& in
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void OCITablePrivilegesMetadataSource::InitializeData()
 {
-    ExecDirectQuery();
+    PrepareAndBind();
 
     m_grantor.Set(1);
     m_grantee.Set(2);
@@ -160,4 +151,6 @@ void OCITablePrivilegesMetadataSource::InitializeData()
     m_tableName.Set(4);
     m_privilege.Set(5);
     m_grantable.Set(6);
+
+    ExecQuery();
 }
