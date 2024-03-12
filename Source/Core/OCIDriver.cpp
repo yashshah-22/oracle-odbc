@@ -17,6 +17,7 @@
 #include "OCIConnection.h"
 #include "TypeDescriptor.h"
 #include "OCICustomTypes.h"
+#include "OCIODBCSemantics.h"
 
 using namespace Simba::OracleOCI;
 using namespace Simba::DSI;
@@ -115,6 +116,12 @@ AutoPtr<UtilityFactory> OCIDriver::CreateUtilityFactory()
 ILogger* OCIDriver::GetDriverLog()
 {
     return &m_driverLog;
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+AutoPtr<Simba::DSI::ODBCSemantics> OCIDriver::CreateODBCSemantics()
+{
+    return AutoPtr<Simba::DSI::ODBCSemantics>(new OCIODBCSemantics(GetDriverLog()));
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

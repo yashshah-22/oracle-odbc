@@ -1110,6 +1110,7 @@ $(XCOPY)
     <ClCompile Include="CustomDataTypes\OCISqlTypeMetadataFactory.cpp" />
     <ClCompile Include="CustomDataTypes\OCIUtilityFactory.cpp" />
     <ClCompile Include="Main_Windows.cpp" />
+    <ClCompile Include="Core\OCIODBCSemantics.cpp" />
     <ClCompile Include="OracleODBCUtils.cpp" />
     <ClCompile Include="Setup\ConfigDSN.cpp" />
     <ClCompile Include="Setup\OCIDSNConfiguration.cpp" />
@@ -1172,6 +1173,7 @@ $(XCOPY)
     <ClInclude Include="CustomDataTypes\OCIUtilityFactory.h" />
     <ClInclude Include="Core\OCIStatementCache.h" />
     <ClInclude Include="OCICustomTypes.h" />
+    <ClInclude Include="Core\OCIODBCSemantics.h" />
     <ClInclude Include="OracleOCI.h" />
     <ClInclude Include="OracleOCIDefinitions.h" />
     <ClInclude Include="OracleODBCUtils.h" />
