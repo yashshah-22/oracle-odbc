@@ -13,6 +13,7 @@ OracleODBCUtils.cpp \
 Core/OCIConnection.cpp \
 Core/OCIDataTypes.cpp \
 Core/OCIDriver.cpp \
+Core/OCIODBCSemantics.cpp \
 Core/OCIEnvironment.cpp \
 Core/OCIStatement.cpp \
 Core/OCIStatementCache.cpp \

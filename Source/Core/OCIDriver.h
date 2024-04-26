@@ -50,6 +50,9 @@ namespace OracleOCI
         /// @brief Create a ServerSemantics object to customize this driver's behaviour.
         virtual AutoPtr<Simba::DSI::ServerSemantics> CreateServerSemantics();
 
+        /// @brief Create an ODBCSemantics object to customize this driver's behaviour.
+        virtual AutoPtr<Simba::DSI::ODBCSemantics> CreateODBCSemantics();
+
     // Private =====================================================================================
     private:
         // Driver-wide ILogger.

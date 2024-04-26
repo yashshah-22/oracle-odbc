@@ -8,6 +8,6 @@ properties([
 	 )
 ])
 
-	
+
 run_test_with_lockable_resource(getJobSettings.getAllSettings())
 //run_test(getJobSettings.getAllSettings())
