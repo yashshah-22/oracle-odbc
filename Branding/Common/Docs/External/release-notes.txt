@@ -1,35 +1,28 @@
 ==============================================================================
-Magnitude Simba Oracle ODBC Data Connector Release Notes 
+Simba Oracle ODBC Data Connector Release Notes 
 ==============================================================================
 
 The release notes provide details of enhancements, features, known issues, and 
-workflow changes in Simba Oracle ODBC Connector 2.0.9, as well as the version 
+workflow changes in Simba Oracle ODBC Connector 2.0.10, as well as the version 
 history. 
 
 
-2.0.9 ========================================================================
+2.0.10 =======================================================================
 
-Released 2024-03-05
+Released 2024-05-24
 
 Enhancements & New Features
-   
- * [ORCL-849] Updated Force SQL_WCHAR support
-
-   The connector can now retrieve varchar type as unicode characters. To do 
-   this, select the Force SQL_WCHAR support checkbox (set the Force SQL_WCHAR
-   property to 1). For more information, see the Installation and 
-   Configuration Guide.
   
- * [ORCL-855] JWT authentication support
+ * [ORCL-908] Ubuntu support
    
-   You can now authenticate your connection with a JSON Web Token (JWT) in the
-   connection string. To do this, set the connection properties in the
-   connection string. For more information, see the Installation and 
-   Configuration Guide. 
+   The connector now supports Ubuntu 22.04. For supported versions, see the
+   Installation and Configuration Guide. 
 
- * [ORCL-864] Upgraded Oracle database version
+  
+Resolved Issues
+The following issue has been resolved in Simba Oracle ODBC Connector 2.0.10.
 
-   The connector now supports version 23C of the Oracle database.
+ * [ORCL-895] When using prepared queries the variable type was not bound.
 
 
 Known Issues
@@ -50,6 +43,16 @@ the data source, the connector, or an application.
 Workflow Changes =============================================================
 
 The following changes may disrupt established workflows for the connector.
+
+
+Upcoming ---------------------------------------------------------------------
+
+ * Removing support for Visual C++ Redistributable for Visual Studio 2015
+
+   In the next release, the connector will no longer support Visual C++ 
+   Redistributable for Visual Studio 2015. For information about the supported
+   Visual C++ Redistributable for Visual Studio versions, see the Installation
+   and Configuration Guide.
 
 
 1.4.10 -----------------------------------------------------------------------
@@ -121,6 +124,31 @@ The following changes may disrupt established workflows for the connector.
 
 
 Version History ==============================================================
+
+2.0.9 ------------------------------------------------------------------------
+
+Released 2024-03-05
+
+Enhancements & New Features
+   
+ * [ORCL-849] Updated Force SQL_WCHAR support
+
+   The connector can now retrieve varchar type as unicode characters. To do 
+   this, select the Force SQL_WCHAR support checkbox (set the Force SQL_WCHAR
+   property to 1). For more information, see the Installation and 
+   Configuration Guide.
+  
+ * [ORCL-855] JWT authentication support
+   
+   You can now authenticate your connection with a JSON Web Token (JWT) in the
+   connection string. To do this, set the connection properties in the
+   connection string. For more information, see the Installation and 
+   Configuration Guide. 
+
+ * [ORCL-864] Upgraded Oracle database version
+
+   The connector now supports version 23C of the Oracle database.
+
 
 2.0.8 ------------------------------------------------------------------------
 
