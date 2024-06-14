@@ -56,9 +56,9 @@ endif
 ifeq ($(RTU),1)
 RTU_CFLAGS = -I$(SIMBALICENSE_DIR)/Include -DDO_LICENSE_CHECK
 ifeq ($(OS),Darwin)
-RTU_LIBS = $(SIMBALICENSE_DIR)/Lib/$(OLDPLATFORM)/Release/libLicense_Release.a
+RTU_LIBS = $(DRV_NIX_LICENSE_LIBRARY)
 else
-RTU_LIBS = $(SIMBALICENSE_DIR)/Lib/$(OLDPLATFORM)/Release/libLicense$(BITNESS)_Release.a
+RTU_LIBS = $(DRV_NIX_LICENSE_LIBRARY)
 endif
 
 endif # RTU
