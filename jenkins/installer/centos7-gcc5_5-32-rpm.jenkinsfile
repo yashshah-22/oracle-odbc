@@ -1,0 +1,11 @@
+@Library("Global-Shared-Libraries") _
+properties([
+    parameters(
+	  setParameters.setCommonDriverParameters()
+	  + setParameters.setCommonDriverPackageParameters()
+	  + [string(name: 'BOOSTER_CONFIG_REPO', defaultValue: "Drivers/OracleODBC/" + getBranch("${env.BRANCH_NAME}") + "/Product/Booster/Config"),])
+])
+
+	
+run_package_build(getJobSettings.getAllSettings())
+

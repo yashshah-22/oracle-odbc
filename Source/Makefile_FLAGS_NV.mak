@@ -56,9 +56,9 @@ endif
 ifeq ($(RTU),1)
 RTU_CFLAGS = -I$(SIMBALICENSE_DIR)/Include -DDO_LICENSE_CHECK
 ifeq ($(OS),Darwin)
-RTU_LIBS = $(SIMBALICENSE_DIR)/Lib/$(OLDPLATFORM)/Release/libLicense_Release.a
+RTU_LIBS = $(DRV_NIX_LICENSE_LIBRARY)
 else
-RTU_LIBS = $(SIMBALICENSE_DIR)/Lib/$(OLDPLATFORM)/Release/libLicense$(BITNESS)_Release.a
+RTU_LIBS = $(DRV_NIX_LICENSE_LIBRARY)
 endif
 
 endif # RTU
@@ -107,14 +107,12 @@ ifeq ($(BUILDSERVER),exe)
 
 BIN_LDFLAGS   = $(COMMON_LDFLAGS) \
                -Wl,-lstdc++ \
-               -Wl,--no-undefined \
                -Wl,--whole-archive,$(SEN_LIBS) -Wl,--no-whole-archive \
                 -Wl,$(COMBINED_LIBS) \
                -Wl,--soname=$(notdir $(TARGET_BIN_RELEASE))
 
 BIN_LDFLAGS_DEBUG = $(COMMON_LDFLAGS) \
                -Wl,-lstdc++ \
-               -Wl,--no-undefined \
                -Wl,--whole-archive,$(SEN_LIBS) -Wl,--no-whole-archive \
                 -Wl,$(COMBINED_LIBS) \
                -Wl,--soname=$(notdir $(TARGET_BIN_DEBUG))
@@ -123,14 +121,12 @@ else
 
 SO_LDFLAGS   = $(COMMON_LDFLAGS) \
                $(STATIC_CPP_FLAG) \
-               -Wl,--no-undefined \
                -Wl,--whole-archive,$(SEN_LIBS) -Wl,--no-whole-archive \
                 -Wl,$(COMBINED_LIBS) \
                -Wl,--soname=$(notdir $(TARGET_SO_RELEASE))
 
 SO_LDFLAGS_DEBUG = $(COMMON_LDFLAGS) \
                $(STATIC_CPP_FLAG) \
-               -Wl,--no-undefined \
                -Wl,--whole-archive,$(SEN_LIBS) -Wl,--no-whole-archive \
                 -Wl,$(COMBINED_LIBS) \
                -Wl,--soname=$(notdir $(TARGET_SO_DEBUG))

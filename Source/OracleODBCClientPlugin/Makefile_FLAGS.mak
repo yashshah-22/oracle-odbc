@@ -44,12 +44,10 @@ COMMON_LDFLAGS =  $(EXPORT_DEF) \
                  -L$(ICULIB_PATH) $(ICU_LIBS) -ldl -lrt
 
 SO_LDFLAGS       = $(COMMON_LDFLAGS) \
-                --no-undefined \
                 -Wl,--no-whole-archive,$(SEN_LIBS) \
                -Wl,--soname=$(notdir $(TARGET_SO_RELEASE))
 
 SO_LDFLAGS_DEBUG = $(COMMON_LDFLAGS) \
-                --no-undefined \
                 -Wl,--no-whole-archive,$(SEN_LIBS) \
                -Wl,--soname=$(notdir $(TARGET_SO_DEBUG))
                
