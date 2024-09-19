@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!---Build MSI Installer-->
+<Project>
+    <!--Check out installer build files-->
+    <P4Sync label = 'head'>
+        <Source>//ATA/Installer/DMG/ODBC/...</Source>
+    </P4Sync>
+    
+    <DMGDIR>$(P4ROOT)/ATA/Installer/DMG/ODBC</DMGDIR>
+    
+    <Package brand='$(STAGING_DIR)/drv/Branding/$(DRV_BRAND)/Branding.config'>
+    
+        <ReplaceInFile file='$(DMGDIR)/Distribution.xml'>
+            <String newstring='$(DRV_BRAND)ODBCDriverfor$(DRV_PUBLICNAME)'>[TITLE]</String>
+            <String newstring='com.$(DRV_BRAND_LOWER).$(DRV_PUBLICNAME_LOWER)odbc'>[ID]</String>
+            <String newstring='$(DRV_BRAND)$(DRV_PUBLICNAME)ODBC-Welcome.rtf'>[WELCOME]</String>
+        </ReplaceInFile>
+        
+        <ReplaceInFile file='$(DMGDIR)/postinstall'>
+            <String newstring='/Library/$(DRV_BRAND_LOWER)/$(DRV_PUBLICNAME_LOWER)odbc'>[INSTALLROOT]</String>
+            <String newstring='$(DRV_BRAND) ODBC Driver for $(DRV_PUBLICNAME)'>[DRIVERNAME]</String>
+            <String newstring='lib$(DRV_BRAND_LOWER).$(DRV_PUBLICNAME_LOWER)odbc.dylib'>[LIBNAME]</String>
+            <String newstring='$(DRV_PUBLICNAME_LOWER)odbc'>[LOGNAME]</String>
+        </ReplaceInFile>
+
+        <Copy dest='$(INSTALLERSOURCE)/Tools'>
+            <Source>$(DMGDIR)/DriverInstaller</Source>
+        </Copy>        
+        <Copy dest='$(STAGING_DIR)/BUILD/PKGRoot/Library'>
+            <Source>$(STAGING_DIR)/$(DRV_BRAND_LOWER)</Source>
+        </Copy>
+        <Copy dest='$(STAGING_DIR)/BUILD/Resources'>
+            <Source>$(RESOURCEDIR)/EULA.rtf</Source>
+            <Source>$(RESOURCEDIR)/$(DRV_BRAND)$(DRV_PUBLICNAME)ODBC-Welcome.rtf</Source>
+        </Copy>
+        <Copy dest='$(STAGING_DIR)/BUILD/scripts'>
+            <Source>$(DMGDIR)/postinstall</Source>
+        </Copy>
+        <Copy dest='$(STAGING_DIR)/BUILD'>
+            <Source>$(DMGDIR)/Distribution.xml</Source>
+        </Copy>
+        
+        <Command>pkgbuild --root $(STAGING_DIR)/BUILD/PKGRoot --identifier com.$(DRV_BRAND_LOWER).$(DRV_PUBLICNAME_LOWER)odbc --version $(MAJOR_V).$(MINOR_V).$(REVISION_V) --scripts $(STAGING_DIR)/BUILD/scripts --install-location / $(STAGING_DIR)/BUILD/pkgbuild.pkg</Command>
+        <Command>productbuild --identifier com.$(DRV_BRAND_LOWER).$(DRV_PUBLICNAME_LOWER)odbc --resources $(STAGING_DIR)/BUILD/Resources --distribution $(STAGING_DIR)/BUILD/Distribution.xml --package-path $(STAGING_DIR)/BUILD/ $(STAGING_DIR)/BUILD/$(DRV_BRAND)ODBCDriverfor$(DRV_PUBLICNAME).pkg</Command>
+        <Command>hdiutil create -srcfolder $(STAGING_DIR)/BUILD/$(DRV_BRAND)ODBCDriverfor$(DRV_PUBLICNAME).pkg -volname "$(DRV_BRAND)ODBCDriverfor$(DRV_PUBLICNAME)" "$(STAGING_DIR)/$(DMGPREFIX).dmg"</Command>        
+    </Package>
+</Project>

@@ -1,0 +1,13 @@
+@Library("bta-jenkins-shared-library") _
+properties([
+    parameters(
+	  setParameters.setCommonDriverParameters()
+	  + setParameters.setCommonDriverTestParameters()
+	  + [string(name: 'BOOSTER_CONFIG_REPO', defaultValue: "Drivers/OracleODBC/" + getBranch("${env.BRANCH_NAME}") + "/Product/Booster/Config")]
+	  + [choice(name: 'DATASOURCE_VER', choices: ['Oracle-11.2','Oracle-12.2','Oracle-18.2','Oracle-19.2','OracleADW-ADW19c', 'Oracle-23c','Oracle-19c'], description: 'DATASOURCE_VERSION')]
+	 )
+])
+
+	
+run_test_with_lockable_resource(getJobSettings.getAllSettings())
+//run_test(getJobSettings.getAllSettings())

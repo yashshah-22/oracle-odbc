@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+	<Remove>$(STAGING_DIR)/artifacts/drv/Touchstone</Remove>
+	<Remove>$(STAGING_DIR)/artifacts/drv/PerfTest</Remove>
+	<Remove>$(STAGING_DIR)/artifacts/drv/Branding</Remove>
+	<Remove>$(STAGING_DIR)/artifacts/drv/Certificates</Remove>
+	<Remove>$(STAGING_DIR)/artifacts/drv/EULA</Remove>
+	<Remove>$(STAGING_DIR)/artifacts/drv/PackageTest</Remove>
+    <Copy skip_product='Teradata' platform='Windows,OSX,Linux,OSX_ARM' dest='$(STAGING_DIR)/artifacts/test'>
+		<Source>$(STAGING_DIR)/drv/Touchstone</Source>
+		<Source>$(STAGING_DIR)/drv/PerfTest</Source>
+	</Copy>
+	<Copy skip_product='Teradata' platform='Windows,OSX,Linux,OSX_ARM' dest='$(STAGING_DIR)/artifacts/package'>
+		<Source>$(STAGING_DIR)/drv/Branding</Source>
+		<Source>$(STAGING_DIR)/drv/Certificates</Source>
+		<Source>$(STAGING_DIR)/drv/EULA</Source>
+		<Source>$(STAGING_DIR)/drv/PackageTest</Source>
+	</Copy>
+    <Copy product='Teradata' dest='$(STAGING_DIR)/artifacts/test'>
+		<Source>$(STAGING_DIR)/drv/Touchstone</Source>
+		<Source>$(STAGING_DIR)/drv/PerfTest</Source>
+	</Copy>
+	<Copy product='Teradata' dest='$(STAGING_DIR)/artifacts/package'>
+		<Source>$(STAGING_DIR)/drv/Branding</Source>
+		<Source>$(STAGING_DIR)/drv/Certificates</Source>
+		<Source>$(STAGING_DIR)/drv/EULA</Source>
+		<Source>$(STAGING_DIR)/drv/PackageTest</Source>
+	</Copy>
+	<!--collect report-->
+	<!--binscope-->
+	<Copy dest='$(STAGING_DIR)/artifacts/drv/Report/Binscope'>
+		<Source os="Windows">$(STAGING_DIR)/log/Report/binscope/*</Source>
+	</Copy>
+    <!-- binskim -->
+    <Copy dest='$(STAGING_DIR)/artifacts/drv/Report/Binskim'>
+		<Source os="Windows">$(STAGING_DIR)/log/Report/binskim/*</Source>
+	</Copy>
+	<!--code analysis-->
+	<Copy dest='$(STAGING_DIR)/artifacts/drv/Report/CodeAnalysis'>
+		<Source os="Windows">$(DRIVER_DIR)/$(PROJECT_NAME)/$(DRV_BRANCH)/Product/Source/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/*codeanalysis*.xml</Source>
+	</Copy>
+	<!--copy code analysis to logs-->
+	<Copy dest='$(STAGING_DIR)/log/Report'>
+		<Source os="Windows">$(STAGING_DIR)/artifacts/drv/Report/CodeAnalysis</Source>
+	</Copy>
+
+    <!--Zip and stash-->
+	<Variables>
+		<DRV_ZIP>$(STAGING_DIR)/$(ARTIFACT_NAME)</DRV_ZIP>
+		<TEST_ZIP>$(STAGING_DIR)/TestFiles.zip</TEST_ZIP>
+		<PACKAGE_ZIP>$(STAGING_DIR)/$(PACKAGEFILE_NAME)</PACKAGE_ZIP>
+	</Variables>
+    <Zip dest='$(DRV_ZIP)' exclude_root='true'>$(STAGING_DIR)/artifacts/drv</Zip>
+	<Remove platform='Solaris_Sparc' project='HadoopODBC'>$(DRV_ZIP)</Remove>
+	<Command platform='Solaris_Sparc' project='HadoopODBC' cwd='$(STAGING_DIR)/artifacts/drv'>zip --symlinks -r $(DRV_ZIP) ./</Command>
+	<Zip skip_product='Teradata' platform='Windows,OSX,Linux,OSX_ARM' dest='$(TEST_ZIP)' exclude_root='true'>$(STAGING_DIR)/artifacts/test</Zip>
+	<Zip skip_product='Teradata' platform='Windows,OSX,Linux,OSX_ARM' dest='$(PACKAGE_ZIP)' exclude_root='true'>$(STAGING_DIR)/artifacts/package</Zip>
+	<Zip product='Teradata' dest='$(TEST_ZIP)' exclude_root='true'>$(STAGING_DIR)/artifacts/test</Zip>
+	<Zip product='Teradata' dest='$(PACKAGE_ZIP)' exclude_root='true'>$(STAGING_DIR)/artifacts/package</Zip>
+    <Zip platform='Windows,OSX,Linux,OSX_ARM' dest='$(STAGING_DIR)/common.zip' >$(STAGING_DIR)/Common</Zip>
+    <Zip os='Windows' dest='$(STAGING_DIR)/commonPDB.zip'>$(STAGING_DIR)/CommonPDB</Zip>
+    <Copy platform='Windows,OSX,Linux,OSX_ARM' dest='$(STAGING_DIR)/common_$(DISTRIBUTION)_$(COMPILER)'>
+		<Source>$(STAGING_DIR)/common.zip</Source>
+		<Source platform="Windows">$(STAGING_DIR)/commonPDB.zip</Source>
+	</Copy>
+	<!--
+    <Copy dest='$(ARTIFACT_DIR)' required='true' skip_platform='Windows'>
+       <Source>$(DRV_ZIP)</Source>
+	   <Source product='Teradata'>$(TEST_ZIP)</Source>
+	   <Source product='Teradata'>$(PACKAGE_ZIP)</Source>
+	   <Source skip_product='Teradata' platform='Windows,OSX,Linux,OSX_ARM'>$(TEST_ZIP)</Source>
+	   <Source skip_product='Teradata' platform='Windows,OSX,Linux,OSX_ARM'>$(PACKAGE_ZIP)</Source>
+       <Source platform='Windows,OSX,Linux,OSX_ARM'>$(STAGING_DIR)/common_$(DISTRIBUTION)_$(COMPILER)</Source>
+    </Copy>
+	-->
+	<S3 dest='$(S3_BUILD_ARTIFACT_DIR)' required='true'>
+	   <Source>$(DRV_ZIP)</Source>
+	   <Source product='Teradata'>$(TEST_ZIP)</Source>
+	   <Source product='Teradata'>$(PACKAGE_ZIP)</Source>
+	   <Source skip_product='Teradata' platform='Windows,OSX,Linux,OSX_ARM'>$(TEST_ZIP)</Source>
+	   <Source skip_product='Teradata' platform='Windows,OSX,Linux,OSX_ARM'>$(PACKAGE_ZIP)</Source>
+	</S3>
+	<S3 platform='Windows,Linux' dest='$(S3_BUILD_ARTIFACT_DIR)/common_$(DISTRIBUTION)_$(COMPILER)' required='true'>
+		<Source>$(STAGING_DIR)/common_$(DISTRIBUTION)_$(COMPILER)/*.zip</Source>
+	</S3>
+	<S3 platform='OSX,OSX_ARM' dest='$(S3_BUILD_ARTIFACT_DIR)/common_$(DISTRIBUTION)_$(COMPILER)'>
+		<Source>$(STAGING_DIR)/common_$(DISTRIBUTION)_$(COMPILER)/*.zip</Source>
+	</S3>
+</Project>

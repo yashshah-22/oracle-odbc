@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+    <Remove>$(GIT_ROOT)/artifacts/sen-sdk</Remove>
+    <Remove>$(GIT_ROOT)/artifacts/shared-driversupport</Remove>
+    <Remove>$(GIT_ROOT)/artifacts/shared-licensing</Remove>
+    
+    <Copy dest='$(GIT_ROOT)/artifacts'>
+        <Source>$(GIT_MAIN_REPO)/dependencies/third-party/*</Source>
+    </Copy>
+
+    <Snyk project_name='$(SNYK_PROJECTNAME)'>
+        <Source>$(GIT_ROOT)/artifacts</Source>
+    </Snyk>
+</Project>

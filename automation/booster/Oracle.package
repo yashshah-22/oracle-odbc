@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+    <Import>Branch.settings</Import>
+    <Import>Config/Projects/DriverSharedODBC/Package/Common/PackageStructure.build</Import>
+    <Package packagetype='OEM' brand='$(STAGING_DIR)/drv_64/Branding/$(DRV_BRAND)/Branding.config'>
+        <Rename skip_customer='SimbaOEM' newname='$(DRV_BRAND_LOWER).$(DRV_NAME_LOWER).ini'>$(STAGING_DIR)/$(OUTERZIP)/setup/simba.$(DRV_NAME_LOWER).ini</Rename>
+        <Copy skip_platform='OSX' dest='$(STAGING_DIR)/$(OUTERZIP)/$(INNERZIP32)'>
+            <Source>$(STAGING_DIR)/drv_32/include</Source>
+        </Copy>
+        <Copy dest='$(STAGING_DIR)/$(OUTERZIP)/$(INNERZIP64)'>
+            <Source>$(STAGING_DIR)/drv_64/include</Source>
+        </Copy>
+   </Package>
+   <Package packagetype='installer' brand='$(STAGING_DIR)/Branding.config'>
+        <Copy dest='$(INSTALLERSOURCE)'>
+            <Source>$(STAGING_DIR)/drv/include</Source>
+        </Copy>
+   </Package>
+    <Import>Config/Projects/DriverSharedODBC/Package/Common/UnsignedPackage.build</Import>
+</Project>

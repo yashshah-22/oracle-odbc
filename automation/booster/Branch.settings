@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Settings>
+    <Props>src/Source/driver.props</Props>
+    <Import>Config/Common/BTA.settings</Import>
+    
+    <SetEnvVariables>
+        <SNYK_PROJECTNAME>Oracle</SNYK_PROJECTNAME>
+    </SetEnvVariables>
+
+    <Variables>         
+        <!--This variable is used to override the ATA-* product name with the actual driver name-->
+        <PRODUCT_NAME>OracleODBC</PRODUCT_NAME>
+        <PROJECT_NAME>Oracle</PROJECT_NAME>
+        <DRV_LIB_WIN>OracleODBC_$(SBSUFFIX).dll</DRV_LIB_WIN>
+        <DRV_LIB_POSIX>liboracleodbc_$(SBSUFFIX).$(LIBEXT)</DRV_LIB_POSIX>
+        <DRV_NAME>OracleODBC</DRV_NAME>
+        <DRV_NAME_LOWER>oracleodbc</DRV_NAME_LOWER>
+        <DRV_LONG_NAME>Simba ODBC Driver for Oracle</DRV_LONG_NAME>
+		<VERSION_H_NAME>OracleODBCProductVersion</VERSION_H_NAME>
+		<VERSION_RC_NAME>OracleOCI</VERSION_RC_NAME>
+             
+        <OUTERZIP os='Windows' customer='SimbaOEM'>Simba$(DRV_PUBLICNAME)ODBC_$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)_$(PLATFORM)</OUTERZIP>
+        <OUTERZIP os='Posix' customer='SimbaOEM'>Simba$(DRV_PUBLICNAME)ODBC-$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)-$(PLATFORM)</OUTERZIP>
+        <OUTERZIP os="Windows">$(DRV_BRAND)ODBCDriverfor$(DRV_PUBLICNAME)_$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)_$(PLATFORM)</OUTERZIP>
+        <INNERZIP32>SimbaODBCDriverfor$(DRV_PUBLICNAME)32_$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)</INNERZIP32>
+        <INNERZIP64 platform='OSX,OSX_ARM'>SimbaODBCDriverfor$(DRV_PUBLICNAME)_$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)</INNERZIP64>
+        <INNERZIP64 skip_platform='OSX,OSX_ARM'>SimbaODBCDriverfor$(DRV_PUBLICNAME)64_$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)</INNERZIP64>
+        
+        <MSIPREFIX skip_customer='Google'>$(DRV_BRAND)ODBCDriverfor$(DRV_PUBLICNAME)$(BITNESS)_$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)</MSIPREFIX>
+        <MSIPREFIX customer='Google'>SimbaODBCDriverfor$(DRV_PUBLICNAME)$(BITNESS)_$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)</MSIPREFIX>
+        <RPMPREFIX>$(DRV_BRAND)ODBCDriverfor$(DRV_PUBLICNAME)$(BITNESS)-$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)</RPMPREFIX>
+        <DEB_NAME>$(DRV_BRAND)ODBCDriverfor$(DRV_PUBLICNAME)$(BITNESS)_$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)-$(DEB_RELEASE)_$(DEB_ARCH)</DEB_NAME>
+        <DMGPREFIX skip_customer='Google'>$(DRV_BRAND)ODBCDriverfor$(DRV_PUBLICNAME)-$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)</DMGPREFIX>
+        <DMGPREFIX customer='Google'>SimbaODBCDriverfor$(DRV_PUBLICNAME)-$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)</DMGPREFIX>
+        <INSTALLERSOURCE>$(STAGING_DIR)/$(DRV_BRAND_LOWER)/$(DRV_PUBLICNAME_LOWER)odbc</INSTALLERSOURCE>
+        <INSTALLDIR platform='Linux'>/opt/$(DRV_BRAND_LOWER)/$(DRV_PUBLICNAME_LOWER)odbc</INSTALLDIR>
+        <INSTALLDIR platform='OSX,OSX_ARM'>/Library/$(DRV_BRAND_LOWER)/$(DRV_PUBLICNAME_LOWER)odbc</INSTALLDIR>
+        <OUTERPKG_NAME skip_customer='Google'>$(DRV_BRAND)ODBCDriverfor$(DRV_PUBLICNAME)</OUTERPKG_NAME>
+        <OUTERPKG_NAME customer='Google'>SimbaODBCDriverfor$(DRV_PUBLICNAME)</OUTERPKG_NAME>
+        <DMGVOLNAME skip_customer='Google'>$(DRV_BRAND)ODBCDriverfor$(DRV_PUBLICNAME)</DMGVOLNAME>
+        <DMGVOLNAME customer='Google'>SimbaODBCDriverfor$(DRV_PUBLICNAME)</DMGVOLNAME>
+        <DSN32 platform='Windows'>Google BigQuery</DSN32>
+        <DSN64 platform='Windows,OSX'>Google BigQuery</DSN64>
+        <DSN32 os='Posix'>Google BigQuery 32-bit</DSN32>
+        <DSN64 os='Posix' skip_platform='OSX,OSX_ARM'>Google BigQuery 64-bit</DSN64>
+        <DSN3264>Google BigQuery</DSN3264>
+        <IDENTIFIER skip_customer='Google'>com.$(DRV_BRAND_LOWER).$(DRV_PUBLICNAME_LOWER)odbc</IDENTIFIER>
+        <IDENTIFIER customer='Google'>com.Simba.$(DRV_PUBLICNAME_LOWER)odbc</IDENTIFIER>
+        <S3_PACKAGE_DIR customer='Google'>$(S3_PACKAGE_ARTIFACT_DIR)/$(PACKAGETYPE)$(PACKAGE_RETAIL_SUFFIX)$(PACKAGE_SIGNING_SUFFIX)/Google</S3_PACKAGE_DIR>
+		<LICENSE_BRANCH>3.0</LICENSE_BRANCH>
+        
+        <!-- These variables were previously defined in SEN.Settings, SEN10.2Base or DriverSupport.build.
+        The rest of those files are no longer needed since we grab it from S3, but the variables are still needed.
+        They should probably be moved to a separate common settings file. -->
+        <VERSION_DOT_STRING>$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)</VERSION_DOT_STRING>
+        <VERSION_COMMA_STRING>$(MAJOR_V),$(MINOR_V),$(REVISION_V),$(BUILD_V)</VERSION_COMMA_STRING>
+        <SIMBAENGINE>SimbaEngine/10.2</SIMBAENGINE>
+        <SIMBAENGINE_DIR>$(GIT_ROOT)/artifacts/sen-sdk/10.2/driver-dev-essentials/$(DISTRIBUTION)/$(COMPILER)/$(BUILDTARGET)$(BITNESS)mt</SIMBAENGINE_DIR>
+        <SIMBAENGINE_THIRDPARTY_DIR>$(GIT_ROOT)/artifacts</SIMBAENGINE_THIRDPARTY_DIR>
+        <DRIVERSUPPORT_DIR>$(GIT_ROOT)/artifacts/shared-driversupport/10.2/base/$(DISTRIBUTION)/$(COMPILER)/$(BUILDTARGET)$(BITNESS)mt</DRIVERSUPPORT_DIR>
+        <DRIVERSUPPORT>Drivers/DriverSupport/$(SEN_BRANCH)</DRIVERSUPPORT>
+        <SIMBASHARED_LICENSING_DIR>$(GIT_ROOT)/artifacts/shared-licensing/$(SHARED-LICENSING_V)/base/$(DISTRIBUTION)/$(COMPILER)/$(BUILDTARGET)$(BITNESS)mt</SIMBASHARED_LICENSING_DIR>
+        <OPENSSL_DIR>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/base/$(DISTRIBUTION)/$(COMPILER)/$(BUILDTARGET)$(BITNESS)mt</OPENSSL_DIR>
+    </Variables>
+	
+	<Variables os='Posix'>
+        <VERSION_DOT_STRING>$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)</VERSION_DOT_STRING>
+        <VERSION_COMMA_STRING>$(MAJOR_V),$(MINOR_V),$(REVISION_V),$(BUILD_V)</VERSION_COMMA_STRING>
+        <SIMBAENGINE_DIR>$(GIT_ROOT)/artifacts/sen-sdk/$(SEN-SDK_V)/driver-dev-essentials/$(DISTRIBUTION)/$(COMPILER)/$(BUILDTARGET)$(BITNESS)</SIMBAENGINE_DIR>
+        <SIMBAENGINE_THIRDPARTY_DIR>$(GIT_ROOT)/artifacts</SIMBAENGINE_THIRDPARTY_DIR>
+        <DRIVERSUPPORT_DIR>$(GIT_ROOT)/artifacts/shared-driversupport/$(SHARED-DRIVERSUPPORT_V)/base/$(DISTRIBUTION)/$(COMPILER)/$(BUILDTARGET)$(BITNESS)</DRIVERSUPPORT_DIR>
+    </Variables>
+</Settings>

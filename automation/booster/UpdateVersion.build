@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+    <!--update version-->
+    <ReplaceInFile file='$(GIT_MAIN_REPO)/src/Source/Resources/$(VERSION_RC_NAME).rc'>
+        <String newstring='$(VERSION_DOT_STRING)'>1.0.0.1000</String>
+        <String newstring='$(VERSION_COMMA_STRING)'>1,0,0,1000</String>
+        <String newstring='$(BITNESS)-bit'>xx-bit</String>
+    </ReplaceInFile>
+
+    <ReplaceInFile file='$(GIT_MAIN_REPO)/src/Source/Resources/$(VERSION_H_NAME).h'>
+        <String newstring='$(VERSION_DOT_STRING)'>1.0.0.1000</String>
+        <String newstring='$(VERSION_COMMA_STRING)'>1,0,0,1000</String>
+        <String newstring='$(BITNESS)-bit'>xx-bit</String>
+    </ReplaceInFile>
+</Project>

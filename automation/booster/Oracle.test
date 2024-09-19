@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+    <Import>Branch.settings</Import>
+    <Import>Config/Projects/DriverSharedODBC/Test/CommonTest.setup</Import>
+	
+	<Setup testtype="oci">
+        <Remove os="Posix" platform="Linux">$(STAGING_DIR)/drv/lib/libociicus.so</Remove>
+        <Remove os="Posix" platform='OSX,OSX_ARM'>$(STAGING_DIR)/drv/lib/libociicus.dylib</Remove>
+        <Remove os='Windows'>$(STAGING_DIR)/drv/lib/oraociicus*.dll</Remove>
+    </Setup>
+    
+    <Setup testtype="ocii">
+        <Remove os="Posix" platform="Linux">$(STAGING_DIR)/drv/lib/libociei.so</Remove>
+        <Remove os="Posix" platform='OSX,OSX_ARM'>$(STAGING_DIR)/drv/lib/libociei.dylib</Remove>
+        <Remove os='Windows'>$(STAGING_DIR)/drv/lib/oraociei*.dll</Remove>
+    </Setup>
+    
+    <!-- copy the did files for testing -->
+     <Copy dest="$(STAGING_DIR)/drv/lib">
+        <Source>$(STAGING_DIR)/drv/Branding/SimbaOEM/*.did</Source>
+     </Copy>
+
+    <Copy dest='$(STAGING_DIR)/lib'>
+        <Source os='Posix'>$(STAGING_DIR)/drv/lib/*</Source>
+    </Copy>
+
+    <!-- Extract config files for ADW -->
+    <Extract dest="$(STAGING_DIR)/drv/CloudDatasource" ds_version="ADW19c">
+    	<Source>$(STAGING_DIR)/drv/CloudDatasource/Wallet_SIMBA.zip</Source>
+    </Extract>
+
+    <!-- Set TNS_ADMIN for connection to ADW and ATP -->
+	<SetEnvVariables ds_version="ADW19c">
+      	<TNS_ADMIN>$(STAGING_DIR)/drv/CloudDatasource</TNS_ADMIN>
+	</SetEnvVariables>
+
+	<!--Change wallet location in sqlnet.ora -->
+	<ReplaceInFile file="$(STAGING_DIR)/drv/CloudDatasource/sqlnet.ora" ds_version="ADW19c">
+		<item newstring="$(STAGING_DIR)/drv/CloudDatasource">?/network/admin</item>
+	</ReplaceInFile>
+
+    <SetupRegistry os='Windows'>
+        <Regedit key='$(ODBCINI_PATH)\Bamboo DSN' valueName='Driver'>$(DRV_LONG_NAME)</Regedit>
+        <Regedit key='$(ODBCINI_PATH)\Bamboo DSN' valueName='Description'>Sample $(DRV_LONG_NAME)</Regedit>
+        <Regedit key='$(ODBCINI_PATH)\Bamboo DSN' valueName='HOST'>$(LOCATOR_HOST)</Regedit>
+        <Regedit key='$(ODBCINI_PATH)\Bamboo DSN' valueName='PORT'>$(LOCATOR_PORT)</Regedit>
+        <Regedit key='$(ODBCINI_PATH)\Bamboo DSN' valueName='SVC'>orcl.simba.ad</Regedit>
+        <Regedit key='$(ODBCINI_PATH)\Bamboo DSN' valueName='USETNS'>$(LOCATOR_USETNS)</Regedit>
+        <Regedit key='$(ODBCINI_PATH)\Bamboo DSN' valueName='TNS'>$(LOCATOR_TNS)</Regedit>
+        <Regedit key='$(ODBCINI_PATH)\Bamboo DSN' valueName='UID'>$(LOCATOR_UID)</Regedit>
+        <Regedit key='$(ODBCINI_PATH)\Bamboo DSN' valueName='PWD'>$(LOCATOR_PWD)</Regedit>
+    </SetupRegistry>
+    
+    <SetupIniFile os='Posix' platform='OSX,OSX_ARM'>
+        <CreateFile file='$(STAGING_DIR)/odbc.ini'>
+        [ODBC Data Sources]
+        Bamboo DSN=$(DRV_LONG_NAME)
+
+        [Bamboo DSN]
+        Driver=$(STAGING_DIR)/drv/lib/liboracleodbc_sb64.dylib
+        HOST=$(LOCATOR_HOST)
+        PORT=$(LOCATOR_PORT)
+        SVC=orcl.simba.ad
+        USETNS=$(LOCATOR_USETNS)
+        UID=$(LOCATOR_UID)
+        PWD=$(LOCATOR_PWD)
+        DUMMYCONNETIONSTRING
+        </CreateFile>
+    </SetupIniFile>
+
+    <SetupIniFile os='Posix'  platform="Linux">
+        <CreateFile file='$(STAGING_DIR)/odbc.ini'>
+        [ODBC Data Sources]
+        Bamboo DSN=$(DRV_LONG_NAME)
+
+        [Bamboo DSN]
+        Driver=$(STAGING_DIR)/drv/lib/$(DRV_LIB_POSIX)
+        HOST=$(LOCATOR_HOST)
+        PORT=$(LOCATOR_PORT)
+        SVC=ORCLCDB
+        USETNS=$(LOCATOR_USETNS)
+        UID=$(LOCATOR_UID)
+        PWD=$(LOCATOR_PWD)
+        DUMMYCONNETIONSTRING
+        </CreateFile>
+    </SetupIniFile>
+
+    <ReplaceInFile ps='Posix' file="$(STAGING_DIR)/odbc.ini" ds_version="ADW19c">
+    	<item newstring="TNS=$(LOCATOR_TNS)">DUMMYCONNETIONSTRING</item>
+	</ReplaceInFile>
+   
+    <Import testtype='functionaltest'>Config/Projects/DriverSharedODBC/Test/Functional/RunTestEnableLocator.build</Import>
+    <Import testtype='performancetest'>Config/Projects/DriverSharedODBC/Test/Performance/RunTest.build</Import>	
+</Project>

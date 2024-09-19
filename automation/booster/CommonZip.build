@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+    <CommonThirdParty os="Windows" >
+        <!-- copy third party libraries to common folder to perpare common.zip file.  -->
+        <!-- use ignoreEmptySource tag: not create empty folder in dest if source files are missing -->
+        <Copy dest='$(STAGING_DIR)/Common/icu/$(ICU_V)/$(COMPILER)/release64mt/lib' ignoreEmptySource='true'>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64mt/lib/sbicudt*_64.dll</Source>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64mt/lib/sbicuin*_64.dll</Source>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64mt/lib/sbicuuc*_64.dll</Source>
+        </Copy>
+        <Copy dest='$(STAGING_DIR)/Common/icu/$(ICU_V)/$(COMPILER)/release32mt/lib' ignoreEmptySource='true'>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32mt/lib/sbicudt*_32.dll</Source>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32mt/lib/sbicuin*_32.dll</Source>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32mt/lib/sbicuuc*_32.dll</Source>
+        </Copy>
+		
+			<Copy dest='$(STAGING_DIR)/Common/openssl/$(OPENSSL_V)/$(COMPILER)/release64mt/lib/OpenSSL64.DllA' ignoreEmptySource='true'>
+				<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64mt/bin/libeay32.dll</Source>
+				<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64mt/bin/ssleay32.dll</Source>
+				<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64mt/bin/libssl*.dll</Source>
+				<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64mt/bin/libcrypto*.dll</Source>
+				<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64mt/Manifest/OpenSSL64.DllA.manifest</Source>
+			</Copy>
+			<Copy dest='$(STAGING_DIR)/Common/openssl/$(OPENSSL_V)/$(COMPILER)/release32mt/lib/OpenSSL32.DllA' ignoreEmptySource='true'>
+				<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32mt/bin/libeay32.dll</Source>
+				<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32mt/bin/ssleay32.dll</Source>
+				<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32mt/bin/libssl*.dll</Source>
+				<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32mt/bin/libcrypto*.dll</Source>
+				<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32mt/Manifest/OpenSSL32.DllA.manifest</Source>
+			</Copy>
+			
+			<Copy dest='$(STAGING_DIR)/Common/openssl/$(OPENSSL_V)' ignoreEmptySource='true'>
+				<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/third-party-license.txt</Source>
+			</Copy>
+		
+        <!-- copy third party libraries license files to common folder to perpare common.zip file.  -->
+        <Copy dest='$(STAGING_DIR)/Common/icu/$(ICU_V)' ignoreEmptySource='true'>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/third-party-license.txt</Source>
+        </Copy>
+
+        <!-- copy third party libraries pdb files to CommonPDB folder to perpare CommonPDB.zip file.  -->
+        <!-- use ignoreEmptySource tag: not create empty folder in dest if source files are missing -->
+        <Copy dest='$(STAGING_DIR)/CommonPDB/icu/$(ICU_V)/$(COMPILER)/release64mt/lib' ignoreEmptySource='true'>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64mt/lib/icudt*.pdb</Source>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64mt/lib/sbicuin*.pdb</Source>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64mt/lib/sbicuuc*.pdb</Source>
+        </Copy>
+        <Copy dest='$(STAGING_DIR)/CommonPDB/icu/$(ICU_V)/$(COMPILER)/release32mt/lib' ignoreEmptySource='true'>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32mt/lib/icudt*.pdb</Source>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32mt/lib/sbicuin*.pdb</Source>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32mt/lib/sbicuuc*.pdb</Source>
+        </Copy>
+		
+		<Copy dest='$(STAGING_DIR)/Common/icu/$(ICU_V)/$(COMPILER)/release32/lib' ignoreEmptySource='true'>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32/lib/libicudata_sb32.so.*.*</Source>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32/lib/libicui18n_sb32.so.*.*</Source>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32/lib/libicuuc_sb32.so.*.*</Source>
+        </Copy>
+        <Copy dest='$(STAGING_DIR)/Common/icu/$(ICU_V)/$(COMPILER)/release64/lib' ignoreEmptySource='true'>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64/lib/libicudata_sb64.so.*.*</Source>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64/lib/libicui18n_sb64.so.*.*</Source>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64/lib/libicuuc_sb64.so.*.*</Source>
+        </Copy>
+		
+			<Copy dest='$(STAGING_DIR)/CommonPDB/openssl/$(OPENSSL_V)/$(COMPILER)/release64mt/lib/OpenSSL64.DllA' ignoreEmptySource='true'>
+				<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64mt/bin/libeay32.pdb</Source>
+				<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64mt/bin/ssleay32.pdb</Source>
+				<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64mt/bin/libssl*.pdb</Source>
+				<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64mt/bin/libcrypto*.pdb</Source>
+                <Source product='Oracle'>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64mt/bin/libssl*.pdb</Source>
+                <Source product='Oracle'>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64mt/bin/libcrypto*.pdb</Source>
+			</Copy>
+			<Copy dest='$(STAGING_DIR)/CommonPDB/openssl/$(OPENSSL_V)/$(COMPILER)/release32mt/lib/OpenSSL32.DllA' ignoreEmptySource='true'>
+				<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32mt/bin/libeay32.pdb</Source>
+				<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32mt/bin/ssleay32.pdb</Source>
+				<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32mt/bin/libssl*.pdb</Source>
+				<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32mt/bin/libcrypto*.pdb</Source>
+                <Source product='Oracle'>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32mt/bin/libssl*.pdb</Source>
+                <Source product='Oracle'>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32mt/bin/libcrypto*.pdb</Source>
+			</Copy>
+		
+    </CommonThirdParty>
+	
+	<CommonThirdParty platform="Linux" >
+        <!-- copy third party libraries to common folder to perpare common.zip file.  -->
+        <!-- use ignoreEmptySource tag: not create empty folder in dest if source files are missing -->
+        <Copy dest='$(STAGING_DIR)/Common/icu/$(ICU_V)/$(COMPILER)/release32/lib' ignoreEmptySource='true'>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32/lib/libicudata_sb32.so.*.*</Source>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32/lib/libicui18n_sb32.so.*.*</Source>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32/lib/libicuuc_sb32.so.*.*</Source>
+        </Copy>
+        <Copy dest='$(STAGING_DIR)/Common/icu/$(ICU_V)/$(COMPILER)/release64/lib' ignoreEmptySource='true'>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64/lib/libicudata_sb64.so.*.*</Source>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64/lib/libicui18n_sb64.so.*.*</Source>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64/lib/libicuuc_sb64.so.*.*</Source>
+        </Copy>
+		
+			<Copy dest='$(STAGING_DIR)/Common/openssl/$(OPENSSL_V)/$(COMPILER)/release32/lib' ignoreEmptySource='true'>
+				<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32/lib/libcrypto.so.*</Source>
+				<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release32/lib/libssl.so.*</Source>
+			</Copy>
+			<Copy dest='$(STAGING_DIR)/Common/openssl/$(OPENSSL_V)/$(COMPILER)/release64/lib' ignoreEmptySource='true'>
+				<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64/lib/libcrypto.so.*</Source>
+				<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/release64/lib/libssl.so.*</Source>
+			</Copy>
+			<Copy dest='$(STAGING_DIR)/Common/openssl/$(OPENSSL_V)' ignoreEmptySource='true'>
+            <Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/third-party-license.txt</Source>
+        </Copy>
+		
+		
+        <!-- copy third party libraries license files to common folder to perpare common.zip file.  -->
+        <Copy dest='$(STAGING_DIR)/Common/icu/$(ICU_V)' ignoreEmptySource='true'>
+            <Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/third-party-license.txt</Source>
+        </Copy>
+		
+		<!--copy third party libraries to driver folder for test plans-->
+		<Copy dynamic_linking='1' dest='$(STAGING_DIR)/drv/ThirdParty'>
+			<Source>$(GIT_ROOT)/artifacts/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/lib</Source>
+			<Source>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/lib</Source>
+		</Copy>
+	</CommonThirdParty>
+</Project>

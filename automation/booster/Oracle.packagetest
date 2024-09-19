@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--We will change some folder structure and naming convention on NFS-->
+<!--This file need to be updated when we move entire Hadoop project to booster-->
+<Project>
+    <Import>Branch.settings</Import>
+	
+	<VersionNumber label="$(DRV_LABEL)">
+	<!--Set env variable MAJOR_V MINOR_V REVISION_V and BUILD_V-->
+    </VersionNumber>
+    <Import>Config/Projects/DriverSharedODBC/Test/Package/Package.install</Import>
+
+    <Copy dest='$(STAGING_DIR)/PackageTest' packagetype='OEM'>
+        <Source>$(STAGING_DIR)/drv/Branding/Common/Tests/OEM/$(PLATFORM)/*</Source>
+        <Source>$(STAGING_DIR)/drv/Branding/$(DRV_BRAND)/Tests/OEM/$(PLATFORM)/*</Source>
+    </Copy>
+
+	<Package packagetype='OEM' brand='$(STAGING_DIR)/Branding.config'>
+        <ReplaceInFile file='$(STAGING_DIR)/PackageTest' bulkReplace='True'>
+            <String newstring='$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)'>$(VERSION)</String>
+            <String newstring='$(DRV_BRAND)'>$(BRAND)</String>
+            <String newstring='$(DRV_BRAND_LOWER)'>$(BRAND_LOWER)</String>
+            <String newstring='$(PRODUCT)'>$(DRIVER)</String>
+            <String newstring='$(PRODUCT_LOWER)'>$(DRIVER_LOWER)</String>
+            <String newstring='$(STAGING_DIR)/PackageTest/Branding'>$(DRV_BRANDING_DIR)</String>
+            <String newstring='$(STAGING_DIR)/PackageTest/DriverShared/PackageTest/OEM'>$(PACKAGETEST_OEM_DIR)</String>
+            <String newstring='$(ICU_V)'>$(ICU)</String>
+            <String newstring='$(OPENSSL_V).13'>$(OPENSSL)</String>
+			<String newstring='$(COMPILER)'>$(COMPILER_V)</String>
+            <String newstring='vs2015' customer='ACL'>$(COMPILER_VERSION)</String>
+        </ReplaceInFile>
+        <Checklist basedir='$(STAGING_DIR)' packageName='$(OUTERZIP)'>$(STAGING_DIR)/PackageTest/package.xml</Checklist>
+    </Package>
+    <!--Setup touchstone test-->
+	<Import packagetype='installer'>Config/Projects/DriverSharedODBC/Test/Package/InstallerTest.setup</Import>
+    <!--extra setup-->
+    <Package packagetype='OEM' brand='$(STAGING_DIR)/Branding.config'>
+        <SetupRegistry os="Windows">
+            <Regedit key="HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\ODBC\ODBC.INI\$(DSN32)\" valueName="RefreshToken">1//06OOBS5WbeqzXCgYIARAAGAYSNwF-L9Ir9yVVoB8sUeIou3gxwxksy_SuGqf7H_4b5V6td82OGuat2ffrFgqi0BMrtaWVHFSFEXg</Regedit>
+            <Regedit key="HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\ODBC\ODBC.INI\$(DSN32)\" valueName="ClientId">878556473050-k2is618vvjrt19vpb3ch7bnfrf52vanm.apps.googleusercontent.com</Regedit>
+            <Regedit key="HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\ODBC\ODBC.INI\$(DSN32)\" valueName="ClientSecret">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</Regedit>
+            <Regedit key="HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\ODBC\ODBC.INI\$(DSN32)\" valueName="TrustedCerts">$(STAGING_DIR)\$(OUTERZIP)\$(INNERZIP32)\lib\cacerts.pem</Regedit>
+            <Regedit key="HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\ODBC\ODBC.INI\$(DSN32)\" valueName="Catalog">simba-testing-odbc</Regedit>
+            <Regedit key="HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\ODBC\ODBC.INI\$(DSN32)\" valueName="OAuthMechanism">1</Regedit>
+
+            <Regedit key="HKEY_LOCAL_MACHINE\SOFTWARE\ODBC\ODBC.INI\$(DSN64)\" valueName="RefreshToken">1//06OOBS5WbeqzXCgYIARAAGAYSNwF-L9Ir9yVVoB8sUeIou3gxwxksy_SuGqf7H_4b5V6td82OGuat2ffrFgqi0BMrtaWVHFSFEXg</Regedit>
+            <Regedit key="HKEY_LOCAL_MACHINE\SOFTWARE\ODBC\ODBC.INI\$(DSN64)\" valueName="ClientId">878556473050-k2is618vvjrt19vpb3ch7bnfrf52vanm.apps.googleusercontent.com</Regedit>
+            <Regedit key="HKEY_LOCAL_MACHINE\SOFTWARE\ODBC\ODBC.INI\$(DSN64)\" valueName="ClientSecret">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</Regedit>
+            <Regedit key="HKEY_LOCAL_MACHINE\SOFTWARE\ODBC\ODBC.INI\$(DSN64)\" valueName="TrustedCerts">$(STAGING_DIR)\$(OUTERZIP)\$(INNERZIP64)\lib\cacerts.pem</Regedit>
+            <Regedit key="HKEY_LOCAL_MACHINE\SOFTWARE\ODBC\ODBC.INI\$(DSN64)\" valueName="Catalog">simba-testing-odbc</Regedit>
+            <Regedit key="HKEY_LOCAL_MACHINE\SOFTWARE\ODBC\ODBC.INI\$(DSN64)\" valueName="OAuthMechanism">1</Regedit>
+        </SetupRegistry>
+
+        <!--Microsoft registry files are different with other brand and the driver path is not set properly in those files.
+            so we will set it to the correct path here. -->
+        <SetupRegistry os="Windows" customer="Microsoft">
+            <Regedit key="HKEY_LOCAL_MACHINE\SOFTWARE\ODBC\ODBCINST.INI\Microsoft ODBC Driver for Google BigQuery\" valueName="Driver">$(STAGING_DIR)\$(OUTERZIP)\$(INNERZIP64)\lib\GoogleBigQueryODBC_sb64.dll</Regedit>
+            <Regedit key="HKEY_LOCAL_MACHINE\SOFTWARE\ODBC\ODBCINST.INI\Microsoft ODBC Driver for Google BigQuery\" valueName="Setup">$(STAGING_DIR)\$(OUTERZIP)\$(INNERZIP64)\lib\GoogleBigQueryODBC_sb64.dll</Regedit>
+        </SetupRegistry>
+		
+		<ReplaceInFile os='Posix' skip_customer='Google' file='$(STAGING_DIR)/$(OUTERZIP)/setup/odbc.ini'>
+			<String newstring='RefreshToken=1//06OOBS5WbeqzXCgYIARAAGAYSNwF-L9Ir9yVVoB8sUeIou3gxwxksy_SuGqf7H_4b5V6td82OGuat2ffrFgqi0BMrtaWVHFSFEXg'>#RefreshToken=</String>
+			<String newstring='ClientId=878556473050-k2is618vvjrt19vpb3ch7bnfrf52vanm.apps.googleusercontent.com'>#ClientId=</String>
+			<String newstring='ClientSecret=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'>#ClientSecret=</String>
+			<String newstring='TrustedCerts=$(STAGING_DIR)/$(OUTERZIP)/$(INNERZIP64)/lib/cacerts.pem'>#TrustedCerts=</String>
+			<String newstring='Catalog=simba-testing-odbc'>#Catalog=</String>
+            <String newstring='1'>#OAuthMechanism=</String>
+        </ReplaceInFile>
+		
+		<ReplaceInFile os='Posix' customer="Google" file='$(STAGING_DIR)/$(OUTERZIP)/setup/odbc.ini'>
+			<String newstring='RefreshToken=1//06L6MgcXGnBPYCgYIARAAGAYSNwF-L9IrSIT0lEYU72CrdUVwTLq_HNM_6oB1Af-OtfqYcxfNrutsNN5wUgaFdrPFtiVN0wOBOQE'>#RefreshToken=</String>
+			<String newstring='TrustedCerts=$(STAGING_DIR)/$(OUTERZIP)/$(INNERZIP64)/lib/cacerts.pem'>#TrustedCerts=</String>
+			<String newstring='Catalog=simba-testing-odbc'>#Catalog=</String>
+            <String newstring='1'>#OAuthMechanism=</String>
+        </ReplaceInFile>
+		
+        <Import>Config/Projects/DriverSharedODBC/Test/Package/OEMDIDTest.setup</Import>
+
+        <!-- ACL, Microsoft and Qlik are foot print reduced packages , they need to run a script in order to copy the dependencies in right places.-->
+        <Command os='Windows' customer="ACL,Microsoft,Qlik" verbose='true' cwd='$(STAGING_DIR)/$(OUTERZIP)/$(INNERZIP64)'>ImportDependencies.bat</Command>
+        <Command os='Posix' customer="Qlik" verbose='true' cwd='$(STAGING_DIR)/$(OUTERZIP)/$(INNERZIP64)'>./ImportDependencies.sh</Command>
+        
+        <Command os='Posix' verbose='true' cwd='$(STAGING_DIR)' >chmod 777 ./Touchstone</Command>
+        <Command os='Posix' skip_platform='OSX,OSX_ARM' verbose='true' cwd='$(STAGING_DIR)'>./Touchstone -te ./Tests/Envs/BrandTestEnv.xml -ts ./Tests/TestDefinitions/BrandedDidFileTest/BrandingDriverNameSuite.xml -o BrandTest -rts $(DRV_BRAND)</Command>
+		<Command platform='OSX,OSX_ARM' verbose='true' cwd='$(STAGING_DIR)'>export DYLD_LIBRARY_PATH=$(STAGING_DIR)/dm/lib &amp;&amp; ./Touchstone -te ./Tests/Envs/BrandTestEnv.xml -ts ./Tests/TestDefinitions/BrandedDidFileTest/BrandingDriverNameSuite.xml -o BrandTest -rts $(DRV_BRAND)</Command>
+        <Command os='Windows' verbose='true' cwd='$(STAGING_DIR)'>Touchstone -te ./Tests/Envs/BrandTestEnv.xml -ts ./Tests/TestDefinitions/BrandedDidFileTest/BrandingDriverNameSuite.xml -o BrandTest -rts $(DRV_BRAND)</Command>
+        <JunitParser bamboo='3'>
+		    <JUnit>$(STAGING_DIR)/BrandTest_summary.xml</JUnit>
+        </JunitParser>
+        <Copy jenkins='1' dest='$(STAGING_DIR)/test_output'>
+		    <Source>$(STAGING_DIR)/BrandTest_summary.xml</Source>
+        </Copy>
+    </Package> 
+	<Import packagetype='installer'>Config/Projects/DriverSharedODBC/Test/Functional/RunTestDisableLocator.build</Import>
+</Project>
