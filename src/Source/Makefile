@@ -9,7 +9,7 @@
 ## PROJECT defines the project name. This is required for dependency inclusion.
 ## -------------------------------------------------------------------------------------------------
 PROJECT = $(S_NIX_MAKEFILE_PROJECTNAME)
-
+SHARED_MAKEFILE_PATH = ../dependencies/first-party/shared-makefiles
 MAKEFILE_PATH = ../Makefiles
 
 TARGET_SO_PATH = ../Bin/$(PLATFORM)$(BUILD_VARIANT)
@@ -47,7 +47,7 @@ include ./Makefile_FLAGS_NV.mak
 ##--------------------------------------------------------------------------------------------------
 ## Platform-dependent and global Makefile rules includes
 ##--------------------------------------------------------------------------------------------------
-include $(SIMBAENGINE_DIR)/Makefiles/Rules/Rules.mak
+include ../../dependencies/first-party/shared-makefiles/Rules/Rules.mak
 ifeq ($(ARCH),universal)
 BASIC_CFLAGS           = -Wall -arch x86_64 -DSIMBA -D_REENTRANT
 BASIC_CFLAGS           += -DPLATFORM_DARWIN -DCLUNIX $(FLAG_NO_DM) $(FLAG_SHORT_WCHAR)
