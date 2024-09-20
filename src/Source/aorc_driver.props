@@ -8,12 +8,12 @@
     <S_NIX_MAKEFILE_PROJECTNAME>OracleODBC</S_NIX_MAKEFILE_PROJECTNAME>
     <S_SEN_V>Maintenance\10.2</S_SEN_V>
     <S_DRIVERSUPPORT_V>Maintenance\10.2</S_DRIVERSUPPORT_V>
-    <S_LICENSE_V>Maintenance\3.0</S_LICENSE_V>
+    <S_LICENSE_V>Maintenance\1.0</S_LICENSE_V>
     <S_SCHEMATOOLKIT_V></S_SCHEMATOOLKIT_V>
     <S_ICU_V>71.1.x</S_ICU_V>
-    <S_TOOLS_V>Maintenance\2.0</S_TOOLS_V>
+    <S_TOOLS_V>Maintenance\1.0</S_TOOLS_V>
     <S_OPENSSL_V>3.0</S_OPENSSL_V>
-    <S_EXPAT_V>2.6.2</S_EXPAT_V>
+    <S_EXPAT_V>2.5.0</S_EXPAT_V>
     <S_JAVAJDK_V>oracle_8u66</S_JAVAJDK_V>
     <S_LOG4J_V>log4j-1.2.17</S_LOG4J_V>
     <S_OCI_V>19.x</S_OCI_V>
@@ -36,11 +36,11 @@
     <THIRDPARTY_JAVA_REQUESTED></THIRDPARTY_JAVA_REQUESTED>
     <OCI_LIB_PATH>$(P4_ROOT)\Drivers\OracleODBC\ThirdParty\OracleOCI\$(S_OCI_V)\$(C_BLD_RELDIR)\lib</OCI_LIB_PATH>
     <VSRUNTIME_LIB_PATH>$(P4_ROOT)\Drivers\OracleODBC\ThirdParty\VSRuntime\$(C_BLD_RELDIR)</VSRUNTIME_LIB_PATH>
-    <SEN_INCLUDE_LIST>$(SLICK_DIR)\$(C_BLD_DIR)\include;$(TOOLS_DIR)\source;$(SIMBAENGINE_DIR)\Include\ODBC;$(SIMBAENGINE_DIR)\Include\Server;$(SIMBAENGINE_DIR)\Include;$(SIMBAENGINE_DIR)\Include\DSI;$(SIMBAENGINE_DIR)\Include;$(SIMBAENGINE_DIR)\Include\DSI\Client;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\Threading;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBAENGINE_DIR)\Source\DSI\C++\Include;$(SIMBAENGINE_DIR)\Source\Support\Include;$(SIMBAENGINE_DIR)\Include\Support\Queues;$(SIMBAENGINE_DIR)\Include\Support</SEN_INCLUDE_LIST>
+    <SEN_INCLUDE_LIST>$(SLICK_DIR)\$(C_BLD_DIR)\include;$(TOOLS_DIR)\source;$(SIMBAENGINE_DIR)\Include\Server;$(SIMBAENGINE_DIR)\Include;$(SIMBAENGINE_DIR)\Include\DSI;$(SIMBAENGINE_DIR)\Include;$(SIMBAENGINE_DIR)\Include\DSI\Client;$(SIMBAENGINE_DIR)\Include\Support\Exceptions;$(SIMBAENGINE_DIR)\Include\Support\Threading;$(SIMBAENGINE_DIR)\Include\Support\TypedDataWrapper;$(SIMBAENGINE_DIR)\Source\DSI\C++\Include;$(SIMBAENGINE_DIR)\Source\Support\Include;$(SIMBAENGINE_DIR)\Include\Support\Queues;$(SIMBAENGINE_DIR)\Include\Support</SEN_INCLUDE_LIST>
     <DRV_INCLUDE_LIST>.;.\Core;.\CustomDataTypes;.\CustomDataTypes\Converters;.\CustomDataTypes\DataTypes;.\DataEngine;.\DataEngine\Buffers;.\DataEngine\Metadata;.\Resources;.\Setup;$(P4_ROOT)\Drivers\OracleODBC\ThirdParty\OracleOCI\$(S_OCI_V)\$(C_BLD_RELDIR)\include</DRV_INCLUDE_LIST>
     <DRV_EXT_INCLUDE_LIST>$(DRIVERSUPPORT_DIR)\Include;$(DRIVERSUPPORT_DIR)\Include\Core;$(RENORMALIZATIONSUPPORT_DIR)\Include;$(DRIVERSHARED_DIR)\SchemaToolkit\$(S_SCHEMATOOLKIT_V)\SchemaMap\C++\Source\Schema;$(THIRDPARTY_DIR)\openssl\$(S_OPENSSL_V)\$(C_BLD_RELDIR)\include;$(DRIVERSHARED_DIR)\SchemaToolkit\$(S_SCHEMATOOLKIT_V)\LCI\C++\Include</DRV_EXT_INCLUDE_LIST>
     <DRV_EXT_NIX_INCLUDE_LIST>$(P4_ROOT)\Drivers\OracleODBC\ThirdParty\OracleOCI\$(S_OCI_V)\$(C_BLD_RELDIR)\include</DRV_EXT_NIX_INCLUDE_LIST>
-    <DRV_LIBRARY_LIST>DSBaseResource.res;SimbaDriverSupport$(C_BITNESS).lib;User32.lib;Comdlg32.lib;oci.lib;SimbaDSI.lib;SimbaODBC.lib;SimbaSupport.lib;shell32.lib;odbccp32.lib;Dbghelp.lib;wsock32.lib;libssl.lib;libcrypto.lib;SimbaServer.lib;SimbaServerMain.lib;CSCommon.lib;winhttp.lib</DRV_LIBRARY_LIST>
+    <DRV_LIBRARY_LIST>DSBaseResource.res;SimbaDriverSupport$(C_BITNESS).lib;User32.lib;Comdlg32.lib;oci.lib;SimbaDSI.lib;SimbaODBC.lib;SimbaSupport.lib;shell32.lib;odbccp32.lib;Dbghelp.lib;wsock32.lib;libssl.lib;libcrypto.lib;SimbaServer.lib;SimbaServerMain.lib;CSCommon.lib</DRV_LIBRARY_LIST>
     <DRV_CONFIG_LIBRARY_LIST>libcrypto.lib;SimbaDriverSupport$(C_BITNESS).lib;SimbaDSI.lib;SimbaSupport.lib;SimbaServer.lib;SimbaServerMain.lib;CSCommon.lib</DRV_CONFIG_LIBRARY_LIST>
     <DRV_SERVERLIB_LIST>SimbaDriverSupport$(C_BITNESS).lib;User32.lib;Comdlg32.lib;Parser.lib;AEProcessor.lib;Executor.lib;DSIExt.lib;Core.lib;SimbaDSI.lib;SimbaODBC.lib;SimbaSupport.lib;SimbaServer.lib;SimbaServerMain.lib;CSCommon.lib;shell32.lib;odbccp32.lib;Dbghelp.lib;wsock32.lib;libcrypto.lib;libssl.lib;libcurl.lib;DSBaseResource.res;Winhttp.lib;SimbaServer.lib;SimbaServerMain.lib;CSCommon.lib</DRV_SERVERLIB_LIST>
     <DRV_ODBCLIB_LIST>SimbaODBC.lib</DRV_ODBCLIB_LIST>

@@ -36,7 +36,7 @@ ALL_TARGETS = $(LIBS) $(SHAREDLIBS) $(BINS)
 ##--------------------------------------------------------------------------------------------------
 ## Setting up global platform information.
 ##--------------------------------------------------------------------------------------------------
-include $(SIMBAENGINE_DIR)/Makefiles/Platform.mak
+include ../../dependencies/first-party/shared-makefiles/Platform.mak
 
 ##--------------------------------------------------------------------------------------------------
 ## Recursively make target rules
@@ -46,4 +46,4 @@ default: all
 
 all: release debug
 
-include $(SIMBAENGINE_DIR)/Makefiles/Master_Targets.mak
+include ../../dependencies/first-party/shared-makefiles/Master_Targets.mak

@@ -30,7 +30,7 @@ include ./Makefile_FLAGS.mak
 ##--------------------------------------------------------------------------------------------------
 ## Platform-dependent and global Makefile rules includes
 ##--------------------------------------------------------------------------------------------------
-include $(SIMBAENGINE_DIR)/Makefiles/Rules/Rules.mak
+include ../../dependencies/first-party/shared-makefiles/Rules/Rules.mak
 
 
 ##--------------------------------------------------------------------------------------------------
