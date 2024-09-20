@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+    <!--Validate the error messages-->
+    <!-- Temporarily comment this out until BTA fixes path in ValidateXML.py pointing to the correct location of XMLValidator.jar-->
+    <ValidateXML platform="Windows,OSX,Linux">
+        <Source>$(GIT_MAIN_REPO)/src/ErrorMessages</Source>
+    </ValidateXML>
+
+
+	
+	        <Build os="Windows">
+            <!-- Use buildtarget filters to build correct target. -->
+            <VisualStudio buildtarget='release'>
+                <Source>$(GIT_MAIN_REPO)/src/Source/$(PRODUCT_NAME)_$(COMPILER)_NV.sln</Source>
+            </VisualStudio>
+            <VisualStudio buildtarget='debug'>
+                <Source>$(GIT_MAIN_REPO)/src/Source/$(PRODUCT_NAME)_$(COMPILER)_NV.sln</Source>
+            </VisualStudio>
+        </Build>
+
+    <Build os="Posix">
+        <Make>
+            <Source>$(GIT_MAIN_REPO)/src/Makefiles/$(PRODUCT_NAME)_NV.mak</Source>
+        </Make>
+    </Build>
+    <PostBuild>
+        <Copy dest='$(STAGING_DIR)/drv/ErrorMessages/en-US'>
+            <Source>$(GIT_MAIN_REPO)/src/ErrorMessages/en-US/*.xml</Source>
+            <Source>$(SIMBAENGINE_DIR)/ErrorMessages/en-US/ODBCMessages.xml</Source>
+            <Source>$(SIMBAENGINE_DIR)/ErrorMessages/en-US/SQLEngineMessages.xml</Source>
+            <Source>$(DRIVERSUPPORT_DIR)/errormessages/en-US/DSMessages.xml</Source>
+			<Source>$(GIT_ROOT)/artifacts/shared-driversupport/10.2/base/DriverIamSupport/$(DISTRIBUTION)/$(COMPILER)/$(BUILDTARGET)$(BITNESS)/ErrorMessages/en-US/DSIamMessages.xml</Source>
+        </Copy>
+
+        <!-- Strip the symbols from the driver before copying it if it is Linux and a release driver -->
+        <Command platform='Linux' buildtarget='release'>objcopy --only-keep-debug $(GIT_MAIN_REPO)/src/Bin/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/$(DRV_LIB_POSIX) $(GIT_MAIN_REPO)/src/Bin/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/$(DRV_NAME)_sb$(BITNESS).dbg</Command>
+        <Command platform='Linux' buildtarget='release'>objcopy --strip-debug $(GIT_MAIN_REPO)/src/Bin/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/$(DRV_LIB_POSIX)</Command>
+        
+        <Copy dest='$(STAGING_DIR)/drv/lib' required='true'>
+            <Source os="Windows">$(GIT_MAIN_REPO)/src/Bin/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/*.dll</Source>
+            <Source os="Posix">$(GIT_MAIN_REPO)/src/Bin/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/*.$(LIBEXT)</Source>
+        </Copy>
+
+        <!-- splitting this up as the files below may not be required -->
+        <Copy dest='$(STAGING_DIR)/drv/lib'>
+            <Source os="Windows">$(GIT_MAIN_REPO)/src/Bin/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/*.DllA</Source>
+            <Source os="Windows">$(GIT_MAIN_REPO)/src/Bin/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/*.manifest</Source>
+        </Copy>
+
+        <Copy platform="Linux" dest='$(STAGING_DIR)/drv/dbg'>
+            <Source>$(GIT_MAIN_REPO)/src/Bin/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/*.dbg</Source>
+        </Copy>
+        <Copy os="Windows" dest='$(STAGING_DIR)/drv/pdb'>
+            <Source>$(GIT_MAIN_REPO)/src/Bin/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/*.pdb</Source>
+        </Copy>
+        <Copy dest='$(STAGING_DIR)/drv/Dependency'>
+            <Source>$(GIT_MAIN_REPO)/src/DependencyGeneration/$(DISTRIBUTION)/$(RELEASEDIR)/*</Source>
+            <Source>$(GIT_MAIN_REPO)/dependencies/first-party/shared-importdependencies/Source/$(DISTRIBUTION)/*</Source>
+        </Copy>
+        <Copy dest='$(STAGING_DIR)/drv/Touchstone/specific'>
+            <Source>$(GIT_MAIN_REPO)/src/Bamboo/TouchstoneTestLists</Source>
+            <Source>$(GIT_MAIN_REPO)/src/Tests/Envs</Source>
+            <Source>$(GIT_MAIN_REPO)/src/Tests/TestDefinitions</Source>
+        </Copy>
+        <!-- add the license files for retail builds -->
+        <Copy retail="1" dest='$(STAGING_DIR)/drv/Touchstone/specific/Licenses/'>
+            <Source platform="Windows">$(GIT_MAIN_REPO)/src/Tests/Licenses/Perpetual/Windows/*</Source>
+            <Source platform='OSX,OSX_ARM'>$(GIT_MAIN_REPO)/src/Tests/Licenses/Perpetual/OSX/*</Source>
+            <Source platform="Linux">$(GIT_MAIN_REPO)/src/Tests/Licenses/Perpetual/Linux/*</Source>
+        </Copy>
+		<Copy dest='$(STAGING_DIR)/drv/PerfTest'>
+            <Source>$(GIT_MAIN_REPO)/src/Tests/perftest/Bamboo/*</Source>
+        </Copy>
+        <!--
+        <Copy dest='$(STAGING_DIR)/drv/Touchstone/shared'>
+            <Source>$(DRIVER_DIR)/DriverTest/C++/TestDefinitions</Source>
+        </Copy>
+        -->
+        <Copy dest='$(STAGING_DIR)/drv'>
+            <Source>$(GIT_MAIN_REPO)/src/Branding</Source>
+            <Source>$(GIT_MAIN_REPO)/src/Manifests</Source>
+            <Source>$(GIT_MAIN_REPO)/src/Tools</Source>
+            <Source os="Windows">$(GIT_MAIN_REPO)/src/Installer/WiX/$(PRODUCT_NAME)Installer/MergeModules</Source>
+            <Source os="Windows">$(GIT_MAIN_REPO)/src/Installer/WiX/$(PRODUCT_NAME)Installer/DialogSequence.wxs</Source>
+            <Source>$(ARTIFACT_LIBRARY_DIR)/shared-driversupport/10.2/base/$(DISTRIBUTION)/$(COMPILER)/$(BUILDTARGET)$(BITNESS)/Certificates</Source>
+            <Source>$(ARTIFACT_LIBRARY_DIR)/shared-licensing/$(SHARED-LICENSING_V)/base/$(DISTRIBUTION)/$(COMPILER)/$(BUILDTARGET)$(BITNESS)/EULA</Source>
+        </Copy>
+	
+		<Copy dest='$(GIT_MAIN_REPO)/src/Branding/Common/Docs/External'>
+			<Source>$(GIT_MAIN_REPO)/dependencies/first-party/shared-driver-docs/External/OEM ODBC Driver Installation Instructions.pdf</Source>
+			<Source os='Posix'>$(GIT_MAIN_REPO)/dependencies/first-party/shared-driver-docs/External/README_Footprint_Reduction_Linux.txt</Source>
+			<Source os='Windows'>$(GIT_MAIN_REPO)/dependencies/first-party/shared-driver-docs/External/README_Footprint_Reduction_Windows.txt</Source>
+		</Copy>	
+		
+		<Copy dest='$(STAGING_DIR)/drv/Branding/Common/Docs/External'>
+			<Source>$(GIT_MAIN_REPO)/dependencies/first-party/shared-driver-docs/External/OEM ODBC Driver Installation Instructions.pdf</Source>
+			<Source os='Posix'>$(GIT_MAIN_REPO)/dependencies/first-party/shared-driver-docs/External/README_Footprint_Reduction_Linux.txt</Source>
+			<Source os='Windows'>$(GIT_MAIN_REPO)/dependencies/first-party/shared-driver-docs/External/README_Footprint_Reduction_Windows.txt</Source>
+		</Copy>
+		
+        <!-- Copy common third party manifests -->
+        <Copy dest='$(STAGING_DIR)/drv/Manifests'>
+            <Source>$(SIMBAENGINE_THIRDPARTY_DIR)/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/Manifests/*</Source>
+			<!--<Source>$(SIMBAENGINE_THIRDPARTY_DIR)/openssl/$(OPENSSL_V)/$(OPENSSL_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/$(BUILDTARGET)$(BITNESS)md/Manifest/*</Source> -->
+        </Copy>
+        
+        <!-- Copy common checklist files -->
+        <Copy dest='$(STAGING_DIR)/drv/PackageTest/DriverShared/PackageTest/OEM'>
+            <Source>$(DRIVERSHARED_DIR)/PackageTest/OEM/*</Source>
+        </Copy>
+    </PostBuild>
+
+    <!--perpare the commmon.zip for footprint reduction-->
+    <!--Import>Config/Projects/DriverSharedODBC/Compile/CommonZip.build</Import-->
+    <Import>CommonZip.build</Import>
+
+    <!--perpare the zip for veracode scan-->
+    <Import veracode='1' buildtarget='debug'>Config/Projects/DriverSharedODBC/Compile/VeracodeZip.stash</Import>
+</Project>

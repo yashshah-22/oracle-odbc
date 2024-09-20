@@ -29,36 +29,33 @@ CFLAGS = $(COMMON_CFLAGS)
 ##--------------------------------------------------------------------------------------------------
 
 ## Set the base set of SimbaEngine libs.
-SEN_LIB_PATH = $(SIMBAENGINE_DIR)/Lib/$(C_BLD_DIR)/
+SEN_ESSENTIALS_LIBRARIES = $(SEN-SDK_DRIVER-DEV-ESSENTIALS_LIBRARY_DIR)/$(subst $(comma),$(comma)$(SEN-SDK_DRIVER-DEV-ESSENTIALS_LIBRARY_DIR)/,$(SEN-SDK_DRIVER-DEV-ESSENTIALS_NIX_LIBRARY_LIST))
+SEN_ODBC_LIBRARIES = $(SEN-SDK_ODBC_LIBRARY_DIR)/$(subst $(comma),$(comma)$(SEN-SDK_ODBC_LIBRARY_DIR)/,$(SEN-SDK_ODBC_NIX_LIBRARY_LIST))
+SEN_SQLENGINE_LIBRARIES = $(SEN-SDK_SQL-ENGINE_LIBRARY_DIR)/$(subst $(comma),$(comma)$(SEN-SDK_SQL-ENGINE_LIBRARY_DIR)/,$(SEN-SDK_SQL-ENGINE_NIX_LIBRARY_LIST))
 
-ifeq ($(BUILDSERVER),exe)
-SEN_LIBS = $(SEN_LIB_PATH)$(subst $(comma),$(space)$(SEN_LIB_PATH),$(DRV_NIX_SEN_LIBRARY_LIST),$(DRV_NIX_SEN_SERVER_LIBRARY_LIST))
-$(CFLAGS) += -DSERVER_TARGET
-else
-SEN_LIBS = $(SEN_LIB_PATH)$(subst $(comma),$(comma)$(SEN_LIB_PATH),$(DRV_NIX_SEN_LIBRARY_LIST))
-endif
+# Combine the SEN libraries
+SEN_LIBRARIES = $(SEN_ESSENTIALS_LIBRARIES) $(SEN_ODBC_LIBRARIES) $(SEN_SQLENGINE_LIBRARIES)
+
+# Strip any trailing whitespace
+STRIPPED_SEN_LIBRARIES = $(strip $(SEN_LIBRARIES))
+
+# Replace the in-between spaces with commas, remove trailing comma.
+COMBINED_SEN_LIBRARIES = $(patsubst %$(comma),%$(empty),$(subst $(space),$(comma),$(STRIPPED_SEN_LIBRARIES)))
+# $(warning New combined libs is $(COMBINED_SEN_LIBRARIES))
 
 # Add the driver support lib
-DRIVERSUPPORT_LIBS = $(DRIVERSUPPORT_DIR)/Lib/$(C_BLD_DIR)/libDriverSupport.a
+DRIVERSUPPORT_LIBS = $(SHARED-DRIVERSUPPORT_DIR)/lib/libDriverSupport.a
 
 # Use the libraries requested by props file too.  Note that windows and non-windows have diverged at this time.
-ifeq ($(OS),Darwin)
-MY_DRIVER_LIBS = $(subst ;,$(comma),$(DRV_NIX_LIBRARY_LIST) $(DRV_NIX_OPENSSL_STATIC_LIBS))
-else
-ifeq ($(USE_DYNAMIC_LINKING),1)
 MY_DRIVER_LIBS = $(subst ;,$(comma),$(DRV_NIX_LIBRARY_LIST))
-else
-MY_DRIVER_LIBS = $(subst ;,$(comma),$(DRV_NIX_LIBRARY_LIST) $(DRV_NIX_OPENSSL_STATIC_LIBS))
-endif
-endif
 
 # Add the license module dependencies. We only link to the release version of the license module.
 ifeq ($(RTU),1)
 RTU_CFLAGS = -I$(SIMBALICENSE_DIR)/Include -DDO_LICENSE_CHECK
 ifeq ($(OS),Darwin)
-RTU_LIBS = $(DRV_NIX_LICENSE_LIBRARY)
+RTU_LIBS = $(SIMBALICENSE_DIR)/Lib/$(OLDPLATFORM)/Release/libLicense_Release.a
 else
-RTU_LIBS = $(DRV_NIX_LICENSE_LIBRARY)
+RTU_LIBS = $(SIMBALICENSE_DIR)/Lib/$(OLDPLATFORM)/Release/libLicense$(BITNESS)_Release.a
 endif
 
 endif # RTU
@@ -93,11 +90,11 @@ ifeq ($(USE_DYNAMIC_LINKING), 0)
   ## Statically linked
 COMMON_LDFLAGS = $(EXPORT_DEF) \
                 -L$(ICULIB_PATH) $(ICU_LIBS) \
-                -L$(OCI_LIB_PATH) $(OCI_LIBS) -ldl -lrt \
+                -L$(OCI_LIBRARY_DIR) $(OCI_LIBS) -ldl -lrt \
                 -Wl,-rpath='$$ORIGIN'
 else
   ## Dynamically linked
-COMMON_LDFLAGS = $(EXPORT_DEF) -L$(OCI_LIB_PATH) $(OCI_LIBS) \
+COMMON_LDFLAGS = $(EXPORT_DEF) -L$(OCI_LIBRARY_DIR) $(OCI_LIBS)\
                 -Wl,-rpath='$$ORIGIN' \
                -Wl,-rpath='$$ORIGIN/ThirdParty/.' -L$(ICULIB_PATH) $(ICU_LIBS) \
                -Wl,-rpath='$$ORIGIN/ThirdParty/.' -L$(OPENSSLLIB_PATH) $(OPENSSL_LIBS) -ldl -lrt
@@ -107,13 +104,15 @@ ifeq ($(BUILDSERVER),exe)
 
 BIN_LDFLAGS   = $(COMMON_LDFLAGS) \
                -Wl,-lstdc++ \
-               -Wl,--whole-archive,$(SEN_LIBS) -Wl,--no-whole-archive \
+               -Wl,--no-undefined \
+               -Wl,--whole-archive,$(COMBINED_SEN_LIBRARIES) -Wl,--no-whole-archive \
                 -Wl,$(COMBINED_LIBS) \
                -Wl,--soname=$(notdir $(TARGET_BIN_RELEASE))
 
 BIN_LDFLAGS_DEBUG = $(COMMON_LDFLAGS) \
                -Wl,-lstdc++ \
-               -Wl,--whole-archive,$(SEN_LIBS) -Wl,--no-whole-archive \
+               -Wl,--no-undefined \
+               -Wl,--whole-archive,$(COMBINED_SEN_LIBRARIES) -Wl,--no-whole-archive \
                 -Wl,$(COMBINED_LIBS) \
                -Wl,--soname=$(notdir $(TARGET_BIN_DEBUG))
 
@@ -121,13 +120,14 @@ else
 
 SO_LDFLAGS   = $(COMMON_LDFLAGS) \
                $(STATIC_CPP_FLAG) \
-               -Wl,--whole-archive,$(SEN_LIBS) -Wl,--no-whole-archive \
+               -Wl,--no-undefined \
+               -Wl,--whole-archive,$(COMBINED_SEN_LIBRARIES) -Wl,--no-whole-archive \
                 -Wl,$(COMBINED_LIBS) \
                -Wl,--soname=$(notdir $(TARGET_SO_RELEASE))
 
 SO_LDFLAGS_DEBUG = $(COMMON_LDFLAGS) \
-               $(STATIC_CPP_FLAG) \
-               -Wl,--whole-archive,$(SEN_LIBS) -Wl,--no-whole-archive \
+               -Wl,--no-undefined \
+               -Wl,--whole-archive,$(COMBINED_SEN_LIBRARIES) -Wl,--no-whole-archive \
                 -Wl,$(COMBINED_LIBS) \
                -Wl,--soname=$(notdir $(TARGET_SO_DEBUG))
 endif
@@ -143,12 +143,12 @@ EXPORT_DEF = -exported_symbols_list exports_Darwin.map
 #TODO: Revisit the need to replace commas with spaces.
 ## Transform the SEN_LIBS to replace commas with spaces. This platform separates lib names with
 ## spaces.
-SIMBA_LIBS_NORMALIZED = $(subst $(comma),$(space),$(SEN_LIBS))
+SIMBA_LIBS_NORMALIZED = $(subst $(comma),$(space),$(COMBINED_SEN_LIBRARIES))
 
 
 OCI_LIBS = -locci -lclntsh
 
-COMMON_LDFLAGS = -L$(ICULIB_PATH) $(ICU_LIBS) $(EXPORT_DEF) -L$(OCI_LIB_PATH) $(OCI_LIBS)
+COMMON_LDFLAGS = -L$(ICULIB_PATH) $(ICU_LIBS) $(EXPORT_DEF) -L$(OCI_LIBRARY_DIR) $(OCI_LIBS)
 
 ifeq ($(BUILDSERVER),exe)
 
