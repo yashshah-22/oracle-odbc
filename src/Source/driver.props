@@ -155,8 +155,8 @@
   </PropertyGroup>
   
   <PropertyGroup>
-	<!-- ADDITIONAL COMPILER OPTIONS -->
-	<S_VS_COMP_OPT>/GL /O2 /MP</S_VS_COMP_OPT>
+    <!-- ADDITIONAL COMPILER OPTIONS -->
+    <S_VS_COMP_OPT>/GL /O2 /MP</S_VS_COMP_OPT>
     <S_VS_LINK_OPT>/LTCG</S_VS_LINK_OPT>
     <S_gcc4_4_OPT>-DHAVE_CONFIG_H</S_gcc4_4_OPT>
     <S_gcc4_8_OPT>-funroll-loops</S_gcc4_8_OPT>
@@ -165,12 +165,12 @@
     <!-- Post-build XCopy for Windows platforms -->
     <XCOPY_OUT_DIR>../Bin/$(C_BLD_DIR)</XCOPY_OUT_DIR>
 	
-	<S_gcc4_4_OPT>-DWITH_OPENSSL -DWITH_GZIP</S_gcc4_4_OPT>
+    <S_gcc4_4_OPT>-DWITH_OPENSSL -DWITH_GZIP</S_gcc4_4_OPT>
     <S_gcc4_8_OPT>-funroll-loops</S_gcc4_8_OPT>
     <S_gcc4_9_OPT></S_gcc4_9_OPT>
     <S_xcode5_1_OPT>-DWITH_OPENSSL -DWITH_GZIP</S_xcode5_1_OPT>
 	
-	<STD_POSTBLD_XCOPY>
+    <STD_POSTBLD_XCOPY>
     </STD_POSTBLD_XCOPY>
     <DRV_XCOPY>
     xcopy /Y /D "$(SEN-SDK_ODBC_DIR)\ErrorMessages\en-US\ODBCMessages.xml" ..\ErrorMessages\en-US 
