@@ -5,14 +5,6 @@
 # Master NV makefile for Plugin.
 #===================================================================================================
 
-## Start of get variables from MS props file
-# Note that P4_ROOT must be set.
-$(info Starting Plugin MakeFile)
-
-ifeq ($(P4_ROOT),)
-$(error Must set P4_ROOT variable to the perforce root.)
-endif
-
 PROPSFILE:=$(wildcard ../Source/OracleODBCClientPlugin/driver.props)
 ifeq ($(words $(PROPSFILE)),0)
 $(error Unable to find an _NV.props file)
@@ -75,7 +67,7 @@ ALL_TARGETS = $(LIBS) $(SHAREDLIBS) $(BINS)
 ##--------------------------------------------------------------------------------------------------
 ## Setting up global platform information.
 ##--------------------------------------------------------------------------------------------------
-include $(SIMBAENGINE_DIR)/Makefiles/Platform.mak
+include ../../dependencies/first-party/shared-makefiles/Platform.mak
 
 
 ##--------------------------------------------------------------------------------------------------
@@ -86,5 +78,5 @@ default: all
 
 all: release
 
-include $(SIMBAENGINE_DIR)/Makefiles/Master_Targets.mak
-include $(SIMBAENGINE_DIR)/Makefiles/Master_Eval_Targets.mak
+include ../../dependencies/first-party/shared-makefiles/Master_Targets.mak
+include ../../dependencies/first-party/shared-makefiles/Master_Eval_Targets.mak
