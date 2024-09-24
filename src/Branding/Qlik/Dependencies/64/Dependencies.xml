@@ -13,11 +13,11 @@
 <Target>lib\sbicuuc71_64.dll</Target>
 </File>
 <File>
-<Source>..\Common\openssl\3.0.8\vs2022\release64mt\lib\OpenSSL64.DllA\libcrypto-3-x64.dll</Source>
+<Source>..\Common\openssl\3.0.15\vs2022\release64mt\lib\OpenSSL64.DllA\libcrypto-3-x64.dll</Source>
 <Target>lib\libcrypto-3-x64.dll</Target>
 </File>
 <File>
-<Source>..\Common\openssl\3.0.8\vs2022\release64mt\lib\OpenSSL64.DllA\libssl-3-x64.dll</Source>
+<Source>..\Common\openssl\3.0.15\vs2022\release64mt\lib\OpenSSL64.DllA\libssl-3-x64.dll</Source>
 <Target>lib\libssl-3-x64.dll</Target>
 </File>
 </Dependencies>
