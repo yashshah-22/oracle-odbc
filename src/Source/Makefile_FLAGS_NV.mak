@@ -98,7 +98,7 @@ else
 COMMON_LDFLAGS = $(EXPORT_DEF) -L$(OCI_LIBRARY_DIR) $(OCI_LIBS)\
                 -Wl,-rpath='$$ORIGIN' \
                -Wl,-rpath='$$ORIGIN/ThirdParty/.' -L$(ICULIB_PATH) $(ICU_LIBS) \
-               -Wl,-rpath='$$ORIGIN/ThirdParty/.' -L$(OPENSSLLIB_PATH)$(RELEASEDIR)/lib $(OPENSSL_LIBS) -ldl -lrt
+               -Wl,-rpath='$$ORIGIN/ThirdParty/.' -L$(OPENSSLLIB_DIR)$(RELEASEDIR)/lib $(OPENSSL_LIBS) -ldl -lrt
 endif
 
 ifeq ($(BUILDSERVER),exe)
