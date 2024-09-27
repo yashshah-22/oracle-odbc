@@ -111,8 +111,8 @@
     </PostBuild>
 
     <!--perpare the commmon.zip for footprint reduction-->
-    <!--Import>Config/Projects/DriverSharedODBC/Compile/CommonZip.build</Import-->
-    <Import>CommonZip.build</Import>
+    <Import>Config/Projects/DriverSharedODBC/Compile/CommonZip.build</Import>
+    <!--Import>CommonZip.build</Import-->
 
     <!--perpare the zip for veracode scan-->
     <Import veracode='1' buildtarget='debug'>Config/Projects/DriverSharedODBC/Compile/VeracodeZip.stash</Import>
