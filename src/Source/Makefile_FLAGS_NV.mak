@@ -85,6 +85,7 @@ OCI_LIBS = -locci -lclntsh
 
 # Required flag for centos7 gcc5_5 builds as centos7 doesn't come with gcc5_5 installed.
 STATIC_CPP_FLAG = -static-libstdc++
+OPENSSLLIB_DIR = ../../../artifacts/openssl/3.0.15/base/centos7/gcc5_5/	
 
 ifeq ($(USE_DYNAMIC_LINKING), 0)
   ## Statically linked
@@ -97,7 +98,7 @@ else
 COMMON_LDFLAGS = $(EXPORT_DEF) -L$(OCI_LIBRARY_DIR) $(OCI_LIBS)\
                 -Wl,-rpath='$$ORIGIN' \
                -Wl,-rpath='$$ORIGIN/ThirdParty/.' -L$(ICULIB_PATH) $(ICU_LIBS) \
-               -Wl,-rpath='$$ORIGIN/ThirdParty/.' -L$(OPENSSLLIB_PATH) $(OPENSSL_LIBS) -ldl -lrt
+               -Wl,-rpath='$$ORIGIN/ThirdParty/.' -L$(OPENSSLLIB_PATH)$(RELEASEDIR)/lib $(OPENSSL_LIBS) -ldl -lrt
 endif
 
 ifeq ($(BUILDSERVER),exe)
