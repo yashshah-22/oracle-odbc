@@ -1,15 +1,15 @@
 <?xml version="1.0"?>
 <Dependencies>
 <File>
-<Source>..\Common\icu\71.1.x\vs2022\release32mt\lib\sbicudt71_32.dll</Source>
+<Source>..\Common\icu\71.1\vs2022\release32mt\lib\sbicudt71_32.dll</Source>
 <Target>lib\sbicudt71_32.dll</Target>
 </File>
 <File>
-<Source>..\Common\icu\71.1.x\vs2022\release32mt\lib\sbicuin71_32.dll</Source>
+<Source>..\Common\icu\71.1\vs2022\release32mt\lib\sbicuin71_32.dll</Source>
 <Target>lib\sbicuin71_32.dll</Target>
 </File>
 <File>
-<Source>..\Common\icu\71.1.x\vs2022\release32mt\lib\sbicuuc71_32.dll</Source>
+<Source>..\Common\icu\71.1\vs2022\release32mt\lib\sbicuuc71_32.dll</Source>
 <Target>lib\sbicuuc71_32.dll</Target>
 </File>
 <File>
