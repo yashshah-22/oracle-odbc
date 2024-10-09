@@ -3,28 +3,27 @@ Simba Oracle ODBC Data Connector Release Notes
 ==============================================================================
 
 The release notes provide details of enhancements, features, known issues, and 
-workflow changes in Simba Oracle ODBC Connector 2.0.10, as well as the version 
+workflow changes in Simba Oracle ODBC Connector 2.0.12, as well as the version 
 history. 
 
 
-2.0.10 =======================================================================
+2.0.12 =======================================================================
 
-Released 2024-05-24
+Released 2024-10-11
 
 Enhancements & New Features
   
- * [ORCL-908] Ubuntu support
-   
-   The connector now supports Ubuntu 22.04. For supported versions, see the
-   Installation and Configuration Guide. 
+ * [ORCL-932] Updated OpenSSL library
+
+   The connector now supports OpenSSL 3.0.15. Previously, the connector used 
+   3.0.13.  
+
+ * Updated Visual Studio support
+
+   The connector now supports Windows Visual Studio 2022. For supported 
+   versions, see the Installation and Configuration Guide.
 
   
-Resolved Issues
-The following issue has been resolved in Simba Oracle ODBC Connector 2.0.10.
-
- * [ORCL-895] When using prepared queries the variable type was not bound.
-
-
 Known Issues
 The following are known issues that you may encounter due to limitations in 
 the data source, the connector, or an application.
@@ -45,11 +44,11 @@ Workflow Changes =============================================================
 The following changes may disrupt established workflows for the connector.
 
 
-Upcoming ---------------------------------------------------------------------
+2.0.12 -----------------------------------------------------------------------
 
- * Removing support for Visual C++ Redistributable for Visual Studio 2015
+ * Removed support for Visual C++ Redistributable for Visual Studio 2015
 
-   In the next release, the connector will no longer support Visual C++ 
+   Beginning with this release, the connector no longer supports Visual C++ 
    Redistributable for Visual Studio 2015. For information about the supported
    Visual C++ Redistributable for Visual Studio versions, see the Installation
    and Configuration Guide.
@@ -124,6 +123,24 @@ Upcoming ---------------------------------------------------------------------
 
 
 Version History ==============================================================
+
+2.0.10 -----------------------------------------------------------------------
+
+Released 2024-05-24
+
+Enhancements & New Features
+  
+ * [ORCL-908] Ubuntu support
+   
+   The connector now supports Ubuntu 22.04. For supported versions, see the
+   Installation and Configuration Guide. 
+
+  
+Resolved Issues
+The following issue has been resolved in Simba Oracle ODBC Connector 2.0.10.
+
+ * [ORCL-895] When using prepared queries the variable type was not bound.
+
 
 2.0.9 ------------------------------------------------------------------------
 
