@@ -26,9 +26,9 @@
         <INNERZIP64 platform='OSX,OSX_ARM'>SimbaODBCDriverfor$(DRV_PUBLICNAME)_$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)</INNERZIP64>
         <INNERZIP64 skip_platform='OSX,OSX_ARM'>SimbaODBCDriverfor$(DRV_PUBLICNAME)64_$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)</INNERZIP64>
         
-        <MSIPREFIX skip_customer='Google'>$(DRV_BRAND) $(DRV_PUBLICNAME) $(MAJOR_V).$(MINOR_V)</MSIPREFIX>
+        <MSIPREFIX skip_customer='Google'>$(DRV_BRAND)$(DRV_PUBLICNAME)ODBC$(BITNESS)</MSIPREFIX>
         <MSIPREFIX customer='Google'>SimbaODBCDriverfor$(DRV_PUBLICNAME)$(BITNESS)_$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)</MSIPREFIX>
-        <RPMPREFIX>$(DRV_BRAND)$(DRV_PUBLICNAME)ODBC-$(BITNESS)-$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)</RPMPREFIX>
+        <RPMPREFIX>$(DRV_BRAND)$(DRV_PUBLICNAME)ODBC-$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)</RPMPREFIX>
         <DEB_NAME>$(DRV_BRAND)ODBCDriverfor$(DRV_PUBLICNAME)$(BITNESS)_$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)-$(DEB_RELEASE)_$(DEB_ARCH)</DEB_NAME>
         <DMGPREFIX skip_customer='Google'>$(DRV_BRAND)$(DRV_PUBLICNAME)ODBC</DMGPREFIX>
         <DMGPREFIX customer='Google'>SimbaODBCDriverfor$(DRV_PUBLICNAME)-$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)</DMGPREFIX>
@@ -37,7 +37,7 @@
         <INSTALLDIR platform='OSX,OSX_ARM'>/Library/$(DRV_BRAND_LOWER)/$(DRV_PUBLICNAME_LOWER)odbc</INSTALLDIR>
         <OUTERPKG_NAME skip_customer='Google'>$(DRV_BRAND)ODBCDriverfor$(DRV_PUBLICNAME)</OUTERPKG_NAME>
         <OUTERPKG_NAME customer='Google'>SimbaODBCDriverfor$(DRV_PUBLICNAME)</OUTERPKG_NAME>
-        <DMGVOLNAME skip_customer='Google'>$(DRV_BRAND)ODBCDriverfor$(DRV_PUBLICNAME)</DMGVOLNAME>
+        <DMGVOLNAME skip_customer='Google'>$(DRV_BRAND)$(DRV_PUBLICNAME)ODBC</DMGVOLNAME>
         <DMGVOLNAME customer='Google'>SimbaODBCDriverfor$(DRV_PUBLICNAME)</DMGVOLNAME>
         <DSN32 platform='Windows'>Google BigQuery</DSN32>
         <DSN64 platform='Windows,OSX'>Google BigQuery</DSN64>
