@@ -17,7 +17,7 @@
 			<Source>$(GIT_MAIN_REPO)/src/Makefiles/OracleODBCCustomPlugin_NV.mak</Source>
 		</Make>
 	</Build>
-	<Import skip_platform="OSX,OSX_ARM">Config/Projects/DriverSharedODBC/Compile/Insight/InsightServer.build/InsightServer.build</Import>
+	<Import skip_platform="OSX,OSX_ARM">Config/Projects/DriverSharedODBC/Compile/Insight/InsightServer.build</Import>
 	<!-- Copy the additional OCI libraries into the driver folder-->
 	<Copy dest='$(STAGING_DIR)/drv/lib'>
 		<Source os='Windows'>$(ARTIFACT_LIBRARY_DIR)/oracle-oci/$(ORACLE-OCI_V)/$(ORACLE-OCI_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/lib/oci.dll</Source>
