@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--We will change some folder structure and naming convention on NFS-->
+<Project>
+	<Import>Branch.settings</Import>
+	<!--Compile driver and copy standard files-->
+	<Import>UpdateVersion.build</Import>
+	<PreBuild>
+		<Rename newname='$(PROJECT_NAME)_NV.sln'>$(DRIVER_DIR)/$(PROJECT_NAME)/$(DRV_BRANCH)/Product/Source/$(PROJECT_NAME)_$(COMPILER)_NV.sln</Rename>
+	</PreBuild>
+	<Build os="Windows">
+		<VisualStudio>
+			<Source>$(GIT_MAIN_REPO)/src/Source/OracleODBCClientPlugin/OracleODBCClientPlugin_$(COMPILER)_NV.sln</Source>
+		</VisualStudio>
+	</Build>
+	<Build os="Posix">
+		<Make>
+			<Source>$(GIT_MAIN_REPO)/src/Makefiles/OracleODBCCustomPlugin_NV.mak</Source>
+		</Make>
+	</Build>
+	<Import skip_platform="OSX,OSX_ARM">InsightServer.build</Import>
+	<!-- Copy the additional OCI libraries into the driver folder-->
+	<Copy dest='$(STAGING_DIR)/drv/lib'>
+		<Source os='Windows'>$(ARTIFACT_LIBRARY_DIR)/oracle-oci/$(ORACLE-OCI_V)/$(ORACLE-OCI_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/lib/oci.dll</Source>
+		<Source os='Windows'>$(ARTIFACT_LIBRARY_DIR)/oracle-oci/$(ORACLE-OCI_V)/$(ORACLE-OCI_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/lib/oraociei*.dll</Source>
+		<Source os='Windows'>$(ARTIFACT_LIBRARY_DIR)/oracle-oci/$(ORACLE-OCI_V)/$(ORACLE-OCI_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/lib/oraociicus*.dll</Source>
+		<Source os='Windows'>$(ARTIFACT_LIBRARY_DIR)/oracle-oci/$(ORACLE-OCI_V)/$(ORACLE-OCI_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/lib/oraons.dll</Source>
+		<Source os="Posix">$(ARTIFACT_LIBRARY_DIR)/oracle-oci/$(ORACLE-OCI_V)/$(ORACLE-OCI_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/lib/*</Source>
+	</Copy>
+	<PostBuild>
+		<Copy dest='$(STAGING_DIR)/drv/ErrorMessages/en-US'>
+			<Source>$(GIT_MAIN_REPO)/src/ErrorMessages/en-US/*.xml</Source>
+			<Source>$(SIMBAENGINE_DIR)/ErrorMessages/en-US/ODBCMessages.xml</Source>
+			<Source>$(SIMBAENGINE_DIR)/ErrorMessages/en-US/SQLEngineMessages.xml</Source>
+			<Source>$(SIMBAENGINE_DIR)/ErrorMessages/en-US/CSCommonMessages.xml</Source>
+			<Source>$(SIMBAENGINE_DIR)/ErrorMessages/en-US/ServerMessages.xml</Source>
+			<Source>$(DRIVERSUPPORT_DIR)/errormessages/en-US/DSMessages.xml</Source>
+		</Copy>
+		<Copy dest='$(STAGING_DIR)/drv/lib'>
+			<Source>$(GIT_MAIN_REPO)/src/Bin/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/*</Source>
+			<Source platform="OSX,OSX_ARM">$(GIT_MAIN_REPO)/src/Bin/$(DISTRIBUTION)/$(COMPILER)/release3264/*</Source>
+			<Source os="Posix">$(ARTIFACT_LIBRARY_DIR)/oracle-oci/$(ORACLE-OCI_V)/$(ORACLE-OCI_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/lib/*</Source>
+		</Copy>
+		<Remove platform="OSX,OSX_ARM">$(STAGING_DIR)/drv/lib/*.dSYM</Remove>
+		<Rename platform='OSX,OSX_ARM' newname='anglesfororacleodbc_sb64'>$(STAGING_DIR)/drv/lib/anglesfororacleodbc_sbuniversal</Rename>
+		<Remove platform='OSX,OSX_ARM'>$(STAGING_DIR)/drv/lib/anglesfororacleodbc_sbu</Remove>
+		<Remove platform='OSX,OSX_ARM'>$(STAGING_DIR)/drv/lib/libanglesfororacleodbc_sb.dylib</Remove>
+		<Command platform='OSX,OSX_ARM' verbose='true'>install_name_tool -change @rpath/libocci.dylib.19.1 @loader_path/libocci.dylib.19.1 $(STAGING_DIR)/drv/lib/anglesfororacleodbc_sb64</Command>
+		<Command platform='OSX,OSX_ARM' verbose='true'>install_name_tool -change @rpath/libclntsh.dylib.19.1 @loader_path/libclntsh.dylib.19.1 $(STAGING_DIR)/drv/lib/anglesfororacleodbc_sb64</Command>
+		<!-- Copy GatewayAdapter specific did file to drv lib -->
+		<Copy dest='$(STAGING_DIR)/drv/lib'>
+			<Source>$(GIT_MAIN_REPO)/src/Branding/Oracle/Simba/GatewayAdapter/*.did</Source>
+		</Copy>
+		<Copy os="Windows" dest='$(STAGING_DIR)/drv/pdb/$(DRV_NAME_LOWER)/$(BITNESS)'>
+			<Source>$(STAGING_DIR)/drv/pdb/*.pdb</Source>
+		</Copy>
+		<Remove>$(STAGING_DIR)/drv/pdb/*.pdb</Remove>
+		<!-- Gateway files -->
+		<Copy dest='$(STAGING_DIR)/drv/Dependency'>
+			<Source>$(GIT_MAIN_REPO)/src/DependencyGeneration/$(DISTRIBUTION)/$(RELEASEDIR)/*</Source>
+			<Source>$(GIT_MAIN_REPO)/dependencies/first-party/shared-importdependencies/Source/$(DISTRIBUTION)/*</Source>
+		</Copy>
+		<Copy dest='$(STAGING_DIR)/drv/Branding'>
+			<Source>$(GIT_MAIN_REPO)/src/Branding/*</Source>
+		</Copy>
+		<Copy dest='$(STAGING_DIR)/drv'>
+			<Source>$(GIT_MAIN_REPO)/src/Manifests</Source>
+			<Source>$(GIT_MAIN_REPO)/src/Tools</Source>
+			<Source os="Windows">$(GIT_MAIN_REPO)/src/Installer/WiX/$(PRODUCT_NAME)Installer/MergeModules</Source>
+			<Source>$(ARTIFACT_LIBRARY_DIR)/shared-licensing/$(SHARED-LICENSING_V)/base/$(DISTRIBUTION)/$(COMPILER)/$(BUILDTARGET)$(BITNESS)/EULA</Source>
+		</Copy>
+		<Copy dest='$(STAGING_DIR)/drv/Metadata'>
+			<Source>$(GIT_MAIN_REPO)/src/GatewayAdapter/*</Source>
+			<Source>$(GIT_MAIN_REPO)/src/Source/OracleODBCClientPlugin/ClientPluginManifest.xml</Source>
+		</Copy>
+	</PostBuild>
+	<!-- Remove unnecessary placeholder text files-->
+	<Remove>$(STAGING_DIR)/drv/Branding/$(DRV_BRAND)/$(EULADIR)/placeholder.txt</Remove>
+	<!--Copy standard files into proper locations-->
+	<Import>Config/Projects/DriverSharedODBC/Compile/Insight/InsightServer.stash</Import>
+</Project>
