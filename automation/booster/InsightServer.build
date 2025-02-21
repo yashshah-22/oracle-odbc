@@ -12,7 +12,7 @@
 	
 	<PreBuild compiler="vs2022">
         <Remove>$(GIT_MAIN_REPO)/src/Source/$(PROJECT_NAME)_NV.sln</Remove>
-        <Rename newname='$(PROJECT_NAME)_NV.sln'>$(GIT_MAIN_REPO)/src/Source/$(PROJECT_NAME)_vs2015_NV.sln</Rename>
+        <Rename newname='$(PROJECT_NAME)_NV.sln'>$(GIT_MAIN_REPO)/src/Source/$(PROJECT_NAME)_vs2022_NV.sln</Rename>
     </PreBuild>
     
     <Build os="Windows">
