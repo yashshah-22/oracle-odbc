@@ -29,7 +29,7 @@
     <S_EXPAT_VARIANT Condition="'$(S_EXPAT_VARIANT)'==''">base</S_EXPAT_VARIANT>
 	
     <!-- ARTIFACT LIBRARY LOCATION -->
-    <ARTIFACT_LIBRARY_DIR Condition="'$(ARTIFACT_LIBRARY_DIR)'==''">C:\BitWorkspace\packagey\artifact-library</ARTIFACT_LIBRARY_DIR>
+    <ARTIFACT_LIBRARY_DIR Condition="'$(ARTIFACT_LIBRARY_DIR)'==''">../../../../artifacts</ARTIFACT_LIBRARY_DIR>
 	
 	<!-- Extra includes path from src\source -->
 	<SOURCE_INCLUDE_DIR Condition="'$(SOURCE_INCLUDE_DIR)'==''">..\..\Source</SOURCE_INCLUDE_DIR>
