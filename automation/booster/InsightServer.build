@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+    <!--Validate the error messages-->
+    <ValidateXML platform="Windows,OSX,Linux">
+        <Source>$(GIT_MAIN_REPO)/src/ErrorMessages</Source>
+    </ValidateXML>
+
+    <PreBuild compiler="vs2015">
+        <Remove>$(GIT_MAIN_REPO)/src/Source/$(PROJECT_NAME)_NV.sln</Remove>
+        <Rename newname='$(PROJECT_NAME)_NV.sln'>$(GIT_MAIN_REPO)/src/Source/$(PROJECT_NAME)_vs2015_NV.sln</Rename>
+    </PreBuild>
+	
+	<PreBuild compiler="vs2022">
+        <Remove>$(GIT_MAIN_REPO)/src/Source/$(PROJECT_NAME)_NV.sln</Remove>
+        <Rename newname='$(PROJECT_NAME)_NV.sln'>$(GIT_MAIN_REPO)/src/Source/$(PROJECT_NAME)_vs2015_NV.sln</Rename>
+    </PreBuild>
+    
+    <Build os="Windows">
+        <VisualStudio target='$(BUILDTARGET)_server'>
+            <Source>$(GIT_MAIN_REPO)/src/Source/$(PROJECT_NAME)_NV.sln</Source>
+        </VisualStudio>
+    </Build>
+    <Build os="Posix">
+        <Make target="BUILDSERVER=exe">
+            <Source>$(GIT_MAIN_REPO)/src/Makefiles/$(PROJECT_NAME)_NV.mak</Source>
+        </Make>
+    </Build>
+
+    <PostBuild>
+        <Copy dest='$(STAGING_DIR)/drv/ErrorMessages/en-US'>
+            <Source>$(GIT_MAIN_REPO)/src/ErrorMessages/en-US/*.xml</Source>
+            <Source>$(SIMBAENGINE_DIR)/ErrorMessages/en-US/CSCommonMessages.xml</Source>
+            <Source>$(SIMBAENGINE_DIR)/ErrorMessages/en-US/ODBCMessages.xml</Source>
+            <Source>$(SIMBAENGINE_DIR)/ErrorMessages/en-US/ServerMessages.xml</Source>
+            <Source>$(SIMBAENGINE_DIR)/ErrorMessages/en-US/SQLEngineMessages.xml</Source>
+            <Source>$(DRIVERSHARED_DIR)/DriverSupport/$(SEN_BRANCH)/ErrorMessages/en-US/DSMessages.xml</Source>
+        </Copy>
+
+        <Copy dest='$(STAGING_DIR)/drv/lib' required='true'>
+            <Source os="Windows">$(GIT_MAIN_REPO)/src/Bin/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/*.exe</Source>
+            <Source os="Windows">$(GIT_MAIN_REPO)/src/Bin/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/*.dll</Source>
+            <Source os="Posix">$(GIT_MAIN_REPO)/src/Bin/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/*</Source>
+        </Copy>
+
+        <!-- splitting this up as the files below may not be required -->
+        <Copy dest='$(STAGING_DIR)/drv/lib'>
+            <Source os="Windows">$(GIT_MAIN_REPO)/src/Bin/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/*.DllA</Source>
+        </Copy>
+
+        <Copy os="Windows" dest='$(STAGING_DIR)/drv/pdb'>
+            <Source>$(GIT_MAIN_REPO)/src/Bin/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/*.pdb</Source>
+        </Copy>
+        <Copy dest='$(STAGING_DIR)/drv/Dependency'>
+            <Source>$(GIT_MAIN_REPO)/src/DependencyGeneration/$(DISTRIBUTION)/$(RELEASEDIR)/*</Source>
+            <Source>$(SIMBASHARED_DIR)/ImportDependencies/$(IMPORTDEPENDENCY_BRANCH)/Source/$(DISTRIBUTION)/*</Source>
+        </Copy>
+        <Copy dest='$(STAGING_DIR)/drv/Touchstone/specific'>
+            <Source>$(GIT_MAIN_REPO)/src/Bamboo/TouchstoneTestLists</Source>
+            <Source>$(GIT_MAIN_REPO)/src/Tests/Envs</Source>
+            <Source>$(GIT_MAIN_REPO)/src/Tests/TestDefinitions</Source>
+        </Copy>
+        <!-- add the license files for retail builds -->
+        <Copy retail="1" dest='$(STAGING_DIR)/drv/Touchstone/specific/Licenses/'>
+            <Source platform="Windows">$(GIT_MAIN_REPO)/src/Tests/Licenses/Perpetual/Windows/*</Source>
+            <Source platform='OSX,OSX_ARM'>$(GIT_MAIN_REPO)/src/Tests/Licenses/Perpetual/OSX/*</Source>
+            <Source platform="Linux">$(GIT_MAIN_REPO)/src/Tests/Licenses/Perpetual/Linux/*</Source>
+        </Copy>
+        <Copy dest='$(STAGING_DIR)/drv/PerfTest'>
+            <Source>$(GIT_MAIN_REPO)/src/Tests/perftest/Bamboo/*</Source>
+        </Copy>
+        <!--
+        <Copy dest='$(STAGING_DIR)/drv/Touchstone/shared'>
+            <Source>$(DRIVER_DIR)/DriverTest/C++/TestDefinitions</Source>
+        </Copy>
+        -->
+        <Copy dest='$(STAGING_DIR)/drv'>
+            <Source>$(GIT_MAIN_REPO)/src/Branding</Source>
+            <Source>$(GIT_MAIN_REPO)/src/Manifests</Source>
+            <Source>$(GIT_MAIN_REPO)/src/Tools</Source>
+            <Source os="Windows">$(GIT_MAIN_REPO)/src/Installer/WiX/$(PROJECT_NAME)Installer/MergeModules</Source>
+            <Source>$(DRIVERSHARED_DIR)/DriverSupport/$(SEN_BRANCH)/Certificates</Source>
+            <Source>$(SIMBASHARED_DIR)/Licensing/$(LICENSE_BRANCH)/EULA</Source>
+        </Copy>
+
+        <!-- Copy gateway metadata files -->
+        <Copy dest='$(STAGING_DIR)/drv/Metadata'>
+            <Source>$(GIT_MAIN_REPO)/src/GatewayAdapter/*</Source>
+        </Copy>
+        
+        <!-- Copy common third party manifests -->
+        <Copy dest='$(STAGING_DIR)/drv/Manifests'>
+            <Source>$(SIMBAENGINE_THIRDPARTY_DIR)/openssl/$(OPENSSL_V)/Manifests/*</Source>
+        </Copy>
+        
+        <!-- Copy common checklist files -->
+        <Copy dest='$(STAGING_DIR)/drv/PackageTest/DriverShared/PackageTest/OEM'>
+            <Source>$(DRIVERSHARED_DIR)/PackageTest/OEM/*</Source>
+        </Copy>
+    </PostBuild>
+
+    <!--perpare the commmon.zip for footprint reduction-->
+    <Import>Config/Projects/DriverSharedODBC/Compile/CommonZip.build</Import>
+
+    <!--perpare the zip for veracode scan-->
+    <Import veracode='1' buildtarget='debug'>Config/Projects/DriverSharedODBC/Compile/VeracodeZip.stash</Import>
+
+    <Import>Config/Projects/DriverSharedODBC/Compile/Insight/InsightServer.stash</Import>
+</Project>
