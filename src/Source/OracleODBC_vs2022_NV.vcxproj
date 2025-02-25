@@ -951,7 +951,7 @@ $(XCOPY)</Command>
       <ControlFlowGuard>Guard</ControlFlowGuard>
     </ClCompile>
     <ResourceCompile>
-      <PreprocessorDefinitions>_UNICODE;UNICODE;_VC80_UPGRADE=0x0710;%(PreprocessorDefinitions);_WIN64</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_UNICODE;UNICODE;_VC80_UPGRADE=0x0710;%(PreprocessorDefinitions)_WIN64_WIN64_WIN64;_WIN64;_WIN64;</PreprocessorDefinitions>
       <Culture>0x0409</Culture>
       <AdditionalIncludeDirectories>$(SIMBAENGINE_DIR)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <ResourceOutputFileName>$(IntDir)\Master.res</ResourceOutputFileName>
