@@ -104,5 +104,5 @@
     <!--perpare the zip for veracode scan-->
     <Import veracode='1' buildtarget='debug'>Config/Projects/DriverSharedODBC/Compile/VeracodeZip.stash</Import>
 
-    <Import>Config/Projects/DriverSharedODBC/Compile/Insight/InsightServer.stash</Import>
+    <Import>InsightServer.stash</Import>
 </Project>
