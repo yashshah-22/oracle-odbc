@@ -5,7 +5,7 @@
 	<!--Compile driver and copy standard files-->
 	<Import>UpdateVersion.build</Import>
 	<PreBuild>
-		<Rename newname='$(PROJECT_NAME)_NV.sln'>$(DRIVER_DIR)/$(PROJECT_NAME)/$(DRV_BRANCH)/Product/Source/$(PROJECT_NAME)_$(COMPILER)_NV.sln</Rename>
+		<Rename newname='$(PROJECT_NAME)_NV.sln'>$(GIT_MAIN_REPO)/src/Source/$(PROJECT_NAME)_$(COMPILER)_NV.sln</Rename>
 	</PreBuild>
 	<Build os="Windows">
 		<VisualStudio>
