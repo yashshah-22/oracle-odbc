@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project>
     <!--Zip and stash-->
-    <ZIP_NAME>$(STAGING_DIR)/$(ARTIFACT_NAME)</ZIP_NAME>
-    <Zip dest='$(ZIP_NAME)' exclude_root='true'>$(STAGING_DIR)/drv</Zip>
-	<S3 dest='$(S3_BUILD_ARTIFACT_DIR)' required='true'>
-	   <Source>$(STAGING_DIR)/$(ARTIFACT_NAME)</Source>
-	</S3>
+    <Zip dest='$(STAGING_DIR)/$(ARTIFACT_NAME)' exclude_root='true'>$(STAGING_DIR)/drv</Zip>
+		<S3 dest='$(S3_BUILD_ARTIFACT_DIR)' required='true'>
+			<Source>$(STAGING_DIR)/$(ARTIFACT_NAME)</Source>
+		</S3>
 </Project>
