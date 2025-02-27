@@ -76,5 +76,5 @@
 	<!-- Remove unnecessary placeholder text files-->
 	<Remove>$(STAGING_DIR)/drv/Branding/$(DRV_BRAND)/$(EULADIR)/placeholder.txt</Remove>
 	<!--Copy standard files into proper locations-->
-	<Import>Config/Projects/DriverSharedODBC/Compile/Insight/InsightServer.stash</Import>
+	<Import>InsightServer.stash</Import>
 </Project>
