@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+    <Import>Branch.settings</Import>
+    <Prepare> s3://simba-bamboo-data-lake/artifact-library/first-party/shared-anglesviews/1.0/base/w2016/vs2022/
+		<S3 action='extract' dest='$(STAGING_DIR)/drv_64/AOViews'>
+			<Source platform='Windows'>$(ARTIFACT_LIBRARY_DIR)/first-party/shared-anglesviews/1.0/base/w2016/vs2022/release64mt.zip</Source>
+            <!-- Remove hard code values after BTA fix -->
+            <!-- <Source platform='OSX,OSX_ARM'>$(S3_DRV_ANGLESVIEWS_DIR)/osx11arm/xcode13_2/AnglesViews_release_64-universal.tar.gz</Source> -->
+		</S3>
+    </Prepare>
+
+    <Import>Config/Projects/DriverSharedODBC/Package/Insight/PrepAdapterPackage.build</Import>
+    <Import>Config/Projects/SQLInsight/CommonPlugin.build</Import>
+
+	<!-- Copy JDBC Custom Data Type Plugin-->
+	<S3 action='extract' dest='$(STAGING_DIR)/$(ADAPTER_PACKAGE64)/Plugin/universal'>
+		<Source>$(S3_BUILD_ARTIFACT_DIR)/JDBCCustomDataTypePlugin_$(PRODUCT)_jdk1_8.zip</Source>
+	</S3>
+
+    <Package brand='$(STAGING_DIR)/drv_64/Branding/$(DRV_BRAND)/Branding.config'>
+        <Copy dest='$(STAGING_DIR)/$(ADAPTER_PACKAGE64)/Adapter'>
+            <Source>$(STAGING_DIR)/drv_64/Branding/$(DRV_BRAND)/GatewayAdapter/AnglesforOracle/*.did</Source>
+            <Source platform='OSX,OSX_ARM'>$(STAGING_DIR)/drv_64/Metadata/AnglesForOracle/OSX/64/anglesfororacleAdapter.plist</Source>
+            <Source platform='OSX,OSX_ARM'>$(STAGING_DIR)/drv_64/Metadata/AnglesForOracle/OSX/64/simba.anglesfororacleodbc.ini</Source>
+        </Copy>
+        
+        <Remove>$(STAGING_DIR)/$(ADAPTER_PACKAGE64)/Adapter/OracleODBC.did</Remove>
+        <Remove>$(STAGING_DIR)/$(ADAPTER_PACKAGE64)/Metadata/*</Remove>
+        <Remove>$(STAGING_DIR)/$(ADAPTER_PACKAGE64)/Misc/*</Remove>
+
+        <Copy dest='$(STAGING_DIR)/$(ADAPTER_PACKAGE64)/Metadata'>
+            <Source>$(STAGING_DIR)/drv_64/Metadata/AnglesForOracle/AdapterETW.xml</Source>
+            <Source>$(STAGING_DIR)/drv_64/Metadata/AnglesForOracle/AdapterGDSNPropertiesScreen.xml</Source>
+            <Source>$(STAGING_DIR)/drv_64/Metadata/AnglesForOracle/AdapterPropertiesScreen.xml</Source>
+            <Source skip_platform='OSX,OSX_ARM'>$(STAGING_DIR)/drv_64/Metadata/AnglesForOracle/$(PLATFORM)/64/AdapterManifest.xml</Source>
+            <Source platform='OSX,OSX_ARM'>$(STAGING_DIR)/drv_64/Metadata/AnglesForOracle/OSX/64/AdapterManifest.xml</Source>
+            <Source platform='Windows'>$(STAGING_DIR)/drv_64/Metadata/AnglesForOracle/$(PLATFORM)/64/AdapterRegistrySettings.xml</Source>
+        </Copy>
+
+        <Copy dest='$(STAGING_DIR)/$(ADAPTER_PACKAGE64)/Adapter/AOViews'>
+            <Source skip_platform='OSX,OSX_ARM'>$(STAGING_DIR)/drv_64/AOViews/$(RELEASEDIR)/*.$(LIBEXT)</Source>
+            <Source platform='OSX,OSX_ARM'>$(STAGING_DIR)/drv_64/AOViews/release64-universal/*.$(LIBEXT)</Source>
+            <Source>$(STAGING_DIR)/drv_64/Metadata/AnglesForOracle/AnglesViews.config</Source>
+            <Source platform='Windows'>$(STAGING_DIR)/drv_64/AOViews/$(RELEASEDIR)/*.DllA</Source>
+        </Copy>
+        
+        <Remove platform='Windows'>$(STAGING_DIR)/$(ADAPTER_PACKAGE64)/Adapter/AOViews/LibCurl64.DllA/*.pdb</Remove>
+        <Remove platform='Windows'>$(STAGING_DIR)/$(ADAPTER_PACKAGE64)/Adapter/AOViews/OpenSSL64.DllA/*.pdb</Remove>
+        <Remove platform='Windows'>$(STAGING_DIR)/$(ADAPTER_PACKAGE64)/Adapter/AOViews/LibCurl64.DllA/OpenSSL64.DllA/*.pdb</Remove>
+        <Remove platform='Windows'>$(STAGING_DIR)/$(ADAPTER_PACKAGE64)/Adapter/AOViews/sbicutu*</Remove>
+        <Remove platform='Windows'>$(STAGING_DIR)/$(ADAPTER_PACKAGE64)/Adapter/AOViews/sbicuio*</Remove>
+        <Remove platform='Windows'>$(STAGING_DIR)/$(ADAPTER_PACKAGE64)/Adapter/AOViews/sbtestplug*</Remove>
+        <Remove platform='Windows'>$(STAGING_DIR)/$(ADAPTER_PACKAGE64)/Adapter/AOViews/icudt*</Remove>
+
+        <Rename newname='AOViews.$(LIBEXT)'>$(STAGING_DIR)/$(ADAPTER_PACKAGE64)/Adapter/AOViews/AnglesViews.$(LIBEXT)</Rename>
+        
+        <Copy dest='$(STAGING_DIR)/$(ADAPTER_PACKAGE64)/Misc'>
+            <Source>$(STAGING_DIR)/drv_64/Branding/Simba/GatewayAdapter/AnglesforOracle/Docs/third-party-licenses.txt</Source>
+            <Source>$(STAGING_DIR)/drv_64/Branding/Simba/GatewayAdapter/AnglesforOracle/Docs/External/*</Source>
+        </Copy>
+    </Package>
+
+    <Package skip_platform='OSX,OSX_ARM' brand='$(STAGING_DIR)/drv_32/Branding/$(DRV_BRAND)/Branding.config'>
+        <Copy dest='$(STAGING_DIR)/$(ADAPTER_PACKAGE32)/Adapter'>
+            <Source>$(STAGING_DIR)/drv_32/Branding/$(DRV_BRAND)/GatewayAdapter/AnglesforOracle/*.did</Source>
+        </Copy>
+        
+        <Remove>$(STAGING_DIR)/$(ADAPTER_PACKAGE32)/Adapter/OracleODBC.did</Remove>
+        <Remove>$(STAGING_DIR)/$(ADAPTER_PACKAGE32)/Metadata/*</Remove>
+
+        <Copy dest='$(STAGING_DIR)/$(ADAPTER_PACKAGE32)/Metadata'>
+            <Source>$(STAGING_DIR)/drv_32/Metadata/AnglesForOracle/AdapterETW.xml</Source>
+            <Source>$(STAGING_DIR)/drv_32/Metadata/AnglesForOracle/AdapterGDSNPropertiesScreen.xml</Source>
+            <Source>$(STAGING_DIR)/drv_32/Metadata/AnglesForOracle/AdapterPropertiesScreen.xml</Source>
+            <Source>$(STAGING_DIR)/drv_32/Metadata/AnglesForOracle/$(PLATFORM)/32/AdapterManifest.xml</Source>
+            <Source platform='Windows'>$(STAGING_DIR)/drv_32/Metadata/AnglesForOracle/$(PLATFORM)/32/AdapterRegistrySettings.xml</Source>
+        </Copy>
+        
+        <Copy dest='$(STAGING_DIR)/$(ADAPTER_PACKAGE32)/Adapter/AOViews'>
+            <Source>$(STAGING_DIR)/drv_32/AOViews/$(BUILDTARGET)32mt/*.$(LIBEXT)</Source>
+            <Source>$(STAGING_DIR)/drv_64/Metadata/AnglesForOracle/AnglesViews.config</Source>
+            <Source platform='Windows'>$(STAGING_DIR)/drv_32/AOViews/$(BUILDTARGET)32mt/*.DllA</Source>
+        </Copy>   
+
+        <Remove platform='Windows'>$(STAGING_DIR)/$(ADAPTER_PACKAGE32)/Adapter/AOViews/LibCurl32.DllA/*.pdb</Remove>
+        <Remove platform='Windows'>$(STAGING_DIR)/$(ADAPTER_PACKAGE32)/Adapter/AOViews/OpenSSL32.DllA/*.pdb</Remove>
+        <Remove platform='Windows'>$(STAGING_DIR)/$(ADAPTER_PACKAGE32)/Adapter/AOViews/LibCurl32.DllA/OpenSSL32.DllA/*.pdb</Remove>
+        <Remove platform='Windows'>$(STAGING_DIR)/$(ADAPTER_PACKAGE32)/Adapter/AOViews/sb*</Remove>
+
+        <Rename newname='AOViews.$(LIBEXT)'>$(STAGING_DIR)/$(ADAPTER_PACKAGE32)/Adapter/AOViews/AnglesViews.$(LIBEXT)</Rename>
+
+        <Copy dest='$(STAGING_DIR)/$(ADAPTER_PACKAGE32)/Misc'>
+            <Source>$(STAGING_DIR)/drv_32/Branding/Simba/GatewayAdapter/AnglesforOracle/Docs/third-party-licenses.txt</Source>
+            <Source>$(STAGING_DIR)/drv_32/Branding/Simba/GatewayAdapter/AnglesforOracle/Docs/External/*</Source>
+        </Copy>
+    </Package>
+
+    <Import>Config/Projects/DriverSharedODBC/Package/Insight/UpdateAdapterVersion.package</Import>
+
+    <Import>Config/Projects/DriverSharedODBC/Package/Insight/StashAdapterPackage.build</Import>
+</Project>
