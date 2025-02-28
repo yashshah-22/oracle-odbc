@@ -4,9 +4,6 @@
 	<Import>Branch.settings</Import>
 	<!--Compile driver and copy standard files-->
 	<Import>UpdateVersion.build</Import>
-	<PreBuild>
-		<Rename newname='$(PROJECT_NAME)_NV.sln'>$(GIT_MAIN_REPO)/src/Source/$(PROJECT_NAME)_$(COMPILER)_NV.sln</Rename>
-	</PreBuild>
 	<Build os="Windows">
 		<VisualStudio>
 			<Source>$(GIT_MAIN_REPO)/src/Source/OracleODBCClientPlugin/OracleODBCClientPlugin_$(COMPILER)_NV.sln</Source>
