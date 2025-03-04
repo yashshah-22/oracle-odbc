@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project>
     <Import>Branch.settings</Import>
-    <Prepare> s3://simba-bamboo-data-lake/artifact-library/first-party/shared-anglesviews/1.0/base/w2016/vs2022/
-		<S3 action='extract' dest='$(STAGING_DIR)/drv_64/AOViews'>
-			<Source platform='Windows'>$(ARTIFACT_LIBRARY_DIR)/first-party/shared-anglesviews/1.0/base/w2016/vs2022/release64mt.zip</Source>
+    <Prepare>
+		<Copy dest='$(STAGING_DIR)/drv_64/AOViews'>
+			<Source platform='Windows'>$(SHARED-ANGLESVIEWS_LIB_DIR)</Source>
             <!-- Remove hard code values after BTA fix -->
             <!-- <Source platform='OSX,OSX_ARM'>$(S3_DRV_ANGLESVIEWS_DIR)/osx11arm/xcode13_2/AnglesViews_release_64-universal.tar.gz</Source> -->
-		</S3>
+		</Copy>
     </Prepare>
 
     <Import>Config/Projects/DriverSharedODBC/Package/Insight/PrepAdapterPackage.build</Import>
     <Import>Config/Projects/SQLInsight/CommonPlugin.build</Import>
 
 	<!-- Copy JDBC Custom Data Type Plugin-->
-	<S3 action='extract' dest='$(STAGING_DIR)/$(ADAPTER_PACKAGE64)/Plugin/universal'>
-		<Source>$(S3_BUILD_ARTIFACT_DIR)/JDBCCustomDataTypePlugin_$(PRODUCT)_jdk1_8.zip</Source>
-	</S3>
+	<!-- <S3 action='extract' dest='$(STAGING_DIR)/$(ADAPTER_PACKAGE64)/Plugin/universal'> -->
+		<!-- <Source>$(S3_BUILD_ARTIFACT_DIR)/JDBCCustomDataTypePlugin_$(PRODUCT)_jdk1_8.zip</Source> -->
+	<!-- </S3> -->
 
     <Package brand='$(STAGING_DIR)/drv_64/Branding/$(DRV_BRAND)/Branding.config'>
         <Copy dest='$(STAGING_DIR)/$(ADAPTER_PACKAGE64)/Adapter'>
