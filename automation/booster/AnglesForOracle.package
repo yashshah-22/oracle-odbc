@@ -38,10 +38,10 @@
         </Copy>
 
         <Copy dest='$(STAGING_DIR)/$(ADAPTER_PACKAGE64)/Adapter/AOViews'>
-            <Source skip_platform='OSX,OSX_ARM'>$(STAGING_DIR)/drv_64/AOViews/$(RELEASEDIR)/*.$(LIBEXT)</Source>
+            <Source skip_platform='OSX,OSX_ARM'>$(STAGING_DIR)/drv_64/AOViews/*.$(LIBEXT)</Source>
             <Source platform='OSX,OSX_ARM'>$(STAGING_DIR)/drv_64/AOViews/release64-universal/*.$(LIBEXT)</Source>
             <Source>$(STAGING_DIR)/drv_64/Metadata/AnglesForOracle/AnglesViews.config</Source>
-            <Source platform='Windows'>$(STAGING_DIR)/drv_64/AOViews/$(RELEASEDIR)/*.DllA</Source>
+            <Source platform='Windows'>$(STAGING_DIR)/drv_64/AOViews/*.DllA</Source>
         </Copy>
         
         <Remove platform='Windows'>$(STAGING_DIR)/$(ADAPTER_PACKAGE64)/Adapter/AOViews/LibCurl64.DllA/*.pdb</Remove>
