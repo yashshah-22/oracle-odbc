@@ -3,12 +3,7 @@
     <Import>Branch.settings</Import>
     <Prepare>
 		<Copy dest='$(STAGING_DIR)/drv_64/AOViews'>
-			<Source platform='Windows'>$(SHARED-ANGLESVIEWS_LIB_DIR)/*.$(LIBEXT)</Source>
-			<Source platform='Windows'>$(SHARED-ANGLESVIEWS_LIB_DIR)/*.DllA</Source>
-			<Source platform='Windows'>$(SHARED-ANGLESVIEWS_LIB_DIR)/sbicutu*</Source>
-			<Source platform='Windows'>$(SHARED-ANGLESVIEWS_LIB_DIR)/sbicuio*</Source>
-			<Source platform='Windows'>$(SHARED-ANGLESVIEWS_LIB_DIR)/icudt*</Source>
-					<Source platform='Windows'>$(SHARED-ANGLESVIEWS_LIB_DIR)/*</Source>
+			<Source platform='Windows'>$(SHARED-ANGLESVIEWS_LIB_DIR)/*</Source>
             <!-- Remove hard code values after BTA fix -->
             <!-- <Source platform='OSX,OSX_ARM'>$(S3_DRV_ANGLESVIEWS_DIR)/osx11arm/xcode13_2/AnglesViews_release_64-universal.tar.gz</Source> -->
 		</Copy>
