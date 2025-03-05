@@ -8,7 +8,7 @@
     </Name>
     <OS>Windows</OS>
     <Bitness>64</Bitness>
-    <Version>1.0.0.1000</Version>
+    <Version>2.0.0.0000</Version>
     <SaaS>False</SaaS>
     <MinimumMagnitudeGatewayVersion>2.8.0.1000</MinimumMagnitudeGatewayVersion>
     <AdapterExecutable>AnglesForOracleODBC_sb64.exe</AdapterExecutable>
@@ -50,7 +50,8 @@
         <File>Metadata\AdapterPropertiesScreen.xml</File>
         <File>Adapter\AnglesForOracleODBC.did</File>
         <File>Adapter\AnglesForOracleODBC_sb64.exe</File>
-        <File>Adapter\oraons.dll</File>
+        <File>Adapter\oraociicus19.dll</File>
+		<File>Adapter\oraons.dll</File>
         <File>Adapter\oraociei19.dll</File>
         <File>Adapter\oci.dll</File>
         <File>Adapter\ErrorMessages\en-US\OCIMessages.xml</File>
@@ -64,20 +65,15 @@
         <File>Adapter\sbicudt71_64.dll</File>
         <File>Adapter\sbicuin71_64.dll</File>
         <File>Adapter\sbicuuc71_64.dll</File>
-        <File>Adapter\AOViews\AOViews.dll</File>
         <File>Adapter\AOViews\AnglesViews.config</File>
+        <File>Adapter\AOViews\AOViews.dll</File>
+        <File>Adapter\AOViews\libcrypto-3-x64.dll</File>
+        <File>Adapter\AOViews\libcurl.dll</File>
+        <File>Adapter\AOViews\libssl-3-x64.dll</File>
         <File>Adapter\AOViews\sbicudt71_64.dll</File>
         <File>Adapter\AOViews\sbicuin71_64.dll</File>
         <File>Adapter\AOViews\sbicuuc71_64.dll</File>
-        <File>Adapter\AOViews\zlibwapi.dll</File>
-        <File>Adapter\AOViews\LibCurl64.DllA\libcurl.dll</File>
-        <File>Adapter\AOViews\LibCurl64.DllA\LibCurl64.DllA.manifest</File>
-        <File>Adapter\AOViews\LibCurl64.DllA\OpenSSL64.DllA\libcrypto-3-x64.dll</File>
-        <File>Adapter\AOViews\LibCurl64.DllA\OpenSSL64.DllA\libssl-3-x64.dll</File>
-        <File>Adapter\AOViews\LibCurl64.DllA\OpenSSL64.DllA\OpenSSL64.DllA.manifest</File>
-        <File>Adapter\AOViews\OpenSSL64.DllA\libcrypto-3-x64.dll</File>
-        <File>Adapter\AOViews\OpenSSL64.DllA\libssl-3-x64.dll</File>
-        <File>Adapter\AOViews\OpenSSL64.DllA\OpenSSL64.DllA.manifest</File>
+        <File>Adapter\AOViews\zlib.dll</File>
         <File>Plugin\64\ClientPluginManifest.xml</File>
         <File>Plugin\64\SSDPlugin.dll</File>
         <File>Plugin\64\sbicudt71_64.dll</File>
