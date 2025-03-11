@@ -28,11 +28,6 @@
             <Name>Browser Authentication</Name>
             <GatewayComponent>Gateway Settings</GatewayComponent>
         </Feature>
-        <Feature>
-            <UUID>26CCE29B-657F-4532-99AB-F6B175271EB9</UUID>
-            <Name>JDBC Custom Data Types</Name>
-            <GatewayComponent>Universal JDBC Connector</GatewayComponent>
-        </Feature>
     </FeatureRequirements>
     <SensitiveKeys>
         <Key>PWD</Key>
@@ -84,7 +79,6 @@
         <File>Plugin\32\sbicudt71_32.dll</File>
         <File>Plugin\32\sbicuin71_32.dll</File>
         <File>Plugin\32\sbicuuc71_32.dll</File>
-        <File>Plugin\universal\ClientPlugin.jar</File>
         <File>Misc\Angles for Oracle Connector User Guide.pdf</File>
         <File>Misc\release-notes.txt</File>
     </PackageFiles>
