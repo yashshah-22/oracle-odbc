@@ -28,7 +28,7 @@ stages {
 			axes {
                 axis {
                     name 'TEST_PLATFORM'
-                    values 'w10','w2012r2','w2016','w2019','w2022'
+                    values 'w10','w2012r2','w2016','w2019','w2022','w2025'
                 }
                 axis {
                     name 'PLATFORM_ARCH'
