@@ -1,0 +1,96 @@
+@Library("Global-Shared-Libraries") _
+
+properties([
+    parameters(
+	  setParameters.setCommonDriverParameters()
+	  + setParameters.setCommonDriverTestParameters()
+	  + [string(name: 'BOOSTER_CONFIG_REPO', defaultValue: "Drivers/OracleODBC/" + getBranch("${env.BRANCH_NAME}") + "/Product/Booster/Config")]
+	  + [choice(name: 'DATASOURCE_VER', choices: ['Oracle-11.2','Oracle-12.2','Oracle-18.2','Oracle-19.2','OracleADW-ADW19c', 'Oracle-23c','Oracle-19c'], description: 'DATASOURCE_VERSION')]
+	 )
+])
+
+pipeline {
+    agent none
+stages {
+    stage('Display Release info') {
+	  steps {
+		echo '======='
+		echo 'Start Release Martix'
+        echo 'DRIVER LABEL'
+		echo params.DRV_LABEL
+		echo 'SEN LABEL'
+		echo params.SEN_LABEL
+		echo '======='
+	  }
+	}
+    stage('Linux Test 1') {
+		matrix {
+			axes {
+                axis {
+                    name 'TEST_PLATFORM'
+                    values 'centos7','centos8','debian9'
+                }
+                axis {
+                    name 'PLATFORM_ARCH'
+                    values 'x64'
+                }
+                axis {
+                    name 'BITNESS'
+                    values '64'
+                }
+                axis {
+                    name 'DRIVER_MANAGER'
+                    values 'iodbc-3.52.8','unixodbc-2.3.1'
+                }
+                axis {
+                    name 'DATASOURCE_VER'
+                    values 'Oracle-11.2','Oracle-12.2','Oracle-18.2','Oracle-19.2','OracleADW-ADW19c', 'Oracle-23c','Oracle-19c'
+                }
+			}
+			stages {
+				stage('Test 1') {
+					steps {
+						script{
+							stage("${TEST_PLATFORM}-${PLATFORM_ARCH}-${BITNESS} ${DRIVER_MANAGER} ${DATASOURCE_VER}"){
+								script{
+                                    runTest()
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+    }
+}
+}
+
+//Function for running test on jenkins
+def runTest(){
+    def PLAN = "${TEST_PLATFORM}-${PLATFORM_ARCH}-${BITNESS}"
+    def PIPELINE_FULL_NAME = "SQL/ODBC/Oracle/functionaltest/${PLAN}/${BRANCH_NAME}"
+    
+    def buildparams=[]
+
+    params.each {param ->
+        buildparams.add(string(name:"${param.key}",  value:"${param.value}"))
+    }
+    
+    buildparams.add(string(name:'BUILD_SOURCE',  value:'centos7'))
+    buildparams.add(string(name:'COMPILER',  value:'gcc5_5'))
+    buildparams.add(string(name:'DM',  value:"${DRIVER_MANAGER}"))
+    buildparams.add(string(name:'DATASOURCE_VER',  value:"${DATASOURCE_VER}"))
+    
+    //Printing buildparams and params
+    println(buildparams)
+    println(params)
+    
+    try{
+        build (job: PIPELINE_FULL_NAME, parameters: buildparams
+        )
+    }
+    catch (err) {
+        currentBuild.result = 'FAILURE'
+        error "Build Failed. Please check log for details..."
+    }
+}

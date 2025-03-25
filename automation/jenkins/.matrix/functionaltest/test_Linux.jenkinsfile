@@ -1,0 +1,61 @@
+@Library("Global-Shared-Libraries") _
+
+properties([
+    parameters(
+	  setParameters.setCommonDriverParameters()
+	  + setParameters.setCommonDriverTestParameters()
+	  + [string(name: 'BOOSTER_CONFIG_REPO', defaultValue: "Drivers/OracleODBC/" + getBranch("${env.BRANCH_NAME}") + "/Product/Booster/Config")]
+	  + [choice(name: 'DATASOURCE_VER', choices: ['Oracle-11.2','Oracle-12.2','Oracle-18.2','Oracle-19.2','OracleADW-ADW19c', 'Oracle-23c','Oracle-19c'], description: 'DATASOURCE_VERSION')]
+	 )
+])
+
+pipeline {
+    agent none
+stages {
+    stage('Display Release info') {
+	  steps {
+		echo '======='
+		echo 'Start Release Martix'
+        echo 'DRIVER LABEL'
+		echo params.DRV_LABEL
+		echo 'SEN LABEL'
+		echo params.SEN_LABEL
+		echo '======='
+	  }
+	}
+    stage('Linux Test') {
+		matrix {
+			axes {
+                axis {
+					name 'PLAN'
+					values 'test_Linux1','test_Linux2','test_Linux3','test_Linux4'
+				}
+			}
+			stages {
+				stage('Test') {
+					steps {
+						script{
+							stage("${PLAN}"){
+								script{
+									def buildparams=[]
+			    					params.each {param ->
+										buildparams.add(string(name:"${param.key}",  value:"${param.value}"))
+				    	            }
+									try{
+										build (job: "SQL/ODBC/Oracle/.matrix/functionaltest/Linux/${PLAN}/${BRANCH_NAME}", parameters: buildparams
+										)
+									}
+									catch (err) {
+										currentBuild.result = 'FAILURE'
+										error "Build Failed. Please check log for details..."
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+    }
+}
+}
