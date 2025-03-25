@@ -1,0 +1,57 @@
+@Library("bta-jenkins-shared-library") _
+
+properties([
+    parameters(
+	setParameters.setCommonDriverParameters()
+	  + setParameters.setCommonDriverPackageParameters()
+	  + [string(name: 'BOOSTER_CONFIG_REPO', defaultValue: "Drivers/OracleODBC/" + getBranch("${env.BRANCH_NAME}") + "/Product/Booster/Config"),])
+])
+
+pipeline {
+    agent none
+stages {
+    stage('Display Release info') {
+	  steps {
+		echo '======='
+		echo 'Start Release Martix'
+		echo 'SEN LABEL'
+		echo params.SEN_LABEL
+		echo '======='
+	  }
+	}
+    stage('Build') {
+		matrix {
+			axes {
+				axis {
+					name 'PLAN'
+					values 'w2016-vs2022-3264-zip'
+				}
+			}
+			stages {
+				stage('Build') {
+					steps {
+						script{
+							stage("${PLAN}"){
+								script{
+									def buildparams=[]
+			    					params.each {param ->
+										buildparams.add(string(name:"${param.key}",  value:"${param.value}"))
+				    	            }
+									try{
+										build (job: "bitbucket/SQL/ODBC/Oracle/oem/${PLAN}/${BRANCH_NAME}", parameters: buildparams
+										)
+									}
+									catch (err) {
+										currentBuild.result = 'FAILURE'
+										error "Packaging Failed. Please check log for details..."
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+    }
+}
+}
