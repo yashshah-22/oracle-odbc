@@ -1,0 +1,481 @@
+﻿  OCIConnection.cpp
+  OCIConnectionDialog.cpp
+  OCIDataTypes.cpp
+  OCIDriver.cpp
+  OCIEnvironment.cpp
+  OCIStatementCache.cpp
+  OCIStatement.cpp
+  OCISTCCharToBinaryCvt.cpp
+  OCISTCDaySecondIntervalToBinaryCvt.cpp
+  OCISTCNumericToBinaryCvt.cpp
+  OCISTCNumericToCharCvt.cpp
+  OCISTCRealToBinaryCvt.cpp
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\Converters\OCISTCDaySecondIntervalToBinaryCvt.cpp(77,61): warning C4244: '=': conversion from 'Simba::Support::simba_uint32' to 'Simba::Support::simba_int16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\Converters\OCISTCDaySecondIntervalToBinaryCvt.cpp(79,63): warning C4244: '=': conversion from 'Simba::Support::simba_uint32' to 'Simba::Support::simba_int16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\Converters\OCISTCDaySecondIntervalToBinaryCvt.cpp(81,61): warning C4244: '=': conversion from 'Simba::Support::simba_uint32' to 'Simba::Support::simba_int16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\Converters\OCISTCNumericToCharCvt.cpp(461,40): warning C4244: 'argument': conversion from 'Simba::Support::simba_signed_native' to 'Simba::Support::simba_int32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\Converters\OCISTCNumericToCharCvt.cpp(459,41): warning C4244: 'argument': conversion from 'Simba::Support::simba_signed_native' to 'Simba::Support::simba_int32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\Converters\OCISTCNumericToCharCvt.cpp(303,40): warning C4244: '=': conversion from 'Simba::Support::simba_signed_native' to 'Simba::Support::simba_int32', possible loss of data
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\Converters\OCISTCNumericToCharCvt.cpp(303,40):
+      the template instantiation context (the oldest one first) is
+          C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\Converters\OCISTCNumericToCharCvt.cpp(425,19):
+          see reference to function template instantiation 'Simba::Support::ConversionResult *`anonymous-namespace'::ConvertToChar<true>(const Simba::Support::simba_byte *,Simba::Support::simba_uint32,Simba::Support::simba_int32,Simba::Support::simba_int32,Simba::Support::simba_char *,Simba::Support::SqlCData &)' being compiled
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\Converters\OCISTCNumericToCharCvt.cpp(320,52): warning C4244: '=': conversion from 'Simba::Support::simba_signed_native' to 'Simba::Support::simba_int32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\Converters\OCISTCNumericToCharCvt.cpp(346,35): warning C4244: '=': conversion from 'Simba::Support::simba_signed_native' to 'Simba::Support::simba_int32', possible loss of data
+  OCISTCTimestampToBinaryCvt.cpp
+  OCISTCTimestampTZToCharCvt.cpp
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\Converters\OCISTCNumericToCharCvt.cpp(113,18): warning C4100: 'in_codeUnitSize': unreferenced formal parameter
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\Converters\OCISTCNumericToCharCvt.cpp(113,18):
+      the template instantiation context (the oldest one first) is
+          C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\Converters\OCISTCNumericToCharCvt.cpp(425,19):
+          see reference to function template instantiation 'Simba::Support::ConversionResult *`anonymous-namespace'::ConvertToChar<true>(const Simba::Support::simba_byte *,Simba::Support::simba_uint32,Simba::Support::simba_int32,Simba::Support::simba_int32,Simba::Support::simba_char *,Simba::Support::SqlCData &)' being compiled
+          C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\Converters\OCISTCNumericToCharCvt.cpp(256,5):
+          see reference to function template instantiation 'void `anonymous-namespace'::SetNegativeSign<true>(Simba::Support::simba_char *&,Simba::Support::simba_signed_native &,Simba::Support::simba_uint32)' being compiled
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\Converters\OCISTCNumericToCharCvt.cpp(112,26): warning C4100: 'io_capacity': unreferenced formal parameter
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\Converters\OCISTCNumericToCharCvt.cpp(111,18): warning C4100: 'io_targetPtr': unreferenced formal parameter
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\Converters\OCISTCNumericToBinaryCvt.cpp(54,16): warning C4189: 'scale': local variable is initialized but not referenced
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\Converters\OCISTCNumericToBinaryCvt.cpp(54,16):
+      the template instantiation context (the oldest one first) is
+          C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\Converters\OCISTCNumericToBinaryCvt.cpp(138,56):
+          see reference to class template instantiation 'Simba::OracleOCI::OCISTCNumericToBinaryCvt<Simba::Support::simba_byte>' being compiled
+          C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\Converters\OCISTCNumericToBinaryCvt.cpp(21,1):
+          while compiling class template member function 'Simba::Support::ConversionResult *Simba::OracleOCI::OCISTCNumericToBinaryCvt<Simba::Support::simba_byte>::Convert(Simba::Support::SqlData &,Simba::Support::SqlCData &)'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIStatement.cpp(44,10): warning C4297: 'Simba::OracleOCI::OCIStatement::~OCIStatement': function assumed not to throw an exception but does
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIStatement.cpp(44,10):
+      destructor or deallocator has a (possibly implicit) non-throwing exception specification
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIDriver.cpp(26,9): warning C4005: 'OFFSET_OF': macro redefinition
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\OracleOCIDefinitions.h(95,9):
+      see previous definition of 'OFFSET_OF'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIDriver.cpp(243,35): warning C4244: 'initializing': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
+  OCISTCYearMonthIntervalToBinaryCvt.cpp
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIStatementCache.cpp(54,95): warning C4267: 'argument': conversion from 'size_t' to 'Simba::Support::simba_uint32', possible loss of data
+  OCICustomNumeric.cpp
+  OCICustomTimestamp.cpp
+  OCISqlTypeMetadata.cpp
+  OCIBLOBBuffer.cpp
+  OCICLOBBuffer.cpp
+C:\packagey\packagey\artifact-library\shared-driversupport\10.3\base\w2016\vs2022\debug64mt\include\DSHTTPProperties.h(130,18): warning C4100: 'in_useWincryptByDefault': unreferenced formal parameter
+  (compiling source file 'Core/OCIConnection.cpp')
+  
+C:\packagey\packagey\artifact-library\shared-driversupport\10.3\base\w2016\vs2022\debug64mt\include\Core\DSConnectionUtils.h(452,13): warning C4996: 'Simba::DriverSupport::DSHttpProxySettings': Deprecated: Deprecated. Use the Proxy class in Proxy/Proxy.h
+  (compiling source file 'Core/OCIConnection.cpp')
+  
+  OCINumericBuffer.cpp
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(83,5): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(93,5): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(340,46): warning C4244: '=': conversion from 'Simba::Support::simba_int32' to 'Simba::Support::simba_uint16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(436,9): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(448,5): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(457,5): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+  OCITimestampBuffer.cpp
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(486,5): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(494,5): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(512,5): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(521,5): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(530,5): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(543,5): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(553,5): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(610,9): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(630,9): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(642,9): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(651,9): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(660,9): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(703,9): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(724,9): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(736,5): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(762,5): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(773,5): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(791,9): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(810,9): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(855,13): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(861,13): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(871,17): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(875,17): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(882,17): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(940,5): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(1198,9): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(1209,37): warning C4100: 'in_connectionSettings': unreferenced formal parameter
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(1284,5): warning C4458: declaration of 'errorCode' hides class member
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.h(362,15):
+      see declaration of 'Simba::OracleOCI::OCIConnection::errorCode'
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(1253,37): warning C4100: 'in_connectionSettings': unreferenced formal parameter
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(1770,20): warning C4100: 'out_dsiiConfig': unreferenced formal parameter
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(1769,10): warning C4100: 'in_clientHasPlugins': unreferenced formal parameter
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(1767,26): warning C4100: 'in_serverDSIIVersion': unreferenced formal parameter
+  OCIVarLengthBuffer.cpp
+C:\packagey\packagey\artifact-library\shared-driversupport\10.3\base\w2016\vs2022\debug64mt\include\GeneralUtils\Uri.h(550,24): warning C4505: 'Simba::DriverSupport::to_string': unreferenced function with internal linkage has been removed
+  (compiling source file 'Core/OCIConnection.cpp')
+  
+  OCIMetadataSource.cpp
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\DataTypes\OCICustomNumeric.cpp(175,42): warning C4244: 'argument': conversion from 'Simba::Support::simba_int32' to 'Simba::Support::simba_int16', possible loss of data
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\DataTypes\OCICustomNumeric.cpp(175,42):
+      the template instantiation context (the oldest one first) is
+          C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\DataTypes\OCICustomNumeric.cpp(201,9):
+          see reference to function template instantiation 'void ConvertToTDWNumeric<true>(Simba::Support::simba_uint8,Simba::Support::simba_byte *,Simba::Support::TDWExactNumericType &)' being compiled
+  
+  OCIAbstractColumnMetadataSource.cpp
+  OCIStringColumn.cpp
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\DataTypes\OCICustomNumeric.cpp(147,17): warning C4189: 'signValue': local variable is initialized but not referenced
+  OCIWVarCharColumn.cpp
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\OCISqlTypeMetadata.cpp(34,49): warning C4244: 'return': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\OCISqlTypeMetadata.cpp(37,42): warning C4244: 'return': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\OCISqlTypeMetadata.cpp(28,61): warning C4100: 'in_charOrBinarySize': unreferenced formal parameter
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\OCISqlTypeMetadata.cpp(47,50): warning C4244: 'return': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\OCISqlTypeMetadata.cpp(49,43): warning C4244: 'return': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\OCISqlTypeMetadata.cpp(41,62): warning C4100: 'in_columnSize': unreferenced formal parameter
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Buffers\OCICLOBBuffer.cpp(102,77): warning C4018: '>': signed/unsigned mismatch
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Buffers\OCICLOBBuffer.cpp(102,77):
+      the template instantiation context (the oldest one first) is
+          C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Buffers\OCICLOBBuffer.cpp(194,12):
+          see reference to function template instantiation 'bool `anonymous-namespace'::ConvertFromCLOB<871,1>(Simba::Support::SqlData *,Simba::Support::simba_signed_native,Simba::Support::simba_signed_native,oraub8 &,oraub8 &,Simba::OracleOCI::OCIContext *,Simba::Support::simba_byte *,bool)' being compiled
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Buffers\OCICLOBBuffer.cpp(139,146): warning C4267: 'argument': conversion from 'size_t' to 'Simba::Support::simba_uint32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Buffers\OCICLOBBuffer.cpp(144,20): warning C4267: 'argument': conversion from 'size_t' to 'Simba::Support::simba_uint32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Buffers\OCIBLOBBuffer.cpp(94,85): warning C4018: '>': signed/unsigned mismatch
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Buffers\OCIBLOBBuffer.cpp(119,5): warning C4018: '>': signed/unsigned mismatch
+  OCIDataEngine.cpp
+  OCIFetchThread.cpp
+  OCIQueryExecutor.cpp
+  OCISimpleResultSet.cpp
+  OCIColumnPrivilegesMetadataSource.cpp
+  OCIColumnsMetadataSource.cpp
+  OCIForeignKeysMetadataSource.cpp
+  OCIPrimaryKeysMetadataSource.cpp
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIMetadataSource.cpp(121,59): warning C4244: 'argument': conversion from 'ub4' to 'Simba::Support::simba_uint16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIMetadataSource.cpp(190,21): warning C4244: 'argument': conversion from '_Ty2' to 'ub2', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIMetadataSource.cpp(190,21): warning C4244:         with
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIMetadataSource.cpp(190,21): warning C4244:         [
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIMetadataSource.cpp(190,21): warning C4244:             _Ty2=ub4
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIMetadataSource.cpp(190,21): warning C4244:         ]
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIMetadataSource.cpp(189,39): warning C4267: 'argument': conversion from 'size_t' to 'sb4', possible loss of data
+  OCIProcedureColumnsMetadataSource.cpp
+  OCIProceduresMetadataSource.cpp
+  OCISchemaOnlyMetadataSource.cpp
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267: '=': conversion from 'size_t' to '_Ty', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:         with
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:         [
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:             _Ty=ub2
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:         ]
+  (compiling source file 'DataEngine/OCIQueryExecutor.cpp')
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(278,34): warning C4267: '=': conversion from 'size_t' to 'Simba::Support::simba_uint32', possible loss of data
+  (compiling source file 'DataEngine/OCIQueryExecutor.cpp')
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(344,52): warning C4244: '=': conversion from 'Simba::Support::simba_uint32' to '_Ty', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(344,52): warning C4244:         with
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(344,52): warning C4244:         [
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(344,52): warning C4244:             _Ty=ub2
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(344,52): warning C4244:         ]
+  (compiling source file 'DataEngine/OCIQueryExecutor.cpp')
+  
+  OCISpecialColumnsMetadataSource.cpp
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIFetchThread.cpp(187,42): warning C4018: '<': signed/unsigned mismatch
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIFetchThread.cpp(116,22): warning C4189: 'column': local variable is initialized but not referenced
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Buffers\OCIBufferHelpers.h(101,28): warning C4244: 'argument': conversion from 'Simba::Support::simba_signed_native' to 'Simba::Support::simba_uint32', possible loss of data
+  (compiling source file 'DataEngine/OCISimpleResultSet.cpp')
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Buffers\OCIBufferHelpers.h(162,64): warning C4244: 'argument': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
+  (compiling source file 'DataEngine/OCISimpleResultSet.cpp')
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Buffers\OCIBufferHelpers.h(171,64): warning C4244: 'argument': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
+  (compiling source file 'DataEngine/OCISimpleResultSet.cpp')
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(172,65): warning C4267: 'initializing': conversion from 'size_t' to 'Simba::Support::simba_uint16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(172,48): warning C4267: 'initializing': conversion from 'size_t' to 'const Simba::Support::simba_uint16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(181,65): warning C4267: 'initializing': conversion from 'size_t' to 'Simba::Support::simba_uint16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(181,48): warning C4267: 'initializing': conversion from 'size_t' to 'const Simba::Support::simba_uint16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(146,78): warning C4100: 'in_offset': unreferenced formal parameter
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(465,50): warning C4244: 'argument': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(481,50): warning C4244: 'argument': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(559,53): warning C4267: 'initializing': conversion from 'size_t' to 'Simba::Support::simba_uint16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(559,36): warning C4267: 'initializing': conversion from 'size_t' to 'const Simba::Support::simba_uint16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(576,35): warning C4244: 'argument': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(583,35): warning C4244: 'argument': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(565,18): warning C4189: 'column': local variable is initialized but not referenced
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(600,24): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIColumnsMetadataSource.cpp(249,48): warning C4244: '=': conversion from '_Ty1' to 'Simba::Support::simba_int16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIColumnsMetadataSource.cpp(249,48): warning C4244:         with
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIColumnsMetadataSource.cpp(249,48): warning C4244:         [
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIColumnsMetadataSource.cpp(249,48): warning C4244:             _Ty1=Simba::Support::simba_int32
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIColumnsMetadataSource.cpp(249,48): warning C4244:         ]
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIColumnsMetadataSource.cpp(253,41): warning C4244: '=': conversion from '_Ty1' to 'Simba::Support::simba_int16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIColumnsMetadataSource.cpp(253,41): warning C4244:         with
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIColumnsMetadataSource.cpp(253,41): warning C4244:         [
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIColumnsMetadataSource.cpp(253,41): warning C4244:             _Ty1=Simba::Support::simba_int32
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIColumnsMetadataSource.cpp(253,41): warning C4244:         ]
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(726,129): warning C4244: 'argument': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(722,18): warning C4189: 'column': local variable is initialized but not referenced
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(776,44): warning C4244: '=': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
+  OCIStatisticsMetadataSource.cpp
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267: '=': conversion from 'size_t' to '_Ty', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:         with
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:         [
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:             _Ty=ub2
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:         ]
+  (compiling source file 'DataEngine/OCIDataEngine.cpp')
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(278,34): warning C4267: '=': conversion from 'size_t' to 'Simba::Support::simba_uint32', possible loss of data
+  (compiling source file 'DataEngine/OCIDataEngine.cpp')
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(344,52): warning C4244: '=': conversion from 'Simba::Support::simba_uint32' to '_Ty', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(344,52): warning C4244:         with
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(344,52): warning C4244:         [
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(344,52): warning C4244:             _Ty=ub2
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(344,52): warning C4244:         ]
+  (compiling source file 'DataEngine/OCIDataEngine.cpp')
+  
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIColumnsMetadataSource.cpp(396,1): warning C4702: unreachable code
+  OCITablePrivilegesMetadataSource.cpp
+  OCITablesMetadataSource.cpp
+  OCITypeInfoMetadataSource.cpp
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(75,15): warning C4189: 'errCode': local variable is initialized but not referenced
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(111,13): warning C4297: 'Simba::OracleOCI::OCIDataEngine::~OCIDataEngine': function assumed not to throw an exception but does
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(111,13):
+      destructor or deallocator has a (possibly implicit) non-throwing exception specification
+  
+  C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(127) : ToDo: Use new arguments to optimize table creation
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(124,10): warning C4100: 'in_filterAsIdentifier': unreferenced formal parameter
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(123,26): warning C4100: 'in_identifierQuoteChar': unreferenced formal parameter
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(122,26): warning C4100: 'in_escapeChar': unreferenced formal parameter
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(121,56): warning C4100: 'in_filters': unreferenced formal parameter
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(489,21): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(732,21): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(747,21): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(775,21): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(810,21): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(836,9): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIQueryExecutor.cpp(193,76): warning C4244: 'argument': conversion from 'Simba::Support::simba_uint32' to 'Simba::Support::simba_uint16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIQueryExecutor.cpp(198,72): warning C4244: 'argument': conversion from 'Simba::Support::simba_uint32' to 'const unsigned short', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIQueryExecutor.cpp(212,70): warning C4244: 'argument': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_int32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(377,85): warning C4100: 'in_willCallPopulateParams': unreferenced formal parameter
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(976,28): warning C4189: 'columnCount': local variable is initialized but not referenced
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(1098,47): warning C4244: 'argument': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(1059,18): warning C4189: 'column': local variable is initialized but not referenced
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(1119,35): warning C4244: 'return': conversion from 'Simba::Support::simba_uint32' to 'Simba::Support::simba_int16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(1125,40): warning C4244: 'return': conversion from 'Simba::Support::simba_uint32' to 'Simba::Support::simba_int16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(1143,20): warning C4244: 'return': conversion from 'Simba::Support::simba_uint32' to 'Simba::Support::simba_int16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIQueryExecutor.cpp(312,44): warning C4244: 'argument': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIQueryExecutor.cpp(317,92): warning C4244: 'argument': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIQueryExecutor.cpp(382,46): warning C4244: 'argument': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIQueryExecutor.cpp(523,79): warning C4244: 'argument': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIQueryExecutor.cpp(564,25): warning C4244: 'argument': conversion from 'ub4' to 'Simba::Support::simba_uint16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIQueryExecutor.cpp(584,65): warning C4267: 'argument': conversion from 'size_t' to 'Simba::Support::simba_uint32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIQueryExecutor.cpp(396,23): warning C4100: 'in_warningListener': unreferenced formal parameter
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIQueryExecutor.cpp(759,17): warning C4244: 'argument': conversion from 'Simba::Support::simba_unsigned_native' to 'ub4', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIQueryExecutor.cpp(793,17): warning C4244: 'argument': conversion from 'Simba::Support::simba_unsigned_native' to 'ub4', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIQueryExecutor.cpp(985,58): warning C4244: '=': conversion from 'int' to 'Simba::Support::simba_uint16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIQueryExecutor.cpp(986,47): warning C4244: '=': conversion from 'int' to 'Simba::Support::simba_uint16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIQueryExecutor.cpp(987,58): warning C4244: '=': conversion from 'int' to 'Simba::Support::simba_int16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIQueryExecutor.cpp(984,33): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIQueryExecutor.cpp(1282,56): warning C4244: '=': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIQueryExecutor.cpp(1289,49): warning C4244: '=': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(490,1): warning C4702: unreachable code
+  OCISqlConverterFactory.cpp
+  OCISqlDataFactory.cpp
+C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.43.34808\include\xutility(5326,24): warning C4244: '=': conversion from 'const _Ty' to 'unsigned short', possible loss of data
+C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.43.34808\include\xutility(5326,24): warning C4244:         with
+C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.43.34808\include\xutility(5326,24): warning C4244:         [
+C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.43.34808\include\xutility(5326,24): warning C4244:             _Ty=int
+C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.43.34808\include\xutility(5326,24): warning C4244:         ]
+  (compiling source file 'DataEngine/OCIDataEngine.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.43.34808\include\xutility(5326,24):
+      the template instantiation context (the oldest one first) is
+          C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(116,18):
+          see reference to function template instantiation 'void std::fill<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<_Ty>>>,int>(const _FwdIt,const _FwdIt,const int &)' being compiled
+          with
+          [
+              _Ty=ub2,
+              _FwdIt=std::_Vector_iterator<std::_Vector_val<std::_Simple_types<ub2>>>
+          ]
+  
+C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.43.34808\include\xutility(5326,24): warning C4244: '=': conversion from 'const _Ty' to 'unsigned short', possible loss of data
+C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.43.34808\include\xutility(5326,24): warning C4244:         with
+C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.43.34808\include\xutility(5326,24): warning C4244:         [
+C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.43.34808\include\xutility(5326,24): warning C4244:             _Ty=int
+C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.43.34808\include\xutility(5326,24): warning C4244:         ]
+  (compiling source file 'DataEngine/OCIQueryExecutor.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.43.34808\include\xutility(5326,24):
+      the template instantiation context (the oldest one first) is
+          C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(116,18):
+          see reference to function template instantiation 'void std::fill<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<_Ty>>>,int>(const _FwdIt,const _FwdIt,const int &)' being compiled
+          with
+          [
+              _Ty=ub2,
+              _FwdIt=std::_Vector_iterator<std::_Vector_val<std::_Simple_types<ub2>>>
+          ]
+  
+  OCISqlTypeMetadataFactory.cpp
+  OCIUtilityFactory.cpp
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIProcedureColumnsMetadataSource.cpp(244,48): warning C4244: '=': conversion from '_Ty1' to 'Simba::Support::simba_int16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIProcedureColumnsMetadataSource.cpp(244,48): warning C4244:         with
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIProcedureColumnsMetadataSource.cpp(244,48): warning C4244:         [
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIProcedureColumnsMetadataSource.cpp(244,48): warning C4244:             _Ty1=Simba::Support::simba_int32
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIProcedureColumnsMetadataSource.cpp(244,48): warning C4244:         ]
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIProcedureColumnsMetadataSource.cpp(248,41): warning C4244: '=': conversion from '_Ty1' to 'Simba::Support::simba_int16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIProcedureColumnsMetadataSource.cpp(248,41): warning C4244:         with
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIProcedureColumnsMetadataSource.cpp(248,41): warning C4244:         [
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIProcedureColumnsMetadataSource.cpp(248,41): warning C4244:             _Ty1=Simba::Support::simba_int32
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIProcedureColumnsMetadataSource.cpp(248,41): warning C4244:         ]
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIProcedureColumnsMetadataSource.cpp(304,22): warning C4127: conditional expression is constant
+  Main_Windows.cpp
+  OCIODBCSemantics.cpp
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCISpecialColumnsMetadataSource.cpp(162,48): warning C4244: '=': conversion from '_Ty1' to 'Simba::Support::simba_int16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCISpecialColumnsMetadataSource.cpp(162,48): warning C4244:         with
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCISpecialColumnsMetadataSource.cpp(162,48): warning C4244:         [
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCISpecialColumnsMetadataSource.cpp(162,48): warning C4244:             _Ty1=Simba::Support::simba_int32
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCISpecialColumnsMetadataSource.cpp(162,48): warning C4244:         ]
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCISpecialColumnsMetadataSource.cpp(166,41): warning C4244: '=': conversion from '_Ty1' to 'Simba::Support::simba_int16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCISpecialColumnsMetadataSource.cpp(166,41): warning C4244:         with
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCISpecialColumnsMetadataSource.cpp(166,41): warning C4244:         [
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCISpecialColumnsMetadataSource.cpp(166,41): warning C4244:             _Ty1=Simba::Support::simba_int32
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCISpecialColumnsMetadataSource.cpp(166,41): warning C4244:         ]
+  OracleODBCUtils.cpp
+  ConfigDSN.cpp
+  OCIDSNConfiguration.cpp
+  OCIMainDialog.cpp
+  ODBCConnection.cpp
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\OCISqlTypeMetadataFactory.cpp(20,1): warning C4996: 'Simba::Support::SqlTypeMetadataFactory::SqlTypeMetadataFactory': Deprecated: This constructor will be removed when the singleton instances are removed.
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\OCISqlTypeMetadataFactory.cpp(78,17): warning C4189: 'oldPrecision': local variable is initialized but not referenced
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\OCISqlTypeMetadataFactory.cpp(77,17): warning C4189: 'oldScale': local variable is initialized but not referenced
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIODBCSemantics.cpp(39,14): warning C4100: 'in_columnSize': unreferenced formal parameter
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Main_Windows.cpp(36,75): warning C4100: 'in_reserved': unreferenced formal parameter
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\OracleODBCUtils.cpp(176,1): warning C4715: 'Simba::OracleOCI::OracleODBCUtils::DBVersionCompare': not all control paths return a value
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\OracleODBCUtils.cpp(210,1): warning C4702: unreachable code
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\OracleODBCUtils.cpp(237,1): warning C4702: unreachable code
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Setup\ODBCConnection.cpp(106,16): warning C4996: 'Simba::Support::IODBCStringConverter::ConvertSQLCHARCharsToWString': Deprecated: Deprecated in 10.1+ as the application character encoding can be defined at connection level. Please use ConvertSQLCHARCharsToWString() instead.
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Setup\OCIMainDialog.cpp(239,12): warning C4100: 'lParam': unreferenced formal parameter
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Setup\OCIMainDialog.cpp(504,26): warning C4840: non-portable use of class 'Simba::Support::simba_wstring' as an argument to a variadic function
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Setup\OCIMainDialog.cpp(504,26):
+      'Simba::Support::simba_wstring::simba_wstring' is non-trivial
+      C:\packagey\packagey\artifact-library\sen-sdk\10.3\driver-dev-essentials\w2016\vs2022\debug64mt\include\Support\simba_wstring.h(328,9):
+      see declaration of 'Simba::Support::simba_wstring::simba_wstring'
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Setup\OCIMainDialog.cpp(504,26):
+      the constructor and destructor will not be called; a bitwise copy of the class will be passed as the argument
+      C:\packagey\packagey\artifact-library\sen-sdk\10.3\driver-dev-essentials\w2016\vs2022\debug64mt\include\Support\simba_wstring.h(43,11):
+      see declaration of 'Simba::Support::simba_wstring'
+  
+     Creating library ..\Bin\w2016/vs2022/debug64mt\OracleODBC_sb64.lib and object ..\Bin\w2016/vs2022/debug64mt\OracleODBC_sb64.exp
+  LINK : /LTCG specified but no code generation required; remove /LTCG from the link command line to improve linker performance
+  OracleODBC_vs2022_NV.vcxproj -> C:\Bitbucket\drv-sql-odbc-oracle\src\Bin\w2016\vs2022\debug64mt\OracleODBC_sb64.dll
+  Copying ICU DLLs and Error Messages...
+  0 File(s) copied
+  0 File(s) copied
+  0 File(s) copied
+  0 File(s) copied
+  0 File(s) copied
+  0 File(s) copied
+  File not found - sbicuin74_64.dll
+  0 File(s) copied
+  File not found - sbicuuc74_64.dll
+  0 File(s) copied
+C:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Microsoft\VC\v170\Microsoft.CppCommon.targets(166,5): error MSB3073: The command "
+C:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Microsoft\VC\v170\Microsoft.CppCommon.targets(166,5): error MSB3073: 
+C:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Microsoft\VC\v170\Microsoft.CppCommon.targets(166,5): error MSB3073:     xcopy /Y /D "C:\packagey\packagey\artifact-library/sen-sdk/10.3/odbc/w2016/vs2022/debug64mt\ErrorMessages\en-US\ODBCMessages.xml" ..\ErrorMessages\en-US 
+C:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Microsoft\VC\v170\Microsoft.CppCommon.targets(166,5): error MSB3073:     xcopy /Y /D "C:\packagey\packagey\artifact-library/oracle-oci/19.0/base/w2016/vs2022/release64mt/lib\oci.dll" "../Bin/w2016/vs2022/debug64mt"
+C:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Microsoft\VC\v170\Microsoft.CppCommon.targets(166,5): error MSB3073:     xcopy /Y /D "C:\packagey\packagey\artifact-library/oracle-oci/19.0/base/w2016/vs2022/release64mt/lib\oraociei19.dll" "../Bin/w2016/vs2022/debug64mt"
+C:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Microsoft\VC\v170\Microsoft.CppCommon.targets(166,5): error MSB3073:     xcopy /Y /D "C:\packagey\packagey\artifact-library/oracle-oci/19.0/base/w2016/vs2022/release64mt/lib\oraons.dll" "../Bin/w2016/vs2022/debug64mt"
+C:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Microsoft\VC\v170\Microsoft.CppCommon.targets(166,5): error MSB3073:     xcopy /Y /D "C:\packagey\packagey\artifact-library/openssl/3.0.16/base/w2016/vs2022/release64mt\bin\*.dll" "../Bin/w2016/vs2022/debug64mt"
+C:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Microsoft\VC\v170\Microsoft.CppCommon.targets(166,5): error MSB3073:     xcopy /Y /D "C:\packagey\packagey\artifact-library/icu/74.2/base/w2016/vs2022/debug64mt/lib\sbicudt74_64.dll" "../Bin/w2016/vs2022/debug64mt"
+C:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Microsoft\VC\v170\Microsoft.CppCommon.targets(166,5): error MSB3073:     xcopy /Y /D "C:\packagey\packagey\artifact-library/icu/74.2/base/w2016/vs2022/debug64mt/lib\sbicuin74_64.dll" "../Bin/w2016/vs2022/debug64mt"
+C:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Microsoft\VC\v170\Microsoft.CppCommon.targets(166,5): error MSB3073:     xcopy /Y /D "C:\packagey\packagey\artifact-library/icu/74.2/base/w2016/vs2022/debug64mt/lib\sbicuuc74_64.dll" "../Bin/w2016/vs2022/debug64mt"
+C:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Microsoft\VC\v170\Microsoft.CppCommon.targets(166,5): error MSB3073:     
+C:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Microsoft\VC\v170\Microsoft.CppCommon.targets(166,5): error MSB3073: :VCEnd" exited with code 4.

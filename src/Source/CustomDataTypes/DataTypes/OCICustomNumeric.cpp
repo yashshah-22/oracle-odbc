@@ -210,7 +210,7 @@ void ConvertToNumeric(simba_byte* in_buffer, TDWExactNumericType& out_numeric)
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCICustomNumeric::OCICustomNumeric(SqlTypeMetadata* in_metadata) :
-    SqlData(in_metadata),
+    SqlData(*in_metadata),
     m_buffer(NULL),
     m_isInitialized(false)
 {

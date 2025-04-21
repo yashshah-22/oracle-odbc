@@ -44,6 +44,8 @@
 
 using namespace Simba::OracleOCI;
 using namespace Simba::DSI;
+using namespace Simba::Support;
+using namespace Simba::DSI;
 
 // Helpers =========================================================================================
 namespace
@@ -116,8 +118,9 @@ OCIDataEngine::~OCIDataEngine()
 DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
     DSIMetadataTableID in_metadataTableID, 
     DSIMetadataRestrictions& in_restrictions,
-    const simba_wstring& in_escapeChar, 
-    const simba_wstring& in_identifierQuoteChar, 
+    const std::vector<Simba::DSI::DSIMetadataFilter*>& in_filters,
+    const simba_wstring& in_escapeChar,
+    const simba_wstring& in_identifierQuoteChar,
     bool in_filterAsIdentifier)
 {
     ENTRANCE_LOG(GetLog(), LOG_NAMESPACE, "OCIDataEngine", "MakeNewMetadataTable");
@@ -371,7 +374,7 @@ DSIMetadataSource* OCIDataEngine::MakeNewMetadataTable(
         keywordStartPos = i + 1;                                                                        \
     }
 
-IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
+AutoPtr<IQueryExecutor>OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery,bool in_willCallPopulateParams)
 {
     ENTRANCE_LOG(GetLog(), LOG_NAMESPACE, "OCIDataEngine", "Prepare");
 
@@ -1031,7 +1034,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
     }
 
     
-    return new OCIQueryExecutor(
+    return AutoPtr<IQueryExecutor>(new OCIQueryExecutor(
         static_cast<OCIStatement*>(m_statement),
         m_context,
         results.Detach(), 
@@ -1040,7 +1043,7 @@ IQueryExecutor* OCIDataEngine::Prepare(const simba_wstring& in_sqlQuery)
         paramCount,
         insertParamColumn,
         insertTableColumns,
-        m_settings.m_useDynamicBindBuffer);
+        m_settings.m_useDynamicBindBuffer));
 }
 
 // Private =========================================================================================
@@ -1052,15 +1055,17 @@ simba_uint32 OCIDataEngine::GetRowSize(DSIResultSetColumns* in_columns, bool &ou
 
     for (simba_uint16 i = 0; i < columnCount; ++i)
     {
+        const SqlTypeMetadata& metadata = in_columns->GetColumn(i)->GetMetadata();
         IColumn* column = in_columns->GetColumn(i);
-        SqlTypeMetadata* metadata = column->GetMetadata();
+        /*SqlTypeMetadata* metadata = column->GetMetadata();*/
+        //AutoPtr < SqlTypeMetadata>metadata;
         out_timestampFlag = false;
 
-        switch (metadata->GetUserDataType())
+        switch (metadata.GetUserDataType())
         {
             case SQLT_NUM:
             {
-                rowSize += (metadata->GetPrecision() + 50);
+                rowSize += (metadata.GetPrecision() + 50);
                 break;
             }
             case SQLT_TIMESTAMP:
@@ -1078,18 +1083,19 @@ simba_uint32 OCIDataEngine::GetRowSize(DSIResultSetColumns* in_columns, bool &ou
             case SQLT_INTERVAL_DS:
             case SQLT_INTERVAL_YM:
             {
-                rowSize += GetVarLengthBufferCellSize(metadata->GetSqlType(), 50);
+                rowSize += GetVarLengthBufferCellSize(metadata.GetSqlType(), 50);
                 break;
             }
 
             default:
             {
                 // Lob size is calculated during fetch
-                if (!metadata->IsLOBType())
+                if (!metadata.IsLOBType())
                 {
                     rowSize += GetVarLengthBufferCellSize(
-                        metadata->GetSqlType(),
-                        column->GetColumnSize());
+                        metadata.GetSqlType(),
+                        /*column->GetColumnSize()*/
+                        metadata.GetColumnSize());
                 }
                 break;
             }
@@ -1549,30 +1555,31 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
             m_context->m_errorHandle);
         CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
-        if (charSemantics)
-        {
-            // Length is in terms of characters.
-            errCode = OCIAttrGet(
-                columnHandle, 
-                OCI_DTYPE_PARAM, 
-                &(colMeta->m_charOrBinarySize), 
-                NULL, 
-                OCI_ATTR_CHAR_SIZE, 
-                m_context->m_errorHandle);
-            CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
-        }
-        else
-        {
-            // Length is in terms of bytes.
-            errCode = OCIAttrGet(
-                columnHandle, 
-                OCI_DTYPE_PARAM, 
-                &(colMeta->m_charOrBinarySize), 
-                NULL, 
-                OCI_ATTR_DATA_SIZE, 
-                m_context->m_errorHandle);
-            CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
-        }
+        //if (charSemantics)
+        //{
+        //   ;
+        //    // Length is in terms of characters.
+        //    errCode = OCIAttrGet(
+        //        columnHandle, 
+        //        OCI_DTYPE_PARAM, 
+        //        &(colMeta->m_charOrBinarySize),
+        //        NULL, 
+        //        OCI_ATTR_CHAR_SIZE, 
+        //        m_context->m_errorHandle);
+        //    CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+        //}
+        //else
+        //{
+        //    // Length is in terms of bytes.
+        //    errCode = OCIAttrGet(
+        //        columnHandle, 
+        //        OCI_DTYPE_PARAM, 
+        //        &(colMeta->m_charOrBinarySize), 
+        //        NULL, 
+        //        OCI_ATTR_DATA_SIZE, 
+        //        m_context->m_errorHandle);
+        //    CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
+        //}
 
         // Get the name of the column.
         text* columnName = NULL;
@@ -1760,16 +1767,16 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
                 CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
                 typeMeta->SetPrecision(fractionalSecondsPrecision);
-                typeMeta->SetLengthOrIntervalPrecision(leadingPrecision);
+                typeMeta->SetLength(leadingPrecision);
                 break;
             }
 
             case OCI_T_RDD:
             {
                 // The length is not the same as the reported size since it's converted to char.
-                assert(SIMBA_UINT32_MAX >= typeMeta->GetLengthOrIntervalPrecision());
-                colMeta->m_charOrBinarySize = 
-                    static_cast<simba_uint32>(typeMeta->GetLengthOrIntervalPrecision());
+                assert(SIMBA_UINT32_MAX >= typeMeta->GetLength());
+                /*colMeta->m_charOrBinarySize = 
+                    static_cast<simba_uint32>(typeMeta->GetLengthOrIntervalPrecision());*/
                 break;
             }
             case OCI_T_LBI:
@@ -1786,8 +1793,8 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
                 {
                     octetLength /= EncodingInfo::GetNumBytesInCodeUnit(typeMeta->GetEncoding());
                 }
-                colMeta->m_charOrBinarySize = octetLength;
-                typeMeta->SetLengthOrIntervalPrecision(octetLength);
+                /*colMeta->m_charOrBinarySize = octetLength;*/
+                typeMeta->SetLength(octetLength);
                 break;
             }
 
@@ -1801,7 +1808,8 @@ DSIResultSetColumns* OCIDataEngine::MakeSelectListMDColumns()
         errCode = OCIDescriptorFree(columnHandle, OCI_DTYPE_PARAM);
         CHK_OCI_SUCCESS(m_context->m_errorHandle, errCode);
 
-        columns->AddColumn(new DSIResultSetColumn(typeMeta.Detach(), colMeta.Detach()));
+        //columns->AddColumn(new DSIResultSetColumn(typeMeta.Detach(), colMeta.Detach()));
+        columns->AddColumn(new DSIResultSetColumn(typeMeta, colMeta));
     }
 
     return columns.Detach();

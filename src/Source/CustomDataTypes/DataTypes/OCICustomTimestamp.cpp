@@ -16,7 +16,7 @@ using namespace Simba::OracleOCI;
 // Public ==========================================================================================
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 OCICustomTimestamp::OCICustomTimestamp(SqlTypeMetadata* in_metadata) : 
-    SqlData(in_metadata),
+    SqlData(*in_metadata),
     m_buffer(NULL),
     m_isInitialized(false)
 {

@@ -199,21 +199,26 @@ void OCIQueryExecutor::PopulateParameters(IParameterManager* in_paramManager)
             && (itr->second < m_insertTableColumns->GetColumnCount()))
         {
             IColumn* column = m_insertTableColumns->GetColumn(itr->second);
-            SqlTypeMetadata* metadata = column->GetMetadata();
-            paramSource->SetSQLType(metadata->GetSqlType());
+            AutoPtr<SqlTypeMetadata> typeMeta;
+            simba_size_t length = typeMeta->GetLength();
+
+            //SqlTypeMetadata* metadata = column->GetMetadata();
+            paramSource->SetSQLType(typeMeta->GetSqlType());
+            /*paramSource->SetSQLType(metadata->GetSqlType());*/
             paramSource->SetParameterType(DSI_PARAM_INPUT);
-            paramSource->SetEncoding(metadata->GetEncoding());
-            if (metadata->IsIntervalType())
+            paramSource->SetEncoding(typeMeta->GetEncoding());
+            if (typeMeta->IsIntervalType())
             {
-                paramSource->SetIntervalPrecision(metadata->GetLengthOrIntervalPrecision());
+                paramSource->SetIntervalPrecision(typeMeta->GetLength());
             }
             else
             {
-                paramSource->SetLength(column->GetColumnSize());
+                /*paramSource->SetLength(column->GetColumnSize());*/
+                paramSource->SetLength(length);
             }
-            paramSource->SetPrecision(metadata->GetPrecision());
-            paramSource->SetScale(metadata->GetScale());
-            paramSource->SetUnsigned(metadata->IsUnsigned());
+            paramSource->SetPrecision(typeMeta->GetPrecision());
+            paramSource->SetScale(typeMeta->GetScale());
+            paramSource->SetUnsigned(typeMeta->IsUnsigned());
             paramSource->SetNullable(column->IsNullable());
             paramSource->SetUnnamed(column->IsUnnamed());
         }
@@ -457,7 +462,7 @@ void OCIQueryExecutor::Execute(
                     simba_uint32 dataLen = 0;
                     const simba_byte* data = reinterpret_cast<const simba_byte*>(
                         inputSrc->GetInputData(dataLen));
-                    SqlData* srcData = inputSrc->GetInputSqlData();
+                    SqlData* srcData = &inputSrc->GetInputSqlData();
 
                     if (0 == zeroBasedParamSetIndex)
                     {
@@ -510,12 +515,12 @@ void OCIQueryExecutor::Execute(
                         SetupParamArray(*outputSrc, numParamSets, zeroBasedParamNum, 0, false);
                     }
 
-                    SqlData* destData = outputSrc->GetSqlDataForOutput();
+                    SqlData* destData = &outputSrc->GetSqlDataForOutput();
                     if (destData->GetMetadata()->IsCharacterOrBinaryType())
                     {
                         // The length needs to be set to what was used for the column size in
                         // SQLBindParameter.
-                        destData->SetLength(destData->GetMetadata()->GetLengthOrIntervalPrecision());
+                        destData->SetLength(destData->GetMetadata()->GetLength());
                     }
                 }
                 else if ((0 == zeroBasedParamSetIndex) && 
@@ -1312,7 +1317,7 @@ void OCIQueryExecutor::CopyOCIOutputDataToSqlData(
     simba_unsigned_native in_zeroBasedParamSetIndex, 
     simba_uint16 in_zeroBasedParamNum)
 {
-    SqlData* outputData = in_paramSrc->GetSqlDataForOutput();
+    SqlData* outputData = &in_paramSrc->GetSqlDataForOutput();
     OCIParamArray& paramArray = *m_paramSets[in_zeroBasedParamNum];
 
     if (OCI_IND_NULL == paramArray.GetNullIndicator(in_zeroBasedParamSetIndex))

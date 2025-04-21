@@ -73,7 +73,7 @@ bool OCISqlTypeMetadataFactory::SetCustomTypeDefaults(
     simba_int16 in_sqlType,
     SqlTypeMetadata& io_typeMetadata)
 {
-    simba_unsigned_native oldLength = io_typeMetadata.GetLengthOrIntervalPrecision();
+    simba_unsigned_native oldLength = io_typeMetadata.GetLength();
     simba_int16 oldScale = io_typeMetadata.GetScale();
     simba_int16 oldPrecision = io_typeMetadata.GetPrecision();
 
@@ -102,7 +102,7 @@ bool OCISqlTypeMetadataFactory::SetCustomTypeDefaults(
             in_sqlType,
             io_typeMetadata.GetBufferOwnership());
 
-        io_typeMetadata.SetLengthOrIntervalPrecision(oldLength);
+        io_typeMetadata.SetLength(oldLength);
 
         return true;
     }
@@ -115,7 +115,7 @@ bool OCISqlTypeMetadataFactory::SetCustomTypeDefaults(
             in_sqlType,
             io_typeMetadata.GetBufferOwnership());
 
-        io_typeMetadata.SetLengthOrIntervalPrecision(OCI_MAX_INTERVAL_PRECISION);
+        io_typeMetadata.SetLength(OCI_MAX_INTERVAL_PRECISION);
         io_typeMetadata.SetPrecision(INTERVAL_WITH_SECONDS_PRECISION);
 
         return true;
@@ -129,7 +129,7 @@ bool OCISqlTypeMetadataFactory::SetCustomTypeDefaults(
             in_sqlType,
             io_typeMetadata.GetBufferOwnership());
 
-        io_typeMetadata.SetLengthOrIntervalPrecision(OCI_MAX_INTERVAL_PRECISION);
+        io_typeMetadata.SetLength(OCI_MAX_INTERVAL_PRECISION);
 
         return true;
     }
@@ -240,7 +240,7 @@ void OCISqlTypeMetadataFactory::SetupCustomMetadata(
         // Set the display size to include the timezone information.
         const simba_uint32 size = TIMESTAMP_WITH_FRAC_PREC_DISPLAY_SIZE + TIMESTAMP_PRECISION + 7;
         io_typeMetadata.SetDisplaySize(size);
-        io_typeMetadata.SetLengthOrIntervalPrecision(size);
+        io_typeMetadata.SetLength(size);
 
         break;
     }
@@ -279,7 +279,7 @@ void OCISqlTypeMetadataFactory::SetupCustomMetadata(
     case OCI_T_RDD:
     {
         SetupStandardMetadata(io_typeMetadata, SQL_WCHAR, false, in_bufferOwnership);
-        io_typeMetadata.SetLengthOrIntervalPrecision(18);
+        io_typeMetadata.SetLength(18);
         io_typeMetadata.SetTypeName(OCI_TN_ROWID);
         io_typeMetadata.SetLocalTypeName(OCI_TN_ROWID);
 

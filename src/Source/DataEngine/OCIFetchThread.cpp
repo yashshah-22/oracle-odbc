@@ -114,7 +114,9 @@ void OCIFetchThread::DoExecute()
                 m_ociArrayFetchRows);
 
             IColumn* column = m_columns->GetColumn(i);
-            SqlTypeMetadata* metadata = column->GetMetadata();
+            const SqlTypeMetadata& metadata = m_columns->GetColumn(i)->GetMetadata();
+            /*SqlTypeMetadata* metadata = column->GetMetadata();*/
+            //AutoPtr<SqlTypeMetadata>metadata;
 
             OCIDefine* def = NULL;
 
@@ -138,7 +140,7 @@ void OCIFetchThread::DoExecute()
 
         // For OCI, we need to set the character set to UTF16 explicitly for nchar columns.
         // Reference: http://docs.oracle.com/cd/B10500_01/server.920/a96529/ch6.htm#1005368
-            if (metadata->IsWideCharacterType())
+            if (metadata.IsWideCharacterType())
             {
                 ub2 csid = OCI_UTF16ID;
                 m_errorCode = OCIAttrSet(
