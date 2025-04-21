@@ -241,7 +241,7 @@ AutoPtr<Simba::DSI::ServerSemantics> OCIDriver::CreateServerSemantics()
             case SQLT_LBI:
             {
                 simba_uint32 size =
-                    EncodingInfo::GetNumBytesInCodeUnit(in_sqlType.GetEncoding()) * in_sqlType.GetLengthOrIntervalPrecision();
+                    EncodingInfo::GetNumBytesInCodeUnit(in_sqlType.GetEncoding()) * in_sqlType.GetLength();
                 return TypeDescriptor(Field(Field::FIELD_VAR_BYTES, 0, size));
             }
             default:

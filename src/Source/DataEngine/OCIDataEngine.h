@@ -75,8 +75,9 @@ namespace OracleOCI
         virtual Simba::DSI::DSIMetadataSource* MakeNewMetadataTable(
             Simba::DSI::DSIMetadataTableID in_metadataTableID, 
             Simba::DSI::DSIMetadataRestrictions& in_restrictions,
-            const simba_wstring& in_escapeChar, 
-            const simba_wstring& in_identifierQuoteChar, 
+            const std::vector<Simba::DSI::DSIMetadataFilter*>& in_filters,
+            const simba_wstring& in_escapeChar,
+            const simba_wstring& in_identifierQuoteChar,
             bool in_filterAsIdentifier);
 
         /// @brief Prepares the given SQL-string for execution.  
@@ -99,7 +100,9 @@ namespace OracleOCI
         /// @param in_sqlQuery              The SQL string to prepare.
         ///
         /// @return IQueryExecutor reference that is used to handle query execution. (OWN)
-        virtual Simba::DSI::IQueryExecutor* Prepare(const simba_wstring& in_sqlQuery);
+        /*virtual Simba::DSI::IQueryExecutor* Prepare(const simba_wstring& in_sqlQuery);*/
+        AutoPtr<Simba::DSI::IQueryExecutor>
+            Prepare(const simba_wstring& in_sqlQuery, bool in_willCallPopulateParams) override;
 
     // Private =====================================================================================
     private:

@@ -59,13 +59,13 @@ OCISimpleResultSet::OCISimpleResultSet(
     for (simba_uint16 i = 0; i < columnCount; ++i)
     {
         IColumn* column = m_columns->GetColumn(i);
-        SqlTypeMetadata* metadata = column->GetMetadata();
-
+        const SqlTypeMetadata& metadata = m_columns->GetColumn(i)->GetMetadata();
+       /* AutoPtr<SqlTypeMetadata>metadata;*/
         // Cache the user data type for the column, for use during data retrieval.
-        m_userDataTypes.push_back(metadata->GetUserDataType());
-        m_tdwTypes.push_back(metadata->GetTDWType());
+        m_userDataTypes.push_back(metadata.GetUserDataType());
+        m_tdwTypes.push_back(metadata.GetTDWType());
 
-        if (metadata->IsLOBType() && m_resultType == RT_UNDETERMINED)
+        if (metadata.IsLOBType() && m_resultType == RT_UNDETERMINED)
         {
             if (m_userDataTypes[i] == SQLT_BFILEE || m_userDataTypes[i] == SQLT_LBI)
             {
@@ -95,7 +95,7 @@ OCISimpleResultSet::OCISimpleResultSet(
                 {
                     m_lobNames.push_back(lobName.GetAsPlatformString());
                 }
-                m_isCharLob.push_back(metadata->IsAnyCharacterType());
+                m_isCharLob.push_back(metadata.IsAnyCharacterType());
             }
         }
     }
@@ -462,7 +462,7 @@ bool OCISimpleResultSet::RetrieveData(
                 reinterpret_cast<simba_char*>(ociBuffer->GetBuffer()), 
                 static_cast<simba_size_t>(ociBuffer->GetCellLengthArrayAt(
                     rowNumIndex)),
-                in_data->GetMetadata()->GetLengthOrIntervalPrecision(),
+                in_data->GetMetadata()->GetLength(),
                 in_data->GetMetadata()->GetPrecision(),
                 true);
 
@@ -478,7 +478,7 @@ bool OCISimpleResultSet::RetrieveData(
                 reinterpret_cast<simba_char*>(ociBuffer->GetBuffer()), 
                 static_cast<simba_size_t>(ociBuffer->GetCellLengthArrayAt(
                     rowNumIndex)),
-                in_data->GetMetadata()->GetLengthOrIntervalPrecision(),
+                in_data->GetMetadata()->GetLength(),
                 true);
 
             return false;
@@ -563,24 +563,24 @@ void OCISimpleResultSet::CreateBuffersForOCI()
     for (simba_uint16 i = 0; i < columnCount; ++i)
     {
         IColumn* column = m_columns->GetColumn(i);
-        SqlTypeMetadata* metadata = column->GetMetadata();
+        const SqlTypeMetadata& metadata = m_columns->GetColumn(i)->GetMetadata();
 
         simba_uint64 lobSize = 0;
-        if (metadata->IsLOBType())
+        if (metadata.IsLOBType())
             lobSize = m_lobSize[m_lobIndex++];
 
         // Cell buffer hasn't been created yet, so create it.
         OCIInternalBuffer* data = CreateOCIDataBuffer(
             m_context, 
-            metadata, 
-            column->GetColumnSize(), 
+            const_cast<SqlTypeMetadata*>(&metadata),
+            metadata.GetColumnSize(),
             m_ociArrayFetchRows,
             m_resultType,
             lobSize);
         m_rowData.push_back(data);
         OCIInternalBuffer* emptyData = CreateOCIDataBuffer(m_context,
-            metadata,
-            column->GetColumnSize(),
+            const_cast<SqlTypeMetadata*>(&metadata),
+            metadata.GetColumnSize(),
             m_ociArrayFetchRows,
             m_resultType,
             lobSize);
@@ -720,10 +720,10 @@ void OCISimpleResultSet::BindColumnsForLOB()
     for (simba_uint16 i = 0; i < columnCount; ++i)
     {
         IColumn* column = m_columns->GetColumn(i);
-        SqlTypeMetadata* metadata = column->GetMetadata();
+        const SqlTypeMetadata& metadata = m_columns->GetColumn(i)->GetMetadata();
 
         // Cell buffer hasn't been created yet, so create it and initialize the indicators
-        OCIInternalBuffer* data = CreateOCIDataBuffer(m_context, metadata, column->GetColumnSize(), (simba_int16)1, m_resultType, 0);
+        OCIInternalBuffer* data = CreateOCIDataBuffer(m_context, const_cast<SqlTypeMetadata*>(&metadata), metadata.GetColumnSize(), (simba_int16)1, m_resultType, 0);
         data->InitializeIndicators(1);
         m_rowData.push_back(data);
         OCIDefine* def = NULL;
@@ -744,7 +744,7 @@ void OCISimpleResultSet::BindColumnsForLOB()
 
         // For OCI, we need to set the character set to UTF16 explicitly for nchar columns.
         // Reference: http://docs.oracle.com/cd/B10500_01/server.920/a96529/ch6.htm#1005368
-        if (metadata->IsWideCharacterType())
+        if (metadata.IsWideCharacterType())
         {
             ub2 csid = OCI_UTF16ID;
             sword errCode = OCIAttrSet(
