@@ -896,7 +896,7 @@ $(XCOPY)</Command>
     <ResourceCompile>
       <PreprocessorDefinitions>_UNICODE;UNICODE;_VC80_UPGRADE=0x0710;%(PreprocessorDefinitions);_WIN64</PreprocessorDefinitions>
       <Culture>0x0409</Culture>
-      <AdditionalIncludeDirectories>$(SIMBAENGINE_DIR)\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SEN-SDK_DRIVER-DEV-ESSENTIALS_INCLUDE_DIR);$(SHARED-DRIVERSUPPORT_INCLUDE_LIST);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <ResourceOutputFileName>$(IntDir)\Master.res</ResourceOutputFileName>
     </ResourceCompile>
     <ProjectReference>
