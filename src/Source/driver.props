@@ -29,7 +29,7 @@
     <S_SHARED-DRIVERSUPPORT_VARIANT Condition="'$(S_SHARED-DRIVERSUPPORT_VARIANT)'==''">base</S_SHARED-DRIVERSUPPORT_VARIANT>
     <S_SHARED-LICENSING_V Condition="'$(S_SHARED-LICENSING_V)'==''">3.0</S_SHARED-LICENSING_V>
     <S_SHARED-LICENSING_VARIANT Condition="'$(S_SHARED-LICENSING_VARIANT)'==''">base</S_SHARED-LICENSING_VARIANT>
-	<S_OCI_V>23.3</S_OCI_V>
+	<S_OCI_V>19.0</S_OCI_V>
     
     
     <!-- ARTIFACT LIBRARY LOCATION -->
@@ -175,7 +175,7 @@
     <DRV_XCOPY>
     xcopy /Y /D "$(SEN-SDK_ODBC_DIR)\ErrorMessages\en-US\ODBCMessages.xml" ..\ErrorMessages\en-US 
     xcopy /Y /D "$(OCI_LIBRARY_DIR)\oci.dll" "$(XCOPY_OUT_DIR)"
-    xcopy /Y /D "$(OCI_LIBRARY_DIR)\oraociei23.dll" "$(XCOPY_OUT_DIR)"
+    xcopy /Y /D "$(OCI_LIBRARY_DIR)\oraociei19.dll" "$(XCOPY_OUT_DIR)"
     xcopy /Y /D "$(OCI_LIBRARY_DIR)\oraons.dll" "$(XCOPY_OUT_DIR)"
     xcopy /Y /D "$(OPENSSL_DIR)\bin\*.dll" "$(XCOPY_OUT_DIR)"
     xcopy /Y /D "$(ICU_LIBRARY_DIR)\sbicudt74_$(C_BITNESS).dll" "$(XCOPY_OUT_DIR)"
