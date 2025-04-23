@@ -1,0 +1,11 @@
+@Library("bta-jenkins-shared-library") _
+properties([
+    parameters(
+	  setParameters.setCommonDriverParameters()
+	  + setParameters.setBuildOptions()
+	  + [string(name: 'BOOSTER_CONFIG_REPO', defaultValue: "Drivers/OracleODBC/" + getBranch("${env.BRANCH_NAME}") + "/Product/Booster/Config"),])
+])
+
+	
+run_build(getJobSettings.getAllSettings())
+
