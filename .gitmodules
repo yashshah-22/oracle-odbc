@@ -14,3 +14,7 @@
 	path = dependencies/first-party/shared-importdependencies
 	url = ../shared-importdependencies
 	branch = main
+[submodule "dependencies/first-party/shared-makefiles"]
+	path = dependencies/first-party/shared-makefiles
+	url = ../shared-makefiles
+	branch = main
