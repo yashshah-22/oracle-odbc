@@ -11,7 +11,7 @@
       { "package": "sen-sdk", "version": "10.3", "variant": "network", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.3.2.1005", "additional_include_dirs": ["Network"] },
       { "package": "shared-driversupport", "version": "10.3", "variant": "base", "is_first_party": "true", "artifact_library_version": "SEN_10.3.3.1004_12.30.2024", "additional_include_dirs": ["Core", "SQLEngineUtils", "CustomDataTypes/StringSqlTypes", "DataEngine"] },
 	  { "package": "shared-licensing", "version": "3.0", "variant": "base", "is_first_party": "true" },
-	  { "package": "oracle-oci", "version": "23.3", "variant": "base", "enable_build_from_source": "false"  }
+	  { "package": "oracle-oci", "version": "23.x", "variant": "base", "enable_build_from_source": "false"  }
     ],
   "centos7": [
 		{ "package": "openssl", "version": "3.0.16", "variant": "base", "enable_build_from_source": "false" },
@@ -23,7 +23,7 @@
       { "package": "sen-sdk", "version": "10.3", "variant": "network", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.3.2.1005", "additional_include_dirs": ["Network"] },
       { "package": "shared-driversupport", "version": "10.3", "variant": "base", "is_first_party": "true", "artifact_library_version": "SEN10.3.2.1005_10.3_09.04.2024", "additional_include_dirs": ["Core", "SQLEngineUtils", "CustomDataTypes/StringSqlTypes", "DataEngine"],"use_tag_as_version": "true" },
 	  { "package": "shared-licensing", "version": "3.0", "variant": "base", "is_first_party": "true" },
-	  { "package": "oracle-oci", "version": "19.0", "variant": "base", "enable_build_from_source": "false"  }
+	  { "package": "oracle-oci", "version": "23.x", "variant": "base", "enable_build_from_source": "false"  }
 	],
 	"linux": [
 		{ "package": "openssl", "version": "3.0.16", "variant": "base", "enable_build_from_source": "false" },
@@ -35,7 +35,7 @@
       { "package": "sen-sdk", "version": "10.3", "variant": "network", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.3.2.1005", "additional_include_dirs": ["Network"] },
       { "package": "shared-driversupport", "version": "10.3", "variant": "base", "is_first_party": "true", "artifact_library_version": "SEN10.3.2.1005_10.3_09.04.2024", "additional_include_dirs": ["Core", "SQLEngineUtils", "CustomDataTypes/StringSqlTypes", "DataEngine"],"use_tag_as_version": "true" },
 	  { "package": "shared-licensing", "version": "3.0", "variant": "base", "is_first_party": "true" },
-	  { "package": "oracle-oci", "version": "19.0", "variant": "base", "enable_build_from_source": "false"  }
+	  { "package": "oracle-oci", "version": "23.x", "variant": "base", "enable_build_from_source": "false"  }
 	],
 	"windows": [
 		{ "package": "openssl", "version": "3.0.16", "variant": "base", "enable_build_from_source": "false" },
@@ -47,7 +47,7 @@
       { "package": "sen-sdk", "version": "10.3", "variant": "network", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.3.2.1005", "additional_include_dirs": ["Network"] },
       { "package": "shared-driversupport", "version": "10.3", "variant": "base", "is_first_party": "true", "artifact_library_version": "SEN10.3.2.1005_10.3_09.04.2024", "additional_include_dirs": ["Core", "SQLEngineUtils", "CustomDataTypes/StringSqlTypes", "DataEngine"],"use_tag_as_version": "true" },
 	  { "package": "shared-licensing", "version": "3.0", "variant": "base", "is_first_party": "true" },
-	  { "package": "oracle-oci", "version": "19.0", "variant": "base", "enable_build_from_source": "false"  }
+	  { "package": "oracle-oci", "version": "23.x", "variant": "base", "enable_build_from_source": "false"  }
 	]
 }
 }
