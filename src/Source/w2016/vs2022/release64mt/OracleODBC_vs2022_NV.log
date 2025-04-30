@@ -25,17 +25,17 @@ C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIStatement.cpp(44,10): warnin
       C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIStatement.cpp(44,10):
       destructor or deallocator has a (possibly implicit) non-throwing exception specification
   
-C:\packagey\packagey\artifact-library\shared-driversupport\10.3\base\w2016\vs2022\release64mt\include\Core\DSConnectionUtils.h(452,13): warning C4996: 'Simba::DriverSupport::DSHttpProxySettings': Deprecated: Deprecated. Use the Proxy class in Proxy/Proxy.h
-  (compiling source file 'Core/OCIConnection.cpp')
-  
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIDriver.cpp(26,9): warning C4005: 'OFFSET_OF': macro redefinition
       C:\Bitbucket\drv-sql-odbc-oracle\src\Source\OracleOCIDefinitions.h(95,9):
       see previous definition of 'OFFSET_OF'
   
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIDriver.cpp(243,35): warning C4244: 'initializing': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
+C:\packagey\packagey\artifact-library\shared-driversupport\10.3\base\w2016\vs2022\release64mt\include\Core\DSConnectionUtils.h(452,13): warning C4996: 'Simba::DriverSupport::DSHttpProxySettings': Deprecated: Deprecated. Use the Proxy class in Proxy/Proxy.h
+  (compiling source file 'Core/OCIConnection.cpp')
+  
+C:\packagey\packagey\artifact-library\sen-sdk\10.3\driver-dev-essentials\w2016\vs2022\release64mt\include\Support\MurmurHashUtility.h(117): warning C6297: Arithmetic overflow.  Results might not be an expected value.
   OCISTCTimestampToBinaryCvt.cpp
   OCISTCTimestampTZToCharCvt.cpp
-C:\packagey\packagey\artifact-library\sen-sdk\10.3\driver-dev-essentials\w2016\vs2022\release64mt\include\Support\MurmurHashUtility.h(117): warning C6297: Arithmetic overflow.  Results might not be an expected value.
   OCISTCYearMonthIntervalToBinaryCvt.cpp
   OCICustomNumeric.cpp
   OCICustomTimestamp.cpp
@@ -44,13 +44,12 @@ C:\packagey\packagey\artifact-library\sen-sdk\10.3\driver-dev-essentials\w2016\v
   OCICLOBBuffer.cpp
   OCINumericBuffer.cpp
   OCITimestampBuffer.cpp
-C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(793): warning C6340: Mismatch on sign: 'unsigned int' passed as _Param_(5) when some signed type is required in call to 'Simba::Support::ILogger::LogDebug'.
   OCIVarLengthBuffer.cpp
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Core\OCIConnection.cpp(793): warning C6340: Mismatch on sign: 'unsigned int' passed as _Param_(5) when some signed type is required in call to 'Simba::Support::ILogger::LogDebug'.
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\OCISqlTypeMetadata.cpp(34,49): warning C4244: 'return': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\OCISqlTypeMetadata.cpp(37,42): warning C4244: 'return': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\OCISqlTypeMetadata.cpp(47,50): warning C4244: 'return': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\OCISqlTypeMetadata.cpp(49,43): warning C4244: 'return': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
-C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Buffers\OCIBLOBBuffer.cpp(94,85): warning C4018: '>': signed/unsigned mismatch
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Buffers\OCICLOBBuffer.cpp(102,77): warning C4018: '>': signed/unsigned mismatch
       C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Buffers\OCICLOBBuffer.cpp(102,77):
       the template instantiation context (the oldest one first) is
@@ -59,6 +58,7 @@ C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Buffers\OCICLOBBuffer.cpp
   
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Buffers\OCICLOBBuffer.cpp(139,146): warning C4267: 'argument': conversion from 'size_t' to 'Simba::Support::simba_uint32', possible loss of data
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Buffers\OCICLOBBuffer.cpp(144,20): warning C4267: 'argument': conversion from 'size_t' to 'Simba::Support::simba_uint32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Buffers\OCIBLOBBuffer.cpp(94,85): warning C4018: '>': signed/unsigned mismatch
   OCIMetadataSource.cpp
   OCIAbstractColumnMetadataSource.cpp
   OCIStringColumn.cpp
@@ -72,39 +72,17 @@ C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Metadata\OCIMetadataSourc
   OCIColumnsMetadataSource.cpp
   OCIForeignKeysMetadataSource.cpp
   OCIPrimaryKeysMetadataSource.cpp
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267: '=': conversion from 'size_t' to '_Ty', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:         with
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:         [
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:             _Ty=ub2
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:         ]
+  (compiling source file 'DataEngine/OCIQueryExecutor.cpp')
+  
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIFetchThread.cpp(187,42): warning C4018: '<': signed/unsigned mismatch
-C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267: '=': conversion from 'size_t' to '_Ty', possible loss of data
-C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:         with
-C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:         [
-C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:             _Ty=ub2
-C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:         ]
-  (compiling source file 'DataEngine/OCIQueryExecutor.cpp')
-  
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(278,34): warning C4267: '=': conversion from 'size_t' to 'Simba::Support::simba_uint32', possible loss of data
   (compiling source file 'DataEngine/OCIQueryExecutor.cpp')
   
-C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267: '=': conversion from 'size_t' to '_Ty', possible loss of data
-C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:         with
-C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:         [
-C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:             _Ty=ub2
-C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:         ]
-  (compiling source file 'DataEngine/OCIDataEngine.cpp')
-  
-C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(278,34): warning C4267: '=': conversion from 'size_t' to 'Simba::Support::simba_uint32', possible loss of data
-  (compiling source file 'DataEngine/OCIDataEngine.cpp')
-  
-C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(111,13): warning C4297: 'Simba::OracleOCI::OCIDataEngine::~OCIDataEngine': function assumed not to throw an exception but does
-      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(111,13):
-      destructor or deallocator has a (possibly implicit) non-throwing exception specification
-  
-  C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(127) : ToDo: Use new arguments to optimize table creation
-C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(489,21): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
-C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(732,21): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
-C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(747,21): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
-C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(775,21): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
-C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(810,21): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
-C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(836,9): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
-C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(1098,47): warning C4244: 'argument': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\Buffers\OCIBufferHelpers.h(101,28): warning C4244: 'argument': conversion from 'Simba::Support::simba_signed_native' to 'Simba::Support::simba_uint32', possible loss of data
   (compiling source file 'DataEngine/OCISimpleResultSet.cpp')
   
@@ -118,7 +96,17 @@ C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(17
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(172,48): warning C4267: 'initializing': conversion from 'size_t' to 'const Simba::Support::simba_uint16', possible loss of data
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(181,65): warning C4267: 'initializing': conversion from 'size_t' to 'Simba::Support::simba_uint16', possible loss of data
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(181,48): warning C4267: 'initializing': conversion from 'size_t' to 'const Simba::Support::simba_uint16', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267: '=': conversion from 'size_t' to '_Ty', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:         with
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:         [
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:             _Ty=ub2
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(261,52): warning C4267:         ]
+  (compiling source file 'DataEngine/OCIDataEngine.cpp')
+  
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(465,50): warning C4244: 'argument': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIParameterSets.h(278,34): warning C4267: '=': conversion from 'size_t' to 'Simba::Support::simba_uint32', possible loss of data
+  (compiling source file 'DataEngine/OCIDataEngine.cpp')
+  
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(481,50): warning C4244: 'argument': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(559,53): warning C4267: 'initializing': conversion from 'size_t' to 'Simba::Support::simba_uint16', possible loss of data
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(559,36): warning C4267: 'initializing': conversion from 'size_t' to 'const Simba::Support::simba_uint16', possible loss of data
@@ -127,6 +115,18 @@ C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(58
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(600,24): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(726,129): warning C4244: 'argument': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCISimpleResultSet.cpp(776,44): warning C4244: '=': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(111,13): warning C4297: 'Simba::OracleOCI::OCIDataEngine::~OCIDataEngine': function assumed not to throw an exception but does
+      C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(111,13):
+      destructor or deallocator has a (possibly implicit) non-throwing exception specification
+  
+  C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(127) : ToDo: Use new arguments to optimize table creation
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(489,21): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(732,21): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(747,21): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(775,21): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(810,21): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(836,9): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIDataEngine.cpp(1098,47): warning C4244: 'argument': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIQueryExecutor.cpp(212,70): warning C4244: 'argument': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_int32', possible loss of data
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIQueryExecutor.cpp(312,44): warning C4244: 'argument': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
 C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIQueryExecutor.cpp(317,92): warning C4244: 'argument': conversion from 'Simba::Support::simba_uint64' to 'Simba::Support::simba_uint32', possible loss of data
@@ -150,8 +150,8 @@ C:\Bitbucket\drv-sql-odbc-oracle\src\Source\DataEngine\OCIQueryExecutor.cpp(1289
   OCISqlDataFactory.cpp
   OCISqlTypeMetadataFactory.cpp
   OCIUtilityFactory.cpp
-C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\OCISqlTypeMetadataFactory.cpp(20,1): warning C4996: 'Simba::Support::SqlTypeMetadataFactory::SqlTypeMetadataFactory': Deprecated: This constructor will be removed when the singleton instances are removed.
   Main_Windows.cpp
+C:\Bitbucket\drv-sql-odbc-oracle\src\Source\CustomDataTypes\OCISqlTypeMetadataFactory.cpp(20,1): warning C4996: 'Simba::Support::SqlTypeMetadataFactory::SqlTypeMetadataFactory': Deprecated: This constructor will be removed when the singleton instances are removed.
   OCIODBCSemantics.cpp
   OracleODBCUtils.cpp
   ConfigDSN.cpp
@@ -166,10 +166,18 @@ C:\Bitbucket\drv-sql-odbc-oracle\src\Source\Setup\OCIMainDialog.cpp(499): warnin
   OracleODBC_vs2022_NV.vcxproj -> C:\Bitbucket\drv-sql-odbc-oracle\src\Bin\w2016\vs2022\release64mt\OracleODBC_sb64.dll
   Copying ICU DLLs and Error Messages...
   0 File(s) copied
-  0 File(s) copied
-  0 File(s) copied
-  0 File(s) copied
-  0 File(s) copied
-  0 File(s) copied
-  0 File(s) copied
-  0 File(s) copied
+  C:\packagey\packagey\artifact-library/oracle-oci/19.0/base/w2016/vs2022/release64mt/lib\oci.dll
+  1 File(s) copied
+  C:\packagey\packagey\artifact-library/oracle-oci/19.0/base/w2016/vs2022/release64mt/lib\oraociei19.dll
+  1 File(s) copied
+  C:\packagey\packagey\artifact-library/oracle-oci/19.0/base/w2016/vs2022/release64mt/lib\oraons.dll
+  1 File(s) copied
+  C:\packagey\packagey\artifact-library/openssl/3.0.16/base/w2016/vs2022/release64mt\bin\libcrypto-3-x64.dll
+  C:\packagey\packagey\artifact-library/openssl/3.0.16/base/w2016/vs2022/release64mt\bin\libssl-3-x64.dll
+  2 File(s) copied
+  C:\packagey\packagey\artifact-library/icu/74.2/base/w2016/vs2022/release64mt/lib\sbicudt74_64.dll
+  1 File(s) copied
+  C:\packagey\packagey\artifact-library/icu/74.2/base/w2016/vs2022/release64mt/lib\sbicuin74_64.dll
+  1 File(s) copied
+  C:\packagey\packagey\artifact-library/icu/74.2/base/w2016/vs2022/release64mt/lib\sbicuuc74_64.dll
+  1 File(s) copied
