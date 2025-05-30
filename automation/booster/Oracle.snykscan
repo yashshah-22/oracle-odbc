@@ -1,3 +1,4 @@
+<!---
 <?xml version="1.0" encoding="utf-8"?>
 <Project>
     <Remove>$(GIT_ROOT)/artifacts/sen-sdk</Remove>
@@ -10,5 +11,47 @@
 
     <Snyk project_name='$(SNYK_PROJECTNAME)'>
         <Source>$(GIT_ROOT)/artifacts</Source>
+    </Snyk>
+</Project>
+-->
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+    <Import>Config/Common/BTA.settings</Import>
+    <Import>Branch.settings</Import>
+    
+    <Variables>
+        <SNYK_PROJECT>SimbaOracleODBC</SNYK_PROJECT>
+        <DEPENDENCY_DIR>$(STAGING_DIR)/dependency</DEPENDENCY_DIR>
+    </Variables>
+    
+    <SetEnvVariables>
+        <SNYK_PLATFORM platform="Linux">linux</SNYK_PLATFORM>
+        <SNYK_PLATFORM platform="Darwin">macos</SNYK_PLATFORM>
+        <SNYK_PLATFORM platform="Windows">windows</SNYK_PLATFORM>
+    </SetEnvVariables>
+    
+    <PreScan>
+        <Packagey action='pulldependencies'>
+            <configfile>$(GIT_MAIN_REPO)/buildmodule/variants/audit/config.json</configfile>
+            <platform>$(SNYK_PLATFROM)</platform>
+            <distribution>any</distribution>
+            <compiler>any</compiler>
+            <configuration>source</configuration>
+            <variant>audit</variant>
+        </Packagey>
+
+        <Copy dest='$(DEPENDENCY_DIR)/Expat/$(EXPAT_V)'>
+            <Source>$(ARTIFACT_LIBRARY_DIR)/Expat/$(EXPAT_V)/audit/*</Source>
+        </Copy>
+        <Copy dest='$(DEPENDENCY_DIR)/icu/$(ICU_V)'>
+            <Source>$(ARTIFACT_LIBRARY_DIR)/icu/$(ICU_V)/audit_base/*</Source>
+        </Copy>
+        <Copy dest='$(DEPENDENCY_DIR)/openssl/$(OPENSSL_V)'>
+            <Source>$(ARTIFACT_LIBRARY_DIR)/openssl/$(OPENSSL_V)/audit_base/*</Source>
+        </Copy>
+    </PreScan>
+
+    <Snyk project_name='$(SNYK_PROJECT)' version='$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)'>
+        <Source>$(DEPENDENCY_DIR)</Source>
     </Snyk>
 </Project>
