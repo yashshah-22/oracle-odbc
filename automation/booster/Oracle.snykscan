@@ -21,7 +21,7 @@
     
     <Variables>
         <SNYK_PROJECT>SimbaOracleODBC</SNYK_PROJECT>
-        <DEPENDENCY_DIR>$(STAGING_DIR)/dependency</DEPENDENCY_DIR>
+        <DEPENDENCY_DIR>$(STAGING_DIR)/artifacts</DEPENDENCY_DIR>
     </Variables>
     
     <SetEnvVariables>
