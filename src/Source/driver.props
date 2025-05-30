@@ -11,7 +11,7 @@
     <S_NIX_BINNAME_PREFIX>oracleodbc_sb</S_NIX_BINNAME_PREFIX>
     <S_NIX_MAKEFILE_PROJECTNAME>OracleODBC</S_NIX_MAKEFILE_PROJECTNAME>	
 	<!-- DEPENDENCY VERSION AND VARIANTS -->
-    <S_EXPAT_V Condition="'$(S_EXPAT_V)'==''">2.6.2</S_EXPAT_V>
+    <S_EXPAT_V Condition="'$(S_EXPAT_V)'==''">2.6.4</S_EXPAT_V>
     <S_EXPAT_VARIANT Condition="'$(S_EXPAT_VARIANT)'==''">base</S_EXPAT_VARIANT>
     <S_ICU_V Condition="'$(S_ICU_V)'==''">71.1</S_ICU_V>
     <S_ICU_VARIANT Condition="'$(S_ICU_VARIANT)'==''">base</S_ICU_VARIANT>
