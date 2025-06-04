@@ -40,6 +40,7 @@
     <Source>$(ARTIFACT_LIBRARY_DIR)/icu/$(ICU_V)/$(ICU_VARIANT)/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/lib/libicuuc_sb$(BITNESS).so.*</Source>
         </Copy>
 
-    <Import snyk='1'>Oracle.snykscan</Import>
+
     <Import>Config/Projects/DriverSharedODBC/Compile/CommonDriver.stash</Import>
+    <Import snyk='1'>Oracle.snykscan</Import>
 </Project>
