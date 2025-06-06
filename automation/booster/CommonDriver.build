@@ -31,6 +31,13 @@
             <Source>$(DRIVERSUPPORT_DIR)/errormessages/en-US/DSMessages.xml</Source>
 			<Source>$(GIT_ROOT)/artifacts/shared-driversupport/10.2/base/DriverIamSupport/$(DISTRIBUTION)/$(COMPILER)/$(BUILDTARGET)$(BITNESS)/ErrorMessages/en-US/DSIamMessages.xml</Source>
         </Copy>
+        <Copy dest='$(STAGING_DIR)/drv/lib/en-US'>
+            <Source>$(GIT_MAIN_REPO)/src/ErrorMessages/en-US/*.xml</Source>
+            <Source>$(SIMBAENGINE_DIR)/ErrorMessages/en-US/ODBCMessages.xml</Source>
+            <Source>$(SIMBAENGINE_DIR)/ErrorMessages/en-US/SQLEngineMessages.xml</Source>
+            <Source>$(DRIVERSUPPORT_DIR)/errormessages/en-US/DSMessages.xml</Source>
+			<Source>$(GIT_ROOT)/artifacts/shared-driversupport/10.2/base/DriverIamSupport/$(DISTRIBUTION)/$(COMPILER)/$(BUILDTARGET)$(BITNESS)/ErrorMessages/en-US/DSIamMessages.xml</Source>
+        </Copy>
 
         <!-- Strip the symbols from the driver before copying it if it is Linux and a release driver -->
         <Command platform='Linux' buildtarget='release'>objcopy --only-keep-debug $(GIT_MAIN_REPO)/src/Bin/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/$(DRV_LIB_POSIX) $(GIT_MAIN_REPO)/src/Bin/$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)/$(DRV_NAME)_sb$(BITNESS).dbg</Command>
@@ -109,7 +116,7 @@
             <Source>$(DRIVERSHARED_DIR)/PackageTest/OEM/*</Source>
         </Copy>
     </PostBuild>
-
+    
     <!--perpare the commmon.zip for footprint reduction-->
     <Import>Config/Projects/DriverSharedODBC/Compile/CommonZip.build</Import>
     <!--Import>CommonZip.build</Import-->

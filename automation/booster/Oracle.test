@@ -19,6 +19,11 @@
      <Copy dest="$(STAGING_DIR)/drv/lib">
         <Source>$(STAGING_DIR)/drv/Branding/SimbaOEM/*.did</Source>
      </Copy>
+     
+      <!-- copy the error messages folder for testing -->
+     <Copy dest="$(STAGING_DIR)/drv/lib">
+        <Source>$(STAGING_DIR)/drv/ErrorMessages/en-US</Source>
+     </Copy>
 
     <Copy dest='$(STAGING_DIR)/lib'>
         <Source os='Posix'>$(STAGING_DIR)/drv/lib/*</Source>
@@ -44,7 +49,7 @@
         <Regedit key='$(ODBCINI_PATH)\Bamboo DSN' valueName='Description'>Sample $(DRV_LONG_NAME)</Regedit>
         <Regedit key='$(ODBCINI_PATH)\Bamboo DSN' valueName='HOST'>$(LOCATOR_HOST)</Regedit>
         <Regedit key='$(ODBCINI_PATH)\Bamboo DSN' valueName='PORT'>$(LOCATOR_PORT)</Regedit>
-        <Regedit key='$(ODBCINI_PATH)\Bamboo DSN' valueName='SVC'>orcl.simba.ad</Regedit>
+        <Regedit key='$(ODBCINI_PATH)\Bamboo DSN' valueName='SVC'>ORCLCDB</Regedit>
         <Regedit key='$(ODBCINI_PATH)\Bamboo DSN' valueName='USETNS'>$(LOCATOR_USETNS)</Regedit>
         <Regedit key='$(ODBCINI_PATH)\Bamboo DSN' valueName='TNS'>$(LOCATOR_TNS)</Regedit>
         <Regedit key='$(ODBCINI_PATH)\Bamboo DSN' valueName='UID'>$(LOCATOR_UID)</Regedit>
@@ -60,7 +65,7 @@
         Driver=$(STAGING_DIR)/drv/lib/liboracleodbc_sb64.dylib
         HOST=$(LOCATOR_HOST)
         PORT=$(LOCATOR_PORT)
-        SVC=orcl.simba.ad
+        SVC=ORCLCDB
         USETNS=$(LOCATOR_USETNS)
         UID=$(LOCATOR_UID)
         PWD=$(LOCATOR_PWD)
