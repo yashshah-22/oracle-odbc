@@ -14,5 +14,5 @@ withEnv([
 	"TESTTYPE=memorytest",
     "MEMORY_TEST=true"
 ]) {
-    run_test_without_timeout(getJobSettings.getAllSettings())
+    run_test_with_docker_datasource(getJobSettings.getAllSettings())
 }
