@@ -1,0 +1,18 @@
+@Library("bta-jenkins-shared-library") _ 
+properties([
+    parameters(
+        setParameters.setCommonDriverParameters() +
+        + setParameters.setCommonDriverTestParameters()
+	  + [string(name: 'BOOSTER_CONFIG_REPO', defaultValue: "automation/booster/")]
+	  + [choice(name: 'DATASOURCE_VER', choices: ['Oracle-11.2','Oracle-12.2','Oracle-18.2','Oracle-19.2','OracleADW-ADW19c'], description: 'DATASOURCE_VERSION')]
+    )
+])
+
+withEnv([
+	"PRODUCT=Oracle",
+    "PLANTYPE=appverifiertest",
+	"TESTTYPE=appverifiertest",
+    "APPVERIFIER=true"
+]) {
+    run_test_without_timeout(getJobSettings.getAllSettings())
+}
