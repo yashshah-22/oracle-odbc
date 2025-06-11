@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<settings>
+	<generalSettings>
+        <driverName>Simba Oracle ODBC Driver 64-bit</driverName>
+        <driverType>jdbc41j2o</driverType>
+        <mode>release</mode>
+        <bitness>64</bitness>
+        <driverBinary>simba/oracleodbc/lib/64/liboracleodbc64.so</driverBinary>
+        <driverDependanciesPath>simba/oracleodbc/lib/64/</driverDependanciesPath>
+		<DSN1>Simba Oracle DSN 64</DSN1>
+		<DSN2>Simba Oracle DSN 64-2</DSN2>
+    </generalSettings>
+    <tests>
+        <testSet>
+            <testEnv>ApiTestEnv_J2O41.xml</testEnv>
+            <testSuite>ApiTestSuite_J2O41.xml</testSuite>
+        </testSet>
+        <testSet>
+            <testEnv>DataConversionTestEnv_J2O41.xml</testEnv>
+            <testSuite>TestSuite_DataConversion.xml</testSuite>
+        </testSet>
+    	<!--testSet>
+			<testEnv>DataConversionTestEnv_J2O41.xml</testEnv>
+			<testSuite>DataConversionTestSuite_CToSql.xml</testSuite>
+		</testSet!-->
+	</tests>
+    <jdbcSettings>
+    </jdbcSettings>
+	<jnidsiSettings>
+		<jniConfig></jniConfig>
+		<jvmPath></jvmPath>
+	</jnidsiSettings>
+    <unixSettings>
+        <driverManager>unixodbc-2.3.1</driverManager>
+        <driverManagerPath>/usr/local/odbc/dm/</driverManagerPath>
+	</unixSettings>
+	<j2oSettings>
+		<j2oJar>J2OJDBC41_release32.jar</j2oJar>
+		<j2oBinaryPath></j2oBinaryPath>
+        <j2oLogLevel></j2oLogLevel>
+        <j2oLogPath></j2oLogPath>
+        <j2oErrorMessagesPath></j2oErrorMessagesPath>
+    </j2oSettings>
+    <adoSettings>
+        <gacPath></gacPath>
+        <visualStudio></visualStudio>
+	</adoSettings>
+	
+    <optionalSettings>
+        <logLevel></logLevel>
+        <logPath></logPath>
+        <dbf></dbf>
+		<jniConfig></jniConfig>
+		<jvmPath></jvmPath>
+        <errorMessagesPath>simba/oracleodbc/ErrorMessages/</errorMessagesPath>
+        <unicodeDataPath></unicodeDataPath>
+        <useSsl></useSsl>
+        <sslCertFile></sslCertFile>
+        <sslKeyFile></sslKeyFile>
+        <adoClassFactory></adoClassFactory>
+        <machineConfigFile></machineConfigFile>
+		<ipVersion></ipVersion>
+    </optionalSettings>
+	<additionalSettings>
+        <EnableAssertion>True</EnableAssertion>
+	</additionalSettings>
+</settings>

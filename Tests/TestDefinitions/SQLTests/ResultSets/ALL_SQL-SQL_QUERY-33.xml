@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[KEYCOLUMN]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="255" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN1]]></Name>
+      <SQLType Type="SQL_REAL" Precision="24" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="2">
+    <Row RowNumber="1">
+      <Cell><![CDATA[Max]]></Cell>
+      <Cell><![CDATA[3.40282e+038]]></Cell>
+    </Row>
+    <Row RowNumber="2">
+      <Cell><![CDATA[Min]]></Cell>
+      <Cell><![CDATA[1.17549e-038]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>

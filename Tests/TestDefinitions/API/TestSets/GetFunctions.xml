@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestSet Name="GetFunctions">
+    <Test Name="T-FULL-API-34.1" ID="1" />
+    <Test Name="T-FULL-API-34.2" ID="2" />
+    <Test Name="T-FULL-API-34.3" ID="3" />
+    <Test Name="T-FULL-API-34.4" ID="4" />
+    <Test Name="T-FULL-API-34.5" ID="5" />
+    <Test Name="T-FULL-API-34.6" ID="6" />
+    <Test Name="T-FULL-API-34.7" ID="7" />
+    <Test Name="T-FULL-API-34.8" ID="8" />
+    <Test Name="T-FULL-API-34.9" ID="9" />
+    <Test Name="T-FULL-API-34.10" ID="10" />
+    <Test Name="T-FULL-API-34.11" ID="11" />
+    <Test Name="T-FULL-API-34.12" ID="12" />
+    <Test Name="T-FULL-API-34.13" ID="13" />
+    <Test Name="T-FULL-API-34.14" ID="14" />
+    <Test Name="T-FULL-API-34.15" ID="15" />
+    <Test Name="T-FULL-API-34.16" ID="16" />
+    <Test Name="T-FULL-API-34.17" ID="17" />
+    <Test Name="T-FULL-API-34.18" ID="18" />
+    <Test Name="T-FULL-API-34.19" ID="19" />
+    <Test Name="T-FULL-API-34.20" ID="20" />
+    <Test Name="T-FULL-API-34.21" ID="21" />
+    <Test Name="T-FULL-API-34.22" ID="22" />
+    <Test Name="T-FULL-API-34.23" ID="23" />
+    <Test Name="T-FULL-API-34.24" ID="24" />
+    <Test Name="T-FULL-API-34.25" ID="25" />
+    <Test Name="T-FULL-API-34.26" ID="26" />
+    <Test Name="T-FULL-API-34.27" ID="27" />
+    <Test Name="T-FULL-API-34.28" ID="28" />
+    <Test Name="T-FULL-API-34.29" ID="29" />
+    <Test Name="T-FULL-API-34.30" ID="30" />
+    <Test Name="T-FULL-API-34.31" ID="31" />
+    <Test Name="T-FULL-API-34.32" ID="32" />
+    <Test Name="T-FULL-API-34.33" ID="33" />
+    <Test Name="T-FULL-API-34.34" ID="34" />
+    <Test Name="T-FULL-API-34.35" ID="35" />
+    <Test Name="T-FULL-API-34.36" ID="36" />
+    <Test Name="T-FULL-API-34.37" ID="37" />
+    <Test Name="T-FULL-API-34.38" ID="38" />
+    <Test Name="T-FULL-API-34.39" ID="39" />
+    <Test Name="T-FULL-API-34.40" ID="40" />
+    <Test Name="T-FULL-API-34.41" ID="41" />
+    <Test Name="T-FULL-API-34.42" ID="42" />
+    <Test Name="T-FULL-API-34.43" ID="43" />
+    <Test Name="T-FULL-API-34.44" ID="44" />
+    <Test Name="T-FULL-API-34.45" ID="45" />
+    <Test Name="T-FULL-API-34.46" ID="46" />
+    <Test Name="T-FULL-API-34.47" ID="47" />
+    <Test Name="T-FULL-API-34.48" ID="48" />
+    <Test Name="T-FULL-API-34.49" ID="49" />
+    <Test Name="T-FULL-API-34.50" ID="50" />
+    <Test Name="T-FULL-API-34.51" ID="51" />
+    <Test Name="T-FULL-API-34.52" ID="52" />
+    <Test Name="T-FULL-API-34.53" ID="53" />
+    <Test Name="T-FULL-API-34.54" ID="54" />
+    <Test Name="T-FULL-API-34.55" ID="55" />
+    <Test Name="T-FULL-API-34.56" ID="56" />
+    <Test Name="T-FULL-API-34.57" ID="57" />
+    <Test Name="T-FULL-API-34.58" ID="58" />
+    <Test Name="T-FULL-API-34.59" ID="59" />
+    <Test Name="T-FULL-API-34.60" ID="60" />
+    <Test Name="T-FULL-API-34.61" ID="61" /> 
+    <Test Name="T-FULL-API-34.62" ID="62" >
+        <ODBCVersion>SQL_OV_ODBC2</ODBCVersion>
+    </Test>
+    <Test Name="T-FULL-API-34.63" ID="63" />
+</TestSet>
+

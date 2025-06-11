@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+     Valid getter methods
+         - [x] getTime
+         - [x] getTimestamp
+         - [x] getString
+         - [] getObject
+
+      Invalid getter methods
+         - [x] getByte
+         - [x] getShort
+         - [x] getInt
+         - [x] getLong
+         - [x] getFloat
+         - [x] getDouble
+         - [x] getBigDecimal
+         - [x] getBoolean
+         - [x] getDate
+         - [x] getBytes
+         - [] getAsciiStream
+         - [] getBinaryStream
+         - [] getCharacterStream
+         - [] getArray
+ -->
+
+<TestSet JavaClass="com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests" Name="SQL_Timestamp_Conversions">
+
+    <SQLType>SQL_Timestamp</SQLType>
+
+    <!-- Invalid conversion. getBoolean is not valid for SQL Time -->
+    <Test JavaMethod="selectConversionTest" ID="1">
+        <ExpectedReturnType>java.lang.Boolean</ExpectedReturnType>
+        <GetMethod>getBoolean</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBoolean</ParseMethod>
+        <ConversionKey>Null</ConversionKey>
+
+        <SQLState>07006</SQLState>
+    </Test>
+
+    <!-- Invalid conversion. getByte is not valid for SQL Time -->
+    <Test JavaMethod="selectConversionTest" ID="2">
+        <ExpectedReturnType>java.lang.Byte</ExpectedReturnType>
+        <GetMethod>getByte</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+
+        <SQLState>07006</SQLState>
+    </Test>
+
+    <!-- Invalid conversion. getShort is not valid for SQL Time -->
+    <Test JavaMethod="selectConversionTest" ID="3">
+        <ExpectedReturnType>java.lang.Short</ExpectedReturnType>
+        <GetMethod>getShort</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+
+        <SQLState>07006</SQLState>
+    </Test>
+
+    <!-- Invalid conversion. getInt is not valid for SQL Time -->
+    <Test JavaMethod="selectConversionTest" ID="4">
+        <ExpectedReturnType>java.lang.Integer</ExpectedReturnType>
+        <GetMethod>getInt</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+
+        <SQLState>07006</SQLState>
+    </Test>
+
+    <!-- Invalid conversion. getInt is not valid for SQL Time -->
+    <Test JavaMethod="selectConversionTest" ID="5">
+        <ExpectedReturnType>java.lang.Long</ExpectedReturnType>
+        <GetMethod>getLong</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+
+        <SQLState>07006</SQLState>
+    </Test>
+
+    <!-- Invalid conversion. getFloat is not valid for SQL Time -->
+    <Test JavaMethod="selectConversionTest" ID="6">
+        <ExpectedReturnType>java.lang.Float</ExpectedReturnType>
+        <GetMethod>getFloat</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseFloat</ParseMethod>
+        <ConversionKey>Null</ConversionKey>
+
+        <SQLState>07006</SQLState>
+    </Test>
+
+    <!-- Invalid conversion. getDouble is not valid for SQL Time -->
+    <Test JavaMethod="selectConversionTest" ID="7">
+        <ExpectedReturnType>java.lang.Double</ExpectedReturnType>
+        <GetMethod>getDouble</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseDouble</ParseMethod>
+        <ConversionKey>Null</ConversionKey>
+
+        <SQLState>07006</SQLState>
+    </Test>
+
+    <!-- Invalid conversion. getBigDecimal is not valid for SQL Time -->
+    <Test JavaMethod="selectConversionTest" ID="8">
+        <ExpectedReturnType>java.math.BigDecimal</ExpectedReturnType>
+        <GetMethod>getBigDecimal</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseBigDecimal</ParseMethod>
+        <ConversionKey>Null</ConversionKey>
+
+        <SQLState>07006</SQLState>
+    </Test>
+
+    <!-- getTime tests -->
+        <Test JavaMethod="selectConversionTest" ID="9">
+        <ExpectedReturnType>java.sql.Time</ExpectedReturnType>
+        <GetMethod>getTime</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="10">
+        <ExpectedReturnType>java.sql.Time</ExpectedReturnType>
+        <GetMethod>getTime</GetMethod>
+        <ConversionKey>TypicalTimeBase24</ConversionKey>
+        <ExpectedResult>13:59:23</ExpectedResult>
+    </Test>
+
+    <!-- getDate tests -->
+    <Test JavaMethod="selectConversionTest" ID="11">
+        <ExpectedReturnType>java.sql.Date</ExpectedReturnType>
+        <GetMethod>getDate</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="12">
+        <ExpectedReturnType>java.sql.Date</ExpectedReturnType>
+        <GetMethod>getDate</GetMethod>
+        <ConversionKey>TypicalDate</ConversionKey>
+        <ExpectedResult>1955-10-11</ExpectedResult>
+    </Test>
+	
+	<Test JavaMethod="selectConversionTest" ID="12">
+        <ExpectedReturnType>java.sql.Date</ExpectedReturnType>
+        <GetMethod>getDate</GetMethod>
+        <ConversionKey>testDate</ConversionKey>
+        <ExpectedResult>1955-8-12</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="13">
+        <ExpectedReturnType>java.sql.Date</ExpectedReturnType>
+        <GetMethod>getDate</GetMethod>
+        <ConversionKey>TypicalTime</ConversionKey>
+
+        <ExpectedResult>2013-05-01</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="14">
+        <ExpectedReturnType>java.sql.Date</ExpectedReturnType>
+        <GetMethod>getDate</GetMethod>
+        <ConversionKey>TypicalTimeBase24</ConversionKey>
+
+        <ExpectedResult>2013-05-01</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="15">
+        <ExpectedReturnType>java.sql.Date</ExpectedReturnType>
+        <GetMethod>getDate</GetMethod>
+        <ConversionKey>TimestampNanoSeconds</ConversionKey>
+
+        <SQLState>01S07</SQLState>
+        <ExpectedResult>1955-10-11</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="16">
+        <ExpectedReturnType>java.sql.Date</ExpectedReturnType>
+        <GetMethod>getDate</GetMethod>
+        <ConversionKey>TimestampMicroSeconds</ConversionKey>
+
+        <SQLState>01S07</SQLState>
+        <ExpectedResult>1955-10-11</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="17">
+        <ExpectedReturnType>java.sql.Date</ExpectedReturnType>
+        <GetMethod>getDate</GetMethod>
+        <ConversionKey>TypicalTimestamp</ConversionKey>
+
+        <SQLState>01S07</SQLState>
+        <ExpectedResult>1955-10-11</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="18">
+        <ExpectedReturnType>java.sql.Date</ExpectedReturnType>
+        <GetMethod>getDate</GetMethod>
+        <ConversionKey>TimestampMilliSeconds</ConversionKey>
+
+        <SQLState>01S07</SQLState>
+        <ExpectedResult>1986-09-11</ExpectedResult>
+    </Test>
+
+    <!-- getTimestamp tests -->
+    <Test JavaMethod="selectConversionTest" ID="19">
+        <ExpectedReturnType>java.sql.Timestamp</ExpectedReturnType>
+        <GetMethod>getTimestamp</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseTimestamp</ParseMethod>
+        <ConversionKey>Null</ConversionKey>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="20">
+        <ExpectedReturnType>java.sql.Timestamp</ExpectedReturnType>
+        <GetMethod>getTimestamp</GetMethod>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseTimestamp</ParseMethod>
+        <ConversionKey>TypicalTimeBase24</ConversionKey>
+        <ExpectedResult>2013-05-01 13:59:23</ExpectedResult>
+    </Test>
+
+    <!-- Invalid conversion. getBytes is not valid for SQL Time -->
+    <Test JavaMethod="selectConversionTest" ID="21">
+        <ExpectedReturnType>[B</ExpectedReturnType>
+        <GetMethod>getBytes</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+
+        <SQLState>07006</SQLState>
+    </Test>
+
+    <!-- getString tests -->
+    <Test JavaMethod="selectConversionTest" ID="22">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>Null</ConversionKey>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="23">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <ConversionKey>TypicalTimeBase24</ConversionKey>
+        <ExpectedResult>2013-05-01 13:59:23.000000</ExpectedResult>
+    </Test>
+
+    <!-- getTime with Fraction tests -->
+    <Test JavaMethod="selectConversionTest" ID="24">
+        <ExpectedReturnType>java.sql.Time</ExpectedReturnType>
+        <GetMethod>getTime</GetMethod>
+        <Table>Time3_Table</Table>
+        <ConversionKey>TypicalTime3</ConversionKey>
+        <ExpectedResult>09:30:12.123</ExpectedResult>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseTime</ParseMethod>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="25">
+        <ExpectedReturnType>java.sql.Time</ExpectedReturnType>
+        <GetMethod>getTime</GetMethod>
+        <Table>Time3_Table</Table>
+        <ConversionKey>TypicalTime3Base24</ConversionKey>
+        <ExpectedResult>13:59:23.123</ExpectedResult>
+        <ParseClass>com.simba.testframework.testcases.jdbc.dataconversion.DataConversionTests</ParseClass>
+        <ParseMethod>parseTime</ParseMethod>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="26">
+        <ExpectedReturnType>java.sql.Timestamp</ExpectedReturnType>
+        <GetMethod>getTimestamp</GetMethod>
+        <Table>Time3_Table</Table>
+        <ConversionKey>TypicalTime3</ConversionKey>
+        <ExpectedResult>1970-01-01 09:30:12.123</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="27">
+        <ExpectedReturnType>java.sql.Timestamp</ExpectedReturnType>
+        <GetMethod>getTimestamp</GetMethod>
+        <Table>Time3_Table</Table>
+        <ConversionKey>TypicalTime3Base24</ConversionKey>
+        <ExpectedResult>1970-01-01 13:59:23.123</ExpectedResult>
+    </Test>
+    <Test JavaMethod="selectConversionTest" ID="28">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <Table>Time3_Table</Table>
+        <ConversionKey>TypicalTime3</ConversionKey>
+        <ExpectedResult>09:30:12.123</ExpectedResult>
+    </Test>
+
+    <Test JavaMethod="selectConversionTest" ID="29">
+        <ExpectedReturnType>java.lang.String</ExpectedReturnType>
+        <GetMethod>getString</GetMethod>
+        <Table>Time3_Table</Table>
+        <ConversionKey>TypicalTime3Base24</ConversionKey>
+        <ExpectedResult>13:59:23.123</ExpectedResult>
+    </Test>
+
+    <!-- Skip all Interval tests . The JDBC specification and the Java language doesn't have
+         INTERVAL data types support. -->
+</TestSet>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestSet Name="ConnectionAttributes">
+
+    <Test Name="T-FULL-API-1-4.1" ID="1" />
+    <Test Name="T-FULL-API-1-4.2" ID="2" />
+    <Test Name="T-FULL-API-1-4.3" ID="3" />
+    <Test Name="T-FULL-API-1-4.4" ID="4" />
+    <Test Name="T-FULL-API-1-4.5" ID="5" />
+    <Test Name="T-FULL-API-1-4.6" ID="6" />
+    <Test Name="T-FULL-API-1-4.7" ID="7" />
+    <Test Name="T-FULL-API-1-4.8" ID="8" />
+    <Test Name="T-FULL-API-1-4.9" ID="9" />
+    <Test Name="T-FULL-API-1-4.10" ID="10" />
+    <Test Name="T-FULL-API-1-4.11" ID="11" />
+    <Test Name="T-FULL-API-1-4.12" ID="12" />
+    <Test Name="T-FULL-API-1-4.13" ID="13" />
+    <Test Name="T-FULL-API-1-4.14" ID="14" />
+    <Test Name="T-FULL-API-1-4.15" ID="15" />
+    <Test Name="T-FULL-API-1-4.16" ID="16" />
+    <Test Name="T-FULL-API-1-4.17" ID="17" />
+    <Test Name="T-FULL-API-1-4.18" ID="18" />
+    <Test Name="T-FULL-API-1-4.19" ID="19" />
+    <Test Name="T-FULL-API-1-4.20" ID="20" />
+    <Test Name="T-FULL-API-1-4.21" ID="21" />
+    <Test Name="T-FULL-API-1-4.22" ID="22" />
+    <Test Name="T-FULL-API-1-4.23" ID="23" />
+    <Test Name="T-FULL-API-1-4.24" ID="24" />
+    <Test Name="T-FULL-API-1-4.25" ID="25" />
+    <Test Name="T-FULL-API-1-4.26" ID="26" />
+    <Test Name="T-FULL-API-1-4.27" ID="27" />
+    <Test Name="T-FULL-API-1-4.28" ID="28" />
+    <Test Name="T-FULL-API-1-4.29" ID="29" />
+    <Test Name="T-FULL-API-1-4.30" ID="30" />
+    <Test Name="T-FULL-API-1-4.31" ID="31" />
+    <Test Name="T-FULL-API-1-4.32" ID="32" />
+    <Test Name="T-FULL-API-1-4.33" ID="33" />
+    <Test Name="T-FULL-API-1-4.34" ID="34" />
+	
+</TestSet>
+

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Test system tables that are Data Source Specific -->
+<TestSet Name="CatalogFunctionsDSSpecific">
+        <!-- Generic Tests will all paramters null (to Test UserFiltration) -->
+    <Test Name="T-FULL-API-12.204"   ID="1" >
+        <ResultFileName>T-FULL-API-12.204(AllNullParameters)-1</ResultFileName>
+        <SchemaFilter></SchemaFilter>
+        <TableFilter></TableFilter>
+        <TableTypeFilter></TableTypeFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.205"   ID="2" >
+        <ResultFileName>T-FULL-API-12.205(AllNullParameters)-2</ResultFileName>
+        <SchemaFilter></SchemaFilter>
+        <TableFilter></TableFilter>
+        <ColumnFilter></ColumnFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.208"   ID="3" >
+        <ResultFileName>T-FULL-API-12.208(AllNullParameters)-3</ResultFileName>
+        <CatalogFilter></CatalogFilter>
+        <SchemaFilter></SchemaFilter>
+        <TableFilter></TableFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.211"   ID="4" >
+        <ResultFileName>T-FULL-API-12.211(AllNullParameters)-4</ResultFileName>
+        <SchemaFilter></SchemaFilter>
+        <ProcFilter></ProcFilter>
+    </Test>
+    <Test Name="T-FULL-API-12.212"   ID="5" >
+        <ResultFileName>T-FULL-API-12.212(AllNullParameters)-5</ResultFileName>
+        <SchemaFilter></SchemaFilter>
+        <ProcColFilter></ProcColFilter>
+    </Test>
+        <Test Name="T-FULL-API-12.204"   ID="6" >
+    <ConnectionString>DSN=Bamboo DSN;SVC=ORCL.simba.ad;MEMLIM=1000000;EnableTableTypes=1;</ConnectionString>
+    <ResultFileName>T-FULL-API-12.204(SYSTEMTABLES)-6</ResultFileName>
+    <TableTypeFilter>SYSTEM TABLE</TableTypeFilter>
+    <CatalogFilter></CatalogFilter>
+    <TableFilter></TableFilter>
+    <SchemaFilter></SchemaFilter>
+    </Test>
+    <!-- To test if UserFiltration takes precedence over EnableTableTypes -->
+    <Test Name="T-FULL-API-12.204"   ID="7" >
+        <ConnectionString>DSN=Bamboo DSN;SVC=orcl.simba.ad;EnableTableTypes=1;CatalogDetails=UserDefinedTables</ConnectionString>
+        <ResultFileName>T-FULL-API-12.204(UserFiltration)-7</ResultFileName>
+        <TableTypeFilter>SYSTEM TABLE</TableTypeFilter>
+        <CatalogFilter></CatalogFilter>
+        <TableFilter></TableFilter>
+        <SchemaFilter></SchemaFilter>
+    </Test>
+</TestSet>

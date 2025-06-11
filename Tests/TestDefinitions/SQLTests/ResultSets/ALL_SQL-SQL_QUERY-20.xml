@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResultSet>
+  <ColumnDescriptions>
+    <Column>
+      <Name><![CDATA[KEYCOLUMN]]></Name>
+      <SQLType Type="SQL_VARCHAR" Precision="255" Scale="0" />
+    </Column>
+    <Column>
+      <Name><![CDATA[COLUMN1]]></Name>
+      <SQLType Type="SQL_CHAR" Precision="2" Scale="0" />
+    </Column>
+  </ColumnDescriptions>
+  <RowDescriptions RowCount="25">
+    <Row RowNumber="1">
+      <Cell><![CDATA[Comma]]></Cell>
+      <Cell><![CDATA[, ]]></Cell>
+    </Row>
+    <Row RowNumber="2">
+      <Cell><![CDATA[Eight]]></Cell>
+      <Cell><![CDATA[8 ]]></Cell>
+    </Row>
+    <Row RowNumber="3">
+      <Cell><![CDATA[Empty]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="4">
+      <Cell><![CDATA[Five]]></Cell>
+      <Cell><![CDATA[5 ]]></Cell>
+    </Row>
+    <Row RowNumber="5">
+      <Cell><![CDATA[Four]]></Cell>
+      <Cell><![CDATA[4 ]]></Cell>
+    </Row>
+    <Row RowNumber="6">
+      <Cell><![CDATA[FullStop]]></Cell>
+      <Cell><![CDATA[. ]]></Cell>
+    </Row>
+    <Row RowNumber="7">
+      <Cell><![CDATA[HashTag]]></Cell>
+      <Cell><![CDATA[# ]]></Cell>
+    </Row>
+    <Row RowNumber="8">
+      <Cell><![CDATA[LetterA]]></Cell>
+      <Cell><![CDATA[a ]]></Cell>
+    </Row>
+    <Row RowNumber="9">
+      <Cell><![CDATA[LetterB]]></Cell>
+      <Cell><![CDATA[b ]]></Cell>
+    </Row>
+    <Row RowNumber="10">
+      <Cell><![CDATA[LetterC]]></Cell>
+      <Cell><![CDATA[c ]]></Cell>
+    </Row>
+    <Row RowNumber="11">
+      <Cell><![CDATA[LetterD]]></Cell>
+      <Cell><![CDATA[d ]]></Cell>
+    </Row>
+    <Row RowNumber="12">
+      <Cell><![CDATA[LetterE]]></Cell>
+      <Cell><![CDATA[e ]]></Cell>
+    </Row>
+    <Row RowNumber="13">
+      <Cell><![CDATA[MinusSign]]></Cell>
+      <Cell><![CDATA[- ]]></Cell>
+    </Row>
+    <Row RowNumber="14">
+      <Cell><![CDATA[Nine]]></Cell>
+      <Cell><![CDATA[9 ]]></Cell>
+    </Row>
+    <Row RowNumber="15">
+      <Cell><![CDATA[Null]]></Cell>
+      <Cell IsNull="true" />
+    </Row>
+    <Row RowNumber="16">
+      <Cell><![CDATA[One]]></Cell>
+      <Cell><![CDATA[1 ]]></Cell>
+    </Row>
+    <Row RowNumber="17">
+      <Cell><![CDATA[Percentage]]></Cell>
+      <Cell><![CDATA[% ]]></Cell>
+    </Row>
+    <Row RowNumber="18">
+      <Cell><![CDATA[PlusSign]]></Cell>
+      <Cell><![CDATA[+ ]]></Cell>
+    </Row>
+    <Row RowNumber="19">
+      <Cell><![CDATA[QuestionMark]]></Cell>
+      <Cell><![CDATA[? ]]></Cell>
+    </Row>
+    <Row RowNumber="20">
+      <Cell><![CDATA[Seven]]></Cell>
+      <Cell><![CDATA[7 ]]></Cell>
+    </Row>
+    <Row RowNumber="21">
+      <Cell><![CDATA[Six]]></Cell>
+      <Cell><![CDATA[6 ]]></Cell>
+    </Row>
+    <Row RowNumber="22">
+      <Cell><![CDATA[SquareBracket]]></Cell>
+      <Cell><![CDATA[[ ]]></Cell>
+    </Row>
+    <Row RowNumber="23">
+      <Cell><![CDATA[Three]]></Cell>
+      <Cell><![CDATA[3 ]]></Cell>
+    </Row>
+    <Row RowNumber="24">
+      <Cell><![CDATA[Two]]></Cell>
+      <Cell><![CDATA[2 ]]></Cell>
+    </Row>
+    <Row RowNumber="25">
+      <Cell><![CDATA[Zero]]></Cell>
+      <Cell><![CDATA[0 ]]></Cell>
+    </Row>
+  </RowDescriptions>
+</ResultSet>

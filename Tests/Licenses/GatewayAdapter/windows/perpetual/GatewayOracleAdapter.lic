@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<License xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="urn:simba-com:SimbaLicenseSchema">
+  <Info version="1">
+    <ProductSKU>0100101110</ProductSKU>
+    <Product>Simba Oracle Connector</Product>
+    <Platform>Windows</Platform>
+    <ProductVersion>1</ProductVersion>
+    <LicenseType>Perpetual Version Restricted</LicenseType>
+    <LicenseCount>1</LicenseCount>
+    <CustomerID>BChandrasekar@magnitude.com</CustomerID>
+    <Timestamp>2019-10-01T11:24:51.0291971-07:00</Timestamp>
+    <Expiry xsi:nil="true" />
+  </Info>
+  <Key>Lrg+AHcACwAsAHYA6QD5AKcQhkXACMm8N6rMdYOnPkXyLSNvzaJ5HOo2RAtcJUhWZeP3O/HfbK/YUnqE+s20Z5DYH7GjK0eFPTqhzN9E5m3kcDMyMfLX/TXLx/INvML9xgjxeXxNj1M3jfpqUwXlpmQMfCx0OcSQODZ1YV8w6Zv9GBFJqv+jMTAIwhBlL8A0ZWgdt91mxe0K38AJjapHuwaDYW1GV3IqqrM0xzv1Qbqq1Woh6BZsp9I+JQ6B4wLR+ZjaLMNc2lFtfnePO3qL5eNoV9wxza5VKqKOgsPGbzRCdlQedzzkWVcX3EIxlqOtQNgfLHvi5u2LQ/KTujBBMe4nAPA+/eNO</Key>
+</License>
