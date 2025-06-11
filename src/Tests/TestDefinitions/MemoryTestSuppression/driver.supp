@@ -10,27 +10,27 @@
 
 UNINITIALIZED READ
 name=Error #1 (ICU errors)
-sbicuuc71_32.dll!*
+sbicuuc74_32.dll!*
 
 UNADDRESSABLE ACCESS
 name=Error #2 (ICU errors)
-sbicuuc71_32.dll!*
+sbicuuc74_32.dll!*
 
 UNINITIALIZED READ
 name=Error #3 (ICU errors)
-sbicuin71_32.dll!*
+sbicuin74_32.dll!*
 
 UNADDRESSABLE ACCESS
 name=Error #4 (ICU errors)
-sbicuin71_32.dll!*
+sbicuin74_32.dll!*
 
 UNINITIALIZED READ
 name=Error #5 (ICU errors)
-sbicudt71_32.dll!*
+sbicudt74_32.dll!*
 
 UNADDRESSABLE ACCESS
 name=Error #6 (ICU errors)
-sbicudt71_32.dll!*
+sbicudt74_32.dll!*
 
 
 # --------------------------
@@ -56,27 +56,27 @@ LIBEAY32.dll!*
 
 UNINITIALIZED READ
 name=Error #10 (ICU errors)
-sbicuuc71_64.dll!*
+sbicuuc74_64.dll!*
 
 UNADDRESSABLE ACCESS
 name=Error #11 (ICU errors)
-sbicuuc71_64.dll!*
+sbicuuc74_64.dll!*
 
 UNINITIALIZED READ
 name=Error #12 (ICU errors)
-sbicuin71_64.dll!*
+sbicuin74_64.dll!*
 
 UNADDRESSABLE ACCESS
 name=Error #13 (ICU errors)
-sbicuin71_64.dll!*
+sbicuin74_64.dll!*
 
 UNINITIALIZED READ
 name=Error #14 (ICU errors)
-sbicudt71_64.dll!*
+sbicudt74_64.dll!*
 
 UNADDRESSABLE ACCESS
 name=Error #15 (ICU errors)
-sbicudt71_64.dll!*
+sbicudt74_64.dll!*
 
 
 # --------------------------
