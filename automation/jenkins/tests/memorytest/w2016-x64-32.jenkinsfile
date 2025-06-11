@@ -10,8 +10,8 @@ properties([
 
 withEnv([
 	"PRODUCT=Oracle",
-    "PLANTYPE=memorytest",
-	"TESTTYPE=memorytest",
+    "PLANTYPE=test",
+	"TESTTYPE=functionaltest",
     "MEMORY_TEST=true"
 ]) {
     run_test_with_docker_datasource(getJobSettings.getAllSettings())

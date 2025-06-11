@@ -13,8 +13,8 @@ properties([
 
 withEnv([
     "PRODUCT=Oracle",
-    "PLANTYPE=appverifiertest",
-    "TESTTYPE=appverifiertest",
+    "PLANTYPE=test",
+    "TESTTYPE=functionaltest",
     "APPVERIFIER=true"
 ]) {
     run_test_with_docker_datasource(getJobSettings.getAllSettings())
