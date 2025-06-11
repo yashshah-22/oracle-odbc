@@ -1,0 +1,158 @@
+# File for suppressing errors found in pid 3380: "TouchstoneODBC.exe"
+# From http://www.drmemory.org/docs/page_suppress.html : "A "*" matches any number of characters of any kind."
+
+# Another possible option is to add the OpenSSL and ICU dlls to a "blacklist": http://www.drmemory.org/docs/page_running.html#sec_potential_errors
+# However, the blacklist is a fairly blunt tool -- it's all or nothing unlike the individual suppression list presented below.
+
+# --------------------------
+# ICU suppressions (32-bit)
+# --------------------------
+
+UNINITIALIZED READ
+name=Error #1 (ICU errors)
+sbicuuc74_32.dll!*
+
+UNADDRESSABLE ACCESS
+name=Error #2 (ICU errors)
+sbicuuc74_32.dll!*
+
+UNINITIALIZED READ
+name=Error #3 (ICU errors)
+sbicuin74_32.dll!*
+
+UNADDRESSABLE ACCESS
+name=Error #4 (ICU errors)
+sbicuin74_32.dll!*
+
+UNINITIALIZED READ
+name=Error #5 (ICU errors)
+sbicudt74_32.dll!*
+
+UNADDRESSABLE ACCESS
+name=Error #6 (ICU errors)
+sbicudt74_32.dll!*
+
+
+# --------------------------
+# OpenSSL suppressions (32-bit)
+# --------------------------
+
+UNINITIALIZED READ
+name=Error #7 (OpenSSL errors)
+LIBEAY32.dll!*
+
+UNADDRESSABLE ACCESS
+name=Error #8 (OpenSSL errors)
+LIBEAY32.dll!*
+
+LEAK
+name=Error #9 (OpenSSL errors)
+LIBEAY32.dll!*
+
+
+# --------------------------
+# ICU suppressions (64-bit)
+# --------------------------
+
+UNINITIALIZED READ
+name=Error #10 (ICU errors)
+sbicuuc74_64.dll!*
+
+UNADDRESSABLE ACCESS
+name=Error #11 (ICU errors)
+sbicuuc74_64.dll!*
+
+UNINITIALIZED READ
+name=Error #12 (ICU errors)
+sbicuin74_64.dll!*
+
+UNADDRESSABLE ACCESS
+name=Error #13 (ICU errors)
+sbicuin74_64.dll!*
+
+UNINITIALIZED READ
+name=Error #14 (ICU errors)
+sbicudt74_64.dll!*
+
+UNADDRESSABLE ACCESS
+name=Error #15 (ICU errors)
+sbicudt74_64.dll!*
+
+
+# --------------------------
+# OpenSSL suppressions (64-bit)
+# --------------------------
+
+UNINITIALIZED READ
+name=Error #16 (OpenSSL errors)
+LIBEAY64.dll!*
+
+LEAK
+name=Error #17 (OpenSSL errors)
+LIBEAY64.dll!*
+
+UNADDRESSABLE ACCESS
+name=Error #18 (OpenSSL errors)
+LIBEAY64.dll!*
+
+
+# --------------------------
+# Oracle OCI suppressions (32-bit)
+# --------------------------
+
+UNINITIALIZED READ
+name=Error #19 (OCI - oci.dll)
+oci.dll!*
+
+UNADDRESSABLE ACCESS
+name=Error #20 (OCI - oci.dll)
+oci.dll!*
+
+LEAK
+name=Error #21 (OCI - oci.dll)
+oci.dll!*
+
+UNINITIALIZED READ
+name=Error #22 (OCI - oraociei19.dll)
+oraociei19.dll!*
+
+UNADDRESSABLE ACCESS
+name=Error #23 (OCI - oraociei19.dll)
+oraociei19.dll!*
+
+LEAK
+name=Error #24 (OCI - oraociei19.dll)
+oraociei19.dll!*
+
+UNINITIALIZED READ
+name=Error #25 (OCI - oraons.dll)
+oraons.dll!*
+
+UNADDRESSABLE ACCESS
+name=Error #26 (OCI - oraons.dll)
+oraons.dll!*
+
+LEAK
+name=Error #27 (OCI - oraons.dll)
+oraons.dll!*
+
+
+# --------------------------
+# TouchstoneODBC suppressions
+# --------------------------
+
+POSSIBLE LEAK
+name=Error #28 (TouchstoneODBC)
+TouchstoneODBC.exe!*
+
+LEAK
+name=Error #29 (TouchstoneODBC)
+TouchstoneODBC.exe!*
+
+UNINITIALIZED READ
+name=Error #30 (TouchstoneODBC)
+TouchstoneODBC.exe!*
+
+UNADDRESSABLE ACCESS
+name=Error #31 (TouchstoneODBC)
+TouchstoneODBC.exe!*
