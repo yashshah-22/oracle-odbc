@@ -9,7 +9,7 @@ history.
 
 2.0.13 =======================================================================
 
-Released 2025-05-16
+Released 2025-06-17
 
 Enhancements & New Features
   
@@ -17,6 +17,11 @@ Enhancements & New Features
 
    The connector now supports Windows Server 2025. For supported versions, 
    see the Installation and Configuration Guide.
+
+ * Updated Expat library
+
+   The connector now supports Expat version 2.6.4. Previously, the connector used 
+   2.6.2.  
 
   
 Known Issues
