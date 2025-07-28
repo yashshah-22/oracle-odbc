@@ -6,10 +6,6 @@
 	path = dependencies/first-party/shared-importdependencies
 	url = ../shared-importdependencies
 	branch = main
-[submodule "dependencies/first-party/shared-makefiles"]
-	path = dependencies/first-party/shared-makefiles
-	url = ../shared-makefiles
-	branch = main
 [submodule "dependencies/first-party/shared-odbcheaders"]
 	path = dependencies/first-party/shared-odbcheaders
 	url = ../shared-odbcheaders
@@ -17,4 +13,8 @@
 [submodule "dependencies/first-party/bta-utils-package"]
 	path = dependencies/first-party/bta-utils-package
 	url = ../bta-utils-package
+	branch = main
+[submodule "dependencies/first-party/shared-makefiles"]
+	path = dependencies/first-party/shared-makefiles
+	url = ../shared-makefiles
 	branch = main
