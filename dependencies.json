@@ -5,49 +5,49 @@
       { "package": "openssl", "version": "3.0.15", "variant": "base", "enable_build_from_source": "false" },
       { "package": "icu", "version": "71.1", "variant": "base", "enable_build_from_source": "false" },
 	  { "package": "expat", "version": "2.6.2", "variant": "base", "enable_build_from_source": "false" },
-	  { "package": "sen-sdk", "version": "10.2", "variant": "sql-engine", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.10.1055", "additional_include_dirs": [""] },
-      { "package": "sen-sdk", "version": "10.2", "variant": "driver-dev-essentials", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.10.1055", "additional_include_dirs": ["DSI", "DSI/Client", "Support", "Support/Exceptions", "Support/Threading", "Support/QUeues", "Support/TypedDataWrapper"] },
-      { "package": "sen-sdk", "version": "10.2", "variant": "odbc", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.10.1055", "additional_include_dirs": ["ODBC"] },
-      { "package": "sen-sdk", "version": "10.2", "variant": "network", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.10.1055", "additional_include_dirs": ["Network"] },
-      { "package": "shared-driversupport", "version": "10.2", "variant": "base", "is_first_party": "true", "artifact_library_version": "SEN10.2.11.1001_10.2_11.20.2024", "additional_include_dirs": ["Core", "SQLEngineUtils", "CustomDataTypes/StringSqlTypes", "DataEngine"] },
+	  { "package": "sen-sdk", "version": "10.2", "variant": "sql-engine", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.12.1001", "additional_include_dirs": [""] },
+      { "package": "sen-sdk", "version": "10.2", "variant": "driver-dev-essentials", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.12.1001", "additional_include_dirs": ["DSI", "DSI/Client", "Support", "Support/Exceptions", "Support/Threading", "Support/QUeues", "Support/TypedDataWrapper"] },
+      { "package": "sen-sdk", "version": "10.2", "variant": "odbc", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.12.1001", "additional_include_dirs": ["ODBC"] },
+      { "package": "sen-sdk", "version": "10.2", "variant": "network", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.12.1001", "additional_include_dirs": ["Network"] },
+      { "package": "shared-driversupport", "version": "10.2", "variant": "base", "is_first_party": "true", "artifact_library_version": "SEN10.2.12.1001_10.2_07.23.2025", "additional_include_dirs": ["Core", "SQLEngineUtils", "CustomDataTypes/StringSqlTypes", "DataEngine"] },
 	  { "package": "shared-licensing", "version": "3.0", "variant": "base", "is_first_party": "true" },
-	  { "package": "oracle-oci", "version": "19.0", "variant": "base", "enable_build_from_source": "false"  }
+	  { "package": "oracle-oci", "version": "23.x", "variant": "base", "enable_build_from_source": "false"  }
     ],
   "centos7": [
 		{ "package": "openssl", "version": "3.0.15", "variant": "base", "enable_build_from_source": "false" },
       { "package": "icu", "version": "71.1", "variant": "base", "enable_build_from_source": "false" },
 	  { "package": "expat", "version": "2.6.2", "variant": "base", "enable_build_from_source": "false" },
-	  { "package": "sen-sdk", "version": "10.2", "variant": "sql-engine", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.10.1055", "additional_include_dirs": [""] },
-      { "package": "sen-sdk", "version": "10.2", "variant": "driver-dev-essentials", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.10.1055", "additional_include_dirs": ["DSI", "DSI/Client", "Support", "Support/Exceptions", "Support/Threading", "Support/QUeues", "Support/TypedDataWrapper"] },
-      { "package": "sen-sdk", "version": "10.2", "variant": "odbc", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.10.1055", "additional_include_dirs": ["ODBC"] },
-      { "package": "sen-sdk", "version": "10.2", "variant": "network", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.10.1055", "additional_include_dirs": ["Network"] },
-      { "package": "shared-driversupport", "version": "10.2", "variant": "base", "is_first_party": "true", "artifact_library_version": "SEN10.2.11.1001_10.2_11.20.2024", "additional_include_dirs": ["Core", "SQLEngineUtils", "CustomDataTypes/StringSqlTypes", "DataEngine"],"use_tag_as_version": "true" },
+	  { "package": "sen-sdk", "version": "10.2", "variant": "sql-engine", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.12.1001", "additional_include_dirs": [""] },
+      { "package": "sen-sdk", "version": "10.2", "variant": "driver-dev-essentials", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.12.1001", "additional_include_dirs": ["DSI", "DSI/Client", "Support", "Support/Exceptions", "Support/Threading", "Support/QUeues", "Support/TypedDataWrapper"] },
+      { "package": "sen-sdk", "version": "10.2", "variant": "odbc", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.12.1001", "additional_include_dirs": ["ODBC"] },
+      { "package": "sen-sdk", "version": "10.2", "variant": "network", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.12.1001", "additional_include_dirs": ["Network"] },
+      { "package": "shared-driversupport", "version": "10.2", "variant": "base", "is_first_party": "true", "artifact_library_version": "SEN10.2.12.1001_10.2_07.23.2025", "additional_include_dirs": ["Core", "SQLEngineUtils", "CustomDataTypes/StringSqlTypes", "DataEngine"],"use_tag_as_version": "true" },
 	  { "package": "shared-licensing", "version": "3.0", "variant": "base", "is_first_party": "true" },
-	  { "package": "oracle-oci", "version": "19.0", "variant": "base", "enable_build_from_source": "false"  }
+	  { "package": "oracle-oci", "version": "23.x", "variant": "base", "enable_build_from_source": "false"  }
 	],
 	"linux": [
 		{ "package": "openssl", "version": "3.0.15", "variant": "base", "enable_build_from_source": "false" },
       { "package": "icu", "version": "71.1", "variant": "base", "enable_build_from_source": "false" },
 	  { "package": "expat", "version": "2.6.2", "variant": "base", "enable_build_from_source": "false" },
-	  { "package": "sen-sdk", "version": "10.2", "variant": "sql-engine", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.10.1055", "additional_include_dirs": [""] },
-      { "package": "sen-sdk", "version": "10.2", "variant": "driver-dev-essentials", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.10.1055", "additional_include_dirs": ["DSI", "DSI/Client", "Support", "Support/Exceptions", "Support/Threading", "Support/QUeues", "Support/TypedDataWrapper"] },
-      { "package": "sen-sdk", "version": "10.2", "variant": "odbc", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.10.1055", "additional_include_dirs": ["ODBC"] },
-      { "package": "sen-sdk", "version": "10.2", "variant": "network", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.10.1055", "additional_include_dirs": ["Network"] },
-      { "package": "shared-driversupport", "version": "10.2", "variant": "base", "is_first_party": "true", "artifact_library_version": "SEN10.2.11.1001_10.2_11.20.2024", "additional_include_dirs": ["Core", "SQLEngineUtils", "CustomDataTypes/StringSqlTypes", "DataEngine"],"use_tag_as_version": "true" },
+	  { "package": "sen-sdk", "version": "10.2", "variant": "sql-engine", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.12.1001", "additional_include_dirs": [""] },
+      { "package": "sen-sdk", "version": "10.2", "variant": "driver-dev-essentials", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.12.1001", "additional_include_dirs": ["DSI", "DSI/Client", "Support", "Support/Exceptions", "Support/Threading", "Support/QUeues", "Support/TypedDataWrapper"] },
+      { "package": "sen-sdk", "version": "10.2", "variant": "odbc", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.12.1001", "additional_include_dirs": ["ODBC"] },
+      { "package": "sen-sdk", "version": "10.2", "variant": "network", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.12.1001", "additional_include_dirs": ["Network"] },
+      { "package": "shared-driversupport", "version": "10.2", "variant": "base", "is_first_party": "true", "artifact_library_version": "SEN10.2.12.1001_10.2_07.23.2025", "additional_include_dirs": ["Core", "SQLEngineUtils", "CustomDataTypes/StringSqlTypes", "DataEngine"],"use_tag_as_version": "true" },
 	  { "package": "shared-licensing", "version": "3.0", "variant": "base", "is_first_party": "true" },
-	  { "package": "oracle-oci", "version": "19.0", "variant": "base", "enable_build_from_source": "false"  }
+	  { "package": "oracle-oci", "version": "23.x", "variant": "base", "enable_build_from_source": "false"  }
 	],
 	"windows": [
 		{ "package": "openssl", "version": "3.0.15", "variant": "base", "enable_build_from_source": "false" },
       { "package": "icu", "version": "71.1", "variant": "base", "enable_build_from_source": "false" },
 	  { "package": "expat", "version": "2.6.2", "variant": "base", "enable_build_from_source": "false" },
-	  { "package": "sen-sdk", "version": "10.2", "variant": "sql-engine", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.10.1055", "additional_include_dirs": [""] },
-      { "package": "sen-sdk", "version": "10.2", "variant": "driver-dev-essentials", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.10.1055", "additional_include_dirs": ["DSI", "DSI/Client", "Support", "Support/Exceptions", "Support/Threading", "Support/QUeues", "Support/TypedDataWrapper"] },
-      { "package": "sen-sdk", "version": "10.2", "variant": "odbc", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.10.1055", "additional_include_dirs": ["ODBC"] },
-      { "package": "sen-sdk", "version": "10.2", "variant": "network", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.10.1055", "additional_include_dirs": ["Network"] },
-      { "package": "shared-driversupport", "version": "10.2", "variant": "base", "is_first_party": "true", "artifact_library_version": "SEN10.2.11.1001_10.2_11.20.2024", "additional_include_dirs": ["Core", "SQLEngineUtils", "CustomDataTypes/StringSqlTypes", "DataEngine"],"use_tag_as_version": "true" },
+	  { "package": "sen-sdk", "version": "10.2", "variant": "sql-engine", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.12.1001", "additional_include_dirs": [""] },
+      { "package": "sen-sdk", "version": "10.2", "variant": "driver-dev-essentials", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.12.1001", "additional_include_dirs": ["DSI", "DSI/Client", "Support", "Support/Exceptions", "Support/Threading", "Support/QUeues", "Support/TypedDataWrapper"] },
+      { "package": "sen-sdk", "version": "10.2", "variant": "odbc", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.12.1001", "additional_include_dirs": ["ODBC"] },
+      { "package": "sen-sdk", "version": "10.2", "variant": "network", "is_first_party": "true", "artifact_library_version": "SimbaEngineSDK_10.2.12.1001", "additional_include_dirs": ["Network"] },
+      { "package": "shared-driversupport", "version": "10.2", "variant": "base", "is_first_party": "true", "artifact_library_version": "SEN10.2.12.1001_10.2_07.23.2025", "additional_include_dirs": ["Core", "SQLEngineUtils", "CustomDataTypes/StringSqlTypes", "DataEngine"],"use_tag_as_version": "true" },
 	  { "package": "shared-licensing", "version": "3.0", "variant": "base", "is_first_party": "true" },
-	  { "package": "oracle-oci", "version": "19.0", "variant": "base", "enable_build_from_source": "false"  }
+	  { "package": "oracle-oci", "version": "23.x", "variant": "base", "enable_build_from_source": "false"  }
 	]
 }
 }
