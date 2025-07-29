@@ -3,6 +3,10 @@
 <!--This file need to be updated when we move entire Hadoop project to booster-->
 <Project>
     <Import>Branch.settings</Import>
+	<S3 action='extract' platform='OSX_ARM' dest='$(STAGING_DIR)/drv_64'>
+            <Source>$(S3_BUILD_ARTIFACT_DIR)/$(PRODUCT_NAME)_$(DISTRIBUTION)_$(COMPILER)_64$(ZIP_SUFFIX)</Source>
+            <Source>$(S3_BUILD_ARTIFACT_DIR)/$(PACKAGEFILE_NAME)</Source>
+        </S3>
 	<Import>Config/Projects/DriverSharedODBC/Package/SignedPackage.build</Import>
 </Project>
 
