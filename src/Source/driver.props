@@ -29,7 +29,7 @@
     <S_SHARED-DRIVERSUPPORT_VARIANT Condition="'$(S_SHARED-DRIVERSUPPORT_VARIANT)'==''">base</S_SHARED-DRIVERSUPPORT_VARIANT>
     <S_SHARED-LICENSING_V Condition="'$(S_SHARED-LICENSING_V)'==''">3.0</S_SHARED-LICENSING_V>
     <S_SHARED-LICENSING_VARIANT Condition="'$(S_SHARED-LICENSING_VARIANT)'==''">base</S_SHARED-LICENSING_VARIANT>
-	<S_OCI_V>23.x</S_OCI_V>
+	<S_OCI_V>19.0</S_OCI_V>
     
     
     <!-- ARTIFACT LIBRARY LOCATION -->
@@ -102,7 +102,7 @@
 	<!--<OCI_DIR Condition="'$(OCI_DIR)'==''">..\..\ThirdParty\OracleOCI\$(S_OCI_V)\$(C_BLD_DIR)</OCI_DIR>-->
     <OCI_INCLUDE_DIR Condition="'$(OCI_INCLUDE_DIR)'==''">$(OCI_DIR)/include</OCI_INCLUDE_DIR>
     <OCI_LIBRARY_DIR Condition="'$(OCI_LIBRARY_DIR)'==''">$(OCI_DIR)/lib</OCI_LIBRARY_DIR>
-    <OCI_LIBRARY_LIST Condition="'$(OCI_LIBRARY_LIST)'==''">oci.dll;oraociicus.dll;legacy.dll;</OCI_LIBRARY_LIST>
+    <OCI_LIBRARY_LIST Condition="'$(OCI_LIBRARY_LIST)'==''">oci.dll;oraociei19.dll;oraons.dll;</OCI_LIBRARY_LIST>
         
     <!-- INCLUDE LIST SEPARATED INTO EACH FIRST PARTY DEPENDENCY-->
     <!-- GROUP TOGETHER THE LIST OF INCLUDES REQUIRED FROM EACH FIRST PARTY DEPENDENCY FOR READABILITY -->
@@ -175,8 +175,8 @@
     <DRV_XCOPY>
     xcopy /Y /D "$(SEN-SDK_ODBC_DIR)\ErrorMessages\en-US\ODBCMessages.xml" ..\ErrorMessages\en-US 
     xcopy /Y /D "$(OCI_LIBRARY_DIR)\oci.dll" "$(XCOPY_OUT_DIR)"
-    xcopy /Y /D "$(OCI_LIBRARY_DIR)\oraociicus.dll" "$(XCOPY_OUT_DIR)"
-    xcopy /Y /D "$(OCI_LIBRARY_DIR)\legacy.dll" "$(XCOPY_OUT_DIR)"
+    xcopy /Y /D "$(OCI_LIBRARY_DIR)\oraociei19.dll" "$(XCOPY_OUT_DIR)"
+    xcopy /Y /D "$(OCI_LIBRARY_DIR)\oraons.dll" "$(XCOPY_OUT_DIR)"
     xcopy /Y /D "$(OPENSSL_DIR)\bin\*.dll" "$(XCOPY_OUT_DIR)"
     xcopy /Y /D "$(ICU_LIBRARY_DIR)\sbicudt71_$(C_BITNESS).dll" "$(XCOPY_OUT_DIR)"
     xcopy /Y /D "$(ICU_LIBRARY_DIR)\sbicuin71_$(C_BITNESS).dll" "$(XCOPY_OUT_DIR)"
