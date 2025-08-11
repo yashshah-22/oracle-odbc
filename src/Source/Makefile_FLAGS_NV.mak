@@ -51,13 +51,17 @@ MY_DRIVER_LIBS = $(subst ;,$(comma),$(DRV_NIX_LIBRARY_LIST))
 
 # Add the license module dependencies. We only link to the release version of the license module.
 ifeq ($(RTU),1)
-RTU_CFLAGS = -I$(SIMBALICENSE_DIR)/Include -DDO_LICENSE_CHECK
+RTU_CFLAGS = -I$(SHARED-LICENSING_INCLUDE_DIR) -DDO_LICENSE_CHECK
 ifeq ($(OS),Darwin)
-RTU_LIBS = $(SIMBALICENSE_DIR)/Lib/$(OLDPLATFORM)/Release/libLicense_Release.a
+  ifeq ($(ARCH),multiarch)
+    RTU_LIBS = $(SHARED-LICENSING_LIBRARY_DIR)/libLicense64-universal_Release.a
+  else
+    RTU_LIBS = $(SHARED-LICENSING_LIBRARY_DIR)/libLicense_Release.a
+  endif #ARCH
 else
-RTU_LIBS = $(SIMBALICENSE_DIR)/Lib/$(OLDPLATFORM)/Release/libLicense$(BITNESS)_Release.a
+RTU_LIBS = $(SHARED-LICENSING_LIBRARY_DIR)/libLicense$(BITNESS)_Release.a
 endif
-
+ 
 endif # RTU
 
 # This block assembles the libraries into one variable, without excess separators.
