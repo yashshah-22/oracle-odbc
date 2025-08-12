@@ -24,13 +24,13 @@
         <Source os='Posix'>$(STAGING_DIR)/drv/lib/*</Source>
     </Copy>
 	
-	<Copy dest='$(STAGING_DIR)/dm/lib'>
-    <Source>/Users/admin/jk/Staging/drv/lib/legacy.dylib</Source>
-    <Source>/Users/admin/jk/Staging/drv/lib/libclntsh.dylib.23.1</Source>
-    <Source>/Users/admin/jk/Staging/drv/lib/libclntshcore.dylib.23.1</Source>
-    <Source>/Users/admin/jk/Staging/drv/lib/libnnz.dylib</Source>
-    <Source>/Users/admin/jk/Staging/drv/lib/libocci.dylib.23.1</Source>
-    <Source>/Users/admin/jk/Staging/drv/lib/libociicus.dylib</Source>
+    <Copy dest='$(STAGING_DIR)/dm/lib'>
+        <Source>/Users/admin/jk/Staging/drv/lib/legacy.dylib</Source>
+        <Source>/Users/admin/jk/Staging/drv/lib/libclntsh.dylib.23.1</Source>
+        <Source>/Users/admin/jk/Staging/drv/lib/libclntshcore.dylib.23.1</Source>
+        <Source>/Users/admin/jk/Staging/drv/lib/libnnz.dylib</Source>
+        <Source>/Users/admin/jk/Staging/drv/lib/libocci.dylib.23.1</Source>
+        <Source>/Users/admin/jk/Staging/drv/lib/libociicus.dylib</Source>
     </Copy>
 
     <!-- Extract config files for ADW -->

@@ -29,9 +29,9 @@
             <Source>$(SIMBAENGINE_DIR)/ErrorMessages/en-US/ODBCMessages.xml</Source>
             <Source>$(SIMBAENGINE_DIR)/ErrorMessages/en-US/SQLEngineMessages.xml</Source>
             <Source>$(DRIVERSUPPORT_DIR)/errormessages/en-US/DSMessages.xml</Source>
-			<Source>$(GIT_ROOT)/artifacts/shared-driversupport/10.2/base/DriverIamSupport/$(DISTRIBUTION)/$(COMPILER)/$(BUILDTARGET)$(BITNESS)/ErrorMessages/en-US/DSIamMessages.xml</Source>
+            <Source>$(GIT_ROOT)/artifacts/shared-driversupport/10.2/base/DriverIamSupport/$(DISTRIBUTION)/$(COMPILER)/$(BUILDTARGET)$(BITNESS)/ErrorMessages/en-US/DSIamMessages.xml</Source>
         </Copy>
-		 <Copy dest='$(STAGING_DIR)/drv/lib/en-US'>
+        <Copy dest='$(STAGING_DIR)/drv/lib/en-US'>
             <Source>$(GIT_MAIN_REPO)/src/ErrorMessages/en-US/*.xml</Source>
             <Source>$(SIMBAENGINE_DIR)/ErrorMessages/en-US/ODBCMessages.xml</Source>
             <Source>$(SIMBAENGINE_DIR)/ErrorMessages/en-US/SQLEngineMessages.xml</Source>
@@ -75,7 +75,7 @@
             <Source platform='OSX,OSX_ARM'>$(GIT_MAIN_REPO)/src/Tests/Licenses/Perpetual/OSX/*</Source>
             <Source platform="Linux">$(GIT_MAIN_REPO)/src/Tests/Licenses/Perpetual/Linux/*</Source>
         </Copy>
-		<Copy dest='$(STAGING_DIR)/drv/PerfTest'>
+	<Copy dest='$(STAGING_DIR)/drv/PerfTest'>
             <Source>$(GIT_MAIN_REPO)/src/Tests/perftest/Bamboo/*</Source>
         </Copy>
         <!--
