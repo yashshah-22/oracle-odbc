@@ -7,6 +7,6 @@
             <Source>$(S3_BUILD_ARTIFACT_DIR)/$(PRODUCT_NAME)_$(DISTRIBUTION)_$(COMPILER)_64$(ZIP_SUFFIX)</Source>
             <Source>$(S3_BUILD_ARTIFACT_DIR)/$(PACKAGEFILE_NAME)</Source>
         </S3>
-	<Import>Config/Projects/DriverSharedODBC/Package/SignedPackage.build</Import>
+    <Import>Config/Projects/DriverSharedODBC/Package/SignedPackage.build</Import>
 </Project>
 
