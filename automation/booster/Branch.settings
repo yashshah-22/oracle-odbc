@@ -16,8 +16,8 @@
         <DRV_NAME>OracleODBC</DRV_NAME>
         <DRV_NAME_LOWER>oracleodbc</DRV_NAME_LOWER>
         <DRV_LONG_NAME>Simba ODBC Driver for Oracle</DRV_LONG_NAME>
-		<VERSION_H_NAME>OracleODBCProductVersion</VERSION_H_NAME>
-		<VERSION_RC_NAME>OracleOCI</VERSION_RC_NAME>
+	<VERSION_H_NAME>OracleODBCProductVersion</VERSION_H_NAME>
+	<VERSION_RC_NAME>OracleOCI</VERSION_RC_NAME>
              
         <OUTERZIP os='Windows' customer='SimbaOEM'>Simba$(DRV_PUBLICNAME)ODBC_$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)_$(PLATFORM)</OUTERZIP>
         <OUTERZIP os='Posix' customer='SimbaOEM'>Simba$(DRV_PUBLICNAME)ODBC-$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)-$(PLATFORM)</OUTERZIP>
@@ -47,7 +47,7 @@
         <IDENTIFIER skip_customer='Google'>com.$(DRV_BRAND_LOWER).$(DRV_PUBLICNAME_LOWER)odbc</IDENTIFIER>
         <IDENTIFIER customer='Google'>com.Simba.$(DRV_PUBLICNAME_LOWER)odbc</IDENTIFIER>
         <S3_PACKAGE_DIR customer='Google'>$(S3_PACKAGE_ARTIFACT_DIR)/$(PACKAGETYPE)$(PACKAGE_RETAIL_SUFFIX)$(PACKAGE_SIGNING_SUFFIX)/Google</S3_PACKAGE_DIR>
-		<LICENSE_BRANCH>3.0</LICENSE_BRANCH>
+	<LICENSE_BRANCH>3.0</LICENSE_BRANCH>
         
         <!-- These variables were previously defined in SEN.Settings, SEN10.2Base or DriverSupport.build.
         The rest of those files are no longer needed since we grab it from S3, but the variables are still needed.
@@ -63,11 +63,12 @@
         <OPENSSL_DIR>$(GIT_ROOT)/artifacts/openssl/$(OPENSSL_V)/base/$(DISTRIBUTION)/$(COMPILER)/$(BUILDTARGET)$(BITNESS)mt</OPENSSL_DIR>
     </Variables>
 	
-	<Variables os='Posix'>
+    <Variables os='Posix'>
+	<DEV_ENV>$(DISTRIBUTION)/$(COMPILER)/$(RELEASEDIR)</DEV_ENV>
         <VERSION_DOT_STRING>$(MAJOR_V).$(MINOR_V).$(REVISION_V).$(BUILD_V)</VERSION_DOT_STRING>
         <VERSION_COMMA_STRING>$(MAJOR_V),$(MINOR_V),$(REVISION_V),$(BUILD_V)</VERSION_COMMA_STRING>
-        <SIMBAENGINE_DIR>$(GIT_ROOT)/artifacts/sen-sdk/$(SEN-SDK_V)/driver-dev-essentials/$(DISTRIBUTION)/$(COMPILER)/$(BUILDTARGET)$(BITNESS)</SIMBAENGINE_DIR>
+        <SIMBAENGINE_DIR>$(GIT_ROOT)/artifacts/sen-sdk/$(SEN-SDK_V)/driver-dev-essentials/$(DEV_ENV)</SIMBAENGINE_DIR>
         <SIMBAENGINE_THIRDPARTY_DIR>$(GIT_ROOT)/artifacts</SIMBAENGINE_THIRDPARTY_DIR>
-        <DRIVERSUPPORT_DIR>$(GIT_ROOT)/artifacts/shared-driversupport/$(SHARED-DRIVERSUPPORT_V)/base/$(DISTRIBUTION)/$(COMPILER)/$(BUILDTARGET)$(BITNESS)</DRIVERSUPPORT_DIR>
+        <DRIVERSUPPORT_DIR>$(GIT_ROOT)/artifacts/shared-driversupport/$(SHARED-DRIVERSUPPORT_V)/base/$(DEV_ENV)</DRIVERSUPPORT_DIR>
     </Variables>
 </Settings>
